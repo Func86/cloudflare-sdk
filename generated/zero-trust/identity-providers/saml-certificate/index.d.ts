@@ -23,7 +23,6 @@ export type CreateResult = $access.SamlCertificateSet;
  *    - `saml_certificate_set_id: <uid from step 1>`
  * 3. Configure the certificate's public key in your external SAML Identity Provider
  *
- *
  * `POST /accounts/{account_id}/access/identity_providers/{identity_provider_id}/saml_certificate`
  */
 export declare const create: Operation<CreateRequest, CreateResult>;

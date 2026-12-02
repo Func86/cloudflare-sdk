@@ -22,7 +22,6 @@ export type EditResult = $speed.ImageResizingResponse;
  *
  * Sets the Image Transformations setting for a zone. Accepted values are `off`, `on`, `open`, and `latest`.
  *
- *
  * `PATCH /zones/{zone_id}/settings/image_resizing`
  *
  * Token permissions (any one): Zone Settings Write, Workers Routes Write.
@@ -38,7 +37,6 @@ export type GetResult = $speed.ImageResizingResponse;
  * Get Image Transformations setting
  *
  * Gets the Image Transformations setting for a zone. Accepted values are `off`, `on`, `open`, and `latest`.
- *
  *
  * `GET /zones/{zone_id}/settings/image_resizing`
  *

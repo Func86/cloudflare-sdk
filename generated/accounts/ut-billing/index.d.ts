@@ -21,7 +21,6 @@ export type EditResult = $speed.UtBillingResponse;
  * When enabled, billing data is directed to the Transformations pipeline.
  * Note: setting the value to "off" is not permitted once enabled.
  *
- *
  * `PATCH /accounts/{account_id}/settings/ut-billing`
  *
  * Token permissions (any one): Zone Settings Write, Workers Routes Write.
@@ -38,7 +37,6 @@ export type GetResult = $speed.UtBillingResponse;
  *
  * Retrieves the Unique Transformations billing configuration for an account.
  * When enabled, billing data is directed to the Transformations pipeline.
- *
  *
  * `GET /accounts/{account_id}/settings/ut-billing`
  *

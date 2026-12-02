@@ -64,7 +64,6 @@ export type CheckResult = {
  *    supported by this API and do not proceed to `POST /registrations`.
  * 4. Proceed to `POST /registrations` only for supported non-premium domains.
  *
- *
  * `POST /accounts/{account_id}/registrar/domain-check`
  */
 export declare const check: Operation<CheckRequest, CheckResult>;
@@ -143,7 +142,6 @@ export type CreateResult = $registrar.WorkflowStatus;
  *
  * To skip the wait and receive an immediate `202`, send `Prefer: respond-async`.
  *
- *
  * `POST /accounts/{account_id}/registrar/registrations`
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
@@ -164,7 +162,6 @@ export type GetResult = $registrar.Registration;
  * the full registration resource including current settings and expiration.
  * When the registration resource is ready, both `created_at` and `expires_at`
  * are present in the response.
- *
  *
  * `GET /accounts/{account_id}/registrar/registrations/{domain_name}`
  */
@@ -229,7 +226,6 @@ export type GetRegistrationStatusResult = $registrar.WorkflowStatus;
  * }
  * ```
  *
- *
  * `GET /accounts/{account_id}/registrar/registrations/{domain_name}/registration-status`
  */
 export declare const getRegistrationStatus: Operation<GetRegistrationStatusRequest, GetRegistrationStatusResult>;
@@ -284,7 +280,6 @@ export type GetTransferStatusResult = $registrar.WorkflowStatus;
  *   the user takes action. Check `context` for details on what is needed.
  * - `succeeded` or `failed`: Terminal — stop polling.
  *
- *
  * `GET /accounts/{account_id}/registrar/registrations/{domain_name}/transfer-in-status`
  */
 export declare const getTransferStatus: Operation<GetTransferStatusRequest, GetTransferStatusResult>;
@@ -315,7 +310,6 @@ export type GetUpdateStatusResult = $registrar.WorkflowStatus;
  *
  * Use increasing backoff between polls. When the workflow remains blocked
  * on a third party, use a longer polling interval and do not poll indefinitely.
- *
  *
  * `GET /accounts/{account_id}/registrar/registrations/{domain_name}/update-status`
  */
@@ -349,7 +343,6 @@ export type ListItem = RootItem<ListResult>;
  * `result_info` object in the response as the `cursor` query parameter in
  * your next request. An empty `cursor` string indicates there are no more
  * pages.
- *
  *
  * `GET /accounts/{account_id}/registrar/registrations`
  */
@@ -404,7 +397,6 @@ export type SearchResult = {
  *
  * **Note:** Searching with just a domain extension (e.g., "com" or ".app") is not supported. Provide a keyword or domain name.
  *
- *
  * `GET /accounts/{account_id}/registrar/domain-search`
  */
 export declare const search: Operation<SearchRequest, SearchResult>;
@@ -451,7 +443,6 @@ export type TransferCheckResult = {
  * 2. For each domain where `transferable: true`, present pricing to the user.
  * 3. For each domain where `transferable: false`, present reasons to the user
  * 4. Proceed to `POST /registrations/:domain_name/transfer-in` only for the `transferable: true` domains.
- *
  *
  * `POST /accounts/{account_id}/registrar/domain-transfer-check`
  */
@@ -516,7 +507,6 @@ export type TransferInResult = $registrar.WorkflowStatus;
  * extensions). The transfer adds time to the domain's existing expiration
  * date (typically 1 year).
  *
- *
  * `POST /accounts/{account_id}/registrar/registrations/{domain_name}/transfer-in`
  */
 export declare const transferIn: Operation<TransferInRequest, TransferInResult>;
@@ -549,7 +539,6 @@ export type UpdateResult = $registrar.WorkflowStatus;
  * To skip the wait and receive an immediate `202`, send `Prefer: respond-async`.
  *
  * This endpoint currently supports updating `auto_renew` only.
- *
  *
  * `PATCH /accounts/{account_id}/registrar/registrations/{domain_name}`
  */

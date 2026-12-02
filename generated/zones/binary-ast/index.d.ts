@@ -22,7 +22,6 @@ export type EditResult = $speed.BinaryAstResponse;
  * Binary AST is a new binary encoding for JavaScript that enables faster parsing of scripts.
  * When enabled, Cloudflare will serve a binary-encoded version of JavaScript to compatible browsers.
  *
- *
  * `PATCH /zones/{zone_id}/settings/binary_ast`
  *
  * Token permissions (any one): Zone Settings Write, Workers Routes Write.
@@ -39,7 +38,6 @@ export type GetResult = $speed.BinaryAstResponse;
  *
  * Binary AST is a new binary encoding for JavaScript that enables faster parsing of scripts.
  * When enabled, Cloudflare will serve a binary-encoded version of JavaScript to compatible browsers.
- *
  *
  * `GET /zones/{zone_id}/settings/binary_ast`
  *

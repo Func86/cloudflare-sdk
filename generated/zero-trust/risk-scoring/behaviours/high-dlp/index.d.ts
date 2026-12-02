@@ -13,7 +13,6 @@ export type GetResult = $risk_scoring.HighDlpBehavior;
  * Gets the high_dlp risk behavior and its DLP configuration. Returns 404 when the behavior is
  * disabled and the account does not have the gates or entitlements for it.
  *
- *
  * `GET /accounts/{account_id}/zt_risk_scoring/behaviors/high_dlp`
  *
  * Token permissions (any one): Zero Trust Read, Zero Trust Write.
@@ -31,7 +30,6 @@ export type UpdateResult = $risk_scoring.HighDlpBehavior;
  *
  * Updates the high_dlp risk behavior and its DLP configuration. Returns 404 when the account does
  * not have the gates or entitlements for the behavior.
- *
  *
  * `PUT /accounts/{account_id}/zt_risk_scoring/behaviors/high_dlp`
  *

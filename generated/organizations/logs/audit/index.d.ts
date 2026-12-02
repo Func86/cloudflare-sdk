@@ -147,7 +147,6 @@ export type HistoryItem = RootItem<HistoryResult>;
  * - `approximate`: Resource was identified without the resource URI.
  * - `unavailable`: The source audit log entry did not contain enough information to identify the resource; an empty result is returned.
  *
- *
  * `GET /organizations/{organization_id}/logs/audit/{id}/history`
  */
 export declare const history: PagedOperation<HistoryRequest, HistoryResult, HistoryItem>;

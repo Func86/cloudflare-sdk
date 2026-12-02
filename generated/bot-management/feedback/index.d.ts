@@ -12,7 +12,6 @@ export type ListResult = $bot_management.FeedbackReport[];
  *
  * Returns all feedback reports previously submitted for the specified zone. Feedback reports help improve detection by sharing samples of traffic that were misclassified as bots or humans.
  *
- *
  * `GET /zones/{zone_id}/bot_management/feedback`
  *
  * Token permissions (any one): Bot Management Feedback Report Write, Bot Management Feedback Report Read, Bot Management Write, Bot Management Read.

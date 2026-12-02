@@ -20,7 +20,6 @@ export type GetBookmarkResult = {
  * Retrieve the current bookmark, or the nearest bookmark at or before a provided timestamp.
  * Bookmarks can be used with the restore endpoint to revert the database to a previous point in time.
  *
- *
  * `GET /accounts/{account_id}/d1/database/{database_id}/time_travel/bookmark`
  *
  * Token permissions (any one): D1 Metadata Read, AI Search Index Engine, D1 Read, D1 Write.
@@ -42,7 +41,6 @@ export type RestoreResult = $d1.TimeTravelRestoreResponse;
  * Restore D1 Database to a bookmark or point in time
  *
  * Restore a D1 database to a previous point in time either via a bookmark or a timestamp.
- *
  *
  * `POST /accounts/{account_id}/d1/database/{database_id}/time_travel/restore`
  */

@@ -14,7 +14,6 @@ export type GetResult = $iam.ScimResourceType;
  *
  * Returns a single SCIM resource type by ID (RFC 7643 Section 6). Valid IDs are `User` and `Group`.
  *
- *
  * `GET /accounts/{account_id}/scim/v2/ResourceTypes/{resource_type_id}`
  *
  * Token permissions (any one): SCIM Provisioning, Account Settings Write, Account Settings Read.
@@ -30,7 +29,6 @@ export type ListResult = $iam.ScimResourceTypeListResponse;
  * List SCIM Resource Types
  *
  * Returns the list of SCIM resource types supported by the Cloudflare SCIM service (RFC 7643 Section 6, RFC 7644 Section 4). Clients use this to discover available resource categories (e.g. Users, Groups) and their associated schemas. Query parameters are not supported on this endpoint.
- *
  *
  * `GET /accounts/{account_id}/scim/v2/ResourceTypes`
  *

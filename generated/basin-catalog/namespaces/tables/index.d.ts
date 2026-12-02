@@ -31,7 +31,6 @@ export type GetResult = $r2_data_catalog.GetTableResponse;
  * entries by `timestamp-ms`. Use `total_snapshots` and
  * `returned_snapshots` to surface the truncation to end users.
  *
- *
  * `GET /accounts/{account_id}/basin-catalog/{bucket_name}/namespaces/{namespace}/tables/{table_name}`
  *
  * Token permissions (any one): Workers R2 SQL Read, Workers R2 Data Catalog Write, Workers R2 Data Catalog Read.
@@ -75,7 +74,6 @@ export type ListResult = $r2_data_catalog.TableListResponse;
  *
  * Returns a list of tables in the specified namespace within a Basin Catalog.
  * Supports pagination for efficient traversal of large table collections.
- *
  *
  * `GET /accounts/{account_id}/basin-catalog/{bucket_name}/namespaces/{namespace}/tables`
  *

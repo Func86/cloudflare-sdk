@@ -142,7 +142,6 @@ export type RotateSecretResult = $turnstile.WidgetDetail;
  *
  * Note that secrets cannot be rotated again during the grace period.
  *
- *
  * `POST /accounts/{account_id}/challenges/widgets/{sitekey}/rotate_secret`
  *
  * Token permissions (any one): Turnstile Sites Write, Account Settings Write.

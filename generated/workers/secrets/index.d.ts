@@ -23,7 +23,6 @@ export type BulkEditResult = $workers.SecretPatchResponse;
  * - To delete a secret, set its value to `null`.
  * - Secrets not included in the request are left unchanged.
  *
- *
  * `PATCH /accounts/{account_id}/workers/scripts/{script_name}/secrets-bulk`
  *
  * Token permissions (any one): Workers Scripts Write, Workers Admin, Workers Editor, Individual Workers Admin, Individual Workers Editor.
@@ -49,7 +48,6 @@ export type DeleteResult = null;
  *
  * When changing more than one secret at a time, prefer the "Patch multiple
  * script secrets" API instead of changing many secrets individually.
- *
  *
  * `DELETE /accounts/{account_id}/workers/scripts/{script_name}/secrets/{secret_name}`
  *
@@ -113,7 +111,6 @@ export type UpdateResult = $workers.Secret;
  *
  * When changing more than one secret at a time, prefer the "Patch multiple
  * script secrets" API instead of changing many secrets individually.
- *
  *
  * `PUT /accounts/{account_id}/workers/scripts/{script_name}/secrets`
  *

@@ -22,7 +22,6 @@ export type GetResult = $usage_analytics.StreamUsageDataPoint[];
  *
  * Retrieve Media usage analytics for an account or zone. This endpoint shares the same backend handler as the Stream usage endpoint and returns identical Stream metrics (streamMinutesViewed). The gateway rewrites this path to the shared usage handler.
  *
- *
  * `GET /accounts/{account_id}/media/usage` or `GET /zones/{zone_id}/media/usage`
  *
  * Token permissions (any one): Images Read.

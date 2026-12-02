@@ -14,7 +14,6 @@ export type CreateResult = $brex.BrowserExtensionConfig;
  *
  * Creates the browser extension configuration for an account.
  *
- *
  * `POST /accounts/{account_id}/browser-extension/config`
  *
  * @beta
@@ -32,7 +31,6 @@ export type DeleteResult = { [key: string]: unknown } | null;
  * Deletes the browser extension configuration for an account.
  * The shard mapping is preserved and not deleted.
  *
- *
  * `DELETE /accounts/{account_id}/browser-extension/config`
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
@@ -47,7 +45,6 @@ export type GetResult = $brex.BrowserExtensionConfig;
  * Get browser extension configuration
  *
  * Returns the browser extension configuration for an account.
- *
  *
  * `GET /accounts/{account_id}/browser-extension/config`
  *
@@ -66,7 +63,6 @@ export type UpdateResult = $brex.BrowserExtensionConfig;
  *
  * Replaces the browser extension configuration for an account.
  * The configuration must already exist. The shard mapping is immutable.
- *
  *
  * `PUT /accounts/{account_id}/browser-extension/config`
  *

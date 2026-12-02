@@ -28,7 +28,6 @@ export type QueryResult = $lex.QueryRow[] | null;
  *
  * For more information about the datasets, and the meaning of each field, check out https://developers.cloudflare.com/logs/logpush/logpush-job/datasets/
  *
- *
  * `POST /accounts/{account_id}/logs/explorer/query/sql` or `POST /zones/{zone_id}/logs/explorer/query/sql`
  *
  * Token permissions (any one): Observability Write, Observability Read, Logs Write, Logs Read.

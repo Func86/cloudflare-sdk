@@ -41,7 +41,6 @@ export type ReplaceResult = $tunnel.Subnet;
  * Updates the CIDR for the account's default Initial Resolved IP Subnet of the given address
  * family. The new CIDR must not conflict with existing private routes in the account.
  *
- *
  * `PUT /accounts/{account_id}/zerotrust/subnets/initial_resolved_ip/{address_family}`
  */
 export declare const replace: Operation<ReplaceRequest, ReplaceResult>;

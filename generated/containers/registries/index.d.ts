@@ -20,7 +20,6 @@ export type CreateResult = $cc.CustomerImageRegistry;
  * Refer to [Image management](https://developers.cloudflare.com/containers/platform-details/image-management/)
  * for supported registries and instructions for storing registry credentials.
  *
- *
  * `POST /accounts/{account_id}/containers/registries`
  *
  * Token permissions (any one): Workers Containers Write.

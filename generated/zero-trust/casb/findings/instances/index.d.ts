@@ -44,7 +44,6 @@ export type ExportResult = $posture_api.ExportJob;
  * Identify the finding as `<integration_id>-<finding_type_id>`: join the `integration.id` and
  * `finding.id` of the finding (from the List posture findings response) with a hyphen.
  *
- *
  * `POST /accounts/{account_id}/data-security/posture/findings/{storage_namespace_id}/instances/export`
  *
  * Token permissions (any one): CASB Write, CASB Read, Zero Trust Read, Zero Trust Write.

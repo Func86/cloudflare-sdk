@@ -13,7 +13,6 @@ export type TopNResult = $art.ResultValues[];
  *
  * Returns the top N integrations ranked by total content findings.
  *
- *
  * `POST /accounts/{account_id}/analytics/query/data-security/content-findings/top-n`
  *
  * Token permissions (any one): Zero Trust Read.

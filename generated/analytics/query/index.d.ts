@@ -16,7 +16,6 @@ export type SummaryResult = $art.SummaryResult;
  *
  * Returns aggregate summary stats for a dataset. Includes current-period and previous-period totals for trend comparison.
  *
- *
  * `POST /accounts/{account_id}/analytics/query/{dataset}/summary`
  *
  * Token permissions (any one): Zero Trust Read.
@@ -38,7 +37,6 @@ export type TimeseriesResult = $art.TimeseriesResult;
  *
  * Returns time-bucketed analytics data for a dataset. Includes time slots, each containing the requested stats, group-by dimensions, and resolution-controlled bucket size (e.g. `hour`, `day`).
  *
- *
  * `POST /accounts/{account_id}/analytics/query/{dataset}/timeseries`
  *
  * Token permissions (any one): Zero Trust Read.
@@ -59,7 +57,6 @@ export type TopNResult = $art.ResultValues[];
  * Query analytics top-N
  *
  * Returns the top N results for a dataset by a specified stat. Includes an array of result rows, each containing the requested stats and group-by dimensions.
- *
  *
  * `POST /accounts/{account_id}/analytics/query/{dataset}/top-n`
  *

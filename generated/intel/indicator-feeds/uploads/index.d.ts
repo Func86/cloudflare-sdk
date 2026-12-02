@@ -17,7 +17,6 @@ export type GetResult = $custom_indicator_feeds.UploadStatus;
  * recommended `poll_after_seconds` delay until status is `Unified` or
  * `Error`. `Unified` is returned only after the durable loader finishes.
  *
- *
  * `GET /accounts/{account_id}/intel/indicator-feeds/{feed_id}/uploads/{upload_id}`
  *
  * Token permissions (any one): Intel Write, Intel Read.

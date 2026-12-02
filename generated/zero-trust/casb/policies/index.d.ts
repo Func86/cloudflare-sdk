@@ -16,7 +16,6 @@ export type CreateResult = $posture_api.PolicyResponse;
  * when security findings are detected. A policy can include multiple remediation
  * and/or webhook actions that will be triggered automatically.
  *
- *
  * `POST /accounts/{account_id}/data-security/posture/policies`
  *
  * Token permissions (any one): CASB Write, Zero Trust Write.
@@ -34,7 +33,6 @@ export type DeleteResult = $posture_api.DeletePolicyResponse;
  * Delete a policy configuration
  *
  * Deletes a policy configuration.
- *
  *
  * `DELETE /accounts/{account_id}/data-security/posture/policies/{policy_id}`
  *
@@ -56,7 +54,6 @@ export type GetResult = $posture_api.PolicyResponse;
  * Retrieves the details of a specific policy configuration, including its
  * associated remediation and webhook actions.
  *
- *
  * `GET /accounts/{account_id}/data-security/posture/policies/{policy_id}`
  *
  * Token permissions (any one): CASB Write, CASB Read, Zero Trust Read, Zero Trust Write.
@@ -76,7 +73,6 @@ export type ListItem = RootItem<ListResult>;
  *
  * Returns a list of integration-scoped policy configurations for the given account. This endpoint supports cursor based pagination. By default, results are returned in sorted order based on created_at.
  *
- *
  * `GET /accounts/{account_id}/data-security/posture/policies`
  *
  * Token permissions (any one): CASB Write, CASB Read, Zero Trust Read, Zero Trust Write.
@@ -95,7 +91,6 @@ export type UpdateResult = $posture_api.PolicyResponse;
  * Update a policy configuration
  *
  * Updates an existing policy configuration and replaces its actions.
- *
  *
  * `PUT /accounts/{account_id}/data-security/posture/policies/{policy_id}`
  *

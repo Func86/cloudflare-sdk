@@ -15,7 +15,6 @@ export type GetResult = $precursor.PrecursorConfig;
  * Retrieve a zone's Precursor configuration: the detection `mode`,
  * whether to `show_interstitial`, and the ordered list of `rules`.
  *
- *
  * `GET /zones/{zone_id}/precursor`
  *
  * Token permissions (any one): Precursor Write, Precursor Read.
@@ -52,7 +51,6 @@ export type UpdateResult = $precursor.PrecursorConfig;
  *   requests that match that rule.
  * - Rule `expression` is limited to 4000 characters. The limit applies to
  *   each rule individually, not to the combined size of all rules.
- *
  *
  * `PUT /zones/{zone_id}/precursor`
  *

@@ -32,7 +32,6 @@ export type EditResult = {
  * **Deprecated:** Prefer the BGP Prefixes endpoints, which additionally allow for advertising and withdrawing
  * subnets of an IP prefix.
  *
- *
  * `PATCH /accounts/{account_id}/addressing/prefixes/{prefix_id}/bgp/status`
  *
  * Token permissions (any one): Magic Transit Write, IP Prefixes: Write, IP Prefixes: BGP On Demand Write.
@@ -63,7 +62,6 @@ export type GetResult = {
  *
  * **Deprecated:** Prefer the BGP Prefixes endpoints, which additionally allow for advertising and withdrawing
  * subnets of an IP prefix.
- *
  *
  * `GET /accounts/{account_id}/addressing/prefixes/{prefix_id}/bgp/status`
  *

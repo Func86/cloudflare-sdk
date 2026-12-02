@@ -20,7 +20,6 @@ export type ListResult = {
  *
  * Bring-Your-Own IP (BYOIP) prefixes onboarded to Cloudflare must be bound to a service running on the Cloudflare network to enable a Cloudflare product on the IP addresses. This endpoint can be used as a reference of available services on the Cloudflare network, and their service IDs.
  *
- *
  * `GET /accounts/{account_id}/addressing/services`
  *
  * Token permissions (any one): IP Prefixes: Write, IP Prefixes: Read.

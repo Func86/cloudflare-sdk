@@ -34,7 +34,6 @@ export type DatasetsResult = $analytics_sql.IntrospectionResponse;
  *
  * Log Explorer datasets are listed only where the account has them, so they differ per account and are not part of the static catalogue. Set `include_lex=false` to omit them.
  *
- *
  * `GET /analytics/sql/introspection`
  *
  * Token permissions (any one): Account Analytics Read.
@@ -49,7 +48,6 @@ export type QueryResult = $analytics_sql.SqlQueryResponse | $analytics_sql.Click
  * Query analytics datasets
  *
  * Executes a SQL query against the analytics datasets available to the caller. Send either raw SQL or a JSON object containing the query and optional positional or named parameters, time range, and account or zone scope. Raw SQL placeholders can also be bound with query parameters named `param_<name>`. A trailing `FORMAT JSON`, `FORMAT JSONEachRow`, `FORMAT TabSeparated`, or `FORMAT TSV` is supported for all datasets. Without FORMAT, each backend retains its existing default JSON response.
- *
  *
  * `POST /analytics/sql`
  *

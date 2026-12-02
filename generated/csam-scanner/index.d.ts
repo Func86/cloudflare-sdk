@@ -26,7 +26,6 @@ export type EditResult = $csam_config_service.CsamScannerSetting;
  *
  * Returns 403 if the zone or account is locked by Trust & Safety.
  *
- *
  * `PATCH /zones/{zone_id}/settings/csam_scanner_third_party`
  *
  * Token permissions (any one): Zone Settings Write.
@@ -44,7 +43,6 @@ export type GetResult = $csam_config_service.CsamScannerSetting;
  * Retrieve the current CSAM Scanner configuration for a zone.
  *
  * The notification email is masked by default in responses.
- *
  *
  * `GET /zones/{zone_id}/settings/csam_scanner_third_party`
  *

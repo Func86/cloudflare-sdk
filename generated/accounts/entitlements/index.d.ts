@@ -9,7 +9,6 @@ export type GetResult = $entitlements.Entitlement[] | undefined;
  *
  * Returns the list of entitlements (features and their allocations) for a given account or zone. Each entitlement describes a product feature the account or zone is permitted to use and the allocation value (boolean, count, range, enum, or string) that governs its behaviour.
  *
- *
  * `GET /accounts/{account_id}/entitlements` or `GET /zones/{zone_id}/entitlements`
  *
  * Token permissions on an account (any one): Account Read.

@@ -22,7 +22,6 @@ export type CreateResult = $moq.RelayCreateResponse;
  * rejected (21014); `null` or `{}` is accepted as absent. Use PUT to
  * configure the relay after it exists.
  *
- *
  * `POST /accounts/{account_id}/moq/relays`
  *
  * @beta
@@ -43,7 +42,6 @@ export type DeleteResult = { [key: string]: unknown } | null;
  * `DELETE /accounts/{account_id}/moq/relays/{relay_id}` — not the
  * request body; there is no collection-level delete endpoint.
  *
- *
  * `DELETE /accounts/{account_id}/moq/relays/{relay_id}`
  *
  * @beta
@@ -63,7 +61,6 @@ export type GetResult = $moq.Relay;
  *
  * Retrieves a single MoQ relay including config and status.
  * Tokens are NOT included.
- *
  *
  * `GET /accounts/{account_id}/moq/relays/{relay_id}`
  *
@@ -109,7 +106,6 @@ export type ListResult = $moq.RelayListItem[];
  * first/last item in a page to fetch the adjacent page. `result_info`
  * reports the page `count` and the `total` matching the cursor filters.
  *
- *
  * `GET /accounts/{account_id}/moq/relays`
  *
  * @beta
@@ -136,7 +132,6 @@ export type UpdateResult = $moq.Relay;
  * This is also the only way to set a relay's config (config cannot be
  * set at create time). Partial updates: omitted fields are preserved;
  * config sub-objects replace as whole objects when present.
- *
  *
  * `PUT /accounts/{account_id}/moq/relays/{relay_id}`
  *

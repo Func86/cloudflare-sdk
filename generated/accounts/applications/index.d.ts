@@ -148,7 +148,6 @@ export type ListItem = RootItem<ListResult>;
  * The authenticated principal must have access to the account identified by
  * `account_id`.
  *
- *
  * `GET /accounts/{account_id}/resource-library/applications`
  *
  * Token permissions (any one): Zero Trust Read, Zero Trust Write, Resource Library Read, Resource Library Write.
@@ -189,7 +188,6 @@ export type LookupResult = $alexandria.Applications;
  *
  * The authenticated principal must have access to the account identified by
  * `account_id`.
- *
  *
  * `POST /accounts/{account_id}/resource-library/applications/lookup`
  *

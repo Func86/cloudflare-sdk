@@ -18,7 +18,6 @@ export type EditResult = $speed.TransformationsC2paResponse;
  * to images processed through Cloudflare Image Transformations, enabling verification of image
  * authenticity and provenance.
  *
- *
  * `PATCH /zones/{zone_id}/settings/transformations_c2pa`
  *
  * Token permissions (any one): Zone Settings Write, Workers Routes Write.
@@ -36,7 +35,6 @@ export type GetResult = $speed.TransformationsC2paResponse;
  * C2PA (Coalition for Content Provenance and Authenticity) signing adds cryptographic metadata
  * to images processed through Cloudflare Image Transformations, enabling verification of image
  * authenticity and provenance.
- *
  *
  * `GET /zones/{zone_id}/settings/transformations_c2pa`
  *

@@ -17,7 +17,6 @@ export type EditResult = $speed.CloudflareSpeedBrainResponse;
  * Speed Brain lets compatible browsers speculate on content which can be prefetched or preloaded, making website
  * navigation faster. Refer to the Cloudflare Speed Brain documentation for more information.
  *
- *
  * `PATCH /zones/{zone_id}/settings/speed_brain`
  *
  * Token permissions (any one): Zone Settings Write, Workers Routes Write.
@@ -34,7 +33,6 @@ export type GetResult = $speed.CloudflareSpeedBrainResponse;
  *
  * Speed Brain lets compatible browsers speculate on content which can be prefetched or preloaded, making website
  * navigation faster. Refer to the Cloudflare Speed Brain documentation for more information.
- *
  *
  * `GET /zones/{zone_id}/settings/speed_brain`
  *

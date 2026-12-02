@@ -38,7 +38,6 @@ export type CreateLegacyResult = $r2.CustomDomainLegacyResponse;
  *
  * Deprecated: use [Attach Custom Domain To Bucket](https://developers.cloudflare.com/api/resources/r2/subresources/buckets/subresources/domains/subresources/custom/methods/create/) (`POST /accounts/{account_id}/r2/buckets/{bucket_name}/domains/custom`) instead. This endpoint will be removed.
  *
- *
  * `POST /accounts/{account_id}/r2/buckets/{bucket_name}/custom_domains`
  *
  * @deprecated
@@ -85,7 +84,6 @@ export type DeleteLegacyResult = $r2.CustomDomainLegacyResponse;
  * Disconnects a custom domain from an R2 bucket and removes its configuration. Unlike the replacement endpoint, it does not reset whether the domain is enabled, so attaching the same domain to this bucket again restores its previous state: a domain that was enabled before removal is enabled again immediately. It succeeds when the account has no such domain, and fails with 409 when the domain is attached to a different bucket.
  *
  * Deprecated: use [Remove Custom Domain From Bucket](https://developers.cloudflare.com/api/resources/r2/subresources/buckets/subresources/domains/subresources/custom/methods/delete/) (`DELETE /accounts/{account_id}/r2/buckets/{bucket_name}/domains/custom/{domain}`) instead. This endpoint will be removed.
- *
  *
  * `DELETE /accounts/{account_id}/r2/buckets/{bucket_name}/custom_domains/{domain}`
  *
@@ -150,7 +148,6 @@ export type ListLegacyResult = $r2.ListCustomDomainsLegacyResponse;
  * Gets a list of all custom domains registered with an existing R2 bucket. Unlike the replacement endpoint, the response does not say whether each domain is enabled.
  *
  * Deprecated: use [List Custom Domains of Bucket](https://developers.cloudflare.com/api/resources/r2/subresources/buckets/subresources/domains/subresources/custom/methods/list/) (`GET /accounts/{account_id}/r2/buckets/{bucket_name}/domains/custom`) instead. This endpoint will be removed.
- *
  *
  * `GET /accounts/{account_id}/r2/buckets/{bucket_name}/custom_domains`
  *

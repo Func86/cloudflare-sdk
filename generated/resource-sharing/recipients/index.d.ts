@@ -20,7 +20,6 @@ export type CreateResult = $resource_sharing.ShareRecipientObject;
  * To replace the entire recipient list in one call, use
  * `PUT /accounts/{account_id}/shares/{share_id}/recipients` instead.
  *
- *
  * `POST /accounts/{account_id}/shares/{share_id}/recipients`
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
@@ -48,7 +47,6 @@ export type DeleteResult = $resource_sharing.ShareRecipientObject;
  * Resource access is not fully removed until the workflow completes and
  * `current_association_status` transitions to `disassociated`. The
  * recipient record itself is never physically deleted.
- *
  *
  * `DELETE /accounts/{account_id}/shares/{share_id}/recipients/{recipient_id}`
  */
@@ -97,7 +95,6 @@ export type ListItem = RootItem<ListResult>;
  * disassociating, disassociated). Callers that want only "active"
  * recipients must filter client-side on the `association_status` field.
  *
- *
  * `GET /accounts/{account_id}/shares/{share_id}/recipients`
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
@@ -122,7 +119,6 @@ export type ReplaceResult = void;
  * (`target_type=organization`) and the list is non-empty; org-targeted
  * shares derive their recipients dynamically from org membership and
  * cannot be modified through this endpoint.
- *
  *
  * `PUT /accounts/{account_id}/shares/{share_id}/recipients`
  */

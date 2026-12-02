@@ -76,7 +76,6 @@ export type UpdateResult = $bot_management.BotFightModeConfig | $bot_management.
  * }
  * ```
  *
- *
  * `PUT /zones/{zone_id}/bot_management`
  *
  * Token permissions (any one): Bot Management Write.

@@ -42,7 +42,6 @@ export type CreateResult = $r2.R2BucketJob;
  * Prefix-delete jobs require permission to delete objects; storage-class migration jobs
  * require permission to write to the bucket.
  *
- *
  * `POST /accounts/{account_id}/r2/buckets/{bucket_name}/jobs`
  *
  * Token permissions (any one): Auto Rag Write Run Engine, Workers R2 Storage Write.
@@ -66,7 +65,6 @@ export type GetResult = $r2.R2BucketJob;
  * Gets the current status of a background job of any type for an R2 bucket. Poll this
  * endpoint with the job identifier returned by Create Bucket Job until the status is
  * `COMPLETED`, `FAILED`, or `CANCELLED`.
- *
  *
  * `GET /accounts/{account_id}/r2/buckets/{bucket_name}/jobs/{job_id}`
  */
@@ -95,7 +93,6 @@ export type ListResult = $r2.R2BucketJobsResult;
  * Lists background jobs for an R2 bucket, including prefix-delete (and bucket-emptying)
  * jobs and storage-class migration jobs. Jobs of every type are returned unless `jobType`
  * is provided.
- *
  *
  * `GET /accounts/{account_id}/r2/buckets/{bucket_name}/jobs`
  */

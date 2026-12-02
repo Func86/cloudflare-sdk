@@ -17,7 +17,6 @@ export type EditResult = $speed.CloudflareFonts;
  * Enhance your website's font delivery with Cloudflare Fonts. Deliver Google Hosted fonts from your own domain,
  * boost performance, and enhance user privacy. Refer to the Cloudflare Fonts documentation for more information.
  *
- *
  * `PATCH /zones/{zone_id}/settings/fonts`
  *
  * Token permissions (any one): Zone Settings Write, Workers Routes Write.
@@ -34,7 +33,6 @@ export type GetResult = $speed.CloudflareFonts;
  *
  * Enhance your website's font delivery with Cloudflare Fonts. Deliver Google Hosted fonts from your own domain,
  * boost performance, and enhance user privacy. Refer to the Cloudflare Fonts documentation for more information.
- *
  *
  * `GET /zones/{zone_id}/settings/fonts`
  *

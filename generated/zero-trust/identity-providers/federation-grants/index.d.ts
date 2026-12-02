@@ -18,7 +18,6 @@ export type CreateResult = $access.IdpFederationGrant;
  * Cloudflare-managed identity providers cannot be federated. An account
  * can federate at most five identity providers at a time.
  *
- *
  * `POST /accounts/{account_id}/access/idp_federation_grants`
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
@@ -38,7 +37,6 @@ export type DeleteResult = {
  *
  * Deletes an IdP federation grant. The identity provider remains in the account,
  * but it is no longer available for federation to other accounts.
- *
  *
  * `DELETE /accounts/{account_id}/access/idp_federation_grants/{grant_id}`
  */

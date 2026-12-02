@@ -12,7 +12,6 @@ export type GetResult = $iam.ScimServiceProviderConfig;
  *
  * Returns the SCIM 2.0 Service Provider configuration (RFC 7643 Section 5). IdPs use this endpoint to auto-configure their SCIM integration with Cloudflare, discovering which optional features (patch, bulk, filter, etc.) are supported.
  *
- *
  * `GET /accounts/{account_id}/scim/v2/ServiceProviderConfig`
  *
  * Token permissions (any one): SCIM Provisioning, Account Settings Write, Account Settings Read.

@@ -37,7 +37,6 @@ export type UpdateResult = $custom_indicator_feeds.UpdateFeed | $custom_indicato
  * the on-the-wire (compressed) size, so gzip lets a single
  * upload carry several GiB of decompressed STIX.
  *
- *
  * `PUT /accounts/{account_id}/intel/indicator-feeds/{feed_id}/snapshot`
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

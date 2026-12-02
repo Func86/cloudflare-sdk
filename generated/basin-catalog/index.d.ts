@@ -21,7 +21,6 @@ export type DeleteResult = void;
  * Set force=true to remove catalog namespaces, tables, views, and maintenance
  * metadata. Force deletion is limited to a configured catalog object count.
  *
- *
  * `POST /accounts/{account_id}/basin-catalog/{bucket_name}/delete`
  *
  * Token permissions (any one): Workers R2 Data Catalog Write.
@@ -42,7 +41,6 @@ export type DisableResult = void;
  * Disable an R2 bucket as a catalog. This operation deactivates the catalog
  * but preserves existing metadata and data files. The catalog can be
  * re-enabled later.
- *
  *
  * `POST /accounts/{account_id}/basin-catalog/{bucket_name}/disable`
  *
@@ -65,7 +63,6 @@ export type EnableResult = $r2_data_catalog.CatalogActivationResponse;
  * the necessary catalog infrastructure and activates the bucket for storing
  * Iceberg metadata and data files.
  *
- *
  * `POST /accounts/{account_id}/basin-catalog/{bucket_name}/enable`
  *
  * Token permissions (any one): Workers R2 Data Catalog Write.
@@ -85,7 +82,6 @@ export type GetResult = $r2_data_catalog.Catalog;
  * Retrieve detailed information about a specific Basin Catalog by bucket name.
  * Returns catalog status, maintenance configuration, and credential status.
  *
- *
  * `GET /accounts/{account_id}/basin-catalog/{bucket_name}`
  *
  * Token permissions (any one): Workers R2 SQL Read, Workers R2 Data Catalog Write, Workers R2 Data Catalog Read.
@@ -103,7 +99,6 @@ export type ListResult = $r2_data_catalog.CatalogList;
  * Returns a list of R2 buckets that have been enabled as Apache Iceberg catalogs
  * for the specified account. Each catalog represents an R2 bucket configured
  * to store Iceberg metadata and data files.
- *
  *
  * `GET /accounts/{account_id}/basin-catalog`
  *

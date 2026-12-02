@@ -13,7 +13,6 @@ export type CreateResult = $iam.ScimUser;
  *
  * Provisions a new account member via SCIM. The `userName` field must be a valid email address and must match the primary email in `emails`. The account must be an Enterprise account with SCIM entitlements enabled.
  *
- *
  * `POST /accounts/{account_id}/scim/v2/Users`
  *
  * Token permissions (any one): SCIM Provisioning, Account Settings Write.
@@ -31,7 +30,6 @@ export type DeleteResult = void;
  * Delete SCIM User
  *
  * Deprovisions a SCIM User by removing their membership from this account (RFC 7644 Section 3.6). This does not delete the global Cloudflare user.
- *
  *
  * `DELETE /accounts/{account_id}/scim/v2/Users/{user_id}`
  *
@@ -52,7 +50,6 @@ export type EditResult = $iam.ScimUser;
  * Patch SCIM User
  *
  * Partially updates a SCIM User via PATCH operations (RFC 7644 Section 3.5.2). Supports updating `userName`, `name.givenName`, `name.familyName`, and `active`. Setting `active: false` deprovisions the user (removes them from the account). For IdP compatibility, `emails[type eq "work"].value` is also accepted as an alias for `userName`.
- *
  *
  * `PATCH /accounts/{account_id}/scim/v2/Users/{user_id}`
  *
@@ -94,7 +91,6 @@ export type ListResult = $iam.ScimUserListResponse;
  *
  * Lists account members as SCIM User resources. Supports optional filtering by `userName` (email) using the SCIM filter syntax (e.g. `userName eq "user@example.com"`). Pagination is controlled via `startIndex` and `count` query parameters per RFC 7644 Section 3.4.2.4.
  *
- *
  * `GET /accounts/{account_id}/scim/v2/Users`
  *
  * Token permissions (any one): SCIM Provisioning, Account Settings Write, Account Settings Read.
@@ -113,7 +109,6 @@ export type UpdateResult = $iam.ScimUser;
  * Replace SCIM User
  *
  * Replaces a SCIM User resource (RFC 7644 Section 3.5.1). Fully replaces the mutable attributes of the user. Supports updating `userName`, `name`, `emails`, and `active`.
- *
  *
  * `PUT /accounts/{account_id}/scim/v2/Users/{user_id}`
  *

@@ -36,7 +36,6 @@ export type GetResult = $billable_usage_api.CostAndUsageData[];
  * exist, returns a successful response with an empty result set rather
  * than an error.
  *
- *
  * `GET /organizations/{organization_id}/billable/usage`
  */
 export declare const get: Operation<GetRequest, GetResult>;

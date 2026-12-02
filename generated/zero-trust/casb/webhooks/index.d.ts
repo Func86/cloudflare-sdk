@@ -59,7 +59,6 @@ export type EvaluateResult = $posture_api.EvaluateNewWebhookResponse;
  * - message: Test message indicating this is from Cloudflare CASB
  * - data: Object with test: true
  *
- *
  * `POST /accounts/{account_id}/data-security/posture/webhooks/evaluate`
  *
  * Token permissions (any one): CASB Write, Zero Trust Write.
@@ -85,7 +84,6 @@ export type EvaluateExistingResult = $posture_api.EvaluateNewWebhookResponse;
  * - timestamp: Current UTC timestamp
  * - message: Test message indicating this is from Cloudflare CASB
  * - data: Object with test: true
- *
  *
  * `POST /accounts/{account_id}/data-security/posture/webhooks/{webhook_id}/evaluate`
  *

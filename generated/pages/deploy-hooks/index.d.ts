@@ -14,7 +14,6 @@ export type TriggerResult = $pages.PagesDeployHookResponse;
  * This endpoint does not require authentication. The deploy hook ID in
  * the URL acts as a secret token.
  *
- *
  * `POST /pages/webhooks/deploy_hooks/{deploy_hook_id}`
  *
  * Throws an `ApiError` with status 304: A deployment already exists for the branch's latest commit.

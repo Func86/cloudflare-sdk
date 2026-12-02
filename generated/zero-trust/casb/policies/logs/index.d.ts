@@ -29,7 +29,6 @@ export type ListItem = RootItem<ListResult>;
  *
  * Pagination is offset-based. The response does not include a total row count; clients should treat a result with fewer than `per_page` entries as the end of the list.
  *
- *
  * `GET /accounts/{account_id}/data-security/posture/policy_logs`
  *
  * Token permissions (any one): CASB Write, CASB Read, Zero Trust Read, Zero Trust Write.

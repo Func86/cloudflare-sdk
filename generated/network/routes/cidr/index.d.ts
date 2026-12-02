@@ -40,7 +40,6 @@ export type DeleteResult = $tunnel.Route;
  *
  * Deletes a private network route from an account.
  *
- *
  * `DELETE /accounts/{account_id}/teamnet/routes/{route_id}`
  *
  * Token permissions (any one): Cloudflare One Networks Write, Cloudflare Tunnel Write.

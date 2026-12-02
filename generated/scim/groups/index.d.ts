@@ -13,7 +13,6 @@ export type CreateResult = $iam.ScimGroup;
  *
  * Creates a new SCIM Group (user group) for the account. The `displayName` must not be empty and must not begin with `CF` (reserved for system groups).
  *
- *
  * `POST /accounts/{account_id}/scim/v2/Groups`
  *
  * Token permissions (any one): SCIM Provisioning, Account Settings Write.
@@ -31,7 +30,6 @@ export type DeleteResult = void;
  * Delete SCIM Group
  *
  * Deletes a SCIM Group (custom user groups only). System groups backed by Cloudflare permission groups cannot be deleted via SCIM. Returns 204 No Content on success.
- *
  *
  * `DELETE /accounts/{account_id}/scim/v2/Groups/{group_id}`
  *
@@ -52,7 +50,6 @@ export type EditResult = $iam.ScimGroup;
  * Patch SCIM Group
  *
  * Partially updates a SCIM Group via PATCH operations (RFC 7644 Section 3.5.2). Supports add, remove, and replace operations on `members`, `displayName`, and `externalId`. For system groups (prefixed `cloudflare-v1-`), only member management operations are supported.
- *
  *
  * `PATCH /accounts/{account_id}/scim/v2/Groups/{group_id}`
  *
@@ -94,7 +91,6 @@ export type ListResult = $iam.ScimGroupListResponse;
  *
  * Lists SCIM Group resources for the account. Returns both system groups (backed by Cloudflare permission groups, prefixed `cloudflare-v1-`) and custom user groups. Supports filtering by `displayName` using SCIM filter syntax.
  *
- *
  * `GET /accounts/{account_id}/scim/v2/Groups`
  *
  * Token permissions (any one): SCIM Provisioning, Account Settings Write, Account Settings Read.
@@ -113,7 +109,6 @@ export type UpdateResult = $iam.ScimGroup;
  * Replace SCIM Group
  *
  * Replaces the mutable attributes of a SCIM Group (RFC 7644 Section 3.5.1), including its complete member set. Omitting `externalId` clears it, and omitting `members` replaces the member set with an empty list. For system groups (prefixed `cloudflare-v1-`), only the member set is replaced.
- *
  *
  * `PUT /accounts/{account_id}/scim/v2/Groups/{group_id}`
  *

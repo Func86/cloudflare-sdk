@@ -15,7 +15,6 @@ export type GetResult = $email_security.DomainVerificationInfo;
  * Returns the DNS TXT record information when the domain ownership isn't
  * verified through Cloudflare zone ownership or CASB integration.
  *
- *
  * `GET /accounts/{account_id}/email-security/settings/domains/{domain_id}/verification`
  *
  * Token permissions (any one): Cloud Email Security: Write, Cloud Email Security: Read.

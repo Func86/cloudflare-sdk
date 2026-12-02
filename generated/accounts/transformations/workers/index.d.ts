@@ -15,7 +15,6 @@ export type DeleteResult = $speed.WorkerTransformationsDeleted;
  * Removes the Worker's `/cdn-cgi/image/` URL transformations setting, so the zone-level
  * Image Transformations settings apply again.
  *
- *
  * `DELETE /accounts/{account_id}/settings/transformations/workers/{script_name}`
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
@@ -34,7 +33,6 @@ export type GetResult = $speed.WorkerTransformationsResult | null;
  * Returns the `/cdn-cgi/image/` URL transformations setting for requests served by a Worker.
  * The result is `null` when the Worker has no setting of its own, in which case the zone-level
  * Image Transformations settings apply.
- *
  *
  * `GET /accounts/{account_id}/settings/transformations/workers/{script_name}`
  *
@@ -56,7 +54,6 @@ export type UpdateResult = $speed.WorkerTransformationsResult;
  * Sets the `/cdn-cgi/image/` URL transformations setting for requests served by a Worker.
  * This overrides the zone-level Image Transformations and Allowed Origins settings for
  * requests handled by the Worker.
- *
  *
  * `PUT /accounts/{account_id}/settings/transformations/workers/{script_name}`
  */

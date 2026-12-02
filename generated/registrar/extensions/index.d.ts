@@ -20,7 +20,6 @@ export type GetResult = $registrar.ExtensionItem;
  * from a previous response in an `If-None-Match` header to receive a
  * `304 Not Modified` when the data has not changed.
  *
- *
  * `GET /accounts/{account_id}/registrar/extensions/{extension}`
  *
  * Throws an `ApiError` with status 304: Not Modified — client cache is current. Returned when the request includes an `If-None-Match` header matching the current ETag.
@@ -66,7 +65,6 @@ export type ListItem = RootItem<ListResult>;
  * Supports HTTP conditional GET via `ETag`. Include the `ETag` value
  * from a previous response in an `If-None-Match` header to receive a
  * `304 Not Modified` when the data has not changed.
- *
  *
  * `GET /accounts/{account_id}/registrar/extensions`
  *

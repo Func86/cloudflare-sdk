@@ -43,7 +43,6 @@ export type ListItem = RootItem<ListResult>;
  * List the categories available for classifying applications, ordered by name, ignoring the case of the letters A to Z.
  * Results are paginated by `offset` or `cursor`.
  *
- *
  * `GET /accounts/{account_id}/resource-library/categories`
  *
  * Token permissions (any one): Zero Trust Read, Zero Trust Write, Resource Library Read, Resource Library Write.

@@ -94,7 +94,6 @@ export type ListSiteTagsResult = $rum.SiteTag[];
  *
  * Returns all site tags for an account as an array of site tag strings. This endpoint returns all results without pagination.
  *
- *
  * `GET /accounts/{account_id}/rum/site_info/site_tag/list`
  *
  * Token permissions (any one): Account Settings Read.
@@ -110,7 +109,6 @@ export type ListZoneTagsResult = $rum.ZoneTag[];
  * List Web Analytics zone tags
  *
  * Returns all zone tags associated with Web Analytics sites for an account. These can be used to filter or exclude zones in the zone selection input. This endpoint returns all results without pagination.
- *
  *
  * `GET /accounts/{account_id}/rum/site_info/zone_tag/list`
  *
@@ -148,7 +146,6 @@ export type ValidateHostnameResult = { [key: string]: unknown };
  * Validate a Web Analytics site hostname
  *
  * Validates that the provided hostname is well-formed, does not contain wildcards, and has a valid TLD. Returns an empty result on success.
- *
  *
  * `GET /accounts/{account_id}/rum/site_info/validate/{hostname}`
  *

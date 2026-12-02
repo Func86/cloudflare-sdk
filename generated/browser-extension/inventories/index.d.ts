@@ -15,7 +15,6 @@ export type GetResult = $brex.DeviceState;
  * Returns the installed extension inventory for a single registered browser
  * extension device.
  *
- *
  * `GET /accounts/{account_id}/browser-extension/config/inventories/{registration_id}`
  */
 export declare const get: Operation<GetRequest, GetResult>;
@@ -40,7 +39,6 @@ export type ListItem = RootItem<ListResult>;
  * Results are paginated by cursor. Pass the `cursor` from a previous
  * response to fetch the next page. `per_page` controls page size
  * (default 50, max 200).
- *
  *
  * `GET /accounts/{account_id}/browser-extension/config/inventories`
  */

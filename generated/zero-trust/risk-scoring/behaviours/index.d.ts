@@ -15,7 +15,6 @@ export type GetResult = $risk_scoring.Behaviors;
  * Gets all risk behaviors for an account and their configuration. The response omits a disabled
  * behavior when the account does not have the gates or entitlements for that behavior.
  *
- *
  * `GET /accounts/{account_id}/zt_risk_scoring/behaviors`
  *
  * Token permissions (any one): Zero Trust Read, Zero Trust Write.
@@ -34,7 +33,6 @@ export type UpdateResult = $risk_scoring.Behaviors;
  * Updates the configuration of one or more risk behaviors for an account. The server skips an
  * unknown behavior, and a behavior that the account does not have the gates or entitlements for.
  * The response contains all behaviors for the account.
- *
  *
  * `PUT /accounts/{account_id}/zt_risk_scoring/behaviors`
  *

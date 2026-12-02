@@ -18,7 +18,6 @@ export type CreateResult = $intel.ApiResponseSingle;
  * will be rejected with a `400 Bad Request`. These categories are automatically
  * managed and fall off 30 days after they are applied.
  *
- *
  * `POST /accounts/{account_id}/intel/miscategorization`
  *
  * Token permissions (any one): Intel Write.

@@ -30,7 +30,6 @@ export type CreateResult = $moq.TokensEnvelope;
  * registry. The token value (secret) is shown once in the response. A relay
  * may hold up to 10 tokens; creating an 11th is rejected.
  *
- *
  * `POST /accounts/{account_id}/moq/relays/{relay_id}/tokens`
  *
  * @beta
@@ -54,7 +53,6 @@ export type DeleteResult = $moq.ApiResponseCommon;
  * instantly, and connections already established with the token are not
  * closed. Revoking an unknown token succeeds, so the call is idempotent.
  *
- *
  * `DELETE /accounts/{account_id}/moq/relays/{relay_id}/tokens/{jti}`
  *
  * @beta
@@ -76,7 +74,6 @@ export type ListResult = $moq.TokensEnvelope;
  * returned, so a token that has been lost cannot be recovered here. There
  * is no expiry filter: compare each token's `expires` to the current time
  * to tell which ones have lapsed.
- *
  *
  * `GET /accounts/{account_id}/moq/relays/{relay_id}/tokens`
  *

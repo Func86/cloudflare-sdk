@@ -41,7 +41,6 @@ export type BulkDeleteResult = $r2.R2DeleteObjectResult[] | null | $r2.PrefixDel
  *
  * For most workloads, we recommend using R2's [S3-compatible API](https://developers.cloudflare.com/r2/api/s3/api/) or a [Worker with an R2 binding](https://developers.cloudflare.com/r2/api/workers/workers-api-reference/) instead.
  *
- *
  * `DELETE /accounts/{account_id}/r2/buckets/{bucket_name}/objects`
  *
  * Token permissions (any one): Auto Rag Write Run Engine, Workers R2 Storage Write.
@@ -69,7 +68,6 @@ export type DeleteResult = $r2.R2DeleteObjectResult;
  * Deletes an object from an R2 bucket.
  *
  * For most workloads, we recommend using R2's [S3-compatible API](https://developers.cloudflare.com/r2/api/s3/api/) or a [Worker with an R2 binding](https://developers.cloudflare.com/r2/api/workers/workers-api-reference/) instead.
- *
  *
  * `DELETE /accounts/{account_id}/r2/buckets/{bucket_name}/objects/{object_key}`
  *
@@ -107,7 +105,6 @@ export type GetResult = Uint8Array;
  *
  * For most workloads, we recommend using R2's [S3-compatible API](https://developers.cloudflare.com/r2/api/s3/api/) or a [Worker with an R2 binding](https://developers.cloudflare.com/r2/api/workers/workers-api-reference/) instead.
  *
- *
  * `GET /accounts/{account_id}/r2/buckets/{bucket_name}/objects/{object_key}`
  *
  * Throws an `ApiError` with status 304: Not Modified. Returned when conditional request headers indicate the object has not changed.
@@ -141,7 +138,6 @@ export type ListItem = RootItem<ListResult>;
  *
  * For most workloads, we recommend using R2's [S3-compatible API](https://developers.cloudflare.com/r2/api/s3/api/) or a [Worker with an R2 binding](https://developers.cloudflare.com/r2/api/workers/workers-api-reference/) instead.
  *
- *
  * `GET /accounts/{account_id}/r2/buckets/{bucket_name}/objects`
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
@@ -172,7 +168,6 @@ export type PutResult = $r2.R2PutObjectResult;
  * Uploads an object to an R2 bucket. The object body is provided as the request body. Returns metadata about the uploaded object.
  *
  * The maximum upload size for this endpoint is 300 MB. For most workloads, we recommend using R2's [S3-compatible API](https://developers.cloudflare.com/r2/api/s3/api/) or a [Worker with an R2 binding](https://developers.cloudflare.com/r2/api/workers/workers-api-reference/) instead.
- *
  *
  * `PUT /accounts/{account_id}/r2/buckets/{bucket_name}/objects/{object_key}`
  */

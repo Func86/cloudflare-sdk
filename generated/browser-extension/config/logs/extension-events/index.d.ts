@@ -14,7 +14,6 @@ export type SearchResult = $brex.ExtensionEventLogRow[];
  * Searches browser extension event logs for an account. The request accepts
  * only supported fields and filters; raw SQL is not accepted.
  *
- *
  * `POST /accounts/{account_id}/browser-extension/config/logs/extension-events/search`
  *
  * @beta
@@ -34,7 +33,6 @@ export type TimeseriesResult = $brex.ExtensionEventsTimeseriesResult;
  * `groupBy` fields. Accepts the same filters as event log search. When `resolution` is
  * omitted, ranges shorter than 10 days use `1 hours` buckets and ranges of 10 days or
  * more use `1 days`. Empty buckets are omitted. Results over 10000 slots return 400.
- *
  *
  * `POST /accounts/{account_id}/browser-extension/config/logs/extension-events/timeseries`
  *

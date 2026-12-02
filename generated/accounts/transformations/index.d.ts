@@ -15,7 +15,6 @@ export type ListResult = $speed.ZoneConfigItem[];
  * This endpoint is useful for retrieving the transformations (image_resizing) state
  * for all zones belonging to an account.
  *
- *
  * `GET /accounts/{account_id}/settings/transformations`
  *
  * Token permissions (any one): Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Zone Settings Write, Zone Settings Read, Workers Routes Write, Workers Routes Read.

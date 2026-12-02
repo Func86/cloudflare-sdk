@@ -24,7 +24,6 @@ export type BulkApplyResult = $dns_records.DnsResponseBatchObject;
  *     - Puts
  *     - Posts
  *
- *
  * `POST /zones/{zone_id}/dns_records/batch`
  *
  * Token permissions (any one): DNS Write.
@@ -49,7 +48,6 @@ export type CreateResult = $dns_records.DnsRecordResponse;
  * - NS records cannot exist on the same name as any other record type.
  * - Domain names are always represented in Punycode, even if Unicode
  *   characters were used when creating the record.
- *
  *
  * `POST /zones/{zone_id}/dns_records`
  *
@@ -99,7 +97,6 @@ export type EditResult = $dns_records.DnsRecordResponse;
  * - NS records cannot exist on the same name as any other record type.
  * - Domain names are always represented in Punycode, even if Unicode
  *   characters were used when creating the record.
- *
  *
  * `PATCH /zones/{zone_id}/dns_records/{dns_record_id}`
  *
@@ -200,7 +197,6 @@ export type ExportResult = string;
  *
  * See [the documentation](https://developers.cloudflare.com/dns/manage-dns-records/how-to/import-and-export/ "Import and export records") for more information.
  *
- *
  * `GET /zones/{zone_id}/dns_records/export`
  *
  * Token permissions (any one): DNS Read, DNS Write.
@@ -260,7 +256,6 @@ export type ImportResult = {
  * Each import accepts zone files up to 32 MiB and parses at most the zone or account record quota plus a small buffer for skipped records, including records expanded by `$GENERATE` directives, which may expand to at most 1,000,000 records in total. Up to 1,000 warning or error messages are returned per import, followed by a warning with the number of messages left out, if any.
  *
  * See [the documentation](https://developers.cloudflare.com/dns/manage-dns-records/how-to/import-and-export/ "Import and export records") for more information.
- *
  *
  * `POST /zones/{zone_id}/dns_records/import`
  *
@@ -374,7 +369,6 @@ export type ListItem = RootItem<ListResult>;
  *
  * List, search, sort, and filter a zone's DNS records. Requests with `cursor` or `prev_cursor` use cursor pagination. Otherwise, the endpoint uses offset pagination. To start cursor pagination, set `cursor` to an empty value, then pass `result_info.cursor` from the previous response to request the next page. Cursor-paginated responses do not include `page`, `total_count`, or `total_pages`. Cursor tokens are opaque and can vary in length. Pass them back unchanged and do not assume a fixed length.
  *
- *
  * `GET /zones/{zone_id}/dns_records`
  *
  * Token permissions (any one): DNS Read, DNS Write.
@@ -414,7 +408,6 @@ export type ScanListResult = $dns_records.DnsRecordResponse[];
  *
  * Retrieves the list of DNS records discovered up to this point by the asynchronous scan. These records are temporary until explicitly accepted or rejected via `POST /scan/review`. Additional records may be discovered by the scan later.
  *
- *
  * `GET /zones/{zone_id}/dns_records/scan/review`
  *
  * Token permissions (any one): DNS Read, DNS Write.
@@ -431,7 +424,6 @@ export type ScanReviewResult = $dns_records.DnsResponseReviewScanObject;
  * Review Scanned DNS Records
  *
  * Accept or reject DNS records found by the DNS records scan. Accepted records will be permanently added to the zone, while rejected records will be permanently deleted.
- *
  *
  * `POST /zones/{zone_id}/dns_records/scan/review`
  *
@@ -475,7 +467,6 @@ export type UpdateResult = $dns_records.DnsRecordResponse;
  * - NS records cannot exist on the same name as any other record type.
  * - Domain names are always represented in Punycode, even if Unicode
  *   characters were used when creating the record.
- *
  *
  * `PUT /zones/{zone_id}/dns_records/{dns_record_id}`
  *

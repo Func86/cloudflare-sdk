@@ -19,7 +19,6 @@ export type ExportResult = {
  *
  * Returns a URL to download all chat messages of the session ID in CSV format.
  *
- *
  * `GET /accounts/{account_id}/realtime/kit/{app_id}/sessions/{session_id}/chat`
  *
  * Token permissions (any one): Realtime Read, Realtime Admin, Realtime.

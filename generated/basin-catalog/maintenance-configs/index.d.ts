@@ -15,7 +15,6 @@ export type GetResult = $r2_data_catalog.CatalogMaintenanceConfigResponse;
  * Retrieve the maintenance configuration for a specific catalog,
  * including compaction settings and credential status.
  *
- *
  * `GET /accounts/{account_id}/basin-catalog/{bucket_name}/maintenance-configs`
  *
  * Token permissions (any one): Workers R2 SQL Read, Workers R2 Data Catalog Write, Workers R2 Data Catalog Read.
@@ -35,7 +34,6 @@ export type UpdateResult = $r2_data_catalog.CatalogMaintenanceConfig;
  *
  * Update the maintenance configuration for a catalog. This allows you to
  * enable or disable compaction and adjust target file sizes for optimization.
- *
  *
  * `POST /accounts/{account_id}/basin-catalog/{bucket_name}/maintenance-configs`
  *

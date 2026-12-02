@@ -29,7 +29,6 @@ export type ListItem = ItemOf<ListResult, "clusters">;
  * reads risk events from at most 180 days before the current time.
  * Returns 404 when the request reaches a server outside of the configured region of the account.
  *
- *
  * `GET /accounts/{account_id}/zt_risk_scoring/{user_id}/event_clusters`
  *
  * Token permissions (any one): Zero Trust: PII Read.

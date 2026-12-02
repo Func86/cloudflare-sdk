@@ -38,7 +38,6 @@ export type DatabasesResult = $d1.InsightsDatabaseUsage[];
  * For more complex filtering, or other metrics, groupings or time windows, run your own SQL on the
  * `events.d1Queries` dataset with `cf sql query`. For examples, see https://developers.cloudflare.com/d1/observability/find-expensive-queries/
  *
- *
  * `GET /accounts/{account_id}/d1/insights/databases`
  *
  * @beta
@@ -78,7 +77,6 @@ export type QueriesResult = $d1.InsightsQueryUsage[];
  * For more complex filtering, or other metrics, groupings or time windows, run your own SQL on the
  * `events.d1Queries` dataset with `cf sql query`. For examples, see https://developers.cloudflare.com/d1/observability/find-expensive-queries/
  *
- *
  * `GET /accounts/{account_id}/d1/insights/queries`
  *
  * @beta
@@ -116,7 +114,6 @@ export type RecommendationsItem = ItemOf<RecommendationsResult, "recommendations
  * Recommendations are only generated and returned while `ai_enabled` is true in the account's
  * D1 Insights settings. When it is false, the response is an empty list. To check or change the
  * setting, use `GET` or `PUT /accounts/{account_id}/d1/insights/settings`.
- *
  *
  * `GET /accounts/{account_id}/d1/insights/recommendations`
  *

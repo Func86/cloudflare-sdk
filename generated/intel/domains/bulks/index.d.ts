@@ -61,7 +61,6 @@ export type GetResult = {
  * Callers that want ranking data must pass `include_ranking=true`. The
  * `skip_ranking` parameter will be silently ignored once the change ships.
  *
- *
  * `GET /accounts/{account_id}/intel/domain/bulk`
  *
  * Token permissions (any one): Intel Write, Intel Read.

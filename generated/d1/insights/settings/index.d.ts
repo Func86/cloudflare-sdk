@@ -22,7 +22,6 @@ export type GetResult = {
  *
  * Requires the Account Settings Read permission.
  *
- *
  * `GET /accounts/{account_id}/d1/insights/settings`
  *
  * @beta
@@ -52,7 +51,6 @@ export type UpdateResult = {
  * have not expired are returned again if you turn it back on.
  *
  * Requires the Account Settings Write permission.
- *
  *
  * `PUT /accounts/{account_id}/d1/insights/settings`
  *

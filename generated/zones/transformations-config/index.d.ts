@@ -21,7 +21,6 @@ export type EditResult = $speed.TransformationsConfigResponse;
  * Omitted fields are left unchanged. The response always returns the full current state
  * of all three sub-settings.
  *
- *
  * `PATCH /zones/{zone_id}/settings/transformations_config`
  *
  * Token permissions (any one): Zone Settings Write, Workers Routes Write.
@@ -38,7 +37,6 @@ export type GetResult = $speed.TransformationsConfigResponse;
  *
  * Returns the combined Transformations configuration for a zone, including the transformations
  * toggle, allowed origins, and C2PA signing settings in a single response.
- *
  *
  * `GET /zones/{zone_id}/settings/transformations_config`
  *

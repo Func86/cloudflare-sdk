@@ -16,7 +16,6 @@ export type GetResult = $cc.ContainerInstance;
  *
  * Returns a container instance belonging to an application.
  *
- *
  * `GET /accounts/{account_id}/containers/applications/{application_id}/instances/{instance_id}`
  *
  * Token permissions (any one): Workers Containers Write, Workers Containers Read.
@@ -43,7 +42,6 @@ export type ListItem = RootItem<ListResult>;
  * List container instances
  *
  * Lists container instances belonging to an application.
- *
  *
  * `GET /accounts/{account_id}/containers/applications/{application_id}/instances-v2`
  *

@@ -26,7 +26,6 @@ export type CreateResult = $cc.ContainersApplicationResponse;
  * with optional `configuration` and optional top-level `observability` settings.
  * Deployment configuration, scaling, constraints, versions, and rollouts do not apply.
  *
- *
  * `POST /accounts/{account_id}/containers/applications`
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
@@ -67,7 +66,6 @@ export type EditResult = $cc.ContainersApplicationResponse;
  * The supported fields depend on the existing
  * application's scheduling policy. For scheduler-backed applications, changes that
  * replace instance deployment configuration, including the image, require a rollout.
- *
  *
  * `PATCH /accounts/{account_id}/containers/applications/{application_id}`
  *

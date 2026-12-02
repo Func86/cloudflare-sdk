@@ -110,7 +110,6 @@ export type UpdateResult = $workers.ScriptResponseUpload;
  *
  * Learn more about multipart metadata in the [documentation](https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/).
  *
- *
  * `PUT /accounts/{account_id}/workers/scripts/{script_name}`
  *
  * Token permissions (any one): Workers Scripts Write, Workers Admin, Workers Editor, Individual Workers Admin, Individual Workers Editor.

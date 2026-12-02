@@ -22,7 +22,6 @@ export type GetResult = $usage_analytics.StreamUsageDataPoint[];
  *
  * Retrieve Stream usage analytics for an account or zone. Returns time-series data for Stream billable minutes viewed across all zones in the account or zone. The gateway rewrites this path before forwarding to the backend usage handler.
  *
- *
  * `GET /accounts/{account_id}/stream/usage` or `GET /zones/{zone_id}/stream/usage`
  *
  * Token permissions (any one): Stream Read.

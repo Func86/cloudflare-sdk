@@ -23,7 +23,6 @@ export type EditResult = $speed.H2PrioritizationResponse;
  * Cloudflare's HTTP/2 Prioritization overrides the default browser prioritization order,
  * improving the loading performance of web pages.
  *
- *
  * `PATCH /zones/{zone_id}/settings/h2_prioritization`
  *
  * Token permissions (any one): Zone Settings Write, Workers Routes Write.
@@ -41,7 +40,6 @@ export type GetResult = $speed.H2PrioritizationResponse;
  * HTTP/2 Prioritization controls the order in which assets are delivered to browsers.
  * Cloudflare's HTTP/2 Prioritization overrides the default browser prioritization order,
  * improving the loading performance of web pages.
- *
  *
  * `GET /zones/{zone_id}/settings/h2_prioritization`
  *

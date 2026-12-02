@@ -18,7 +18,6 @@ export type UploadResult = $pages.ApiResponseCommon;
  * Authenticate with the JWT obtained from the upload-token endpoint:
  * GET /accounts/{account_id}/pages/projects/{project_name}/upload-token
  *
- *
  * `POST /pages/assets/upload`
  */
 export declare const upload: Operation<UploadRequest, UploadResult>;

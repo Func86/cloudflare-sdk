@@ -16,7 +16,6 @@ export type CreateResult = $addressing.ServiceBinding;
  * Creates a new Service Binding, routing traffic to IPs within the given CIDR to a service running on Cloudflare's network.
  * **NOTE:** The first Service Binding created for an IP Prefix must exactly match the IP Prefix's CIDR. Subsequent Service Bindings may be created with a more-specific CIDR. Refer to the  [Service Bindings Documentation](https://developers.cloudflare.com/byoip/service-bindings/) for compatibility details.
  *
- *
  * `POST /accounts/{account_id}/addressing/prefixes/{prefix_id}/bindings`
  *
  * Token permissions (any one): IP Prefixes: Write.
@@ -76,7 +75,6 @@ export type ListResult = $addressing.ServiceBinding[];
  *
  * List the Cloudflare services this prefix is currently bound to. Traffic sent to an address within an IP prefix will be routed to the Cloudflare service of the most-specific Service Binding matching the address.
  * **Example:** binding `192.0.2.0/24` to Cloudflare Magic Transit and `192.0.2.1/32` to the Cloudflare CDN would route traffic for `192.0.2.1` to the CDN, and traffic for all other IPs in the prefix to Cloudflare Magic Transit.
- *
  *
  * `GET /accounts/{account_id}/addressing/prefixes/{prefix_id}/bindings`
  *

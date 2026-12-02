@@ -123,7 +123,6 @@ export type ExportResult = {
  * some time for larger DBs, during which your D1 will be unavailable to serve queries. To avoid
  * blocking your DB unnecessarily, an in-progress export must be continually polled or will automatically cancel.
  *
- *
  * `POST /accounts/{account_id}/d1/database/{database_id}/export`
  */
 declare const export_: Operation<ExportRequest, ExportResult>;
@@ -211,7 +210,6 @@ export type ImportResult = {
  *
  * Generate a temporary URL for uploading an SQL file to, then instruct the D1 to import it
  * and poll it for status updates. Imports block the D1 for their duration.
- *
  *
  * `POST /accounts/{account_id}/d1/database/{database_id}/import`
  */
@@ -302,7 +300,6 @@ export type UndeleteResult = $d1.DatabaseDetailsResponse;
  *
  * Once a database is undeleted, Time Travel (point-in-time recovery) cannot restore it to a bookmark or
  * timestamp at or before the undeletion. Only states after the undeletion can be restored.
- *
  *
  * `POST /accounts/{account_id}/d1/database/{database_id}/undelete`
  */

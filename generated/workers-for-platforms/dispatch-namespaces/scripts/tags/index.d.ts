@@ -46,7 +46,6 @@ export type DeleteResult = $workers.TagsKv | null;
  *
  * On `api-version` dates on or after `2026-10-01`, `tag` identifies a key and the operation returns the complete updated tag map. Deleting a missing key succeeds. Earlier versions retain the legacy string-tag behavior and return a null result.
  *
- *
  * `DELETE /accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}/scripts/{script_name}/tags/{tag}`
  *
  * Token permissions (any one): Workers Scripts Write, Workers Admin, Workers Namespace Admin, Workers Namespace Editor.
@@ -78,7 +77,6 @@ export type EditResult = $workers.TagsKv;
  * Add or update one tag key/value on a script uploaded to a Workers for Platforms dispatch namespace without replacing its other tags.
  *
  * This operation requires an `api-version` on or after `2026-10-01`.
- *
  *
  * `PATCH /accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}/scripts/{script_name}/tags/{tag}`
  *

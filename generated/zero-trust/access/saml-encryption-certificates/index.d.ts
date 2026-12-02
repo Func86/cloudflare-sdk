@@ -52,7 +52,6 @@ export type ListItem = RootItem<ListResult>;
  * Returns a paginated list of the organization's SAML encryption certificate sets.
  * Each certificate set includes the current and (if present) previous certificates.
  *
- *
  * `GET /accounts/{account_id}/access/saml_certificates`
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
@@ -74,7 +73,6 @@ export type RotateResult = $access.SamlCertificateSet2;
  * This endpoint ensures zero-downtime rotation by maintaining both current and previous certificates
  * during the transition period, allowing IdPs time to update their configurations. Automated rotation
  * happens 30 days before a current certificate's expiration.
- *
  *
  * `POST /accounts/{account_id}/access/saml_certificates/{saml_cert_set_id}/rotate`
  */

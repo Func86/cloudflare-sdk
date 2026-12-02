@@ -21,7 +21,6 @@ export type CreateResult = $images.Image;
  * single HTTP POST (multipart/form-data) request by sending an image file or
  * passing a URL accessible to the API.
  *
- *
  * `POST /accounts/{account_id}/images/v1`
  *
  * Token permissions (any one): Images Write.
@@ -221,7 +220,6 @@ export type ListResult = {
  * # Multiple metadata filters (AND logic)
  * /images/v2?meta.status[eq]=active&meta.priority[eq:number]=5
  * ```
- *
  *
  * `GET /accounts/{account_id}/images/v2`
  *

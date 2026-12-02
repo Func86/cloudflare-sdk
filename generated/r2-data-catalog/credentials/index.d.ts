@@ -16,7 +16,6 @@ export type CreateResult = { [key: string]: unknown } | null;
  * Store authentication credentials for a catalog. These credentials are used
  * to authenticate with R2 storage when performing catalog operations.
  *
- *
  * `POST /accounts/{account_id}/r2-catalog/{bucket_name}/credential`
  *
  * Token permissions (any one): Workers R2 Data Catalog Write.
@@ -40,7 +39,6 @@ export type StatusResult = {
  *
  * Check whether the configured catalog credentials are valid, invalid,
  * or absent by probing authentication against the catalog.
- *
  *
  * `GET /accounts/{account_id}/r2-catalog/{bucket_name}/credential/status`
  *

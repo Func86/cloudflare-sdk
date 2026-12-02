@@ -14,7 +14,6 @@ export type GetResult = $iam.ScimSchema;
  *
  * Returns a single SCIM schema definition by schema URI ID (RFC 7643 Section 7). Valid IDs are `urn:ietf:params:scim:schemas:core:2.0:User` and `urn:ietf:params:scim:schemas:core:2.0:Group`.
  *
- *
  * `GET /accounts/{account_id}/scim/v2/Schemas/{schema_id}`
  *
  * Token permissions (any one): SCIM Provisioning, Account Settings Write, Account Settings Read.
@@ -30,7 +29,6 @@ export type ListResult = $iam.ScimSchemaListResponse;
  * List SCIM Schemas
  *
  * Returns the list of SCIM schemas supported by the Cloudflare SCIM service (RFC 7643 Section 7, RFC 7644 Section 4). Clients use this to introspect the attributes of each resource type. Query parameters are not supported on this endpoint.
- *
  *
  * `GET /accounts/{account_id}/scim/v2/Schemas`
  *

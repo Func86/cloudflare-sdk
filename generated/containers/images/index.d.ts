@@ -13,7 +13,6 @@ export type PrepareResult = $cc.ContainerImagePreparation;
  *
  * Idempotently starts or observes preparation of the runtime artifacts required to run one digest-pinned managed container image on Cloudflare's network. Returns 202 while durable preparation continues and 200 when the image is ready or preparation has reached a terminal error.
  *
- *
  * `POST /accounts/{account_id}/containers/image-preparations`
  */
 export declare const prepare: Operation<PrepareRequest, PrepareResult>;

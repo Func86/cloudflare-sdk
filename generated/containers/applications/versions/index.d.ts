@@ -15,7 +15,6 @@ export type ListResult = $cc.ApplicationVersion[];
  * Returns configuration history for applications with `scheduling_policy: "default"`
  * and for Durable Object applications with versioning enabled.
  *
- *
  * `GET /accounts/{account_id}/containers/applications/{application_id}/versions`
  *
  * Token permissions (any one): Workers Containers Write, Workers Containers Read.

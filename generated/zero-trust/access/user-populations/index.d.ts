@@ -14,7 +14,6 @@ export type CreateResult = $access.UserPopulation;
  *
  * Creates a user population in an account. Requires permission to update the account's Access organization.
  *
- *
  * `POST /accounts/{account_id}/access/user_populations`
  */
 export declare const create: Operation<CreateRequest, CreateResult>;

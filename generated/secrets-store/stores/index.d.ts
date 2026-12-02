@@ -42,7 +42,6 @@ export type DeleteResult = { [key: string]: unknown } | null;
  * error. Pass `force=true` to cascade-delete all secrets in the store.
  * Empty stores are always deleted regardless of the force parameter.
  *
- *
  * `DELETE /accounts/{account_id}/secrets_store/stores/{store_id}`
  *
  * Token permissions (any one): Secrets Store Write.

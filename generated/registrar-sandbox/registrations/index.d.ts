@@ -64,7 +64,6 @@ export type CheckResult = {
  *    supported by this API and do not proceed to `POST /registrations`.
  * 4. Proceed to `POST /registrations` only for supported non-premium domains.
  *
- *
  * `POST /accounts/{account_id}/registrar-sandbox/domain-check`
  */
 export declare const check: Operation<CheckRequest, CheckResult>;
@@ -141,7 +140,6 @@ export type GetResult = $registrar_sandbox.Registration;
  * When the registration resource is ready, both `created_at` and `expires_at`
  * are present in the response.
  *
- *
  * `GET /accounts/{account_id}/registrar-sandbox/registrations/{domain_name}`
  */
 export declare const get: Operation<GetRequest, GetResult>;
@@ -205,7 +203,6 @@ export type GetRegistrationStatusResult = $registrar_sandbox.WorkflowStatus;
  * }
  * ```
  *
- *
  * `GET /accounts/{account_id}/registrar-sandbox/registrations/{domain_name}/registration-status`
  */
 export declare const getRegistrationStatus: Operation<GetRegistrationStatusRequest, GetRegistrationStatusResult>;
@@ -236,7 +233,6 @@ export type GetUpdateStatusResult = $registrar_sandbox.WorkflowStatus;
  *
  * Use increasing backoff between polls. When the workflow remains blocked
  * on a third party, use a longer polling interval and do not poll indefinitely.
- *
  *
  * `GET /accounts/{account_id}/registrar-sandbox/registrations/{domain_name}/update-status`
  */
@@ -270,7 +266,6 @@ export type ListItem = RootItem<ListResult>;
  * `result_info` object in the response as the `cursor` query parameter in
  * your next request. An empty `cursor` string indicates there are no more
  * pages.
- *
  *
  * `GET /accounts/{account_id}/registrar-sandbox/registrations`
  */
@@ -325,7 +320,6 @@ export type SearchResult = {
  *
  * **Note:** Searching with just a domain extension (e.g., "com" or ".app") is not supported. Provide a keyword or domain name.
  *
- *
  * `GET /accounts/{account_id}/registrar-sandbox/domain-search`
  */
 export declare const search: Operation<SearchRequest, SearchResult>;
@@ -358,7 +352,6 @@ export type UpdateResult = $registrar_sandbox.WorkflowStatus;
  * To skip the wait and receive an immediate `202`, send `Prefer: respond-async`.
  *
  * This endpoint currently supports updating `auto_renew` only.
- *
  *
  * `PATCH /accounts/{account_id}/registrar-sandbox/registrations/{domain_name}`
  */

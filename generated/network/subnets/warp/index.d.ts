@@ -30,7 +30,6 @@ export type CreateResult = $tunnel.Subnet;
  *   - `100.64.0.0/10` (RFC 6598 - CGNAT)
  * - The subnet must have a prefix length of `/24` or larger (e.g., `/16`, `/20`, `/24` are valid; `/25`, `/28` are not)
  *
- *
  * `POST /accounts/{account_id}/zerotrust/subnets/warp`
  *
  * Token permissions (any one): Cloudflare One Networks Write.
@@ -98,7 +97,6 @@ export type EditResult = $tunnel.Subnet;
  * **Update constraints:**
  * - The `network` field cannot be modified for WARP subnets. Only `name`, `comment`, and `is_default_network` can be updated.
  * - IPv6 subnets cannot be updated
- *
  *
  * `PATCH /accounts/{account_id}/zerotrust/subnets/warp/{subnet_id}`
  *

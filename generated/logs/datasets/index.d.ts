@@ -15,7 +15,6 @@ export type AvailableResult = $lex.AvailableDestination[] | null;
  * dataset, only fields available to your account or zone can be enabled. If you
  * request a field that is not available, you will receive an error.
  *
- *
  * `GET /accounts/{account_id}/logs/explorer/datasets/available` or `GET /zones/{zone_id}/logs/explorer/datasets/available`
  *
  * Token permissions (any one): Observability Write, Observability Read, Logs Write, Logs Read.
@@ -39,7 +38,6 @@ export type CreateResult = $lex.DatasetResponse;
  *
  * For dataset field definitions, see: https://developers.cloudflare.com/logs/logpush/logpush-job/datasets/
  *
- *
  * `POST /accounts/{account_id}/logs/explorer/datasets` or `POST /zones/{zone_id}/logs/explorer/datasets`
  *
  * Token permissions (any one): Observability Write, Logs Write.
@@ -56,7 +54,6 @@ export type DeleteResult = $lex.DatasetResponse;
  *
  * Deletes a Log Explorer dataset for the account or zone. Dataset deletion must not
  * be protected.
- *
  *
  * `DELETE /accounts/{account_id}/logs/explorer/datasets/{dataset_id}` or `DELETE /zones/{zone_id}/logs/explorer/datasets/{dataset_id}`
  */
@@ -92,7 +89,6 @@ export type ListResult = $lex.DatasetSummary[] | null;
  * Pass `include_zones=true` to also include zone-level datasets that
  * belong to this account or zone. List responses omit the `fields` property;
  * use the single-dataset endpoint to retrieve field configuration.
- *
  *
  * `GET /accounts/{account_id}/logs/explorer/datasets` or `GET /zones/{zone_id}/logs/explorer/datasets`
  *

@@ -117,7 +117,6 @@ export type UpdateResult = $resource_sharing.ShareObject;
  * existing tags unchanged. Recipients and resources are managed via their
  * subresource endpoints.
  *
- *
  * `PUT /accounts/{account_id}/shares/{share_id}`
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

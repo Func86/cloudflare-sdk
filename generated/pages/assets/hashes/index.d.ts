@@ -16,7 +16,6 @@ export type CheckResult = string[];
  * Authenticate with the JWT obtained from the upload-token endpoint:
  * GET /accounts/{account_id}/pages/projects/{project_name}/upload-token
  *
- *
  * `POST /pages/assets/check-missing`
  */
 export declare const check: Operation<CheckRequest, CheckResult>;
@@ -34,7 +33,6 @@ export type UpsertResult = $pages.ApiResponseCommon;
  *
  * Authenticate with the JWT obtained from the upload-token endpoint:
  * GET /accounts/{account_id}/pages/projects/{project_name}/upload-token
- *
  *
  * `POST /pages/assets/upsert-hashes`
  */

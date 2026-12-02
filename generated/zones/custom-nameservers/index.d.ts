@@ -17,7 +17,6 @@ export type UpdateResult = string[];
  *
  * Deprecated in favor of [Update DNS Settings](https://developers.cloudflare.com/api/operations/dns-settings-for-a-zone-update-dns-settings).
  *
- *
  * `PUT /zones/{zone_id}/custom_ns`
  *
  * Token permissions (any one): Zone Write.

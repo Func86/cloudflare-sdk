@@ -23,7 +23,6 @@ export type InspectResult = $email_auth.SpfTree;
  * - Per-component and total lookup counts
  * - Detailed error information with context
  *
- *
  * `GET /zones/{zone_id}/email/auth/spf/inspect`
  */
 export declare const inspect: Operation<InspectRequest, InspectResult>;

@@ -78,11 +78,14 @@ function operationLiteral(operation: ResolvedOperation): Record<string, unknown>
 
 function operationDoc(operation: ResolvedOperation): string {
 	const lines: string[] = [];
-	if (operation.summary) {
-		lines.push(operation.summary);
+	// Trimmed, as a description ending in a newline would add a second blank line before the route.
+	const summary = operation.summary.trim();
+	const description = operation.description.trim();
+	if (summary) {
+		lines.push(summary);
 	}
-	if (operation.description && operation.description !== operation.summary) {
-		lines.push(...(lines.length > 0 ? [''] : []), operation.description);
+	if (description && description !== summary) {
+		lines.push(...(lines.length > 0 ? [''] : []), description);
 	}
 	if (lines.length > 0) {
 		lines.push('');

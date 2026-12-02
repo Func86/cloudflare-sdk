@@ -37,7 +37,6 @@ export type DeleteResult = $tls_certificates_and_hostnames.CertificateObject2;
  * Removes a client certificate used for authenticated origin pulls on a specific hostname.
  * Note: Before deleting the certificate, you must first invalidate the hostname for client authentication by sending a PUT request with `enabled` set to null. After invalidating the association, the certificate can be safely deleted.
  *
- *
  * `DELETE /zones/{zone_id}/origin_tls_client_auth/hostnames/certificates/{certificate_id}`
  *
  * Token permissions (any one): SSL and Certificates Write.

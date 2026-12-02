@@ -36,7 +36,6 @@ export type GetItem = ItemOf<GetResult, "events">;
  * risk events from at most 180 days before the current time, and after the last reset of the user.
  * Returns 404 when the request reaches a server outside of the configured region of the account.
  *
- *
  * `GET /accounts/{account_id}/zt_risk_scoring/{user_id}`
  *
  * Token permissions (any one): Zero Trust: PII Read.
@@ -55,7 +54,6 @@ export type ResetResult = $risk_scoring.Empty;
  *
  * Resets the risk score of one user. Risk events before the reset do not count toward the score
  * of the user.
- *
  *
  * `POST /accounts/{account_id}/zt_risk_scoring/{user_id}/reset`
  *

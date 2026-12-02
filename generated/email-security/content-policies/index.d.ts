@@ -37,7 +37,6 @@ export type BulkApplyResult = {
  * (deletes, patches, puts, posts) are required and executed in order.
  * Send empty arrays for unused operations.
  *
- *
  * `POST /accounts/{account_id}/email-security/settings/content_policies/batch`
  *
  * Token permissions (any one): Cloud Email Security: Write.

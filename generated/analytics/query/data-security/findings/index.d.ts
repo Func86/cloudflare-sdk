@@ -13,7 +13,6 @@ export type SummaryResult = $art.SummaryResult;
  *
  * Returns aggregate current-period and previous-period totals for CASB findings.
  *
- *
  * `POST /accounts/{account_id}/analytics/query/data-security/findings/summary`
  *
  * Token permissions (any one): Zero Trust Read.
@@ -32,7 +31,6 @@ export type TimeseriesResult = $art.DataSecurityFindingsTimeseriesResult;
  * Data security findings timeseries
  *
  * Returns merged time-bucketed CASB findings.
- *
  *
  * `POST /accounts/{account_id}/analytics/query/data-security/findings/timeseries`
  *

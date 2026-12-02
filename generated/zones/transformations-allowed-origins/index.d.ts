@@ -21,7 +21,6 @@ export type EditResult = $speed.TransformationsAllowedOriginsResponse;
  * Cloudflare's network to requests originating from specified domains. Refer to the
  * Image Transformations and Video Transformations documentation for more information.
  *
- *
  * `PATCH /zones/{zone_id}/settings/transformations_allowed_origins`
  *
  * Token permissions (any one): Zone Settings Write, Workers Routes Write.
@@ -39,7 +38,6 @@ export type GetResult = $speed.TransformationsAllowedOriginsResponse;
  * Media Transformations Allowed Origins restricts transformations for images and video served through
  * Cloudflare's network to requests originating from specified domains. Refer to the
  * Image Transformations and Video Transformations documentation for more information.
- *
  *
  * `GET /zones/{zone_id}/settings/transformations_allowed_origins`
  *

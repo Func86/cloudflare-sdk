@@ -29,7 +29,6 @@ export type DeleteResult = $images.ImageKeysResponse;
  * Delete a CF Images signing key with specified name. Returns all keys available.
  * When the last key is removed, a new default signing key will be generated.
  *
- *
  * `DELETE /accounts/{account_id}/images/v1/keys/{signing_key_name}`
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;

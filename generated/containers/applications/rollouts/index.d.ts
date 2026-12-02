@@ -18,7 +18,6 @@ export type CreateResult = $cc.ApplicationRollout;
  * with `scheduling_policy: "default"`. Versions and rollouts do not apply to
  * applications with `scheduling_policy: "durable_object"`.
  *
- *
  * `POST /accounts/{account_id}/containers/applications/{application_id}/rollouts`
  */
 export declare const create: Operation<CreateRequest, CreateResult>;

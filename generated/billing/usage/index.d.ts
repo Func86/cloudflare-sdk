@@ -25,7 +25,6 @@ export type GetResult = $usage_analytics.BillingUsageDataPoint[];
  *
  * Retrieve billing usage analytics for an account. Returns time-series data for all billable product metrics including Stream, Media (Images), Rate Limiting, Load Balancing, Argo, Workers, Workers KV, Image Resizing, and Spectrum.
  *
- *
  * `GET /accounts/{account_id}/billing/usage`
  *
  * Token permissions (any one): Billing Read.
@@ -53,7 +52,6 @@ export type GetAccountBillableMetricsResult = $billable_usage_api.V2AccountBilla
  *
  * When `from` and `to` are omitted, the period defaults to the start of
  * the current month through today. The maximum date range is 31 days.
- *
  *
  * `GET /accounts/{account_id}/billable/usage/billable-metrics`
  */
@@ -86,7 +84,6 @@ export type GetAccountUsageV2Result = $billable_usage_api.CostAndUsageData[];
  * When `from` and `to` are omitted, defaults to the start of the current
  * month through today. The maximum date range is 31 days.
  *
- *
  * `GET /accounts/{account_id}/billable/usage`
  */
 export declare const getAccountUsageV2: Operation<GetAccountUsageV2Request, GetAccountUsageV2Result>;
@@ -116,7 +113,6 @@ export type GetInfoV1Result = {
  * Returns high-level usage information for the account, including coverage,
  * and subscription metadata.
  *
- *
  * `GET /accounts/{account_id}/billable-usage/info`
  */
 export declare const getInfoV1: Operation<GetInfoV1Request, GetInfoV1Result>;
@@ -136,7 +132,6 @@ export type GetV1Result = $billable_usage_api.UsageRecord[];
  * Returns billable usage data for the account.
  * When no query parameters are provided, returns usage for the current
  * billing period.
- *
  *
  * `GET /accounts/{account_id}/billable-usage`
  */
@@ -203,7 +198,6 @@ export type QueryResult = $billable_usage_api.CostAndUsageData[];
  *
  * Requests for `usage` that use `PERIOD` granularity return HTTP 400
  * when the underlying usage data source does not support it.
- *
  *
  * `POST /accounts/{account_id}/billable/usage`
  */

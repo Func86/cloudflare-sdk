@@ -33,7 +33,6 @@ export type UpdateResult = $fraud.FraudSettings;
  * - If omitted or set to null, expressions are not modified.
  * - If provided as an empty array `[]`, all expressions will be cleared.
  *
- *
  * `PUT /zones/{zone_id}/fraud_detection/settings`
  *
  * Token permissions (any one): Fraud Detection Write.

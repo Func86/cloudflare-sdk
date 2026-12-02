@@ -15,7 +15,6 @@ export type EditResult = $email_auth.DmarcReportResponse;
  * At least one of `enabled` or `skip_wizard` must be provided.
  * When enabling, the handler will ensure the DMARC RUA record exists in DNS.
  *
- *
  * `PATCH /zones/{zone_id}/email/auth/dmarc-reports`
  */
 export declare const edit: Operation<EditRequest, EditResult>;
@@ -30,7 +29,6 @@ export type GetResult = $email_auth.DmarcReportResponse;
  *
  * Retrieves the current DMARC report configuration and status for a zone.
  * Returns the RUA prefix, enabled status, approved sources, and DNS records.
- *
  *
  * `GET /zones/{zone_id}/email/auth/dmarc-reports`
  */

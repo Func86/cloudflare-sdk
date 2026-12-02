@@ -34,7 +34,6 @@ export type HistoryItem = RootItem<HistoryResult>;
  * - `approximate`: Resource was identified without the resource URI.
  * - `unavailable`: The source audit log entry did not contain enough information to identify the resource; an empty result is returned.
  *
- *
  * `GET /accounts/{account_id}/logs/audit/{id}/history`
  *
  * Token permissions (any one): Audit Logs Read, Account Settings Write, Account Settings Read.
