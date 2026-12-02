@@ -32,7 +32,7 @@ for await (const deployment of cf.paginate(list, { account_id, script_name })) {
   compile error, and a `TypeError` without types. A type made from it with `Omit` or `Pick` loses that rule, as it does
   for any union, so type a helper's scope as `AccountOrZone`. Where the account and the zone take different requests,
   as for `tags.resources.get`, `delete` and `update`, narrow such a scope first, by `scope.zone_id === undefined`.
-- `send` returns `undefined` when a success leaves out `result`, though result types don't say so. 1,283 of the 2,871
+- `send` returns `undefined` when a success leaves out `result`, though result types don't say so. 1,286 of the 2,875
   success envelopes declare `result` optional, mostly through shared base schemas, and adding `| undefined` would make
   nearly half of all calls check for a case not seen live. The official SDK types it the same way.
 - A ruleset write that takes `dry_run`, such as `rulesets.create`, returns what it changed, or `null` with
@@ -170,7 +170,7 @@ operations from `0c348dc4` on.
   number beside one, and when the caller sends `prev_cursor`, it goes back to the first page, which comes last.
 - **`readOnly` fields get a separate input type,** `FooInput`, where they're optional. A value read from the API can
   still be sent back.
-- **Lengths and ranges aren't typed.** The spec has 413 arrays with `minItems: 1`, such as R2's `actions`, but a type
+- **Lengths and ranges aren't typed.** The spec has 414 arrays with `minItems: 1`, such as R2's `actions`, but a type
   for a non-empty array, `[T, ...T[]]`, refuses an ordinary one, such as an array from `filter`, so every caller would
   need a cast or a check. The same goes for string lengths, patterns and number ranges. The API refuses what's out of
   range.
@@ -256,26 +256,27 @@ operations from `0c348dc4` on.
   its action alone, as the API refuses any other key; let a ruleset's `rules` be absent, as an empty ruleset leaves them
   out; say that Builds keys builds by the version ID asked for; let a Browser Run script's result hold nested arrays;
   put Domain Connect's routes under `/dns/domainconnect`, where the API serves them, and its `verify` at `v2`; add the 3
-  fields a Logpush job has undeclared and stop a listed job from being `null`; require the `notificationUrl` of
-  Stream's webhook body, which takes it or the `notification_url` that the spec hides from SDKs;
-  give a patch of a Worker's latest version a body of its own, whose `env` entries can be `null` to remove one binding,
-  as creating a version shares the body; let the tags route take a zone's resource types and body, and an Access
-  policy's `access_application_id`; make temporary R2 credentials take exactly one of `permission` and `actions`, as
-  the API refuses neither and both; and make a Worker's profile take a Durable Object's `actor_id` and `namespace_id`
-  together or not at all, as the API refuses either alone. `RequestRule` and R2's `TempAccessCredsRequest` list their
-  variants so that each declares `?: never` for the fields only others have, as `EXCLUSIVE_MODELS` in
-  `generator/patches.ts` says. The six rule actions that take no parameters, such as `log`, have
+  fields a Logpush job has undeclared and stop a listed job from being `null`; require the `notificationUrl` of Stream's
+  webhook body, which takes it or the `notification_url` that the spec hides from SDKs; give a patch of a Worker's
+  latest version a body of its own, whose `env` entries can be `null` to remove one binding, as creating a version
+  shares the body; let the tags route take a zone's resource types and body, and an Access policy's
+  `access_application_id`; let only the GET of a Worker's Image Transformations setting be `null`, for a Worker with
+  none of its own, as a PUT answers the setting it stored; make temporary R2 credentials take exactly one of
+  `permission` and `actions`, as the API refuses neither and both; and make a Worker's profile take a Durable Object's
+  `actor_id` and `namespace_id` together or not at all, as the API refuses either alone. `RequestRule` and R2's
+  `TempAccessCredsRequest` list their variants so that each declares `?: never` for the fields only others have, as
+  `EXCLUSIVE_MODELS` in `generator/patches.ts` says. The six rule actions that take no parameters, such as `log`, have
   `action_parameters?: never`, though the API also accepts `{}`. Code can read `action_parameters` on any `RequestRule`
-  or `ResponseRule`, but not on `Rule`, the base every variant shares, which no longer declares it. One action's
-  rule is `Extract<ResponseRule, { action: 'rewrite' }>`, with that action's parameters.
+  or `ResponseRule`, but not on `Rule`, the base every variant shares, which no longer declares it. One action's rule is
+  `Extract<ResponseRule, { action: 'rewrite' }>`, with that action's parameters.
 - **A string described as a comma-separated list is a list,** sent joined with commas, where `COMMA_LISTS` in
   `generator/patches.ts` names it: Builds' `version_ids` and `external_script_ids` for now. Of the 52 query strings
   whose description says comma-separated, comma-delimited or separated by commas, each of the other 50 is added after
   reading its description, because some aren't plain lists: Workers' `tags` takes `tag:yes` pairs, a `status` can be
   `all`, and Page Shield's `urls` takes URLs encoded beforehand. The joining comma is sent encoded, as `%2C`, which
   Builds splits, as a live check showed.
-- **Names come from the spec, apart from its mistakes.** `x-fern-sdk-group-name` and `x-fern-sdk-method-name` name 3,675
-  of its 3,948 operations, and cf uses them too. They follow current product names, and a mistake in them shows in
+- **Names come from the spec, apart from its mistakes.** `x-fern-sdk-group-name` and `x-fern-sdk-method-name` name 3,679
+  of its 3,952 operations, and cf uses them too. They follow current product names, and a mistake in them shows in
   Cloudflare's own CLI. Forge would name the other 273 by their `operationId`, outside any group. 271 are hidden copies,
   on one account or one zone, of operations that take either, which stay out, as below. `UNNAMED_OPERATIONS` in
   `generator/patches.ts` leaves out the 2 for the NEL setting, as `zones.settings.get` and `edit` reach them with
@@ -443,6 +444,9 @@ Expect to write patches.
   10004. Both or neither got past that.
 - Email sends on a test account on 2026-11-25, with made-up addresses: with no `to`, `cc` or `bcc`, or with no `text` or
   `html`, they got 400, 10001. `to` or `bcc` with `text`, and `cc` with `html`, got past that to 400, 10202.
+- A Worker's Image Transformations setting on a test account on 2026-12-02: the GET was `null` before a PUT and after a
+  DELETE, which answered `null` too, and a PUT answered the setting it stored. A PUT of the GET's result, with its `id`,
+  got 400, 10014.
 - Query parameters on a test account on 2026-11-20: Radar refuses `dateRange` beside `dateStart` and `dateEnd`, 2001,
   and `dateStart` alone.
 - Tags on a test account and zone on 2026-11-20: each route serves its own resource types and refuses the other's, 444
@@ -459,6 +463,7 @@ Expect to write patches.
   identical across 29,917 fields, and each of the 17 others is explained.
 - Forge 0.3.0 against 0.2.0 on spec `2b2a4d86`, with TypeScript's checker: every type both export is the same, and the
   7 models 0.3.0 writes in place are no longer exported.
+- Forge 0.4.0 against 0.3.0 on spec `9a5e4d44`: the output is the same, byte for byte.
 - cloudflare/api-schemas at `2b2a4d86`, given the merged routes and names of Forge's release of it, generates the same
   3,312 operations as that release. Types differ where the release cut a recursive type short, dropped an `enum: [""]`,
   or wrote a model in place.

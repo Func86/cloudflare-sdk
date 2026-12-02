@@ -22,7 +22,7 @@ import { prepare } from './prepare.ts';
 import type { OpenApiDocument } from './spec.ts';
 
 // Bump this SHA, a commit of cloudflare/api-schemas, to generate from a newer document.
-const OPENAPI_VERSION = '9a5e4d44bd74d90fa9e4822142b8eb67e4ba3c70';
+const OPENAPI_VERSION = 'e670d81563db04251a7f499618c723f196f356cc';
 const OPENAPI_URL = `https://raw.githubusercontent.com/cloudflare/api-schemas/${OPENAPI_VERSION}/openapi.json`;
 
 async function loadDocument(path: string | undefined): Promise<OpenApiDocument> {
@@ -117,7 +117,8 @@ if (!existsSync(plugin)) {
 }
 
 const started = performance.now();
-const doc = await loadDocument(values.spec ?? process.env['OPENAPI_BUNDLE']);
+// An empty OPENAPI_BUNDLE, as a CI env may export, is unset rather than a path.
+const doc = await loadDocument(values.spec ?? (process.env['OPENAPI_BUNDLE'] || undefined));
 const { skipped, flags, restatedRequired } = prepare(doc);
 
 const out = values.out.replace(/[\\/]+$/, '');

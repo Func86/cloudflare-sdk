@@ -967,7 +967,7 @@ export type Destinations = ({
 	/** Rules that override how Access handles requests to this destination. Each rule can make a matching path public, bypassing Access authentication. Overrides are supported for public destinations and Worker destinations. */
 	overrides?: DestinationOverrides;
 	type?: "public";
-	/** The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). */
+	/** The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded. */
 	uri?: string;
 } | {
 	/** The CIDR range of the destination. Single IPs will be computed as /32. */
@@ -2351,7 +2351,7 @@ export type EndUserPublicDestination = {
 	/** Rules that override how Access handles requests to this destination. Each rule can make a matching path public, bypassing Access authentication. Overrides are supported for public destinations and Worker destinations. */
 	overrides?: DestinationOverrides;
 	type?: "public";
-	/** The public hostname and optional path to secure. */
+	/** The public hostname and optional path to secure. Non-ASCII whitespace in the path must be percent-encoded. */
 	uri: string;
 };
 

@@ -2,6 +2,7 @@
 import type { Operation, PagedOperation, RootItem } from "#runtime";
 import type * as $hyperdrive from "../_types/hyperdrive.js";
 export * as integration from "./integration/index.js";
+export * as mtls from "./mtls/index.js";
 
 export type CreateRequest = {
 	/** The Cloudflare account ID. */

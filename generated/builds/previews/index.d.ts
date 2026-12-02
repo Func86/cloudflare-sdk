@@ -23,6 +23,27 @@ export type CreateBuildResult = $builds.BuildResponse;
  */
 export declare const createBuild: Operation<CreateBuildRequest, CreateBuildResult>;
 
+export type EditRequest = {
+	/** Account identifier. */
+	account_id: string;
+	/** Script tag of the Worker. */
+	script_tag: string;
+	/** ID of the Preview. */
+	preview_id: string;
+	body: $builds.UpdatePreviewRequest;
+};
+export type EditResult = $builds.PreviewResponse;
+/**
+ * Update preview
+ *
+ * Update a single Preview of a Worker. Supports partial updates to the tracked branch, the automation flags, and the build settings.
+ *
+ * `PATCH /accounts/{account_id}/builds/workers/{script_tag}/previews/{preview_id}`
+ *
+ * Token permissions (any one): Workers CI Write.
+ */
+export declare const edit: Operation<EditRequest, EditResult>;
+
 export type GetRequest = {
 	/** Account identifier. */
 	account_id: string;
@@ -90,24 +111,3 @@ export type ListBuildsItem = RootItem<ListBuildsResult>;
  * Token permissions (any one): Workers CI Write, Workers CI Read.
  */
 export declare const listBuilds: PagedOperation<ListBuildsRequest, ListBuildsResult, ListBuildsItem>;
-
-export type UpdateRequest = {
-	/** Account identifier. */
-	account_id: string;
-	/** Script tag of the Worker. */
-	script_tag: string;
-	/** ID of the Preview. */
-	preview_id: string;
-	body: $builds.UpdatePreviewRequest;
-};
-export type UpdateResult = $builds.PreviewResponse;
-/**
- * Update preview
- *
- * Update a single Preview of a Worker. Supports partial updates to the tracked branch, the automation flags, and the build settings.
- *
- * `PATCH /accounts/{account_id}/builds/workers/{script_tag}/previews/{preview_id}`
- *
- * Token permissions (any one): Workers CI Write.
- */
-export declare const update: Operation<UpdateRequest, UpdateResult>;

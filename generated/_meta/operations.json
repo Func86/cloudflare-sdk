@@ -513,6 +513,25 @@
   "response": "envelope"
  },
  {
+  "id": "accounts.transformations.workers.delete",
+  "method": "DELETE",
+  "route": "/accounts/{account_id}/settings/transformations/workers/{script_name}",
+  "response": "envelope"
+ },
+ {
+  "id": "accounts.transformations.workers.get",
+  "method": "GET",
+  "route": "/accounts/{account_id}/settings/transformations/workers/{script_name}",
+  "response": "envelope"
+ },
+ {
+  "id": "accounts.transformations.workers.update",
+  "method": "PUT",
+  "route": "/accounts/{account_id}/settings/transformations/workers/{script_name}",
+  "response": "envelope",
+  "body": "json"
+ },
+ {
   "id": "accounts.ut-billing.edit",
   "method": "PATCH",
   "route": "/accounts/{account_id}/settings/ut-billing",
@@ -3412,17 +3431,17 @@
   "response": "envelope"
  },
  {
-  "id": "builds.deploy-hooks.trigger",
-  "method": "POST",
-  "route": "/workers/builds/deploy_hooks/{deploy_hook_uuid}",
-  "response": "envelope"
- },
- {
-  "id": "builds.deploy-hooks.update",
+  "id": "builds.deploy-hooks.replace",
   "method": "PUT",
   "route": "/accounts/{account_id}/builds/workers/{script_name}/deploy_hooks/{deploy_hook_uuid}",
   "response": "envelope",
   "body": "json"
+ },
+ {
+  "id": "builds.deploy-hooks.trigger",
+  "method": "POST",
+  "route": "/workers/builds/deploy_hooks/{deploy_hook_uuid}",
+  "response": "envelope"
  },
  {
   "id": "builds.latest.get",
@@ -3440,6 +3459,13 @@
   "id": "builds.previews.createBuild",
   "method": "POST",
   "route": "/accounts/{account_id}/builds/workers/{script_tag}/previews/{preview_id}/builds",
+  "response": "envelope",
+  "body": "json"
+ },
+ {
+  "id": "builds.previews.edit",
+  "method": "PATCH",
+  "route": "/accounts/{account_id}/builds/workers/{script_tag}/previews/{preview_id}",
   "response": "envelope",
   "body": "json"
  },
@@ -3466,13 +3492,6 @@
   "page": {
    "kind": "page"
   }
- },
- {
-  "id": "builds.previews.update",
-  "method": "PATCH",
-  "route": "/accounts/{account_id}/builds/workers/{script_tag}/previews/{preview_id}",
-  "response": "envelope",
-  "body": "json"
  },
  {
   "id": "builds.repos.config-autofill.get",
@@ -8052,6 +8071,13 @@
   "method": "POST",
   "route": "/accounts/{account_id}/hyperdrive/integrationsOperations/planetScale/createDatabaseSignature",
   "response": "envelope"
+ },
+ {
+  "id": "hyperdrive.mtls.bind",
+  "method": "POST",
+  "route": "/accounts/{account_id}/hyperdrive/mtls/bind",
+  "response": "envelope",
+  "body": "json"
  },
  {
   "id": "iam.oauth-clients.create",

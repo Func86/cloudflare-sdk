@@ -12,9 +12,8 @@ export type ListResult = $cc.ApplicationVersion[];
 /**
  * List all application versions
  *
- * Returns all versions for a scheduler-backed application with
- * `scheduling_policy: "default"`. Versions and rollouts do not apply to
- * applications with `scheduling_policy: "durable_object"`.
+ * Returns configuration history for applications with `scheduling_policy: "default"`
+ * and for Durable Object applications with versioning enabled.
  *
  *
  * `GET /accounts/{account_id}/containers/applications/{application_id}/versions`

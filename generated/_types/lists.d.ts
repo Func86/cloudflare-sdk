@@ -25,6 +25,12 @@ export type ItemHostname = {
 	url_hostname: string;
 };
 
+/** Identifies the asynchronous operation started by a list items request. */
+export type AsyncOperation = {
+	/** The unique operation ID of the asynchronous action. */
+	operation_id: OperationId;
+};
+
 /** The RFC 3339 timestamp of when the list was created. */
 export type CreatedOn = string;
 

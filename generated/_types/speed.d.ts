@@ -114,6 +114,20 @@ export type CloudflareFonts = Base & {
 	value?: CloudflareFontsValue;
 };
 
+/**
+ * Origins that source images may be fetched from, without a protocol, e.g. `images.example.com`,
+ * `*.example.com` or `images.example.com/uploads/`. When set, only these origins are allowed, so
+ * include the Worker's own hostname if it serves the images. Omit to allow only images from the
+ * zone of the request. Use `["*"]` to allow any origin. Ignored when `enabled` is `false`.
+ */
+export type WorkerTransformationsAllowedOrigins = string[];
+
+/**
+ * Whether URL transformations are enabled for the Worker. Set to `false` to disable them,
+ * overriding the zone-level setting.
+ */
+export type WorkerTransformationsEnabled = boolean;
+
 /** A configuration item for a specific zone and feature. */
 export type ZoneConfigItem = {
 	/** Zone tag identifier. */
@@ -127,6 +141,9 @@ export type ZoneConfigItem = {
 	/** Current value of the feature setting. */
 	value?: string;
 };
+
+/** Always `null`, as the zone-level settings now apply. */
+export type WorkerTransformationsDeleted = { [key: string]: unknown } | null;
 
 /** Cloudflare Speed Brain response */
 export type CloudflareSpeedBrainResponse = Base & {
@@ -218,6 +235,22 @@ export type UtBillingResponse = Base & {
 	value?: UtBillingValue;
 };
 
+/** Controls `/cdn-cgi/image/` URL transformations for requests served by a Worker. */
+export type WorkerTransformations = {
+	/**
+	 * Origins that source images may be fetched from, without a protocol, e.g. `images.example.com`,
+	 * `*.example.com` or `images.example.com/uploads/`. When set, only these origins are allowed, so
+	 * include the Worker's own hostname if it serves the images. Omit to allow only images from the
+	 * zone of the request. Use `["*"]` to allow any origin. Ignored when `enabled` is `false`.
+	 */
+	allowed_origins?: WorkerTransformationsAllowedOrigins;
+	/**
+	 * Whether URL transformations are enabled for the Worker. Set to `false` to disable them,
+	 * overriding the zone-level setting.
+	 */
+	enabled: WorkerTransformationsEnabled;
+};
+
 /** Controls which origins are allowed to request image and video transformations. */
 export type TransformationsAllowedOriginsResponse = Base & {
 	/** ID of the zone setting. */
@@ -227,6 +260,24 @@ export type TransformationsAllowedOriginsResponse = Base & {
 	 * Use "*" to allow all origins (default).
 	 */
 	value?: TransformationsAllowedOriginsValue;
+};
+
+/** The Worker's own setting. */
+export type WorkerTransformationsResult = {
+	/**
+	 * Origins that source images may be fetched from, without a protocol, e.g. `images.example.com`,
+	 * `*.example.com` or `images.example.com/uploads/`. When set, only these origins are allowed, so
+	 * include the Worker's own hostname if it serves the images. Omit to allow only images from the
+	 * zone of the request. Use `["*"]` to allow any origin. Ignored when `enabled` is `false`.
+	 */
+	allowed_origins?: WorkerTransformationsAllowedOrigins;
+	/**
+	 * Whether URL transformations are enabled for the Worker. Set to `false` to disable them,
+	 * overriding the zone-level setting.
+	 */
+	enabled: WorkerTransformationsEnabled;
+	/** Name of the Worker script the setting applies to. */
+	id: string;
 };
 
 /** Whether C2PA signing is enabled for image transformations. */

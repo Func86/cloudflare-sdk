@@ -9,6 +9,7 @@ export type ListRequest = {
 	policy_test_id: string;
 	/** Page number of results. */
 	page?: number;
+	/** Number of results per page. */
 	per_page?: number;
 	/** Filter users by their policy evaluation status. */
 	status?: "success" | "fail" | "error";

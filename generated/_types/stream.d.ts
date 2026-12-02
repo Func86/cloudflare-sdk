@@ -697,6 +697,8 @@ export type Videos = {
 	created?: Created;
 	/** A user-defined identifier for the media creator. */
 	creator?: Creator;
+	/** The account's unique customer code. */
+	customerCode?: string;
 	/** The duration of the video in seconds. A value of `-1` means the duration is unknown. The duration becomes available after the upload and before the video is ready. */
 	duration?: Duration;
 	/** Specifies whether to generate a preview rendition before the standard encoding ladder. `default` generates only the standard encoding ladder. `previewFirst` generates a preview rendition first. */

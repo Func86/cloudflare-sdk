@@ -451,6 +451,32 @@ export type ContainersModifyApplicationConfiguration = {
 /** Application-wide settings for a Durable Object-managed application. */
 export type DurableObjectApplicationConfiguration = {
 	authorized_keys?: UserSSHPublicKey[];
+	/**
+	 * The command that runs when the container starts, passed to the entrypoint.
+	 * You can override this at run-time. If you override only the command,
+	 * it gets passed to the default entrypoint specified in the image.
+	 */
+	command?: Command;
+	/** Default disk allocation. Cannot be combined with instance_type. */
+	disk?: {
+		size_mb: number;
+	};
+	/**
+	 * The entry point for the container, specifying the executable to run when the container starts.
+	 * You can override this at run-time. If you do, the default command from the image is ignored.
+	 * Specify both entrypoint and command at run-time to completely replace the image defaults.
+	 */
+	entrypoint?: Entrypoint;
+	/** Container environment variables. Start options override matching application variable names. */
+	environment_variables?: EnvironmentVariable[];
+	/** Default image for a container started without an explicit image or guest snapshot. */
+	image?: Image;
+	/** Default resource allocation for a container started without an explicit instance. */
+	instance_type?: InstanceType;
+	/** Default memory allocation, in MiB. Cannot be combined with instance_type. */
+	memory_mib?: number;
+	/** Default vCPU allocation. Cannot be combined with instance_type. */
+	vcpu?: number;
 	/** Configuration properties for connecting with SSH to a container using Wrangler. */
 	wrangler_ssh?: WranglerSSHConfig;
 };
@@ -561,6 +587,8 @@ export type ContainerImagePreparation = {
 export type DurableObjectApplication = {
 	/** A unique identifier for the user's account. */
 	account_id: AccountID;
+	/** An identifier for a specific rollout within an application. */
+	active_rollout_id?: RolloutID;
 	/** Application-wide settings for a Durable Object-managed application. */
 	configuration?: DurableObjectApplicationConfiguration;
 	/**
@@ -599,6 +627,8 @@ export type DurableObjectApplication = {
 	scheduling_policy: DurableObjectApplicationSchedulingPolicy;
 	/** UTC timestamp string in ISO 8601 format. */
 	updated_at: ISO8601Timestamp;
+	/** The latest application configuration version. */
+	version?: number;
 };
 
 /** Image url. */

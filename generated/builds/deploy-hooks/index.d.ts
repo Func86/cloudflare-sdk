@@ -80,6 +80,27 @@ export type ListResult = $builds.DetailedDeployHookResponse[];
  */
 export declare const list: Operation<ListRequest, ListResult>;
 
+export type ReplaceRequest = {
+	/** Account identifier. */
+	account_id: string;
+	/** Name or script tag of the Worker. */
+	script_name: string;
+	/** UUID of the deploy hook, as returned by deploy-hooks list. */
+	deploy_hook_uuid: string;
+	body: $builds.CreateDeployHookRequest;
+};
+export type ReplaceResult = $builds.DeployHookResponse;
+/**
+ * Update a deploy hook
+ *
+ * Replace the name and target branch for a deploy hook.
+ *
+ * `PUT /accounts/{account_id}/builds/workers/{script_name}/deploy_hooks/{deploy_hook_uuid}`
+ *
+ * Token permissions (any one): Workers CI Write.
+ */
+export declare const replace: Operation<ReplaceRequest, ReplaceResult>;
+
 export type TriggerRequest = {
 	/** UUID of the deploy hook, as returned by deploy-hooks list. */
 	deploy_hook_uuid: string;
@@ -93,24 +114,3 @@ export type TriggerResult = $builds.TriggerDeployHookResponse;
  * `POST /workers/builds/deploy_hooks/{deploy_hook_uuid}`
  */
 export declare const trigger: Operation<TriggerRequest, TriggerResult>;
-
-export type UpdateRequest = {
-	/** Account identifier. */
-	account_id: string;
-	/** Name or script tag of the Worker. */
-	script_name: string;
-	/** UUID of the deploy hook, as returned by deploy-hooks list. */
-	deploy_hook_uuid: string;
-	body: $builds.CreateDeployHookRequest;
-};
-export type UpdateResult = $builds.DeployHookResponse;
-/**
- * Update a deploy hook
- *
- * Replace the name and target branch for a deploy hook.
- *
- * `PUT /accounts/{account_id}/builds/workers/{script_name}/deploy_hooks/{deploy_hook_uuid}`
- *
- * Token permissions (any one): Workers CI Write.
- */
-export declare const update: Operation<UpdateRequest, UpdateResult>;

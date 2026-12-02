@@ -137,7 +137,7 @@ export type RuleCatchallMatcher = {
 
 /** Matching pattern to forward your actions. */
 export type RuleMatcher = {
-	/** Field for type matcher. */
+	/** Field for type matcher. Required for `literal` matchers, and must be `to`. */
 	field?: "to";
 	/** Type of matcher. */
 	type: "all" | "literal";
@@ -145,7 +145,7 @@ export type RuleMatcher = {
 	value?: string;
 };
 
-/** Matching patterns to forward to your actions. */
+/** Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher. */
 export type RuleMatchers = RuleMatcher[];
 
 /** Priority of the routing rule. */
@@ -238,7 +238,7 @@ export type AccountRulesPlanRemoteRule = {
 	enabled?: RuleEnabled;
 	/** Routing rule identifier. */
 	id?: RuleIdentifier;
-	/** Matching patterns to forward to your actions. */
+	/** Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher. */
 	matchers?: RuleMatchers;
 	/** Name of the Wrangler-owned Worker that owns the remote rule, when available for display. */
 	owner_worker_name?: string;
@@ -267,7 +267,7 @@ export type AccountRulesPlanRule = {
 	actions: RuleActions;
 	/** Routing rule status. */
 	enabled?: RuleEnabled;
-	/** Matching patterns to forward to your actions. */
+	/** Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher. */
 	matchers: RuleMatchers;
 };
 
@@ -325,7 +325,7 @@ export type CreateRuleProperties = {
 	actions: RuleActions;
 	/** Routing rule status. */
 	enabled?: RuleEnabled;
-	/** Matching patterns to forward to your actions. */
+	/** Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher. */
 	matchers: RuleMatchers;
 	/** Routing rule name. */
 	name?: RuleName;
@@ -432,7 +432,7 @@ export type RuleProperties = {
 	enabled?: RuleEnabled;
 	/** Routing rule identifier. */
 	id?: RuleIdentifier;
-	/** Matching patterns to forward to your actions. */
+	/** Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher. */
 	matchers?: RuleMatchers;
 	/** Routing rule name. */
 	name?: RuleName;
@@ -562,7 +562,7 @@ export type UpdateRuleProperties = {
 	actions: RuleActions;
 	/** Routing rule status. */
 	enabled?: RuleEnabled;
-	/** Matching patterns to forward to your actions. */
+	/** Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher. */
 	matchers: RuleMatchers;
 	/** Routing rule name. */
 	name?: RuleName;

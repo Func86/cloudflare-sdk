@@ -217,7 +217,7 @@ export type ListRequest = {
 	account_id: string;
 	/** Page number of results to return. */
 	page?: number;
-	/** Number of results to return per page. */
+	/** Number of results to return per page (maximum 10). */
 	per_page?: number;
 };
 export type ListResult = $pages.Project[];

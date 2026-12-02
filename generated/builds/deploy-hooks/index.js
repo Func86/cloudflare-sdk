@@ -4,5 +4,5 @@ const delete_ = {"method":"DELETE","route":"/accounts/{account_id}/builds/worker
 export { delete_ as delete };
 export const get = {"method":"GET","route":"/accounts/{account_id}/builds/workers/{script_name}/deploy_hooks/{deploy_hook_uuid}"};
 export const list = {"method":"GET","route":"/accounts/{account_id}/builds/workers/{script_name}/deploy_hooks"};
+export const replace = {"method":"PUT","route":"/accounts/{account_id}/builds/workers/{script_name}/deploy_hooks/{deploy_hook_uuid}","body":"json"};
 export const trigger = {"method":"POST","route":"/workers/builds/deploy_hooks/{deploy_hook_uuid}"};
-export const update = {"method":"PUT","route":"/accounts/{account_id}/builds/workers/{script_name}/deploy_hooks/{deploy_hook_uuid}","body":"json"};

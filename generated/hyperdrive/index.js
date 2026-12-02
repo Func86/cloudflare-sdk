@@ -8,3 +8,4 @@ export const list = {"method":"GET","route":"/accounts/{account_id}/hyperdrive/c
 export const replace = {"method":"PUT","route":"/accounts/{account_id}/hyperdrive/configs/{hyperdrive_id}","body":"json"};
 export const restart = {"method":"POST","route":"/accounts/{account_id}/hyperdrive/configs/{hyperdrive_id}/restart"};
 export * as integration from "./integration/index.js";
+export * as mtls from "./mtls/index.js";

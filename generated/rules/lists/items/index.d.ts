@@ -9,10 +9,7 @@ export type CreateRequest = {
 	list_id: string;
 	body: $lists.ItemsUpdateRequestCollection;
 };
-export type CreateResult = {
-	/** The unique operation ID of the asynchronous action. */
-	operation_id: $lists.OperationId;
-};
+export type CreateResult = $lists.AsyncOperation;
 /**
  * Create list items
  *
@@ -41,10 +38,7 @@ export type DeleteRequest = {
 		}[];
 	};
 };
-export type DeleteResult = {
-	/** The unique operation ID of the asynchronous action. */
-	operation_id: $lists.OperationId;
-};
+export type DeleteResult = $lists.AsyncOperation;
 /**
  * Delete list items
  *
@@ -113,10 +107,7 @@ export type UpdateRequest = {
 	list_id: string;
 	body: $lists.ItemsUpdateRequestCollection;
 };
-export type UpdateResult = {
-	/** The unique operation ID of the asynchronous action. */
-	operation_id: $lists.OperationId;
-};
+export type UpdateResult = $lists.AsyncOperation;
 /**
  * Update all list items
  *

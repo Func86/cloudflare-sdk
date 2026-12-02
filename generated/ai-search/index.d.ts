@@ -275,6 +275,8 @@ export type CreateRequest = {
 					source?: "all" | "sitemaps" | "links";
 				};
 				parse_options?: {
+					/** Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false. */
+					browser_rendering_wait_until?: "load" | "domcontentloaded" | "networkidle0" | "networkidle2";
 					/** List of path-to-selector mappings for extracting specific content from crawled pages. Each entry pairs a URL glob pattern with a CSS selector. The first matching path wins. The crawler stores and indexes only the matched HTML fragment. Omit the field to disable content selection; the API rejects empty arrays. */
 					content_selector?: {
 						/** Glob pattern to match against the page URL path. Uses standard glob syntax: * matches within a segment, ** crosses directories. */
@@ -435,6 +437,8 @@ export type CreateResult = {
 				source?: "all" | "sitemaps" | "links";
 			};
 			parse_options?: {
+				/** Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false. */
+				browser_rendering_wait_until?: "load" | "domcontentloaded" | "networkidle0" | "networkidle2";
 				/** List of path-to-selector mappings for extracting specific content from crawled pages. Each entry pairs a URL glob pattern with a CSS selector. The first matching path wins. The crawler stores and indexes only the matched HTML fragment. Omit the field to disable content selection; the API rejects empty arrays. */
 				content_selector?: {
 					/** Glob pattern to match against the page URL path. Uses standard glob syntax: * matches within a segment, ** crosses directories. */
@@ -614,6 +618,8 @@ export type DeleteResult = {
 				source?: "all" | "sitemaps" | "links";
 			};
 			parse_options?: {
+				/** Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false. */
+				browser_rendering_wait_until?: "load" | "domcontentloaded" | "networkidle0" | "networkidle2";
 				/** List of path-to-selector mappings for extracting specific content from crawled pages. Each entry pairs a URL glob pattern with a CSS selector. The first matching path wins. The crawler stores and indexes only the matched HTML fragment. Omit the field to disable content selection; the API rejects empty arrays. */
 				content_selector?: {
 					/** Glob pattern to match against the page URL path. Uses standard glob syntax: * matches within a segment, ** crosses directories. */
@@ -794,6 +800,8 @@ export type GetResult = {
 				source?: "all" | "sitemaps" | "links";
 			};
 			parse_options?: {
+				/** Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false. */
+				browser_rendering_wait_until?: "load" | "domcontentloaded" | "networkidle0" | "networkidle2";
 				/** List of path-to-selector mappings for extracting specific content from crawled pages. Each entry pairs a URL glob pattern with a CSS selector. The first matching path wins. The crawler stores and indexes only the matched HTML fragment. Omit the field to disable content selection; the API rejects empty arrays. */
 				content_selector?: {
 					/** Glob pattern to match against the page URL path. Uses standard glob syntax: * matches within a segment, ** crosses directories. */
@@ -966,6 +974,7 @@ export type ListResult = ({
 				[key: string]: unknown;
 			};
 			parse_options?: {
+				browser_rendering_wait_until?: "load" | "domcontentloaded" | "networkidle0" | "networkidle2";
 				content_selector?: {
 					path: string;
 					selector: string;
@@ -1612,6 +1621,8 @@ export type UpdateRequest = {
 					source?: "all" | "sitemaps" | "links";
 				};
 				parse_options?: {
+					/** Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false. */
+					browser_rendering_wait_until?: "load" | "domcontentloaded" | "networkidle0" | "networkidle2";
 					/** List of path-to-selector mappings for extracting specific content from crawled pages. Each entry pairs a URL glob pattern with a CSS selector. The first matching path wins. The crawler stores and indexes only the matched HTML fragment. Omit the field to disable content selection; the API rejects empty arrays. */
 					content_selector?: {
 						/** Glob pattern to match against the page URL path. Uses standard glob syntax: * matches within a segment, ** crosses directories. */
@@ -1787,6 +1798,8 @@ export type UpdateResult = {
 				source?: "all" | "sitemaps" | "links";
 			};
 			parse_options?: {
+				/** Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false. */
+				browser_rendering_wait_until?: "load" | "domcontentloaded" | "networkidle0" | "networkidle2";
 				/** List of path-to-selector mappings for extracting specific content from crawled pages. Each entry pairs a URL glob pattern with a CSS selector. The first matching path wins. The crawler stores and indexes only the matched HTML fragment. Omit the field to disable content selection; the API rejects empty arrays. */
 				content_selector?: {
 					/** Glob pattern to match against the page URL path. Uses standard glob syntax: * matches within a segment, ** crosses directories. */

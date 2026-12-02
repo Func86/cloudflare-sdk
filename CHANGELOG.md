@@ -11,7 +11,7 @@ This release breaks calls: each breaking change below says how to update one.
 
 ### Breaking
 
-- **32 operations are renamed by the spec,** now generated from cloudflare/api-schemas `9a5e4d44` rather than Forge's
+- **34 operations are renamed by the spec,** now generated from cloudflare/api-schemas `e670d815` rather than Forge's
   `openapi@2b2a4d86`, as below. cf's commands take the same names. Each keeps the shape of its request and result, but
   their types take the new name, so import them from the new path under that name, such as `BulkDeleteRequest` from
   `vectorize/vectors` for `DeleteByIdsRequest` from `vectorize`:
@@ -20,6 +20,8 @@ This release breaks calls: each breaking change below says how to update one.
   | --- | --- |
   | `addressing/address-maps/accounts`: `update` | `addressing/address-maps/accounts`: `create` |
   | `update`, `updateBulk` and `deleteBulk` in `addressing/address-maps/ips` and `addressing/address-maps/zones` | `create`, `bulkCreate` and `bulkDelete` |
+  | `builds/deploy-hooks`: `update` | `builds/deploy-hooks`: `replace` |
+  | `builds/previews`: `update` | `builds/previews`: `edit` |
   | `cache/origin-cloud-regions/bulk`: `delete`, `update` | `cache/origin-cloud-regions`: `bulkDelete`, `bulkReplace` |
   | `dns/settings/account/views`: `create`, `delete`, `edit`, `get`, `list` | `dns/views`: the same |
   | `intel/indicator-feeds/permissions`: `create`, `delete` | `intel/indicator-feeds/permissions`: `grant`, `revoke` |
@@ -53,12 +55,14 @@ This release breaks calls: each breaking change below says how to update one.
 
 ### Added
 
-- 29 operations: `accounts.applications.references`; `ai-gateway.model-aliases.create`, `delete`, `get`, `list` and
-  `update`; `d1.insights.recommendations` and `d1.insights.settings.get` and `update`; `feedback.diagnose` and
-  `feedback.send`, which reports a problem to Cloudflare, with a `User-Agent` the spec says starts with `cf-cli/` or
-  `cloudflare-mcp`; `flagship.apps.ofrep.evaluate` and `evaluateAll`, by the OpenFeature Remote Evaluation Protocol;
-  `images.config.get` and `edit`, for an account's Images settings; `network-quality.settings.get` and `update` and
-  `network-quality.tokens.create`, in beta, for Network Quality Tests; `o11y.destinations.get`;
+- 33 operations: `accounts.applications.references`; `accounts.transformations.workers.get`, `update` and `delete`, for
+  a Worker's own Image Transformations setting, which overrides the zone's; `ai-gateway.model-aliases.create`, `delete`,
+  `get`, `list` and `update`; `d1.insights.recommendations` and `d1.insights.settings.get` and `update`;
+  `feedback.diagnose` and `feedback.send`, which reports a problem to Cloudflare, with a `User-Agent` the spec says
+  starts with `cf-cli/` or `cloudflare-mcp`; `flagship.apps.ofrep.evaluate` and `evaluateAll`, by the OpenFeature Remote
+  Evaluation Protocol; `hyperdrive.mtls.bind`, in beta, which enables or disables an uploaded mTLS certificate for
+  Hyperdrive; `images.config.get` and `edit`, for an account's Images settings; `network-quality.settings.get` and
+  `update` and `network-quality.tokens.create`, in beta, for Network Quality Tests; `o11y.destinations.get`;
   `pay-per-use.agreements.create` and `list` and `pay-per-use.enabled-publishers.list`; `user.subscriptions.get`;
   `workers.previews.deployments.profile`, which returns the profile's bytes; and
   `zero-trust.risk-scoring.behaviours.high-dlp.get` and `update`, `zero-trust.risk-scoring.behaviours.single.get` and
@@ -68,16 +72,22 @@ This release breaks calls: each breaking change below says how to update one.
   `zero-trust.risk-scoring.event-clusters.list` are paginated.
 - Doc comments say `flagship.apps.ofrep.evaluateAll` throws an `ApiError` with status 304 given a matching
   `If-None-Match`.
-- `queues.subscriptions.list` takes `queue_id`, and Spectrum applications take `edge_alpn_protocols`. `d1.list` takes
-  `fields`, `dns.records.list` orders by `created_on` or `modified_on`, `cloudforce-one.threat-signals.articles.list`
-  takes `feed_category_id`, and RealtimeKit's storage configuration takes the type `cloudflare`, which requires an
-  `account_id`. The `filters` of an alerting policy take `source`, `execution_interval`,
-  `alert_trigger_preferences_operator`, `alert_trigger_preferences_short_window`,
+- `queues.subscriptions.list` takes `queue_id`, `queues.create` takes `settings`, for a queue's `delivery_delay` and
+  `message_retention_period`, and Spectrum applications take `edge_alpn_protocols`. A zone's bot management settings
+  take `site_insights_sharing_enabled`, and the `configuration` of a Durable Object application, which
+  `containers.applications.create` takes and `containers.applications` returns, has defaults for its containers: an
+  `image`, an `instance_type` or `vcpu`, `memory_mib` and `disk`, and a `command`, `entrypoint` and
+  `environment_variables`. `d1.list` takes `fields`, the `parse_options` of an AI Search web crawler take
+  `browser_rendering_wait_until`, `dns.records.list` orders by `created_on` or `modified_on`,
+  `cloudforce-one.threat-signals.articles.list` takes `feed_category_id`, and RealtimeKit's storage configuration takes
+  the type `cloudflare`, which requires an `account_id`. The `filters` of an alerting policy take `source`,
+  `execution_interval`, `alert_trigger_preferences_operator`, `alert_trigger_preferences_short_window`,
   `alert_trigger_preferences_long_window` and `alert_trigger_preferences_minimum_threshold`, mostly for
   `custom_analytics` alerts.
 - Results have new fields: `file_size`, `num_tables` and, when `fields` asks for it, `recommendation_count` on a
   database of `d1.list`; `scheduled_removal_date` on an abuse report's mitigation; `location.repo` on a finding of a
-  vulnerability report; and `enterprise_provisioning_status` and `provisioning_mode` on an account of
+  vulnerability report; `active_rollout_id` and `version` on a Durable Object application of `containers.applications`;
+  `customerCode` on a Stream video; and `enterprise_provisioning_status` and `provisioning_mode` on an account of
   `organizations.accounts.list`.
 - `alert_enabled` in `cloudforce-one.threat-intel.events.queries` is no longer deprecated, as the spec says it sends
   notifications again.
@@ -119,8 +129,8 @@ This release breaks calls: each breaking change below says how to update one.
   account's `users`, and take an order. `get` also takes a time range and a time zone.
   `zero-trust.risk-scoring.behaviours.update` takes a behavior's `points` beside its `risk_level`, which it no longer
   requires.
-- Forge is 0.3.0, which reads a `required` beside an `allOf`, as a restated branch already did, so no field changes. It
-  writes some models in place, so `types/access` no longer exports `AppRespEmbeddedTargetCriteriaInfra` and
+- Forge is 0.4.0. From 0.3.0 on, it reads a `required` beside an `allOf`, as a restated branch already did, so no field
+  changes. It writes some models in place, so `types/access` no longer exports `AppRespEmbeddedTargetCriteriaInfra` and
   `AppRespEmbeddedTargetCriteriaSelfHosted`, `types/dns-settings` `DnsView`, `types/smartshield`
   `SmartShieldSettings`, and `types/waf-managed-rules` `Base`, `Group` and `SchemasBase`. Name the type that holds
   one instead, such as `DnsViewResponse`.

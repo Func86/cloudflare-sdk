@@ -258,3 +258,19 @@ export type HyperdriveDatabaseSignatureResponse = {
 	/** Unix timestamp, in seconds, at which the signature was issued. The integration partner uses it to verify the signature and reject stale authorizations. */
 	timestamp: string;
 };
+
+export type HyperdriveMtlsCertificateBinding = {
+	/** Set to true to enable the certificate for Hyperdrive, or false to disable it. */
+	enabled: boolean;
+	/** Specifies the ID of the uploaded mTLS client or CA certificate. */
+	mtls_certificate_id: string;
+};
+
+export type HyperdriveMtlsCertificateBindingResponse = {
+	/** Defines the deployment status of the certificate for Hyperdrive. */
+	binding_status: "active" | "inactive" | "pending_deployment" | "pending_deletion" | "deleted";
+	/** Defines the ID of the certificate. */
+	id: string;
+	/** Defines the ID of the certificate. */
+	mtls_certificate_id: string;
+};

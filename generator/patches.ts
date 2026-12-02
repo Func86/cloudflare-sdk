@@ -65,6 +65,15 @@ const VERSION_PATCH_NULL_ENV =
 const TAG_SCOPES =
 	"On the playground, 2026-11-20, the account and zone routes each served their own resource types and refused the other's, 444 and 1016. An Access policy got 444 without its access_application_id, in the query to read or remove its tags or in the body to set them, as did the ID beside a zone or a worker; no real policy was tried.";
 
+const WORKER_TRANSFORMATIONS = '/accounts/{account_id}/settings/transformations/workers/{script_name}';
+
+/** Where a GET or a PUT of a Worker's Image Transformations setting declares its result. */
+const workerTransformationsResult = (verb: 'get' | 'put'): string =>
+	`${operationPointer(WORKER_TRANSFORMATIONS, verb)}/responses/200/content/application~1json/schema/allOf/1/properties/result`;
+
+const WORKER_TRANSFORMATIONS_SET =
+	"A probe Worker's Image Transformations setting was `null` from the GET before a PUT and after a DELETE, and a PUT answered the setting it stored, as did the GET after it, on the playground account, 2026-12-02. The PUT shares the GET's nullable result.";
+
 const RULESET_WITHOUT_RULES =
 	'An empty zone ruleset came back without rules from every read and write tried on the playground zone, 2026-11-08, including deleting its last rule. So did a managed ruleset read by a tag no rule has. All had version and last_updated.';
 
@@ -462,6 +471,31 @@ export const SPEC_PATCHES: readonly SpecPatch[] = [
 		'rulesets-ruleset-or-dry-run-rules-optional',
 		'/components/responses/rulesets_RulesetOrDryRun/content/application~1json/schema/allOf/1/properties/result/oneOf/0/allOf/1',
 	),
+	{
+		id: 'speed-worker-transformations-result-not-nullable',
+		evidence: WORKER_TRANSFORMATIONS_SET,
+		pointer: '/components/schemas/speed_worker_transformations_result',
+		// Only while the PUT shares it, as a PUT with a result of its own retires both patches.
+		applies: (node, doc) =>
+			node['nullable'] === true &&
+			(pointerGet(doc, workerTransformationsResult('put')) as Schema | undefined)?.['$ref'] ===
+				'#/components/schemas/speed_worker_transformations_result',
+		apply: (node) => {
+			delete node['nullable'];
+			node['description'] = "The Worker's own setting.";
+		},
+	},
+	{
+		id: 'speed-worker-transformations-get-nullable',
+		evidence: WORKER_TRANSFORMATIONS_SET,
+		pointer: workerTransformationsResult('get'),
+		applies: (node) => node['$ref'] === '#/components/schemas/speed_worker_transformations_result',
+		apply: (node) => {
+			node['allOf'] = [{ $ref: node['$ref'] }];
+			node['nullable'] = true;
+			delete node['$ref'];
+		},
+	},
 	{
 		id: 'stream-webhook-notification-url',
 		evidence:
