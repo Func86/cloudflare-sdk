@@ -101,6 +101,89 @@ export type DeleteResult = void;
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
 
+export type EditRequest = {
+	/** Account ID. */
+	account_id: string;
+	/** Event query ID */
+	query_id: number | string;
+	body?: {
+		/** Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy. */
+		alert_enabled?: boolean;
+		/**
+		 * Deprecated and ignored: saved-query alerting and rules were removed.
+		 * @deprecated
+		 */
+		alert_rollup_enabled?: boolean;
+		/** Unique name for the saved query */
+		name?: string;
+		/** JSON string containing the query parameters */
+		query_json?: string;
+		/**
+		 * Deprecated and ignored: saved-query alerting and rules were removed.
+		 * @deprecated
+		 */
+		rule_enabled?: boolean;
+		/**
+		 * Deprecated and ignored: saved-query alerting and rules were removed.
+		 * @deprecated
+		 */
+		rule_scope?: string;
+	};
+};
+export type EditResult = {
+	/** Account ID */
+	account_id: number;
+	/** Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy. */
+	alert_enabled: boolean;
+	/**
+	 * Deprecated: saved-query alerting and rules were removed. Always false.
+	 * @deprecated
+	 */
+	alert_rollup_enabled: boolean;
+	/** Creation timestamp */
+	created_at: string;
+	/**
+	 * Deprecated: saved-query alerting and rules were removed. Always null.
+	 * @deprecated
+	 */
+	custom_threat_feed_id?: number | null;
+	/** Unique identifier for the saved query */
+	id: number;
+	/** Name of the saved query */
+	name: string;
+	/** JSON string containing the query parameters */
+	query_json: string;
+	/**
+	 * Deprecated: saved-query alerting and rules were removed. Always false.
+	 * @deprecated
+	 */
+	rule_enabled: boolean;
+	/**
+	 * Deprecated: saved-query alerting and rules were removed. Always null.
+	 * @deprecated
+	 */
+	rule_list_id?: string;
+	/**
+	 * Deprecated: saved-query alerting and rules were removed. Always null.
+	 * @deprecated
+	 */
+	rule_scope?: string;
+	/** Last update timestamp */
+	updated_at: string;
+	/** Email of the user who created the query */
+	user_email: string;
+};
+/**
+ * Update a saved event query
+ *
+ * Updates the given fields of a saved event query.
+ *
+ * `PATCH /accounts/{account_id}/cloudforce-one/events/queries/{query_id}`
+ *
+ * Token permissions (any one): Cloudforce One Write.
+ */
+export declare const edit: Operation<EditRequest, EditResult>;
+
 export type GetRequest = {
 	/** Account ID. */
 	account_id: string;
@@ -301,86 +384,3 @@ export type ReplaceResult = {
  * Token permissions (any one): Cloudforce One Write, Cloudforce One Read.
  */
 export declare const replace: Operation<ReplaceRequest, ReplaceResult>;
-
-export type UpdateRequest = {
-	/** Account ID. */
-	account_id: string;
-	/** Event query ID */
-	query_id: number | string;
-	body?: {
-		/** Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy. */
-		alert_enabled?: boolean;
-		/**
-		 * Deprecated and ignored: saved-query alerting and rules were removed.
-		 * @deprecated
-		 */
-		alert_rollup_enabled?: boolean;
-		/** Unique name for the saved query */
-		name?: string;
-		/** JSON string containing the query parameters */
-		query_json?: string;
-		/**
-		 * Deprecated and ignored: saved-query alerting and rules were removed.
-		 * @deprecated
-		 */
-		rule_enabled?: boolean;
-		/**
-		 * Deprecated and ignored: saved-query alerting and rules were removed.
-		 * @deprecated
-		 */
-		rule_scope?: string;
-	};
-};
-export type UpdateResult = {
-	/** Account ID */
-	account_id: number;
-	/** Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy. */
-	alert_enabled: boolean;
-	/**
-	 * Deprecated: saved-query alerting and rules were removed. Always false.
-	 * @deprecated
-	 */
-	alert_rollup_enabled: boolean;
-	/** Creation timestamp */
-	created_at: string;
-	/**
-	 * Deprecated: saved-query alerting and rules were removed. Always null.
-	 * @deprecated
-	 */
-	custom_threat_feed_id?: number | null;
-	/** Unique identifier for the saved query */
-	id: number;
-	/** Name of the saved query */
-	name: string;
-	/** JSON string containing the query parameters */
-	query_json: string;
-	/**
-	 * Deprecated: saved-query alerting and rules were removed. Always false.
-	 * @deprecated
-	 */
-	rule_enabled: boolean;
-	/**
-	 * Deprecated: saved-query alerting and rules were removed. Always null.
-	 * @deprecated
-	 */
-	rule_list_id?: string;
-	/**
-	 * Deprecated: saved-query alerting and rules were removed. Always null.
-	 * @deprecated
-	 */
-	rule_scope?: string;
-	/** Last update timestamp */
-	updated_at: string;
-	/** Email of the user who created the query */
-	user_email: string;
-};
-/**
- * Update a saved event query
- *
- * Updates the given fields of a saved event query.
- *
- * `PATCH /accounts/{account_id}/cloudforce-one/events/queries/{query_id}`
- *
- * Token permissions (any one): Cloudforce One Write.
- */
-export declare const update: Operation<UpdateRequest, UpdateResult>;

@@ -130,7 +130,27 @@ export type BulkCreateResult = {
  */
 export declare const bulkCreate: Operation<BulkCreateRequest, BulkCreateResult>;
 
-export type BulkUpdateRequest = {
+export type BulkDeleteRequest = {
+	/** Account ID. */
+	account_id: string;
+	/** Dataset UUID. */
+	dataset_id: string;
+	/** Array of Event IDs to delete. */
+	eventIds: string[];
+};
+export type BulkDeleteResult = number;
+/**
+ * Delete events
+ *
+ * Deletes one or more events from a dataset. Pass the event UUIDs in `eventIds`.
+ *
+ * `DELETE /accounts/{account_id}/cloudforce-one/events/datasets/{dataset_id}/events`
+ *
+ * Token permissions (any one): Cloudforce One Write.
+ */
+export declare const bulkDelete: Operation<BulkDeleteRequest, BulkDeleteResult>;
+
+export type BulkEditRequest = {
 	/** Account ID. */
 	account_id: string;
 	body?: {
@@ -159,7 +179,7 @@ export type BulkUpdateRequest = {
 		};
 	};
 };
-export type BulkUpdateResult = {
+export type BulkEditResult = {
 	failedCount: number;
 	/** List of events that failed to update with error messages */
 	failures?: {
@@ -177,7 +197,7 @@ export type BulkUpdateResult = {
  *
  * Token permissions (any one): Cloudforce One Write.
  */
-export declare const bulkUpdate: Operation<BulkUpdateRequest, BulkUpdateResult>;
+export declare const bulkEdit: Operation<BulkEditRequest, BulkEditResult>;
 
 export type CopyRequest = {
 	/** Account ID. */
@@ -299,26 +319,74 @@ export type CreateResult = {
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
-export type DeleteRequest = {
+export type EditRequest = {
 	/** Account ID. */
 	account_id: string;
-	/** Dataset UUID. */
-	dataset_id: string;
-	/** Array of Event IDs to delete. */
-	eventIds: string[];
+	/** Event UUID. */
+	event_id: string;
+	body?: {
+		attacker?: string | null;
+		attackerCountry?: string;
+		category?: string;
+		createdAt?: string;
+		/** Dataset ID containing the event to update. */
+		datasetId: string;
+		date?: string;
+		event?: string;
+		indicator?: string;
+		indicatorType?: string;
+		insight?: string;
+		raw?: {
+			data?: { [key: string]: unknown } | null;
+			source?: string;
+			tlp?: string;
+		};
+		targetCountry?: string;
+		targetIndustry?: string;
+		tlp?: string;
+	};
 };
-export type DeleteResult = number;
+export type EditResult = {
+	attacker: string;
+	attackerCountry: string;
+	attackerCountryAlpha3: string;
+	category: string;
+	datasetId: string;
+	date: string;
+	event: string;
+	hasChildren: boolean;
+	indicator: string;
+	indicatorType: string;
+	indicatorTypeId: number;
+	insight?: string;
+	killChain: number;
+	mitreAttack: string[];
+	mitreCapec: string[];
+	numReferenced: number;
+	numReferences: number;
+	rawId: string;
+	referenced: string[];
+	referencedIds: number[];
+	references: string[];
+	referencesIds: number[];
+	releasabilityId?: string;
+	tags: string[];
+	targetCountry: string;
+	targetCountryAlpha3: string;
+	targetIndustry: string;
+	tlp: string;
+	uuid: string;
+};
 /**
- * Delete events
+ * Update an event
  *
- * Deletes one or more events from a dataset. Pass the event UUIDs in `eventIds`.
+ * Updates the given fields of an event and leaves the other fields unchanged. `datasetId` is required.
  *
- * `DELETE /accounts/{account_id}/cloudforce-one/events/datasets/{dataset_id}/events`
+ * `PATCH /accounts/{account_id}/cloudforce-one/events/{event_id}`
  *
  * Token permissions (any one): Cloudforce One Write.
  */
-declare const delete_: Operation<DeleteRequest, DeleteResult>;
-export { delete_ as delete };
+export declare const edit: Operation<EditRequest, EditResult>;
 
 export type GetRequest = {
 	/** Account ID. */
@@ -743,72 +811,3 @@ export type SearchResult = {
  * Token permissions (any one): Cloudforce One Write, Cloudforce One Read.
  */
 export declare const search: Operation<SearchRequest, SearchResult>;
-
-export type UpdateRequest = {
-	/** Account ID. */
-	account_id: string;
-	/** Event UUID. */
-	event_id: string;
-	body?: {
-		attacker?: string | null;
-		attackerCountry?: string;
-		category?: string;
-		createdAt?: string;
-		/** Dataset ID containing the event to update. */
-		datasetId: string;
-		date?: string;
-		event?: string;
-		indicator?: string;
-		indicatorType?: string;
-		insight?: string;
-		raw?: {
-			data?: { [key: string]: unknown } | null;
-			source?: string;
-			tlp?: string;
-		};
-		targetCountry?: string;
-		targetIndustry?: string;
-		tlp?: string;
-	};
-};
-export type UpdateResult = {
-	attacker: string;
-	attackerCountry: string;
-	attackerCountryAlpha3: string;
-	category: string;
-	datasetId: string;
-	date: string;
-	event: string;
-	hasChildren: boolean;
-	indicator: string;
-	indicatorType: string;
-	indicatorTypeId: number;
-	insight?: string;
-	killChain: number;
-	mitreAttack: string[];
-	mitreCapec: string[];
-	numReferenced: number;
-	numReferences: number;
-	rawId: string;
-	referenced: string[];
-	referencedIds: number[];
-	references: string[];
-	referencesIds: number[];
-	releasabilityId?: string;
-	tags: string[];
-	targetCountry: string;
-	targetCountryAlpha3: string;
-	targetIndustry: string;
-	tlp: string;
-	uuid: string;
-};
-/**
- * Update an event
- *
- * Updates the given fields of an event and leaves the other fields unchanged. `datasetId` is required.
- *
- * `PATCH /accounts/{account_id}/cloudforce-one/events/{event_id}`
- *
- * Token permissions (any one): Cloudforce One Write.
- */
-export declare const update: Operation<UpdateRequest, UpdateResult>;

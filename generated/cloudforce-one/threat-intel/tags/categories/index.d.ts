@@ -54,6 +54,38 @@ export type DeleteResult = {
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
 
+export type EditRequest = {
+	/** Account ID. */
+	account_id: string;
+	/** Tag Category UUID. */
+	category_uuid: string;
+	body?: {
+		description?: string;
+		name?: string;
+		/** Optional array of FieldDefinition objects. When provided, replaces the existing field schema. When omitted, the existing schema is preserved. */
+		schema?: $cloudforce_one_events.FieldDefinition[];
+	};
+};
+export type EditResult = {
+	createdAt?: string;
+	description?: string;
+	name: string;
+	/** Parsed FieldDefinition[] defining custom fields for this category, or null if none. */
+	schema?: $cloudforce_one_events.FieldDefinition[] | null;
+	updatedAt?: string;
+	uuid: string;
+};
+/**
+ * Update a tag category
+ *
+ * Updates the given fields of a tag category and leaves the other fields unchanged.
+ *
+ * `PATCH /accounts/{account_id}/cloudforce-one/events/tag-categories/{category_uuid}`
+ *
+ * Token permissions (any one): Cloudforce One Write.
+ */
+export declare const edit: Operation<EditRequest, EditResult>;
+
 export type GetRequest = {
 	/** Account ID. */
 	account_id: string;
@@ -106,35 +138,3 @@ export type ListResult = {
  * Token permissions (any one): Cloudforce One Write, Cloudforce One Read.
  */
 export declare const list: Operation<ListRequest, ListResult>;
-
-export type UpdateRequest = {
-	/** Account ID. */
-	account_id: string;
-	/** Tag Category UUID. */
-	category_uuid: string;
-	body?: {
-		description?: string;
-		name?: string;
-		/** Optional array of FieldDefinition objects. When provided, replaces the existing field schema. When omitted, the existing schema is preserved. */
-		schema?: $cloudforce_one_events.FieldDefinition[];
-	};
-};
-export type UpdateResult = {
-	createdAt?: string;
-	description?: string;
-	name: string;
-	/** Parsed FieldDefinition[] defining custom fields for this category, or null if none. */
-	schema?: $cloudforce_one_events.FieldDefinition[] | null;
-	updatedAt?: string;
-	uuid: string;
-};
-/**
- * Update a tag category
- *
- * Updates the given fields of a tag category and leaves the other fields unchanged.
- *
- * `PATCH /accounts/{account_id}/cloudforce-one/events/tag-categories/{category_uuid}`
- *
- * Token permissions (any one): Cloudforce One Write.
- */
-export declare const update: Operation<UpdateRequest, UpdateResult>;

@@ -17,7 +17,7 @@ export type DeleteResult = number;
 /**
  * Delete events (legacy)
  *
- * Legacy. Use `threat-intel events delete` (`DELETE /events/datasets/{dataset_id}/events`) instead. Available through 2026-11-28.
+ * Legacy. Use `threat-intel events bulk-delete` (`DELETE /events/datasets/{dataset_id}/events`) instead. Available through 2026-11-28.
  *
  * `DELETE /accounts/{account_id}/cloudforce-one/events/{dataset_id}/delete`
  *

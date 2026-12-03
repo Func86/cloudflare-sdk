@@ -11,7 +11,7 @@ This release breaks calls: each breaking change below says how to update one.
 
 ### Breaking
 
-- **34 operations are renamed by the spec,** now generated from cloudflare/api-schemas `e670d815` rather than Forge's
+- **50 operations are renamed by the spec,** now generated from cloudflare/api-schemas `6ec8f104` rather than Forge's
   `openapi@2b2a4d86`, as below. cf's commands take the same names. Each keeps the shape of its request and result, but
   their types take the new name, so import them from the new path under that name, such as `BulkDeleteRequest` from
   `vectorize/vectors` for `DeleteByIdsRequest` from `vectorize`:
@@ -23,6 +23,10 @@ This release breaks calls: each breaking change below says how to update one.
   | `builds/deploy-hooks`: `update` | `builds/deploy-hooks`: `replace` |
   | `builds/previews`: `update` | `builds/previews`: `edit` |
   | `cache/origin-cloud-regions/bulk`: `delete`, `update` | `cache/origin-cloud-regions`: `bulkDelete`, `bulkReplace` |
+  | `cloudforce-one/threat-intel/events`: `update`, `bulkUpdate`, `delete` | `cloudforce-one/threat-intel/events`: `edit`, `bulkEdit`, `bulkDelete` |
+  | `update` in these modules of `cloudforce-one/threat-intel`: `datasets`, `events/categories`, `events/legacy/raw`, `events/queries`, `indicators`, `indicators/relationships`, `tags`, `tags/categories` and `tags/relationships` | `edit` |
+  | `cloudforce-one/threat-signals/articles`: `markRead`, `bulkMarkRead` | `cloudforce-one/threat-signals/articles`: `edit`, `bulkEdit` |
+  | `update` in `cloudforce-one/threat-signals/feeds` and `cloudforce-one/threat-signals/skills` | `edit` |
   | `dns/settings/account/views`: `create`, `delete`, `edit`, `get`, `list` | `dns/views`: the same |
   | `intel/indicator-feeds/permissions`: `create`, `delete` | `intel/indicator-feeds/permissions`: `grant`, `revoke` |
   | `o11y/telemetry`: `heartbeat`, `liveTail` | `observability/telemetry`: the same |
@@ -55,9 +59,13 @@ This release breaks calls: each breaking change below says how to update one.
 
 ### Added
 
-- 33 operations: `accounts.applications.references`; `accounts.transformations.workers.get`, `update` and `delete`, for
+- 43 operations: `accounts.applications.references`; `accounts.transformations.workers.get`, `update` and `delete`, for
   a Worker's own Image Transformations setting, which overrides the zone's; `ai-gateway.model-aliases.create`, `delete`,
-  `get`, `list` and `update`; `d1.insights.recommendations` and `d1.insights.settings.get` and `update`;
+  `get`, `list` and `update`; `ai-gateway.policies.create`, `delete`, `edit`, `get` and `list` and
+  `ai-gateway.policies.usage.get`, in beta, for a gateway's policies, which limit spend on, block or allow requests by
+  model, provider and actor; `cloudforce-one.threat-signals.articles.processing.get`, in beta, for the stages of an
+  article's processing; `containers.snapshots.delete`, `get` and `list`, for snapshots of a container's root filesystem
+  or one of its directories; `d1.insights.recommendations` and `d1.insights.settings.get` and `update`;
   `feedback.diagnose` and `feedback.send`, which reports a problem to Cloudflare, with a `User-Agent` the spec says
   starts with `cf-cli/` or `cloudflare-mcp`; `flagship.apps.ofrep.evaluate` and `evaluateAll`, by the OpenFeature Remote
   Evaluation Protocol; `hyperdrive.mtls.bind`, in beta, which enables or disables an uploaded mTLS certificate for
@@ -68,8 +76,9 @@ This release breaks calls: each breaking change below says how to update one.
   `zero-trust.risk-scoring.behaviours.high-dlp.get` and `update`, `zero-trust.risk-scoring.behaviours.single.get` and
   `update`, for a behavior with no other settings, and `zero-trust.risk-scoring.event-clusters.list`, which groups a
   user's risk events by day.
-  `ai-gateway.model-aliases.list`, `d1.insights.recommendations`, `pay-per-use.agreements.list` and
-  `zero-trust.risk-scoring.event-clusters.list` are paginated.
+  `ai-gateway.model-aliases.list`, `ai-gateway.policies.list`, `containers.snapshots.list`,
+  `d1.insights.recommendations`, `pay-per-use.agreements.list` and `zero-trust.risk-scoring.event-clusters.list` are
+  paginated.
 - Doc comments say `flagship.apps.ofrep.evaluateAll` throws an `ApiError` with status 304 given a matching
   `If-None-Match`.
 - `queues.subscriptions.list` takes `queue_id`, `queues.create` takes `settings`, for a queue's `delivery_delay` and
@@ -83,12 +92,19 @@ This release breaks calls: each breaking change below says how to update one.
   the type `cloudflare`, which requires an `account_id`. The `filters` of an alerting policy take `source`,
   `execution_interval`, `alert_trigger_preferences_operator`, `alert_trigger_preferences_short_window`,
   `alert_trigger_preferences_long_window` and `alert_trigger_preferences_minimum_threshold`, mostly for
-  `custom_analytics` alerts.
+  `custom_analytics` alerts. A load balancer pool's `load_shedding` takes `mode: 'dynamic'`, in limited availability,
+  with `target_load` and `scaling_factor`, to shed traffic by the load its origins report. An Access application's
+  `oauth_configuration` takes `device_authorization`, secrets in a Secrets Store take the scope `agents`, and
+  `zero-trust.devices.profiles.default.update` takes a `description`. Device settings profiles take `always_exclude`,
+  `always_include` and `speed_test_settings`, which the spec says are deprecated and ignored, and
+  `zero-trust.devices.profiles.custom.update` takes `profile_type`, which the API ignores on update.
 - Results have new fields: `file_size`, `num_tables` and, when `fields` asks for it, `recommendation_count` on a
   database of `d1.list`; `scheduled_removal_date` on an abuse report's mitigation; `location.repo` on a finding of a
   vulnerability report; `active_rollout_id` and `version` on a Durable Object application of `containers.applications`;
-  `customerCode` on a Stream video; and `enterprise_provisioning_status` and `provisioning_mode` on an account of
-  `organizations.accounts.list`.
+  `customerCode` on a Stream video; `enterprise_provisioning_status` and `provisioning_mode` on an account of
+  `organizations.accounts.list`; `name` on a WAF rule a vulnerability discovery report observed; `processing` on an
+  article of `cloudforce-one.threat-signals.articles.get` and `list`, with the status of each stage; and `description`
+  on the default device settings profile.
 - `alert_enabled` in `cloudforce-one.threat-intel.events.queries` is no longer deprecated, as the spec says it sends
   notifications again.
 - `types/*` export the models that Forge's release wrote in place, such as `DnsFirewallCluster`, `DnsViewInput` and
@@ -125,6 +141,8 @@ This release breaks calls: each breaking change below says how to update one.
     `magic-transit.cf1-sites.ramps` has one of its kinds, such as `gre`.
 - `workers.versions.profile` takes `actor_id` and `namespace_id` together or not at all, as the API refuses either
   alone.
+- A device settings profile's Split Tunnel entry takes `address` or `host`, not both, as the API refuses an entry with
+  neither or with both, though the spec now says so only in its description. An entry with both no longer compiles.
 - `zero-trust.risk-scoring.get` and `zero-trust.risk-scoring.summary.get` are paginated, over a user's `events` and an
   account's `users`, and take an order. `get` also takes a time range and a time zone.
   `zero-trust.risk-scoring.behaviours.update` takes a behavior's `points` beside its `risk_level`, which it no longer
@@ -134,6 +152,14 @@ This release breaks calls: each breaking change below says how to update one.
   `AppRespEmbeddedTargetCriteriaSelfHosted`, `types/dns-settings` `DnsView`, `types/smartshield`
   `SmartShieldSettings`, and `types/waf-managed-rules` `Base`, `Group` and `SchemasBase`. Name the type that holds
   one instead, such as `DnsViewResponse`.
+- A field whose schema, or a branch of its `allOf`, the spec marks deprecated, rather than the field itself, is
+  `@deprecated`, such as a Logpush job's `frequency` and `logpull_options`, an Access application's
+  `self_hosted_domains`, a tunnel's `connections`, D1's `num_tables` and a Worker script's `placement_mode`.
+- `brand-protection.urls.get` and `submit` are deprecated, where they were in beta: the spec says they're unused, aren't
+  the same as Brand Protection's v1 URL routes, and will be removed on 2027-03-01.
+- Device settings profiles take `null` on update to unset a `description`, and on create and update for a fallback
+  domain's `description` and `dns_server`. A profile's `virtual_networks` needs `allowed` and `default` only when
+  first set, and the `excludes` and `includes` updates of a profile take `null` as their body.
 - Types follow the spec's other changes. Those that can break a call:
   - `cloudforce-one.threat-signals.articles.list` and `cloudforce-one.threat-signals.search` take a list as `feed_id`:
     give one feed as `[feed_id]`.
@@ -150,6 +176,12 @@ This release breaks calls: each breaking change below says how to update one.
     user's `max_risk_level` from `zero-trust.risk-scoring.summary.get` can be `unset`, and
     `zero-trust.risk-scoring.behaviours.update` returns every behavior as a `Behaviors`, rather than an
     `UpdateBehaviors`.
+  - `cloudforce-one.requests.messages.list` takes numbers as `page` and `per_page`, where it took strings, and Spectrum
+    applications take only `direct` or `worker` as `traffic_type`, where they took any string.
+  - `types/teams-devices` no longer exports `ExcludeSplitTunnelWithAddressRequest`,
+    `ExcludeSplitTunnelWithHostRequest`, `IncludeSplitTunnelWithAddressRequest` and
+    `IncludeSplitTunnelWithHostRequest`, the two kinds of a device settings profile's Split Tunnel entry. Name
+    `SplitTunnelRequest` or `SplitTunnelIncludeRequest` instead, which list them.
 
 ## [0.4.0] - 2026-11-22
 

@@ -75,7 +75,7 @@ export type UpdateResult = {
 /**
  * Update an event category (legacy)
  *
- * Legacy. Use `threat-intel events categories update` (`PATCH /events/event-categories/by-id/{category_id}`) instead. Available through 2026-11-28.
+ * Legacy. Use `threat-intel events categories edit` (`PATCH /events/event-categories/by-id/{category_id}`) instead. Available through 2026-11-28.
  *
  * `PATCH /accounts/{account_id}/cloudforce-one/events/categories/{category_id}`
  *

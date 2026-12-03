@@ -2,5 +2,5 @@
 export const create = {"method":"POST","route":"/accounts/{account_id}/cloudforce-one/events/tags/{tag_uuid}/relationships","body":"json"};
 const delete_ = {"method":"DELETE","route":"/accounts/{account_id}/cloudforce-one/events/tags/{tag_uuid}/relationships/{rel_uuid}","query":["datasetId"]};
 export { delete_ as delete };
+export const edit = {"method":"PATCH","route":"/accounts/{account_id}/cloudforce-one/events/tags/{tag_uuid}/relationships/{rel_uuid}","query":["datasetId"],"body":"json"};
 export const list = {"method":"GET","route":"/accounts/{account_id}/cloudforce-one/events/tags/{tag_uuid}/relationships","query":["datasets","search","expand","cursor","pageSize"]};
-export const update = {"method":"PATCH","route":"/accounts/{account_id}/cloudforce-one/events/tags/{tag_uuid}/relationships/{rel_uuid}","query":["datasetId"],"body":"json"};

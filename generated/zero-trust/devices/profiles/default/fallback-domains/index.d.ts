@@ -35,7 +35,7 @@ export declare const get: Operation<GetRequest, GetResult>;
 
 export type UpdateRequest = {
 	account_id: string;
-	body: $teams_devices.FallbackDomain[];
+	body: $teams_devices.FallbackDomainsRequest;
 };
 export type UpdateResult = $teams_devices.FallbackDomain[];
 /**

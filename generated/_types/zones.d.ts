@@ -42,7 +42,10 @@ export type VanityNameServers = string[];
 export type Mirage2 = Base & {
 	/** ID of the zone setting. */
 	id?: "mirage";
-	/** Value of the zone setting. */
+	/**
+	 * Value of the zone setting.
+	 * @deprecated
+	 */
 	value?: MirageValue;
 };
 
@@ -54,7 +57,10 @@ export type Mirage2 = Base & {
 export type Mirage2Input = BaseInput & {
 	/** ID of the zone setting. */
 	id?: "mirage";
-	/** Value of the zone setting. */
+	/**
+	 * Value of the zone setting.
+	 * @deprecated
+	 */
 	value?: MirageValue;
 };
 
@@ -1359,7 +1365,10 @@ export type OpportunisticEncryption = {
 export type OrangeToOrange = Base & {
 	/** ID of the zone setting. */
 	id?: "orange_to_orange";
-	/** Value of the zone setting. */
+	/**
+	 * Value of the zone setting.
+	 * @deprecated
+	 */
 	value?: OrangeToOrangeValue;
 };
 
@@ -1367,7 +1376,10 @@ export type OrangeToOrange = Base & {
 export type OrangeToOrangeInput = BaseInput & {
 	/** ID of the zone setting. */
 	id?: "orange_to_orange";
-	/** Value of the zone setting. */
+	/**
+	 * Value of the zone setting.
+	 * @deprecated
+	 */
 	value?: OrangeToOrangeValue;
 };
 
@@ -1434,7 +1446,10 @@ export type Polish = {
 export type PrivacyPass = Base & {
 	/** ID of the zone setting. */
 	id?: "privacy_pass";
-	/** Value of the Privacy Pass v1 (deprecated) zone setting */
+	/**
+	 * Value of the Privacy Pass v1 (deprecated) zone setting
+	 * @deprecated
+	 */
 	value?: PrivacyPassValue;
 };
 
@@ -1442,7 +1457,10 @@ export type PrivacyPass = Base & {
 export type PrivacyPassInput = BaseInput & {
 	/** ID of the zone setting. */
 	id?: "privacy_pass";
-	/** Value of the Privacy Pass v1 (deprecated) zone setting */
+	/**
+	 * Value of the Privacy Pass v1 (deprecated) zone setting
+	 * @deprecated
+	 */
 	value?: PrivacyPassValue;
 };
 
@@ -1991,7 +2009,10 @@ export type WebpInput = BaseInput & {
 export type CnameFlattening = Base & {
 	/** How to flatten the cname destination. */
 	id?: "cname_flattening";
-	/** Value of the cname flattening setting. */
+	/**
+	 * Value of the cname flattening setting.
+	 * @deprecated
+	 */
 	value?: CnameFlatteningValue;
 };
 
@@ -1999,7 +2020,10 @@ export type CnameFlattening = Base & {
 export type CnameFlatteningInput = BaseInput & {
 	/** How to flatten the cname destination. */
 	id?: "cname_flattening";
-	/** Value of the cname flattening setting. */
+	/**
+	 * Value of the cname flattening setting.
+	 * @deprecated
+	 */
 	value?: CnameFlatteningValue;
 };
 

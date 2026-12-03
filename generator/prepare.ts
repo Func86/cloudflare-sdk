@@ -23,7 +23,7 @@ export interface Prepared {
 	/** The operations left out, by reason. */
 	skipped: Record<string, number>;
 	/** How many properties `normalizeFlags` changed, by flag. */
-	flags: { readOnly: number; writeOnly: number; nullable: number };
+	flags: ReturnType<typeof normalizeFlags>;
 	/** How many `required` names `restateRequired` moved to where Forge reads them. */
 	restatedRequired: number;
 }
@@ -563,8 +563,11 @@ function losesNull(spec: Spec, branches: readonly Schema[]): boolean {
 /**
  * Moves what Forge's model can't see onto the properties it reads.
  *
- * Forge reads `readOnly` from a property itself, so one that gets it from the schema
- * it refers to would stay required in a request. The flag is copied onto the property.
+ * Forge reads `readOnly` and `deprecated` from a property itself, so one that gets `readOnly`
+ * from the schema it refers to would stay required in a request, and one that gets `deprecated`
+ * would lose its `@deprecated`, as a Logpush job's `frequency` did. The flags are copied onto the
+ * property. So is a `deprecated` from a branch of the property's `allOf`, as on a Worker's
+ * `placement_mode`.
  *
  * Forge's model has no `writeOnly`, so such a field can't be left out of what the API
  * sends, and a response type would promise a password or a secret that never arrives.
@@ -579,9 +582,9 @@ function losesNull(spec: Spec, branches: readonly Schema[]): boolean {
  * map's values or an inline schema. A named schema that would become nullable as a whole
  * stops generation instead, because every use of it would change.
  */
-export function normalizeFlags(doc: OpenApiDocument): { readOnly: number; writeOnly: number; nullable: number } {
+export function normalizeFlags(doc: OpenApiDocument): { readOnly: number; writeOnly: number; nullable: number; deprecated: number } {
 	const spec = new Spec(doc);
-	const counts = { readOnly: 0, writeOnly: 0, nullable: 0 };
+	const counts = { readOnly: 0, writeOnly: 0, nullable: 0, deprecated: 0 };
 	const whole = Object.entries(doc.components.schemas)
 		.filter(([, schema]) => Array.isArray(schema['allOf']) && schema['nullable'] !== true && losesNull(spec, schema['allOf']))
 		.map(([name]) => name);
@@ -615,17 +618,29 @@ export function normalizeFlags(doc: OpenApiDocument): { readOnly: number; writeO
 					writeOnly.add(name);
 				}
 				const target = spec.deref(property);
-				if (property?.['$ref'] !== undefined && property['readOnly'] !== true && target['readOnly'] === true) {
+				const readOnly = target['readOnly'] === true;
+				const deprecated = target['deprecated'] === true;
+				if (property?.['$ref'] !== undefined && (readOnly || deprecated)) {
 					// OpenAPI 3.0 ignores what sits beside a `$ref`, and so does Forge. The wrapper
 					// is what Forge documents the field with, as it did the referenced schema.
-					const { description, deprecated } = target;
+					const { description } = target;
 					properties[name] = {
 						allOf: [property],
-						readOnly: true,
+						...(readOnly ? { readOnly } : {}),
 						...(description === undefined ? {} : { description }),
-						...(deprecated === undefined ? {} : { deprecated }),
+						...(deprecated ? { deprecated } : {}),
+						// What later reads `writeOnly` reads it here, as the property no longer refers to its schema.
+						...(target['writeOnly'] === true ? { writeOnly: true } : {}),
 					};
-					counts.readOnly += 1;
+					counts.readOnly += readOnly ? 1 : 0;
+					counts.deprecated += deprecated ? 1 : 0;
+				} else if (
+					property?.['deprecated'] !== true &&
+					Array.isArray(property?.['allOf']) &&
+					(property['allOf'] as Schema[]).some((branch) => spec.deref(branch)['deprecated'] === true)
+				) {
+					property['deprecated'] = true;
+					counts.deprecated += 1;
 				}
 			}
 		}

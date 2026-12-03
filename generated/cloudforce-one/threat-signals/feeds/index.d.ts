@@ -99,6 +99,60 @@ export type DeleteResult = {
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
 
+export type EditRequest = {
+	account_id: string;
+	/** UUID of the Threat Signals feed */
+	feed_id: string;
+	body?: {
+		/** One of the predefined Threat Signals feed categories; see GET /:account_id/v2/threat-signals/categories. */
+		category_id?: "b12a0fd6-f7b9-5393-9ef3-f888d506c550" | "d5b70eaa-626f-5761-b55b-6d9590df49fb" | "3b572d2b-890d-5286-9433-f18c85079030" | "17f90d3b-37d3-5241-8ad4-7d6abbc2006c" | "c68f28e9-7e8f-5d4b-853b-f3076893a9ee" | "bb0e4a94-38ab-5c14-80a7-28cee9f4b139" | "b1ef66d9-a73c-58dc-b269-22d34dfd11f4" | "ab02a976-0a20-5c76-a553-7f6325afacfe" | null;
+		/** Override the feed's display name. Null clears it; omit to keep existing or derived value. */
+		display_name?: string | null;
+		/** Whether to actively poll the feed. Omit to keep current value. */
+		enabled?: boolean;
+		/** New polling interval in seconds (60-86400). Omit to keep current value. */
+		poll_interval_s?: number;
+		/** When enabled, new articles from this feed are tagged automatically by AI. Changes apply to articles processed afterwards. Omit to keep current value. */
+		tagging_enabled?: boolean;
+		/** Override the feed's title. Null clears it; omit to keep existing or derived value. */
+		title?: string | null;
+	};
+};
+export type EditResult = {
+	/** Feed category identifier. Null when unset. */
+	category_id: string | null;
+	/** Display name of the feed category. Null when unset or unresolvable. */
+	category_name: string | null;
+	created_at: string;
+	/** Curated catalog feed this subscription was created from. Null for custom feeds. */
+	curated_feed_id: string | null;
+	display_name: string | null;
+	enabled: boolean;
+	id: string;
+	last_polled_at: string | null;
+	poll_interval_s: number;
+	/** `custom` for a feed added by URL, `curated` for a curated catalog feed. */
+	source_type: string;
+	/** Polling health: `active`, or `error` after a failed poll. */
+	status: string;
+	subscribed_at: string | null;
+	/** When enabled, new articles from this feed are tagged automatically by AI. Changes apply to articles processed afterwards. */
+	tagging_enabled: boolean;
+	title: string | null;
+	updated_at: string;
+	url: string;
+};
+/**
+ * Update Threat Signals feed
+ *
+ * Updates a Threat Signals feed subscription.
+ *
+ * `PATCH /accounts/{account_id}/cloudforce-one/v2/threat-signals/feeds/{feed_id}`
+ *
+ * Token permissions (any one): Cloudforce One Write.
+ */
+export declare const edit: Operation<EditRequest, EditResult>;
+
 export type GetRawRequest = {
 	account_id: string;
 	/** UUID of the Threat Signals feed */
@@ -209,57 +263,3 @@ export type PollResult = {
  * Token permissions (any one): Cloudforce One Write.
  */
 export declare const poll: Operation<PollRequest, PollResult>;
-
-export type UpdateRequest = {
-	account_id: string;
-	/** UUID of the Threat Signals feed */
-	feed_id: string;
-	body?: {
-		/** One of the predefined Threat Signals feed categories; see GET /:account_id/v2/threat-signals/categories. */
-		category_id?: "b12a0fd6-f7b9-5393-9ef3-f888d506c550" | "d5b70eaa-626f-5761-b55b-6d9590df49fb" | "3b572d2b-890d-5286-9433-f18c85079030" | "17f90d3b-37d3-5241-8ad4-7d6abbc2006c" | "c68f28e9-7e8f-5d4b-853b-f3076893a9ee" | "bb0e4a94-38ab-5c14-80a7-28cee9f4b139" | "b1ef66d9-a73c-58dc-b269-22d34dfd11f4" | "ab02a976-0a20-5c76-a553-7f6325afacfe" | null;
-		/** Override the feed's display name. Null clears it; omit to keep existing or derived value. */
-		display_name?: string | null;
-		/** Whether to actively poll the feed. Omit to keep current value. */
-		enabled?: boolean;
-		/** New polling interval in seconds (60-86400). Omit to keep current value. */
-		poll_interval_s?: number;
-		/** When enabled, new articles from this feed are tagged automatically by AI. Changes apply to articles processed afterwards. Omit to keep current value. */
-		tagging_enabled?: boolean;
-		/** Override the feed's title. Null clears it; omit to keep existing or derived value. */
-		title?: string | null;
-	};
-};
-export type UpdateResult = {
-	/** Feed category identifier. Null when unset. */
-	category_id: string | null;
-	/** Display name of the feed category. Null when unset or unresolvable. */
-	category_name: string | null;
-	created_at: string;
-	/** Curated catalog feed this subscription was created from. Null for custom feeds. */
-	curated_feed_id: string | null;
-	display_name: string | null;
-	enabled: boolean;
-	id: string;
-	last_polled_at: string | null;
-	poll_interval_s: number;
-	/** `custom` for a feed added by URL, `curated` for a curated catalog feed. */
-	source_type: string;
-	/** Polling health: `active`, or `error` after a failed poll. */
-	status: string;
-	subscribed_at: string | null;
-	/** When enabled, new articles from this feed are tagged automatically by AI. Changes apply to articles processed afterwards. */
-	tagging_enabled: boolean;
-	title: string | null;
-	updated_at: string;
-	url: string;
-};
-/**
- * Update Threat Signals feed
- *
- * Updates a Threat Signals feed subscription.
- *
- * `PATCH /accounts/{account_id}/cloudforce-one/v2/threat-signals/feeds/{feed_id}`
- *
- * Token permissions (any one): Cloudforce One Write.
- */
-export declare const update: Operation<UpdateRequest, UpdateResult>;

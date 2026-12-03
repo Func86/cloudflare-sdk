@@ -355,6 +355,9 @@ export type PrepareContainerImageRequestBody = {
 	image: Image;
 };
 
+/** A page of snapshots. */
+export type ListSnapshots = Snapshot[];
+
 /** A string representation of a domain name. See RFC-1034 (https://www.ietf.org/rfc/rfc1034.txt). Consider that the limit of a domain name is min 3 and max 253 ASCII characters. */
 export type Domain = string;
 
@@ -823,11 +826,17 @@ export type ScheduledApplication = Application & {
 	scheduling_policy: ScheduledApplicationSchedulingPolicy;
 };
 
+/** The ID of a snapshot. */
+export type SnapshotID = string;
+
 /** The application name. */
 export type ApplicationName = string;
 
 /** The current lifecycle state of a container instance. */
 export type ContainerInstanceStatusState = "provisioning" | "running" | "failed" | "stopping" | "stopped" | "unhealthy" | "inactive" | "unknown";
+
+/** The jurisdiction of a managed registry. */
+export type SnapshotRegistryJurisdiction = "eu" | "fedramp" | "us";
 
 /** The last-reported state of a logical container instance. */
 export type ContainerInstanceBase = {
@@ -1003,6 +1012,34 @@ export type ApplicationHealthErrors = ApplicationHealthError[];
 
 export type DefaultImageRegistryKind = "default";
 
+export type DeletedSnapshot = {
+	/** The bytes of snapshot data the delete removed from the registry, excluding data that another snapshot or image still uses. */
+	bytes_reclaimed: number;
+	/** The ID of a snapshot. */
+	id: SnapshotID;
+};
+
 export type EventType = "Info" | "Error" | "Warn" | "UserError" | "SystemError";
 
 export type ExecFormParam = string;
+
+export type Snapshot = {
+	/** An Application ID represents an identifier of an application. */
+	application_id: ApplicationID;
+	/** The size of the snapshot's own data, without its parents. */
+	blob_size_bytes: number;
+	/** When the snapshot was created, to the second. */
+	created_at: ISO8601Timestamp;
+	/** The directory a directory snapshot is of. Null for a rootfs snapshot. */
+	dir_id: string | null;
+	/** The ID of a snapshot. */
+	id: SnapshotID;
+	/** The digest of the image a rootfs snapshot was taken from. Null for a directory snapshot. */
+	image_digest: string | null;
+	/** The image a rootfs snapshot was taken from. Null for a directory snapshot. */
+	image_ref: string | null;
+	/** The snapshot this one is built on. Restoring it also needs its parent. Null for the first snapshot of a chain. */
+	parent_snapshot_id: string | null;
+	/** A snapshot of a container's root filesystem, or of one of its directories. */
+	snapshot_type: "rootfs" | "directory";
+};

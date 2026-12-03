@@ -198,6 +198,11 @@ export type CfResourceId3 = string[];
 
 /** **Beta:** Optional configuration for managing an OAuth authorization flow controlled by Access. When set, Access will act as the OAuth authorization server for this application. Only compatible with OAuth clients that support [RFC 8707](https://datatracker.ietf.org/doc/html/rfc8707) (Resource Indicators for OAuth 2.0). This feature is currently in beta. */
 export type OauthConfiguration = {
+	/** Settings for the OAuth 2.0 Device Authorization Grant ([RFC 8628](https://datatracker.ietf.org/doc/html/rfc8628)), which lets input-constrained devices and command-line tools obtain tokens by having the user approve the request on another device. */
+	device_authorization?: {
+		/** Whether clients can use the device authorization grant for this application. Has no effect when the OAuth configuration is disabled. Defaults to `false` if omitted. */
+		enabled?: boolean;
+	};
 	/** Settings for OAuth dynamic client registration. */
 	dynamic_client_registration?: {
 		/** Allows any client with redirect URIs on localhost. */
@@ -387,7 +392,10 @@ export type EndUserProps = {
 	/** The name of the application. */
 	name?: Name8;
 	oauth_configuration: EndUserOauthConfiguration;
-	/** List of public domains that Access will secure. This field is deprecated in favor of `destinations` and will be supported until **November 21, 2025.** If `destinations` are provided, then `self_hosted_domains` will be ignored. */
+	/**
+	 * List of public domains that Access will secure. This field is deprecated in favor of `destinations` and will be supported until **November 21, 2025.** If `destinations` are provided, then `self_hosted_domains` will be ignored.
+	 * @deprecated
+	 */
 	self_hosted_domains?: SelfHostedDomains;
 	type: Type & "end_user";
 	/** The single user population associated with this application. */
@@ -641,8 +649,10 @@ export type TargetCriteriaBase = {
 	port: Port;
 	/** Target matches only when every selector in this rule matches. */
 	require?: TargetRule;
+	/** @deprecated */
 	target_attributes?: TargetAttributes;
 } & ({
+	/** @deprecated */
 	target_attributes: TargetAttributes;
 } & {
 	protocol: unknown;
@@ -1545,7 +1555,10 @@ export type SelfHostedProps = {
 	same_site_cookie_attribute?: SameSiteCookieAttribute;
 	/** Configuration for provisioning to this application via SCIM. This is currently in closed beta. */
 	scim_config?: ScimConfig;
-	/** List of public domains that Access will secure. This field is deprecated in favor of `destinations` and will be supported until **November 21, 2025.** If `destinations` are provided, then `self_hosted_domains` will be ignored. */
+	/**
+	 * List of public domains that Access will secure. This field is deprecated in favor of `destinations` and will be supported until **November 21, 2025.** If `destinations` are provided, then `self_hosted_domains` will be ignored.
+	 * @deprecated
+	 */
 	self_hosted_domains?: SelfHostedDomains;
 	/** Returns a 401 status code when the request is blocked by a Service Auth policy. */
 	service_auth_401_redirect?: ServiceAuth401Redirect;

@@ -1558,6 +1558,47 @@
   "body": "json"
  },
  {
+  "id": "ai-gateway.policies.create",
+  "method": "POST",
+  "route": "/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policies",
+  "response": "envelope",
+  "body": "json"
+ },
+ {
+  "id": "ai-gateway.policies.delete",
+  "method": "DELETE",
+  "route": "/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policies/{id}",
+  "response": "envelope"
+ },
+ {
+  "id": "ai-gateway.policies.edit",
+  "method": "PATCH",
+  "route": "/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policies/{id}",
+  "response": "envelope",
+  "body": "json"
+ },
+ {
+  "id": "ai-gateway.policies.get",
+  "method": "GET",
+  "route": "/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policies/{id}",
+  "response": "envelope"
+ },
+ {
+  "id": "ai-gateway.policies.list",
+  "method": "GET",
+  "route": "/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policies",
+  "response": "envelope",
+  "page": {
+   "kind": "page"
+  }
+ },
+ {
+  "id": "ai-gateway.policies.usage.get",
+  "method": "GET",
+  "route": "/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policies/{id}/usage",
+  "response": "envelope"
+ },
+ {
   "id": "ai-search.chatCompletions",
   "method": "POST",
   "route": "/accounts/{account_id}/ai-search/namespaces/{namespace}/instances/{id}/chat/completions",
@@ -4745,6 +4786,13 @@
   "response": "json"
  },
  {
+  "id": "cloudforce-one.threat-intel.datasets.edit",
+  "method": "PATCH",
+  "route": "/accounts/{account_id}/cloudforce-one/events/dataset/{dataset_id}",
+  "response": "json",
+  "body": "json"
+ },
+ {
   "id": "cloudforce-one.threat-intel.datasets.get",
   "method": "GET",
   "route": "/accounts/{account_id}/cloudforce-one/events/dataset/{dataset_id}",
@@ -4765,13 +4813,6 @@
  {
   "id": "cloudforce-one.threat-intel.datasets.replace",
   "method": "POST",
-  "route": "/accounts/{account_id}/cloudforce-one/events/dataset/{dataset_id}",
-  "response": "json",
-  "body": "json"
- },
- {
-  "id": "cloudforce-one.threat-intel.datasets.update",
-  "method": "PATCH",
   "route": "/accounts/{account_id}/cloudforce-one/events/dataset/{dataset_id}",
   "response": "json",
   "body": "json"
@@ -4886,7 +4927,13 @@
   "body": "json"
  },
  {
-  "id": "cloudforce-one.threat-intel.events.bulkUpdate",
+  "id": "cloudforce-one.threat-intel.events.bulkDelete",
+  "method": "DELETE",
+  "route": "/accounts/{account_id}/cloudforce-one/events/datasets/{dataset_id}/events",
+  "response": "json"
+ },
+ {
+  "id": "cloudforce-one.threat-intel.events.bulkEdit",
   "method": "PATCH",
   "route": "/accounts/{account_id}/cloudforce-one/events/update/bulk",
   "response": "json",
@@ -4907,10 +4954,11 @@
   "body": "json"
  },
  {
-  "id": "cloudforce-one.threat-intel.events.delete",
-  "method": "DELETE",
-  "route": "/accounts/{account_id}/cloudforce-one/events/datasets/{dataset_id}/events",
-  "response": "json"
+  "id": "cloudforce-one.threat-intel.events.edit",
+  "method": "PATCH",
+  "route": "/accounts/{account_id}/cloudforce-one/events/{event_id}",
+  "response": "json",
+  "body": "json"
  },
  {
   "id": "cloudforce-one.threat-intel.events.get",
@@ -4952,13 +5000,6 @@
   "body": "json"
  },
  {
-  "id": "cloudforce-one.threat-intel.events.update",
-  "method": "PATCH",
-  "route": "/accounts/{account_id}/cloudforce-one/events/{event_id}",
-  "response": "json",
-  "body": "json"
- },
- {
   "id": "cloudforce-one.threat-intel.events.attackers.list",
   "method": "GET",
   "route": "/accounts/{account_id}/cloudforce-one/events/attackers",
@@ -4978,6 +5019,13 @@
   "response": "json"
  },
  {
+  "id": "cloudforce-one.threat-intel.events.categories.edit",
+  "method": "PATCH",
+  "route": "/accounts/{account_id}/cloudforce-one/events/event-categories/by-id/{category_id}",
+  "response": "json",
+  "body": "json"
+ },
+ {
   "id": "cloudforce-one.threat-intel.events.categories.get",
   "method": "GET",
   "route": "/accounts/{account_id}/cloudforce-one/events/event-categories/by-id/{category_id}",
@@ -4992,13 +5040,6 @@
  {
   "id": "cloudforce-one.threat-intel.events.categories.replace",
   "method": "POST",
-  "route": "/accounts/{account_id}/cloudforce-one/events/event-categories/by-id/{category_id}",
-  "response": "json",
-  "body": "json"
- },
- {
-  "id": "cloudforce-one.threat-intel.events.categories.update",
-  "method": "PATCH",
   "route": "/accounts/{account_id}/cloudforce-one/events/event-categories/by-id/{category_id}",
   "response": "json",
   "body": "json"
@@ -5053,6 +5094,13 @@
   "response": "json"
  },
  {
+  "id": "cloudforce-one.threat-intel.events.legacy.raw.edit",
+  "method": "PATCH",
+  "route": "/accounts/{account_id}/cloudforce-one/events/{event_id}/raw/{raw_id}",
+  "response": "json",
+  "body": "json"
+ },
+ {
   "id": "cloudforce-one.threat-intel.events.legacy.raw.get",
   "method": "GET",
   "route": "/accounts/{account_id}/cloudforce-one/events/{event_id}/raw/{raw_id}",
@@ -5067,13 +5115,6 @@
  {
   "id": "cloudforce-one.threat-intel.events.legacy.raw.replace",
   "method": "POST",
-  "route": "/accounts/{account_id}/cloudforce-one/events/{event_id}/raw/{raw_id}",
-  "response": "json",
-  "body": "json"
- },
- {
-  "id": "cloudforce-one.threat-intel.events.legacy.raw.update",
-  "method": "PATCH",
   "route": "/accounts/{account_id}/cloudforce-one/events/{event_id}/raw/{raw_id}",
   "response": "json",
   "body": "json"
@@ -5126,6 +5167,13 @@
   "response": "none"
  },
  {
+  "id": "cloudforce-one.threat-intel.events.queries.edit",
+  "method": "PATCH",
+  "route": "/accounts/{account_id}/cloudforce-one/events/queries/{query_id}",
+  "response": "json",
+  "body": "json"
+ },
+ {
   "id": "cloudforce-one.threat-intel.events.queries.get",
   "method": "GET",
   "route": "/accounts/{account_id}/cloudforce-one/events/queries/{query_id}",
@@ -5140,13 +5188,6 @@
  {
   "id": "cloudforce-one.threat-intel.events.queries.replace",
   "method": "POST",
-  "route": "/accounts/{account_id}/cloudforce-one/events/queries/{query_id}",
-  "response": "json",
-  "body": "json"
- },
- {
-  "id": "cloudforce-one.threat-intel.events.queries.update",
-  "method": "PATCH",
   "route": "/accounts/{account_id}/cloudforce-one/events/queries/{query_id}",
   "response": "json",
   "body": "json"
@@ -5215,6 +5256,13 @@
   "response": "json"
  },
  {
+  "id": "cloudforce-one.threat-intel.indicators.edit",
+  "method": "PATCH",
+  "route": "/accounts/{account_id}/cloudforce-one/events/dataset/{dataset_id}/indicators/{indicator_id}",
+  "response": "json",
+  "body": "json"
+ },
+ {
   "id": "cloudforce-one.threat-intel.indicators.get",
   "method": "GET",
   "route": "/accounts/{account_id}/cloudforce-one/events/dataset/{dataset_id}/indicators/{indicator_id}",
@@ -5225,13 +5273,6 @@
   "method": "GET",
   "route": "/accounts/{account_id}/cloudforce-one/events/indicators",
   "response": "json"
- },
- {
-  "id": "cloudforce-one.threat-intel.indicators.update",
-  "method": "PATCH",
-  "route": "/accounts/{account_id}/cloudforce-one/events/dataset/{dataset_id}/indicators/{indicator_id}",
-  "response": "json",
-  "body": "json"
  },
  {
   "id": "cloudforce-one.threat-intel.indicators.legacy.list",
@@ -5253,17 +5294,17 @@
   "response": "envelope"
  },
  {
-  "id": "cloudforce-one.threat-intel.indicators.relationships.list",
-  "method": "GET",
-  "route": "/accounts/{account_id}/cloudforce-one/events/dataset/{dataset_id}/indicators/{indicator_id}/relationships",
-  "response": "envelope"
- },
- {
-  "id": "cloudforce-one.threat-intel.indicators.relationships.update",
+  "id": "cloudforce-one.threat-intel.indicators.relationships.edit",
   "method": "PATCH",
   "route": "/accounts/{account_id}/cloudforce-one/events/dataset/{dataset_id}/indicators/{indicator_id}/relationships/{rel_uuid}",
   "response": "envelope",
   "body": "json"
+ },
+ {
+  "id": "cloudforce-one.threat-intel.indicators.relationships.list",
+  "method": "GET",
+  "route": "/accounts/{account_id}/cloudforce-one/events/dataset/{dataset_id}/indicators/{indicator_id}/relationships",
+  "response": "envelope"
  },
  {
   "id": "cloudforce-one.threat-intel.indicators.tags.list",
@@ -5304,6 +5345,13 @@
   "response": "json"
  },
  {
+  "id": "cloudforce-one.threat-intel.tags.edit",
+  "method": "PATCH",
+  "route": "/accounts/{account_id}/cloudforce-one/events/tags/{tag_uuid}",
+  "response": "json",
+  "body": "json"
+ },
+ {
   "id": "cloudforce-one.threat-intel.tags.get",
   "method": "GET",
   "route": "/accounts/{account_id}/cloudforce-one/events/tags/{tag_uuid}",
@@ -5314,13 +5362,6 @@
   "method": "GET",
   "route": "/accounts/{account_id}/cloudforce-one/events/tags",
   "response": "json"
- },
- {
-  "id": "cloudforce-one.threat-intel.tags.update",
-  "method": "PATCH",
-  "route": "/accounts/{account_id}/cloudforce-one/events/tags/{tag_uuid}",
-  "response": "json",
-  "body": "json"
  },
  {
   "id": "cloudforce-one.threat-intel.tags.actors.list",
@@ -5342,6 +5383,13 @@
   "response": "json"
  },
  {
+  "id": "cloudforce-one.threat-intel.tags.categories.edit",
+  "method": "PATCH",
+  "route": "/accounts/{account_id}/cloudforce-one/events/tag-categories/{category_uuid}",
+  "response": "json",
+  "body": "json"
+ },
+ {
   "id": "cloudforce-one.threat-intel.tags.categories.get",
   "method": "GET",
   "route": "/accounts/{account_id}/cloudforce-one/events/tag-categories/{category_uuid}",
@@ -5352,13 +5400,6 @@
   "method": "GET",
   "route": "/accounts/{account_id}/cloudforce-one/events/tags/categories",
   "response": "json"
- },
- {
-  "id": "cloudforce-one.threat-intel.tags.categories.update",
-  "method": "PATCH",
-  "route": "/accounts/{account_id}/cloudforce-one/events/tag-categories/{category_uuid}",
-  "response": "json",
-  "body": "json"
  },
  {
   "id": "cloudforce-one.threat-intel.tags.categories.legacy.delete",
@@ -5399,17 +5440,17 @@
   "response": "envelope"
  },
  {
-  "id": "cloudforce-one.threat-intel.tags.relationships.list",
-  "method": "GET",
-  "route": "/accounts/{account_id}/cloudforce-one/events/tags/{tag_uuid}/relationships",
-  "response": "envelope"
- },
- {
-  "id": "cloudforce-one.threat-intel.tags.relationships.update",
+  "id": "cloudforce-one.threat-intel.tags.relationships.edit",
   "method": "PATCH",
   "route": "/accounts/{account_id}/cloudforce-one/events/tags/{tag_uuid}/relationships/{rel_uuid}",
   "response": "envelope",
   "body": "json"
+ },
+ {
+  "id": "cloudforce-one.threat-intel.tags.relationships.list",
+  "method": "GET",
+  "route": "/accounts/{account_id}/cloudforce-one/events/tags/{tag_uuid}/relationships",
+  "response": "envelope"
  },
  {
   "id": "cloudforce-one.threat-signals.search",
@@ -5430,9 +5471,16 @@
   "response": "envelope"
  },
  {
-  "id": "cloudforce-one.threat-signals.articles.bulkMarkRead",
+  "id": "cloudforce-one.threat-signals.articles.bulkEdit",
   "method": "PATCH",
   "route": "/accounts/{account_id}/cloudforce-one/v2/threat-signals/articles",
+  "response": "envelope",
+  "body": "json"
+ },
+ {
+  "id": "cloudforce-one.threat-signals.articles.edit",
+  "method": "PATCH",
+  "route": "/accounts/{account_id}/cloudforce-one/v2/threat-signals/articles/{article_id}",
   "response": "envelope",
   "body": "json"
  },
@@ -5455,18 +5503,17 @@
   "response": "envelope"
  },
  {
-  "id": "cloudforce-one.threat-signals.articles.markRead",
-  "method": "PATCH",
-  "route": "/accounts/{account_id}/cloudforce-one/v2/threat-signals/articles/{article_id}",
-  "response": "envelope",
-  "body": "json"
- },
- {
   "id": "cloudforce-one.threat-signals.articles.reprocess",
   "method": "POST",
   "route": "/accounts/{account_id}/cloudforce-one/v2/threat-signals/articles/{article_id}/reprocess",
   "response": "envelope",
   "body": "json"
+ },
+ {
+  "id": "cloudforce-one.threat-signals.articles.processing.get",
+  "method": "GET",
+  "route": "/accounts/{account_id}/cloudforce-one/v2/threat-signals/articles/{article_id}/processing",
+  "response": "envelope"
  },
  {
   "id": "cloudforce-one.threat-signals.articles.skills.getOutput",
@@ -5526,6 +5573,13 @@
   "response": "envelope"
  },
  {
+  "id": "cloudforce-one.threat-signals.feeds.edit",
+  "method": "PATCH",
+  "route": "/accounts/{account_id}/cloudforce-one/v2/threat-signals/feeds/{feed_id}",
+  "response": "envelope",
+  "body": "json"
+ },
+ {
   "id": "cloudforce-one.threat-signals.feeds.getRaw",
   "method": "GET",
   "route": "/accounts/{account_id}/cloudforce-one/v2/threat-signals/feeds/{feed_id}/raw",
@@ -5549,13 +5603,6 @@
   "method": "POST",
   "route": "/accounts/{account_id}/cloudforce-one/v2/threat-signals/feeds/poll",
   "response": "envelope"
- },
- {
-  "id": "cloudforce-one.threat-signals.feeds.update",
-  "method": "PATCH",
-  "route": "/accounts/{account_id}/cloudforce-one/v2/threat-signals/feeds/{feed_id}",
-  "response": "envelope",
-  "body": "json"
  },
  {
   "id": "cloudforce-one.threat-signals.feeds.skills.get",
@@ -5590,6 +5637,13 @@
   "response": "envelope"
  },
  {
+  "id": "cloudforce-one.threat-signals.skills.edit",
+  "method": "PATCH",
+  "route": "/accounts/{account_id}/cloudforce-one/v2/threat-signals/skills/{skill_id}",
+  "response": "envelope",
+  "body": "json"
+ },
+ {
   "id": "cloudforce-one.threat-signals.skills.get",
   "method": "GET",
   "route": "/accounts/{account_id}/cloudforce-one/v2/threat-signals/skills/{skill_id}",
@@ -5604,13 +5658,6 @@
    "kind": "page",
    "items": "skills"
   }
- },
- {
-  "id": "cloudforce-one.threat-signals.skills.update",
-  "method": "PATCH",
-  "route": "/accounts/{account_id}/cloudforce-one/v2/threat-signals/skills/{skill_id}",
-  "response": "envelope",
-  "body": "json"
  },
  {
   "id": "cloudforce-one.threat-signals.skills.tag-categories.get",
@@ -5818,6 +5865,29 @@
   "route": "/accounts/{account_id}/containers/registries/{domain}/credentials",
   "response": "envelope",
   "body": "json"
+ },
+ {
+  "id": "containers.snapshots.delete",
+  "method": "DELETE",
+  "route": "/accounts/{account_id}/containers/snapshots/{snapshot_id}",
+  "response": "envelope"
+ },
+ {
+  "id": "containers.snapshots.get",
+  "method": "GET",
+  "route": "/accounts/{account_id}/containers/snapshots/{snapshot_id}",
+  "response": "envelope"
+ },
+ {
+  "id": "containers.snapshots.list",
+  "method": "GET",
+  "route": "/accounts/{account_id}/containers/snapshots",
+  "response": "envelope",
+  "page": {
+   "kind": "cursor",
+   "param": "page_token",
+   "next": "next_page_token"
+  }
  },
  {
   "id": "content-scan.disable",

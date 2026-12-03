@@ -75,6 +75,50 @@ export type DeleteResult = {
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
 
+export type EditRequest = {
+	account_id: string;
+	/** Custom Skill UUID or a Managed Default Skill ID */
+	skill_id: string;
+	body?: {
+		/** Optional skill configuration (stored but not currently interpreted). */
+		config?: string;
+		/** Whether the skill is active and eligible for feed assignment. */
+		is_active?: boolean;
+		/** Custom Skill name (1–100 characters). */
+		name?: string;
+		/** JSON Schema serialized as a string (max 4096 characters). */
+		output_schema?: string;
+		/** AI prompt (1–4000 characters) defining the skill's instructions. */
+		prompt?: string;
+	};
+};
+export type EditResult = {
+	/** JSON-encoded skill configuration. Always null for default skills. */
+	config: string | null;
+	created_at: string;
+	id: string;
+	/** 1 when active, 0 when inactive. */
+	is_active: number;
+	name: string;
+	/** JSON-encoded JSON Schema the skill output must satisfy. */
+	output_schema: string | null;
+	prompt: string;
+	/** `default` for Cloudforce One managed skills (read-only), `custom` for account skills. */
+	source: "default" | "custom";
+	type: string;
+	updated_at: string;
+};
+/**
+ * Update Threat Signals skill
+ *
+ * Updates a Custom Skill. Managed Default Skills cannot be updated. Free Threat Signals accounts cannot update Custom Skills. Activating an inactive skill (`is_active` true) returns 403 with `errors[0].reason` `threat_signals_skill_limit` when the account is at its active Custom Skill limit, or `threat_signals_feed_skill_limit` (with `errors[0].feed_id`, `errors[0].feed_custom_skill_limit`, and `errors[0].feed_custom_skill_count`) when a feed it is assigned to is at its per-feed limit.
+ *
+ * `PATCH /accounts/{account_id}/cloudforce-one/v2/threat-signals/skills/{skill_id}`
+ *
+ * Token permissions (any one): Cloudforce One Write.
+ */
+export declare const edit: Operation<EditRequest, EditResult>;
+
 export type GetRequest = {
 	account_id: string;
 	/** Custom Skill UUID or a Managed Default Skill ID */
@@ -150,47 +194,3 @@ export type ListItem = ItemOf<ListResult, "skills">;
  * Token permissions (any one): Cloudforce One Write, Cloudforce One Read.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
-
-export type UpdateRequest = {
-	account_id: string;
-	/** Custom Skill UUID or a Managed Default Skill ID */
-	skill_id: string;
-	body?: {
-		/** Optional skill configuration (stored but not currently interpreted). */
-		config?: string;
-		/** Whether the skill is active and eligible for feed assignment. */
-		is_active?: boolean;
-		/** Custom Skill name (1–100 characters). */
-		name?: string;
-		/** JSON Schema serialized as a string (max 4096 characters). */
-		output_schema?: string;
-		/** AI prompt (1–4000 characters) defining the skill's instructions. */
-		prompt?: string;
-	};
-};
-export type UpdateResult = {
-	/** JSON-encoded skill configuration. Always null for default skills. */
-	config: string | null;
-	created_at: string;
-	id: string;
-	/** 1 when active, 0 when inactive. */
-	is_active: number;
-	name: string;
-	/** JSON-encoded JSON Schema the skill output must satisfy. */
-	output_schema: string | null;
-	prompt: string;
-	/** `default` for Cloudforce One managed skills (read-only), `custom` for account skills. */
-	source: "default" | "custom";
-	type: string;
-	updated_at: string;
-};
-/**
- * Update Threat Signals skill
- *
- * Updates a Custom Skill. Managed Default Skills cannot be updated. Free Threat Signals accounts cannot update Custom Skills. Activating an inactive skill (`is_active` true) returns 403 with `errors[0].reason` `threat_signals_skill_limit` when the account is at its active Custom Skill limit, or `threat_signals_feed_skill_limit` (with `errors[0].feed_id`, `errors[0].feed_custom_skill_limit`, and `errors[0].feed_custom_skill_count`) when a feed it is assigned to is at its per-feed limit.
- *
- * `PATCH /accounts/{account_id}/cloudforce-one/v2/threat-signals/skills/{skill_id}`
- *
- * Token permissions (any one): Cloudforce One Write.
- */
-export declare const update: Operation<UpdateRequest, UpdateResult>;

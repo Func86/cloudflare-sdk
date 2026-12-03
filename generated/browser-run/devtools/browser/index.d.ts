@@ -97,7 +97,7 @@ export type ProtocolResult = {
  *
  * `GET /accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/json/protocol`
  *
- * Token permissions (any one): Browser Run Metadata Read, AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write, Browser Run Read.
+ * Token permissions (any one): AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write, Browser Run Read.
  */
 export declare const protocol: Operation<ProtocolRequest, ProtocolResult>;
 
@@ -126,6 +126,6 @@ export type VersionResult = {
  *
  * `GET /accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/json/version`
  *
- * Token permissions (any one): Browser Run Metadata Read, AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write, Browser Run Read.
+ * Token permissions (any one): AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write, Browser Run Read.
  */
 export declare const version: Operation<VersionRequest, VersionResult>;

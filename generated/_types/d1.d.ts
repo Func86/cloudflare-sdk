@@ -72,7 +72,10 @@ export type DatabaseDetailsResponse = {
 	jurisdiction?: JurisdictionNullable;
 	/** D1 database name. */
 	name?: DatabaseName;
-	/** The number of tables in the D1 database. This count is no longer accurate and should not be relied upon. */
+	/**
+	 * The number of tables in the D1 database. This count is no longer accurate and should not be relied upon.
+	 * @deprecated
+	 */
 	num_tables?: TableCount;
 	/** Configuration for D1 read replication. */
 	read_replication?: ReadReplicationDetailsForResponse;
@@ -99,7 +102,10 @@ export type DatabaseResponse = {
 	jurisdiction?: JurisdictionNullable;
 	/** D1 database name. */
 	name?: DatabaseName;
-	/** The number of tables in the D1 database. This count is no longer accurate and should not be relied upon. */
+	/**
+	 * The number of tables in the D1 database. This count is no longer accurate and should not be relied upon.
+	 * @deprecated
+	 */
 	num_tables?: TableCount;
 	/**
 	 * Number of current index recommendations for the database. To list them, use

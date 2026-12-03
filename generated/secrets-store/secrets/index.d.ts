@@ -151,7 +151,7 @@ export type ListRequest = {
 	/** Order secrets by values in the given field. */
 	order?: "name" | "comment" | "created" | "modified" | "status";
 	/** Only secrets with the given scopes will be returned. */
-	scopes?: ("workers" | "ai_gateway" | "dex" | "access" | "containers" | "websearch")[];
+	scopes?: ("workers" | "ai_gateway" | "dex" | "access" | "containers" | "websearch" | "agents")[];
 };
 export type ListResult = $secrets_store.SecretObject[];
 export type ListItem = RootItem<ListResult>;

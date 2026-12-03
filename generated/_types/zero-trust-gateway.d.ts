@@ -405,7 +405,10 @@ export type GatewayAccountSettings = {
 		browser_isolation?: BrowserIsolationSettings;
 		/** Specify certificate settings for Gateway TLS interception. If unset, the Cloudflare Root CA handles interception. */
 		certificate?: CertificateSettings;
-		/** Specify custom certificate settings for BYO-PKI. This field is deprecated; use `certificate` instead. */
+		/**
+		 * Specify custom certificate settings for BYO-PKI. This field is deprecated; use `certificate` instead.
+		 * @deprecated
+		 */
 		custom_certificate?: CustomCertificateSettings;
 		/** Configures user email settings for firewall policies. When you enable this, the system standardizes email addresses in the identity portion of the rule to match extended email variants in firewall policies. When you disable this setting, the system matches email addresses exactly as you provide them. Enable this setting if your email uses `.` or `+` modifiers. */
 		extended_email_matching?: ExtendedEmailMatching;
@@ -444,7 +447,10 @@ export type GatewayAccountSettingsInput = {
 		browser_isolation?: BrowserIsolationSettings;
 		/** Specify certificate settings for Gateway TLS interception. If unset, the Cloudflare Root CA handles interception. */
 		certificate?: CertificateSettings;
-		/** Specify custom certificate settings for BYO-PKI. This field is deprecated; use `certificate` instead. */
+		/**
+		 * Specify custom certificate settings for BYO-PKI. This field is deprecated; use `certificate` instead.
+		 * @deprecated
+		 */
 		custom_certificate?: CustomCertificateSettingsInput;
 		/** Configures user email settings for firewall policies. When you enable this, the system standardizes email addresses in the identity portion of the rule to match extended email variants in firewall policies. When you disable this setting, the system matches email addresses exactly as you provide them. Enable this setting if your email uses `.` or `+` modifiers. */
 		extended_email_matching?: ExtendedEmailMatchingInput;

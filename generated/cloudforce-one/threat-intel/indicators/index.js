@@ -4,9 +4,9 @@ export const bulkDelete = {"method":"DELETE","route":"/accounts/{account_id}/clo
 export const create = {"method":"POST","route":"/accounts/{account_id}/cloudforce-one/events/dataset/{dataset_id}/indicators/create","body":"json","envelope":false};
 const delete_ = {"method":"DELETE","route":"/accounts/{account_id}/cloudforce-one/events/dataset/{dataset_id}/indicators/{indicator_id}","envelope":false};
 export { delete_ as delete };
+export const edit = {"method":"PATCH","route":"/accounts/{account_id}/cloudforce-one/events/dataset/{dataset_id}/indicators/{indicator_id}","body":"json","envelope":false};
 export const get = {"method":"GET","route":"/accounts/{account_id}/cloudforce-one/events/dataset/{dataset_id}/indicators/{indicator_id}","envelope":false};
 export const list = {"method":"GET","route":"/accounts/{account_id}/cloudforce-one/events/indicators","query":["datasetIds","page","pageSize","search","name","indicatorType","relatedEvents","tags","tagSearch","createdAfter","createdBefore","relatedEventsLimit","includeTags","includeTotalCount","format","cache","cursor"],"envelope":false};
-export const update = {"method":"PATCH","route":"/accounts/{account_id}/cloudforce-one/events/dataset/{dataset_id}/indicators/{indicator_id}","body":"json","envelope":false};
 export * as legacy from "./legacy/index.js";
 export * as relationships from "./relationships/index.js";
 export * as tags from "./tags/index.js";

@@ -42,6 +42,7 @@ import type { Operation as ApiShieldOperation } from '@libreflare/cloudflare-sdk
 import type { Project } from '@libreflare/cloudflare-sdk/types/pages';
 import type { Deployment, DeploymentInput, VersionInput, VersionPatchInput } from '@libreflare/cloudflare-sdk/types/workers';
 import type { TempAccessCredsRequest } from '@libreflare/cloudflare-sdk/types/r2';
+import type { SplitTunnelIncludeRequest, SplitTunnelRequest } from '@libreflare/cloudflare-sdk/types/teams-devices';
 import type { CreateBuildRequest } from '@libreflare/cloudflare-sdk/types/builds';
 import type { EmailBuilder } from '@libreflare/cloudflare-sdk/types/email-sending';
 import type { AppConfigAddSingleRequest } from '@libreflare/cloudflare-sdk/types/magic';
@@ -411,6 +412,14 @@ export const byActions: TempAccessCredsRequest = { ...credentials, actions: ['Ge
 export const noSelector: TempAccessCredsRequest = credentials;
 // @ts-expect-error Both.
 export const bothSelectors: TempAccessCredsRequest = { ...credentials, permission: 'object-read-only', actions: ['GetObject'] };
+
+// A Split Tunnel entry takes an address or a host, and the API refuses neither or both.
+export const excludedAddress: SplitTunnelRequest = { address: '10.0.0.0/8', description: null };
+export const includedHost: SplitTunnelIncludeRequest = { host: 'example.com' };
+// @ts-expect-error Neither.
+export const noTarget: SplitTunnelRequest = { description: 'none' };
+// @ts-expect-error Both.
+export const bothTargets: SplitTunnelIncludeRequest = { address: '10.0.0.0/8', host: 'example.com' };
 
 // What a branch of a `oneOf` or `anyOf` requires of the schema it's in is required.
 export const byBranch: CreateBuildRequest = { branch: 'main' };

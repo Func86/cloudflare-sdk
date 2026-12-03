@@ -140,7 +140,10 @@ export type LogpushJob = {
 	error_message?: ErrorMessage;
 	/** When true, excludes DDoS attack traffic from logs. This option is supported for the `http_requests`, `firewall_events`, and `network_analytics_logs` datasets. */
 	filter_attack_traffic?: FilterAttackTraffic;
-	/** This field is deprecated. Please use `max_upload_*` parameters instead. . The frequency at which Cloudflare sends batches of logs to your destination. Setting frequency to high sends your logs in larger quantities of smaller files. Setting frequency to low sends logs in smaller quantities of larger files. */
+	/**
+	 * This field is deprecated. Please use `max_upload_*` parameters instead. . The frequency at which Cloudflare sends batches of logs to your destination. Setting frequency to high sends your logs in larger quantities of smaller files. Setting frequency to low sends logs in smaller quantities of larger files.
+	 * @deprecated
+	 */
 	frequency?: Frequency;
 	/** Unique id of the job. */
 	id?: Id;
@@ -150,7 +153,10 @@ export type LogpushJob = {
 	last_complete?: LastComplete;
 	/** Records the last time the job failed. If not null, the job is currently. failing. If null, the job has either never failed or has run successfully at least once since last failure. See also the error_message field. */
 	last_error?: LastError;
-	/** This field is deprecated. Use `output_options` instead. Configuration string. It specifies things like requested fields and timestamp formats. If migrating from the logpull api, copy the url (full url or just the query string) of your call here, and logpush will keep on making this call for you, setting start and end times appropriately. */
+	/**
+	 * This field is deprecated. Use `output_options` instead. Configuration string. It specifies things like requested fields and timestamp formats. If migrating from the logpull api, copy the url (full url or just the query string) of your call here, and logpush will keep on making this call for you, setting start and end times appropriately.
+	 * @deprecated
+	 */
 	logpull_options?: LogpullOptions;
 	/** The maximum uncompressed file size of a batch of logs. This setting value must be between `5 MB` and `1 GB`, or `0` to disable it. Note that you cannot set a minimum file size; this means that log files may be much smaller than this batch size. */
 	max_upload_bytes?: MaxUploadBytes;

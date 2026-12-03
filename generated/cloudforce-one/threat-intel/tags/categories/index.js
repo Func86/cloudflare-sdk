@@ -2,7 +2,7 @@
 export const create = {"method":"POST","route":"/accounts/{account_id}/cloudforce-one/events/tags/categories/create","body":"json","envelope":false};
 const delete_ = {"method":"DELETE","route":"/accounts/{account_id}/cloudforce-one/events/tag-categories/{category_uuid}","envelope":false};
 export { delete_ as delete };
+export const edit = {"method":"PATCH","route":"/accounts/{account_id}/cloudforce-one/events/tag-categories/{category_uuid}","body":"json","envelope":false};
 export const get = {"method":"GET","route":"/accounts/{account_id}/cloudforce-one/events/tag-categories/{category_uuid}","envelope":false};
 export const list = {"method":"GET","route":"/accounts/{account_id}/cloudforce-one/events/tags/categories","query":["search"],"envelope":false};
-export const update = {"method":"PATCH","route":"/accounts/{account_id}/cloudforce-one/events/tag-categories/{category_uuid}","body":"json","envelope":false};
 export * as legacy from "./legacy/index.js";

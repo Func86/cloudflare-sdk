@@ -909,6 +909,7 @@ export type NewWordListEntry = {
 
 export type Pattern = {
 	regex: string;
+	/** @deprecated */
 	validation?: Validation;
 };
 

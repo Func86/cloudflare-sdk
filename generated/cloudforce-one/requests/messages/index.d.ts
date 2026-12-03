@@ -88,8 +88,8 @@ export type ListRequest = {
 	account_id: string;
 	project_type: string;
 	request_id: string;
-	page?: string;
-	per_page?: string;
+	page?: number;
+	per_page?: number;
 };
 export type ListResult = {
 	messages: ({

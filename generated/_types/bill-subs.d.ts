@@ -457,7 +457,10 @@ export type SubscriptionV2 = {
 	 * @deprecated
 	 */
 	app?: {
-		/** app install id. */
+		/**
+		 * app install id.
+		 * @deprecated
+		 */
 		install_id?: InstallId;
 	};
 	/** Configurable component values for the subscription. */
@@ -487,7 +490,10 @@ export type SubscriptionV2Input = {
 	 * @deprecated
 	 */
 	app?: {
-		/** app install id. */
+		/**
+		 * app install id.
+		 * @deprecated
+		 */
 		install_id?: InstallId;
 	};
 	/** Configurable component values for the subscription. */

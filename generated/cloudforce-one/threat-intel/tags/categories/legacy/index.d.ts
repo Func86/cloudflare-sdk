@@ -77,7 +77,7 @@ export type UpdateResult = {
 /**
  * Update a tag category (legacy)
  *
- * Legacy. Use `threat-intel tags categories update` (`PATCH /events/tag-categories/{category_uuid}`) instead. Available through 2026-11-28.
+ * Legacy. Use `threat-intel tags categories edit` (`PATCH /events/tag-categories/{category_uuid}`) instead. Available through 2026-11-28.
  *
  * `PATCH /accounts/{account_id}/cloudforce-one/events/tags/categories/{category_uuid}`
  *

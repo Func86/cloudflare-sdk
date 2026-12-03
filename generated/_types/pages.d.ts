@@ -440,7 +440,6 @@ export type SourceConfig = {
 	/**
 	 * Whether to enable automatic deployments when pushing to the source repository.
 	 * When disabled, no deployments (production or preview) will be triggered automatically.
-	 *
 	 * @deprecated
 	 */
 	deployments_enabled: boolean;

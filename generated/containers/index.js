@@ -3,3 +3,4 @@ export const usage = {"method":"GET","route":"/accounts/{account_id}/containers/
 export * as applications from "./applications/index.js";
 export * as images from "./images/index.js";
 export * as registries from "./registries/index.js";
+export * as snapshots from "./snapshots/index.js";

@@ -4,6 +4,7 @@ import type * as $cc from "../_types/cc.js";
 export * as applications from "./applications/index.js";
 export * as images from "./images/index.js";
 export * as registries from "./registries/index.js";
+export * as snapshots from "./snapshots/index.js";
 
 export type UsageRequest = {
 	/** Account identifier. */

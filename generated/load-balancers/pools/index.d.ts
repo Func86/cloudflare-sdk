@@ -38,7 +38,7 @@ export type CreateRequest = {
 		health_sources?: $load_balancing.HealthSources;
 		/** The latitude of the data center containing the origins used in this pool in decimal degrees. If this is set, longitude must also be set. */
 		latitude?: $load_balancing.Latitude;
-		/** Configures load shedding policies and percentages for the pool. */
+		/** Configures load shedding policies and percentages for the pool. When mode is omitted, default_percent and session_percent set a fixed percentage of traffic to shed, and target_load and scaling_factor cannot be set. When mode is dynamic, traffic is shed based on load reported by the pool's origins, using target_load and scaling_factor. In that case default_percent and session_percent must be 0 or omitted, session_policy cannot be set, and default_policy must be random or omitted. */
 		load_shedding?: $load_balancing.LoadShedding;
 		/** The longitude of the data center containing the origins used in this pool in decimal degrees. If this is set, latitude must also be set. */
 		longitude?: $load_balancing.Longitude;
@@ -111,7 +111,7 @@ export type EditRequest = {
 		health_sources?: $load_balancing.HealthSources;
 		/** The latitude of the data center containing the origins used in this pool in decimal degrees. If this is set, longitude must also be set. */
 		latitude?: $load_balancing.Latitude;
-		/** Configures load shedding policies and percentages for the pool. */
+		/** Configures load shedding policies and percentages for the pool. When mode is omitted, default_percent and session_percent set a fixed percentage of traffic to shed, and target_load and scaling_factor cannot be set. When mode is dynamic, traffic is shed based on load reported by the pool's origins, using target_load and scaling_factor. In that case default_percent and session_percent must be 0 or omitted, session_policy cannot be set, and default_policy must be random or omitted. */
 		load_shedding?: $load_balancing.LoadShedding;
 		/** The longitude of the data center containing the origins used in this pool in decimal degrees. If this is set, latitude must also be set. */
 		longitude?: $load_balancing.Longitude;
@@ -199,7 +199,7 @@ export type UpdateRequest = {
 		health_sources?: $load_balancing.HealthSources;
 		/** The latitude of the data center containing the origins used in this pool in decimal degrees. If this is set, longitude must also be set. */
 		latitude?: $load_balancing.Latitude;
-		/** Configures load shedding policies and percentages for the pool. */
+		/** Configures load shedding policies and percentages for the pool. When mode is omitted, default_percent and session_percent set a fixed percentage of traffic to shed, and target_load and scaling_factor cannot be set. When mode is dynamic, traffic is shed based on load reported by the pool's origins, using target_load and scaling_factor. In that case default_percent and session_percent must be 0 or omitted, session_policy cannot be set, and default_policy must be random or omitted. */
 		load_shedding?: $load_balancing.LoadShedding;
 		/** The longitude of the data center containing the origins used in this pool in decimal degrees. If this is set, latitude must also be set. */
 		longitude?: $load_balancing.Longitude;

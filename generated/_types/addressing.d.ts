@@ -323,9 +323,15 @@ export type IpamDelegations = {
 export type IpamPrefixes = {
 	/** Identifier of a Cloudflare account. */
 	account_id?: AccountIdentifier;
-	/** Prefix advertisement status to the Internet. This field is only not 'null' if on demand is enabled. */
+	/**
+	 * Prefix advertisement status to the Internet. This field is only not 'null' if on demand is enabled.
+	 * @deprecated
+	 */
 	advertised?: Advertised;
-	/** Last time the advertisement status was changed. This field is only not 'null' if on demand is enabled. */
+	/**
+	 * Last time the advertisement status was changed. This field is only not 'null' if on demand is enabled.
+	 * @deprecated
+	 */
 	advertised_modified_at?: AdvertisedModifiedAtNullable;
 	/** Approval state of the prefix (P = pending, V = approved). Approval does not advertise the prefix or activate traffic. */
 	approved?: Approved;
@@ -349,9 +355,15 @@ export type IpamPrefixes = {
 	/** Identifier for the uploaded LOA document. */
 	loa_document_id?: LoaDocumentIdentifier;
 	modified_at?: Timestamp;
-	/** Whether advertisement of the prefix to the Internet may be dynamically enabled or disabled. */
+	/**
+	 * Whether advertisement of the prefix to the Internet may be dynamically enabled or disabled.
+	 * @deprecated
+	 */
 	on_demand_enabled?: OnDemandEnabled;
-	/** Whether advertisement status of the prefix is locked, meaning it cannot be changed. */
+	/**
+	 * Whether advertisement status of the prefix is locked, meaning it cannot be changed.
+	 * @deprecated
+	 */
 	on_demand_locked?: OnDemandLocked;
 	/** State of one kind of validation for an IP prefix. */
 	ownership_validation_state?: ValidationState;

@@ -207,6 +207,189 @@ export type DeleteResult = {
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
 
+export type EditRequest = {
+	/** Account ID. */
+	account_id: string;
+	/** Tag UUID. */
+	tag_uuid: string;
+	body?: {
+		activeDuration?: string | {
+			confidence?: number;
+			tlp?: "red" | "amber" | "amber-strict" | "green" | "clear" | "purple" | "amber+strict";
+			value: string;
+		};
+		actorCategory?: string | {
+			confidence?: number;
+			tlp?: "red" | "amber" | "amber-strict" | "green" | "clear" | "purple" | "amber+strict";
+			value: string;
+		};
+		aliasGroupNames?: string[];
+		aliasGroupNamesInternal?: string[];
+		/** Structured aliases ({ value, confidence 1-10, tlp }). Public: returned to all accounts with per-entry TLP filtering (entries with tlp: purple are removed for non-CFONE accounts). */
+		aliases?: ({
+			confidence?: number | null;
+			tlp?: "red" | "amber" | "amber-strict" | "green" | "clear" | "purple" | "amber+strict" | null;
+			value: string;
+		})[];
+		attributionOrganization?: string | {
+			confidence?: number;
+			tlp?: "red" | "amber" | "amber-strict" | "green" | "clear" | "purple" | "amber+strict";
+			value: string;
+		};
+		/** Tag type (category) UUID. When changed, existing `properties` are re-validated against the new category's schema (400 on mismatch). Set to null to unlink (typeless; properties stop being validated). */
+		categoryUuid?: string;
+		/** Overall tag confidence (1-10). Omit to preserve existing. */
+		confidence?: number;
+		/** Date of discovery (ISO YYYY-MM-DD). Omit to preserve existing. */
+		dateOfDiscovery?: string;
+		description?: string;
+		externalReferenceLinks?: string[];
+		/** Structured external references ({ url, description }). Public: returned to all accounts. */
+		externalReferences?: ({
+			description?: string | null;
+			url: string;
+		})[];
+		/** Owner-private structured aliases ({ value, confidence 1-10, tlp }). Returned to the owning account and omitted from shared-catalog non-owner responses. */
+		internalAliases?: ({
+			confidence?: number | null;
+			tlp?: "red" | "amber" | "amber-strict" | "green" | "clear" | "purple" | "amber+strict" | null;
+			value: string;
+		})[];
+		internalDescription?: string;
+		lastSeen?: string;
+		motive?: string | {
+			confidence?: number;
+			tlp?: "red" | "amber" | "amber-strict" | "green" | "clear" | "purple" | "amber+strict";
+			value: string;
+		};
+		opsecLevel?: string | {
+			confidence?: number;
+			tlp?: "red" | "amber" | "amber-strict" | "green" | "clear" | "purple" | "amber+strict";
+			value: string;
+		};
+		originCountryISO?: string | {
+			confidence?: number;
+			tlp?: "red" | "amber" | "amber-strict" | "green" | "clear" | "purple" | "amber+strict";
+			value: string;
+		};
+		priority?: number | {
+			confidence?: number;
+			tlp?: "red" | "amber" | "amber-strict" | "green" | "clear" | "purple" | "amber+strict";
+			value: number;
+		};
+		/** Custom field values blob. When omitted, the existing value is preserved. When provided, performs a shallow per-key merge over the stored value (unmentioned keys are retained). Setting an individual key to null deletes that key. Validation runs against the merged result, so a partial update may omit a schema-required key if the stored value supplies it. */
+		properties?: { [key: string]: unknown };
+		sophisticationLevel?: string | {
+			confidence?: number;
+			tlp?: "red" | "amber" | "amber-strict" | "green" | "clear" | "purple" | "amber+strict";
+			value: string;
+		};
+		/** Tag-level TLP marking. Omit to preserve existing. Cannot be cleared to null. */
+		tlp?: "red" | "amber" | "amber-strict" | "green" | "clear" | "purple" | "amber+strict";
+		value?: string;
+	};
+};
+export type EditResult = {
+	activeDuration?: string;
+	activeDuration_annotated?: {
+		tlp?: "red" | "amber" | "amber-strict" | "green" | "clear" | "purple" | "amber+strict";
+		value: string;
+	} | null;
+	actorCategory?: string;
+	actorCategory_annotated?: {
+		confidence?: number;
+		tlp?: "red" | "amber" | "amber-strict" | "green" | "clear" | "purple" | "amber+strict";
+		value: string;
+	} | null;
+	aliasGroupNames?: string[];
+	aliasGroupNamesInternal?: string[];
+	/** Structured aliases ({ value, confidence 1-10, tlp }). Public: returned to all accounts with per-entry TLP filtering (entries with tlp: purple are removed for non-CFONE accounts). */
+	aliases?: ({
+		confidence?: number | null;
+		tlp?: "red" | "amber" | "amber-strict" | "green" | "clear" | "purple" | "amber+strict" | null;
+		value: string;
+	})[];
+	attributionOrganization?: string;
+	attributionOrganization_annotated?: {
+		confidence?: number;
+		tlp?: "red" | "amber" | "amber-strict" | "green" | "clear" | "purple" | "amber+strict";
+		value: string;
+	} | null;
+	categoryName?: string;
+	categoryUuid?: string;
+	/** Overall tag confidence (1-10). */
+	confidence?: number | null;
+	createdAt?: string;
+	dateOfDiscovery?: string;
+	description?: string;
+	externalReferenceLinks?: string[];
+	/** Structured external references ({ url, description }). Public: returned to all accounts. */
+	externalReferences?: ({
+		description?: string | null;
+		url: string;
+	})[];
+	externalReferences_annotated?: ({
+		tlp?: "red" | "amber" | "amber-strict" | "green" | "clear" | "purple" | "amber+strict";
+		value: string;
+	})[] | null;
+	/** Owner-private structured aliases ({ value, confidence 1-10, tlp }). Returned to the owning account and omitted from shared-catalog non-owner responses. */
+	internalAliases?: ({
+		confidence?: number | null;
+		tlp?: "red" | "amber" | "amber-strict" | "green" | "clear" | "purple" | "amber+strict" | null;
+		value: string;
+	})[];
+	internalDescription?: string;
+	lastSeen?: string;
+	motive?: string;
+	motive_annotated?: {
+		confidence?: number;
+		tlp?: "red" | "amber" | "amber-strict" | "green" | "clear" | "purple" | "amber+strict";
+		value: string;
+	} | null;
+	opsecLevel?: string;
+	opsecLevel_annotated?: {
+		confidence?: number;
+		tlp?: "red" | "amber" | "amber-strict" | "green" | "clear" | "purple" | "amber+strict";
+		value: string;
+	} | null;
+	/** ISO country code (alpha-2 or alpha-3). Normalized to uppercase on read. Null when stored value is blank/whitespace. */
+	originCountryISO?: string | null;
+	originCountryISO_annotated?: {
+		confidence?: number;
+		tlp?: "red" | "amber" | "amber-strict" | "green" | "clear" | "purple" | "amber+strict";
+		value: string | null;
+	} | null;
+	priority?: number;
+	priority_annotated?: {
+		tlp?: "red" | "amber" | "amber-strict" | "green" | "clear" | "purple" | "amber+strict";
+		value: number;
+	} | null;
+	/** Parsed custom field values. Null when the tag has no custom fields. */
+	properties?: { [key: string]: unknown } | null;
+	sophisticationLevel?: string;
+	sophisticationLevel_annotated?: {
+		confidence?: number;
+		tlp?: "red" | "amber" | "amber-strict" | "green" | "clear" | "purple" | "amber+strict";
+		value: string;
+	} | null;
+	/** Tag-level TLP handling marking. */
+	tlp?: "red" | "amber" | "amber-strict" | "green" | "clear" | "purple" | "amber+strict" | null;
+	updatedAt?: string;
+	uuid: string;
+	value: string;
+	version?: number;
+};
+/**
+ * Update a tag
+ *
+ * Updates the given fields of a tag and returns the complete tag.
+ *
+ * `PATCH /accounts/{account_id}/cloudforce-one/events/tags/{tag_uuid}`
+ *
+ * Token permissions (any one): Cloudforce One Write.
+ */
+export declare const edit: Operation<EditRequest, EditResult>;
+
 export type GetRequest = {
 	/** Account ID. */
 	account_id: string;
@@ -442,186 +625,3 @@ export type ListResult = {
  * Token permissions (any one): Cloudforce One Write, Cloudforce One Read.
  */
 export declare const list: Operation<ListRequest, ListResult>;
-
-export type UpdateRequest = {
-	/** Account ID. */
-	account_id: string;
-	/** Tag UUID. */
-	tag_uuid: string;
-	body?: {
-		activeDuration?: string | {
-			confidence?: number;
-			tlp?: "red" | "amber" | "amber-strict" | "green" | "clear" | "purple" | "amber+strict";
-			value: string;
-		};
-		actorCategory?: string | {
-			confidence?: number;
-			tlp?: "red" | "amber" | "amber-strict" | "green" | "clear" | "purple" | "amber+strict";
-			value: string;
-		};
-		aliasGroupNames?: string[];
-		aliasGroupNamesInternal?: string[];
-		/** Structured aliases ({ value, confidence 1-10, tlp }). Public: returned to all accounts with per-entry TLP filtering (entries with tlp: purple are removed for non-CFONE accounts). */
-		aliases?: ({
-			confidence?: number | null;
-			tlp?: "red" | "amber" | "amber-strict" | "green" | "clear" | "purple" | "amber+strict" | null;
-			value: string;
-		})[];
-		attributionOrganization?: string | {
-			confidence?: number;
-			tlp?: "red" | "amber" | "amber-strict" | "green" | "clear" | "purple" | "amber+strict";
-			value: string;
-		};
-		/** Tag type (category) UUID. When changed, existing `properties` are re-validated against the new category's schema (400 on mismatch). Set to null to unlink (typeless; properties stop being validated). */
-		categoryUuid?: string;
-		/** Overall tag confidence (1-10). Omit to preserve existing. */
-		confidence?: number;
-		/** Date of discovery (ISO YYYY-MM-DD). Omit to preserve existing. */
-		dateOfDiscovery?: string;
-		description?: string;
-		externalReferenceLinks?: string[];
-		/** Structured external references ({ url, description }). Public: returned to all accounts. */
-		externalReferences?: ({
-			description?: string | null;
-			url: string;
-		})[];
-		/** Owner-private structured aliases ({ value, confidence 1-10, tlp }). Returned to the owning account and omitted from shared-catalog non-owner responses. */
-		internalAliases?: ({
-			confidence?: number | null;
-			tlp?: "red" | "amber" | "amber-strict" | "green" | "clear" | "purple" | "amber+strict" | null;
-			value: string;
-		})[];
-		internalDescription?: string;
-		lastSeen?: string;
-		motive?: string | {
-			confidence?: number;
-			tlp?: "red" | "amber" | "amber-strict" | "green" | "clear" | "purple" | "amber+strict";
-			value: string;
-		};
-		opsecLevel?: string | {
-			confidence?: number;
-			tlp?: "red" | "amber" | "amber-strict" | "green" | "clear" | "purple" | "amber+strict";
-			value: string;
-		};
-		originCountryISO?: string | {
-			confidence?: number;
-			tlp?: "red" | "amber" | "amber-strict" | "green" | "clear" | "purple" | "amber+strict";
-			value: string;
-		};
-		priority?: number | {
-			confidence?: number;
-			tlp?: "red" | "amber" | "amber-strict" | "green" | "clear" | "purple" | "amber+strict";
-			value: number;
-		};
-		/** Custom field values blob. When omitted, the existing value is preserved. When provided, performs a shallow per-key merge over the stored value (unmentioned keys are retained). Setting an individual key to null deletes that key. Validation runs against the merged result, so a partial update may omit a schema-required key if the stored value supplies it. */
-		properties?: { [key: string]: unknown };
-		sophisticationLevel?: string | {
-			confidence?: number;
-			tlp?: "red" | "amber" | "amber-strict" | "green" | "clear" | "purple" | "amber+strict";
-			value: string;
-		};
-		/** Tag-level TLP marking. Omit to preserve existing. Cannot be cleared to null. */
-		tlp?: "red" | "amber" | "amber-strict" | "green" | "clear" | "purple" | "amber+strict";
-		value?: string;
-	};
-};
-export type UpdateResult = {
-	activeDuration?: string;
-	activeDuration_annotated?: {
-		tlp?: "red" | "amber" | "amber-strict" | "green" | "clear" | "purple" | "amber+strict";
-		value: string;
-	} | null;
-	actorCategory?: string;
-	actorCategory_annotated?: {
-		confidence?: number;
-		tlp?: "red" | "amber" | "amber-strict" | "green" | "clear" | "purple" | "amber+strict";
-		value: string;
-	} | null;
-	aliasGroupNames?: string[];
-	aliasGroupNamesInternal?: string[];
-	/** Structured aliases ({ value, confidence 1-10, tlp }). Public: returned to all accounts with per-entry TLP filtering (entries with tlp: purple are removed for non-CFONE accounts). */
-	aliases?: ({
-		confidence?: number | null;
-		tlp?: "red" | "amber" | "amber-strict" | "green" | "clear" | "purple" | "amber+strict" | null;
-		value: string;
-	})[];
-	attributionOrganization?: string;
-	attributionOrganization_annotated?: {
-		confidence?: number;
-		tlp?: "red" | "amber" | "amber-strict" | "green" | "clear" | "purple" | "amber+strict";
-		value: string;
-	} | null;
-	categoryName?: string;
-	categoryUuid?: string;
-	/** Overall tag confidence (1-10). */
-	confidence?: number | null;
-	createdAt?: string;
-	dateOfDiscovery?: string;
-	description?: string;
-	externalReferenceLinks?: string[];
-	/** Structured external references ({ url, description }). Public: returned to all accounts. */
-	externalReferences?: ({
-		description?: string | null;
-		url: string;
-	})[];
-	externalReferences_annotated?: ({
-		tlp?: "red" | "amber" | "amber-strict" | "green" | "clear" | "purple" | "amber+strict";
-		value: string;
-	})[] | null;
-	/** Owner-private structured aliases ({ value, confidence 1-10, tlp }). Returned to the owning account and omitted from shared-catalog non-owner responses. */
-	internalAliases?: ({
-		confidence?: number | null;
-		tlp?: "red" | "amber" | "amber-strict" | "green" | "clear" | "purple" | "amber+strict" | null;
-		value: string;
-	})[];
-	internalDescription?: string;
-	lastSeen?: string;
-	motive?: string;
-	motive_annotated?: {
-		confidence?: number;
-		tlp?: "red" | "amber" | "amber-strict" | "green" | "clear" | "purple" | "amber+strict";
-		value: string;
-	} | null;
-	opsecLevel?: string;
-	opsecLevel_annotated?: {
-		confidence?: number;
-		tlp?: "red" | "amber" | "amber-strict" | "green" | "clear" | "purple" | "amber+strict";
-		value: string;
-	} | null;
-	/** ISO country code (alpha-2 or alpha-3). Normalized to uppercase on read. Null when stored value is blank/whitespace. */
-	originCountryISO?: string | null;
-	originCountryISO_annotated?: {
-		confidence?: number;
-		tlp?: "red" | "amber" | "amber-strict" | "green" | "clear" | "purple" | "amber+strict";
-		value: string | null;
-	} | null;
-	priority?: number;
-	priority_annotated?: {
-		tlp?: "red" | "amber" | "amber-strict" | "green" | "clear" | "purple" | "amber+strict";
-		value: number;
-	} | null;
-	/** Parsed custom field values. Null when the tag has no custom fields. */
-	properties?: { [key: string]: unknown } | null;
-	sophisticationLevel?: string;
-	sophisticationLevel_annotated?: {
-		confidence?: number;
-		tlp?: "red" | "amber" | "amber-strict" | "green" | "clear" | "purple" | "amber+strict";
-		value: string;
-	} | null;
-	/** Tag-level TLP handling marking. */
-	tlp?: "red" | "amber" | "amber-strict" | "green" | "clear" | "purple" | "amber+strict" | null;
-	updatedAt?: string;
-	uuid: string;
-	value: string;
-	version?: number;
-};
-/**
- * Update a tag
- *
- * Updates the given fields of a tag and returns the complete tag.
- *
- * `PATCH /accounts/{account_id}/cloudforce-one/events/tags/{tag_uuid}`
- *
- * Token permissions (any one): Cloudforce One Write.
- */
-export declare const update: Operation<UpdateRequest, UpdateResult>;

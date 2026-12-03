@@ -32,7 +32,7 @@ for await (const deployment of cf.paginate(list, { account_id, script_name })) {
   compile error, and a `TypeError` without types. A type made from it with `Omit` or `Pick` loses that rule, as it does
   for any union, so type a helper's scope as `AccountOrZone`. Where the account and the zone take different requests,
   as for `tags.resources.get`, `delete` and `update`, narrow such a scope first, by `scope.zone_id === undefined`.
-- `send` returns `undefined` when a success leaves out `result`, though result types don't say so. 1,286 of the 2,875
+- `send` returns `undefined` when a success leaves out `result`, though result types don't say so. 1,286 of the 2,885
   success envelopes declare `result` optional, mostly through shared base schemas, and adding `| undefined` would make
   nearly half of all calls check for a case not seen live. The official SDK types it the same way.
 - A ruleset write that takes `dry_run`, such as `rulesets.create`, returns what it changed, or `null` with
@@ -161,7 +161,7 @@ operations from `0c348dc4` on.
 
 ### What the generator decides
 
-- **Pagination is inferred from the response shape.** Only 2 operations state it with `x-fern-pagination`. A GET with
+- **Pagination is inferred from the response shape.** Only 3 operations state it with `x-fern-pagination`. A GET with
   page, cursor or offset parameters paginates over `result`, or over the one array inside it. Anything ambiguous isn't
   paginated and is listed in `generated/_meta/report.json` (48 operations today). An override in `generator/patches.ts`
   decides what the shape gets wrong. `d1.insights.recommendations` keeps its array two levels down, at
@@ -170,7 +170,7 @@ operations from `0c348dc4` on.
   number beside one, and when the caller sends `prev_cursor`, it goes back to the first page, which comes last.
 - **`readOnly` fields get a separate input type,** `FooInput`, where they're optional. A value read from the API can
   still be sent back.
-- **Lengths and ranges aren't typed.** The spec has 414 arrays with `minItems: 1`, such as R2's `actions`, but a type
+- **Lengths and ranges aren't typed.** The spec has 427 arrays with `minItems: 1`, such as R2's `actions`, but a type
   for a non-empty array, `[T, ...T[]]`, refuses an ordinary one, such as an array from `filter`, so every caller would
   need a cast or a check. The same goes for string lengths, patterns and number ranges. The API refuses what's out of
   range.
@@ -262,21 +262,23 @@ operations from `0c348dc4` on.
   shares the body; let the tags route take a zone's resource types and body, and an Access policy's
   `access_application_id`; let only the GET of a Worker's Image Transformations setting be `null`, for a Worker with
   none of its own, as a PUT answers the setting it stored; make temporary R2 credentials take exactly one of
-  `permission` and `actions`, as the API refuses neither and both; and make a Worker's profile take a Durable Object's
-  `actor_id` and `namespace_id` together or not at all, as the API refuses either alone. `RequestRule` and R2's
-  `TempAccessCredsRequest` list their variants so that each declares `?: never` for the fields only others have, as
-  `EXCLUSIVE_MODELS` in `generator/patches.ts` says. The six rule actions that take no parameters, such as `log`, have
-  `action_parameters?: never`, though the API also accepts `{}`. Code can read `action_parameters` on any `RequestRule`
-  or `ResponseRule`, but not on `Rule`, the base every variant shares, which no longer declares it. One action's rule is
-  `Extract<ResponseRule, { action: 'rewrite' }>`, with that action's parameters.
+  `permission` and `actions`, and a device profile's Split Tunnel entry one of `address` and `host`, as the API
+  refuses a request or an entry with neither or with both; and make a Worker's profile take a Durable Object's
+  `actor_id` and `namespace_id` together or not at all, as the API refuses either alone. `RequestRule`, R2's
+  `TempAccessCredsRequest` and the Split Tunnel entries list their variants so that each declares `?: never` for the
+  fields only others have, as `EXCLUSIVE_MODELS` in `generator/patches.ts` says. The six rule actions that take no
+  parameters, such as `log`, have `action_parameters?: never`, though the API also accepts `{}`. Code can read
+  `action_parameters` on any `RequestRule` or `ResponseRule`, but not on `Rule`, the base every variant shares, which no
+  longer declares it. One action's rule is `Extract<ResponseRule, { action: 'rewrite' }>`, with that action's
+  parameters.
 - **A string described as a comma-separated list is a list,** sent joined with commas, where `COMMA_LISTS` in
   `generator/patches.ts` names it: Builds' `version_ids` and `external_script_ids` for now. Of the 52 query strings
   whose description says comma-separated, comma-delimited or separated by commas, each of the other 50 is added after
   reading its description, because some aren't plain lists: Workers' `tags` takes `tag:yes` pairs, a `status` can be
   `all`, and Page Shield's `urls` takes URLs encoded beforehand. The joining comma is sent encoded, as `%2C`, which
   Builds splits, as a live check showed.
-- **Names come from the spec, apart from its mistakes.** `x-fern-sdk-group-name` and `x-fern-sdk-method-name` name 3,679
-  of its 3,952 operations, and cf uses them too. They follow current product names, and a mistake in them shows in
+- **Names come from the spec, apart from its mistakes.** `x-fern-sdk-group-name` and `x-fern-sdk-method-name` name 3,689
+  of its 3,962 operations, and cf uses them too. They follow current product names, and a mistake in them shows in
   Cloudflare's own CLI. Forge would name the other 273 by their `operationId`, outside any group. 271 are hidden copies,
   on one account or one zone, of operations that take either, which stay out, as below. `UNNAMED_OPERATIONS` in
   `generator/patches.ts` leaves out the 2 for the NEL setting, as `zones.settings.get` and `edit` reach them with
@@ -305,6 +307,7 @@ output with a direct reading of the spec. No type check catches them, because th
 | --- | --- | --- |
 | `required` beside a `oneOf`, beside an `allOf` for a property no branch declares, such as one only an `anyOf` in a branch has, or in a branch that doesn't declare the property, such as a `oneOf` branch of a schema that does, also within its `allOf` | Ignores it, so the field is optional | Restates it in a branch that declares the property (182 names) |
 | `readOnly` only on the schema a `$ref` points at | Doesn't see it, and ignores keys beside a `$ref` | Wraps the reference in `allOf` with the flag and the schema's description (559 properties) |
+| `deprecated` only on the schema a `$ref` points at, or on a branch of a property's `allOf` | The same, so the field has no `@deprecated` | Wraps the reference the same way, with the flag, or marks the property (57 properties) |
 | `writeOnly` | Has no such flag | Stops requiring the field (21), also where a branch of its schema, or a schema built on it with `allOf`, requires it, so responses don't promise it |
 | An operation's extensions, such as its token permissions and availability, where `x-forge-aliases` names it | Gives the method its alias's own extensions, of which five state an availability and the rest none | Gives each alias those of the operation that it doesn't state (47) |
 | `nullable` in one `allOf` branch, such as Pages' `latest_deployment` | Drops it, or intersects it away | Makes the `allOf` nullable (9 that reach a type, and an error body), whether a property, an item or a map's values, as the official SDK types Pages' |
@@ -447,6 +450,8 @@ Expect to write patches.
 - A Worker's Image Transformations setting on a test account on 2026-12-02: the GET was `null` before a PUT and after a
   DELETE, which answered `null` too, and a PUT answered the setting it stored. A PUT of the GET's result, with its `id`,
   got 400, 10014.
+- Split Tunnel entries of a device profile on a test account on 2026-12-03: neither `address` nor `host`, or both, got
+  400, 2049, and either alone was stored. An unknown key was dropped.
 - Query parameters on a test account on 2026-11-20: Radar refuses `dateRange` beside `dateStart` and `dateEnd`, 2001,
   and `dateStart` alone.
 - Tags on a test account and zone on 2026-11-20: each route serves its own resource types and refuses the other's, 444

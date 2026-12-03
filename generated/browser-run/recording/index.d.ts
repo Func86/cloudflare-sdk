@@ -23,6 +23,6 @@ export type GetResult = {
  *
  * `GET /accounts/{account_id}/browser-rendering/recording/{session_id}`
  *
- * Token permissions (any one): Browser Run Metadata Read, AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write, Browser Run Read.
+ * Token permissions (any one): AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write, Browser Run Read.
  */
 export declare const get: Operation<GetRequest, GetResult>;

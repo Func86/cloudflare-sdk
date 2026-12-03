@@ -35,7 +35,7 @@ export declare const get: Operation<GetRequest, GetResult>;
 
 export type UpdateRequest = {
 	account_id: string;
-	body: $teams_devices.SplitTunnelRequest[];
+	body: $teams_devices.SplitTunnelRequest[] | null;
 };
 export type UpdateResult = $teams_devices.SplitTunnel[];
 /**

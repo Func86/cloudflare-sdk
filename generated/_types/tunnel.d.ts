@@ -6,7 +6,10 @@ export type CfdTunnel = {
 	account_tag?: AccountId;
 	/** Indicates if this is a locally or remotely configured tunnel. If `local`, manage the tunnel using a YAML file on the origin machine. If `cloudflare`, manage the tunnel on the Zero Trust dashboard. */
 	config_src?: ConfigSrc;
-	/** The Cloudflare Tunnel connections between your origin and Cloudflare's edge. */
+	/**
+	 * The Cloudflare Tunnel connections between your origin and Cloudflare's edge.
+	 * @deprecated
+	 */
 	connections?: ConnectionsDeprecated;
 	/** Timestamp of when the tunnel established at least one connection to Cloudflare's edge. If `null`, the tunnel is inactive. */
 	conns_active_at?: ConnsActiveAt;
@@ -22,7 +25,10 @@ export type CfdTunnel = {
 	metadata?: Metadata;
 	/** A user-friendly name for a tunnel. */
 	name?: TunnelName;
-	/** If `true`, the tunnel can be configured remotely from the Zero Trust dashboard. If `false`, the tunnel must be configured locally on the origin machine. */
+	/**
+	 * If `true`, the tunnel can be configured remotely from the Zero Trust dashboard. If `false`, the tunnel must be configured locally on the origin machine.
+	 * @deprecated
+	 */
 	remote_config?: RemoteConfig;
 	/** The status of the tunnel. Valid values are `inactive` (tunnel has never been run), `degraded` (tunnel is active and able to serve traffic but in an unhealthy state), `healthy` (tunnel is active and able to serve traffic), or `down` (tunnel can not serve traffic as it has no connections to the Cloudflare Edge). */
 	status?: Status;
@@ -52,7 +58,10 @@ export type TunnelWarpConnectorClient = {
 export type WarpConnectorTunnel = {
 	/** Cloudflare account ID */
 	account_tag?: AccountId;
-	/** The Cloudflare Tunnel connections between your origin and Cloudflare's edge. */
+	/**
+	 * The Cloudflare Tunnel connections between your origin and Cloudflare's edge.
+	 * @deprecated
+	 */
 	connections?: ConnectionsDeprecated;
 	/** Timestamp of when the tunnel established at least one connection to Cloudflare's edge. If `null`, the tunnel is inactive. */
 	conns_active_at?: ConnsActiveAt;
@@ -515,6 +524,7 @@ export type SchemasConnection = {
 	colo_name?: ColoName;
 	/** UUID of the Cloudflare Tunnel connection. */
 	id?: ConnectionId;
+	/** @deprecated */
 	is_pending_reconnect?: IsPendingReconnect;
 	/** Timestamp of when the connection was established. */
 	opened_at?: string;

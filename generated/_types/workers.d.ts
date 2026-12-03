@@ -791,6 +791,77 @@ export type SecretPatchRequest = {
 	version_tags?: { [key: string]: unknown };
 };
 
+/** JSON-encoded metadata about the uploaded parts and Worker configuration. */
+export type MultipartScriptMetadataInput = {
+	/** Configuration for assets within a Worker. */
+	assets?: Assets2;
+	/** List of bindings attached to a Worker. You can find more about bindings on our docs: https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/#bindings. */
+	bindings?: Bindings;
+	/** Name of the uploaded file that contains the script (e.g. the file adding a listener to the `fetch` event). Indicates a `service worker syntax` Worker. */
+	body_part?: string;
+	/**
+	 * Global CacheW configuration for the Worker. When caching is on,
+	 * the platform provisions a `cloudflare.app` zone for the Worker.
+	 * A `type: worker` entry in the `exports` map can override this
+	 * value for a single entrypoint.
+	 */
+	cache_options?: CacheOptions;
+	/** Choose whether to apply Durable Object code updates immediately or defer them. When omitted, the default strategy applies. */
+	code_update_strategy?: CodeUpdateStrategy | null;
+	/** Date indicating targeted support in the Workers runtime. Backwards incompatible fixes to the runtime following this date will not affect this Worker. */
+	compatibility_date?: CompatibilityDate;
+	/** Flags that enable or disable certain features in the Workers runtime. Used to enable upcoming features or opt in or out of specific changes not included in a `compatibility_date`. */
+	compatibility_flags?: CompatibilityFlags;
+	/**
+	 * Declarative exports for the Worker. Worker entrypoint
+	 * entries (`type: worker`) carry cache configuration for
+	 * that entrypoint.
+	 */
+	exports?: ExportsConfigMap;
+	/**
+	 * Summary of the declarative exports reconciliation that ran
+	 * on this upload. Populated only when the uploaded metadata
+	 * included an `exports` block. Durable Object entries drive
+	 * reconciliation; `type: worker` entries do not contribute to
+	 * this summary.
+	 */
+	exports_reconciliation?: ExportsReconciliationResult;
+	/** Retain assets which exist for a previously uploaded Worker version; used in lieu of providing a completion token. An explicit `assets` upload takes precedence over `keep_assets`. */
+	keep_assets?: boolean;
+	/** List of binding types to keep from previous_upload. */
+	keep_bindings?: string[];
+	/** Limits to apply for this Worker. */
+	limits?: Limits;
+	/** Whether Logpush is turned on for the Worker. */
+	logpush?: Logpush;
+	/** Name of the uploaded file that contains the main module (e.g. the file exporting a `fetch` handler). Indicates a `module syntax` Worker. */
+	main_module?: string;
+	/** Migrations to apply for Durable Objects associated with this Worker. */
+	migrations?: SingleStepMigrations | MultipleStepMigrations;
+	/** Observability settings for the Worker. */
+	observability?: Observability2;
+	/**
+	 * The list of npm packages that were installed and used when this Worker
+	 * version was built.
+	 */
+	package_dependencies?: {
+		/** The exact version that was resolved and installed by the package manager. */
+		installedVersion: string;
+		/** The npm package name. */
+		name: string;
+		/** The version constraint as written in package.json. */
+		packageJsonVersion: string;
+	}[];
+	/** Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or one of region/hostname/host. */
+	placement?: PlacementInfoInput;
+	/** List of strings to use as tags for this Worker. */
+	tags?: string[];
+	/** List of Workers that will consume logs from the attached Worker. */
+	tail_consumers?: TailConsumers;
+	/** Usage model for the Worker invocations. */
+	usage_model?: UsageModel;
+};
+
 /** Limits to apply for this Worker. */
 export type Limits = {
 	/** The amount of CPU time this Worker can use in milliseconds. */
@@ -1659,75 +1730,7 @@ export type MultipartScriptInput = {
 	/** An array of modules (often JavaScript files) comprising a Worker script. At least one module must be present and referenced in the metadata as `main_module` or `body_part` by filename.<br/>Possible Content-Type(s) are: `application/javascript+module`, `text/javascript+module`, `application/javascript`, `text/javascript`, `text/x-python`, `text/x-python-requirement`, `application/wasm`, `text/plain`, `application/octet-stream`, `application/source-map`. */
 	files?: (Blob | string)[];
 	/** JSON-encoded metadata about the uploaded parts and Worker configuration. */
-	metadata: {
-		/** Configuration for assets within a Worker. */
-		assets?: Assets2;
-		/** List of bindings attached to a Worker. You can find more about bindings on our docs: https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/#bindings. */
-		bindings?: Bindings;
-		/** Name of the uploaded file that contains the script (e.g. the file adding a listener to the `fetch` event). Indicates a `service worker syntax` Worker. */
-		body_part?: string;
-		/**
-		 * Global CacheW configuration for the Worker. When caching is on,
-		 * the platform provisions a `cloudflare.app` zone for the Worker.
-		 * A `type: worker` entry in the `exports` map can override this
-		 * value for a single entrypoint.
-		 */
-		cache_options?: CacheOptions;
-		/** Choose whether to apply Durable Object code updates immediately or defer them. When omitted, the default strategy applies. */
-		code_update_strategy?: CodeUpdateStrategy | null;
-		/** Date indicating targeted support in the Workers runtime. Backwards incompatible fixes to the runtime following this date will not affect this Worker. */
-		compatibility_date?: CompatibilityDate;
-		/** Flags that enable or disable certain features in the Workers runtime. Used to enable upcoming features or opt in or out of specific changes not included in a `compatibility_date`. */
-		compatibility_flags?: CompatibilityFlags;
-		/**
-		 * Declarative exports for the Worker. Worker entrypoint
-		 * entries (`type: worker`) carry cache configuration for
-		 * that entrypoint.
-		 */
-		exports?: ExportsConfigMap;
-		/**
-		 * Summary of the declarative exports reconciliation that ran
-		 * on this upload. Populated only when the uploaded metadata
-		 * included an `exports` block. Durable Object entries drive
-		 * reconciliation; `type: worker` entries do not contribute to
-		 * this summary.
-		 */
-		exports_reconciliation?: ExportsReconciliationResult;
-		/** Retain assets which exist for a previously uploaded Worker version; used in lieu of providing a completion token. An explicit `assets` upload takes precedence over `keep_assets`. */
-		keep_assets?: boolean;
-		/** List of binding types to keep from previous_upload. */
-		keep_bindings?: string[];
-		/** Limits to apply for this Worker. */
-		limits?: Limits;
-		/** Whether Logpush is turned on for the Worker. */
-		logpush?: Logpush;
-		/** Name of the uploaded file that contains the main module (e.g. the file exporting a `fetch` handler). Indicates a `module syntax` Worker. */
-		main_module?: string;
-		/** Migrations to apply for Durable Objects associated with this Worker. */
-		migrations?: SingleStepMigrations | MultipleStepMigrations;
-		/** Observability settings for the Worker. */
-		observability?: Observability2;
-		/**
-		 * The list of npm packages that were installed and used when this Worker
-		 * version was built.
-		 */
-		package_dependencies?: {
-			/** The exact version that was resolved and installed by the package manager. */
-			installedVersion: string;
-			/** The npm package name. */
-			name: string;
-			/** The version constraint as written in package.json. */
-			packageJsonVersion: string;
-		}[];
-		/** Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or one of region/hostname/host. */
-		placement?: PlacementInfoInput;
-		/** List of strings to use as tags for this Worker. */
-		tags?: string[];
-		/** List of Workers that will consume logs from the attached Worker. */
-		tail_consumers?: TailConsumers;
-		/** Usage model for the Worker invocations. */
-		usage_model?: UsageModel;
-	};
+	metadata: MultipartScriptMetadataInput;
 };
 
 export type MultipleStepMigrations = MigrationTagConditions & {
@@ -2187,7 +2190,9 @@ export type ScriptResponse = {
 	observability?: Observability2;
 	/** Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or one of region/hostname/host. */
 	placement?: PlacementInfo;
+	/** @deprecated */
 	placement_mode?: PlacementMode & string;
+	/** @deprecated */
 	placement_status?: PlacementStatus & string;
 	/** The immutable ID of the script. */
 	tag?: string;

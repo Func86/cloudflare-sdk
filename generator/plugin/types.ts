@@ -266,7 +266,8 @@ export class Printer {
 	}
 
 	#field(field: Field, mode: Mode, indent: string): string {
-		const notes = [field.description, field.deprecated ? '@deprecated' : undefined].filter(Boolean).join('\n');
+		// Trimmed, as a description ending in a newline would add a blank line before `@deprecated`.
+		const notes = [field.description.trim(), field.deprecated ? '@deprecated' : undefined].filter(Boolean).join('\n');
 		// A `readOnly` field stays optional rather than absent, so a value read from
 		// the API can be sent back, and a mislabelled field can still be sent.
 		const optional = !field.required || (mode === 'write' && field.readOnly);

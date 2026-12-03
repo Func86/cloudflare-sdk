@@ -14,6 +14,16 @@ export type CreateRequest = {
 		allow_updates?: $teams_devices.AllowUpdates;
 		/** Whether to allow devices to leave the organization. */
 		allowed_to_leave?: $teams_devices.AllowedToLeave;
+		/**
+		 * Deprecated and unused. This field is ignored by the server.
+		 * @deprecated
+		 */
+		always_exclude?: $teams_devices.AlwaysExcludeRequest;
+		/**
+		 * Deprecated and unused. This field is ignored by the server.
+		 * @deprecated
+		 */
+		always_include?: $teams_devices.AlwaysIncludeRequest;
 		/** The amount of time in seconds to reconnect after having been disabled. */
 		auto_connect?: $teams_devices.AutoConnect;
 		/** Browser extension proxy settings. Required when profile_type is browser_extension and invalid for WARP profiles. */
@@ -38,7 +48,7 @@ export type CreateRequest = {
 		exclude?: $teams_devices.ExcludeRequest;
 		/** Whether to add Microsoft IPs to Split Tunnel exclusions. */
 		exclude_office_ips?: $teams_devices.ExcludeOfficeIps;
-		fallback_domains?: $teams_devices.FallbackDomains;
+		fallback_domains?: $teams_devices.FallbackDomainsRequest;
 		/** Global Acceleration settings for China. When configured, WARP clients connect to the Global Accelerator addresses instead of the default ones. Please contact your account representative to enable this feature on your account. See https://developers.cloudflare.com/china-network/concepts/global-acceleration/. */
 		global_acceleration?: $teams_devices.GlobalAcceleration;
 		/** List of routes included in the WARP client's tunnel. Both 'exclude' and 'include' cannot be set in the same request. */
@@ -53,13 +63,18 @@ export type CreateRequest = {
 		name: string;
 		/** The precedence of the policy. Lower values indicate higher precedence. Policies will be evaluated in ascending order of this field. */
 		precedence?: $teams_devices.Precedence;
-		/** The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed. */
+		/** The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates. */
 		profile_type?: $teams_devices.ProfileType;
 		/** Determines if the operating system will register WARP's local interface IP with your on-premises DNS server. */
 		register_interface_ip_with_dns?: $teams_devices.RegisterInterfaceIpWithDns;
 		/** Determines whether the WARP client indicates to SCCM that it is inside a VPN boundary. (Windows only). */
 		sccm_vpn_boundary_support?: $teams_devices.SccmVpnBoundarySupport;
 		service_mode_v2?: $teams_devices.ServiceModeV2;
+		/**
+		 * Deprecated and unused. This field is ignored by the server.
+		 * @deprecated
+		 */
+		speed_test_settings?: $teams_devices.SpeedTestSettingsRequest;
 		/** The URL to launch when the Send Feedback button is clicked. */
 		support_url?: $teams_devices.SupportUrl;
 		/** Whether to allow the user to turn off the WARP switch and disconnect the client. */
@@ -142,6 +157,16 @@ export type UpdateRequest = {
 		allow_updates?: $teams_devices.AllowUpdates;
 		/** Whether to allow devices to leave the organization. */
 		allowed_to_leave?: $teams_devices.AllowedToLeave;
+		/**
+		 * Deprecated and unused. This field is ignored by the server.
+		 * @deprecated
+		 */
+		always_exclude?: $teams_devices.AlwaysExcludeRequest;
+		/**
+		 * Deprecated and unused. This field is ignored by the server.
+		 * @deprecated
+		 */
+		always_include?: $teams_devices.AlwaysIncludeRequest;
 		/** The amount of time in seconds to reconnect after having been disabled. */
 		auto_connect?: $teams_devices.AutoConnect;
 		/** Browser extension proxy settings. Required when profile_type is browser_extension and invalid for WARP profiles. */
@@ -150,8 +175,8 @@ export type UpdateRequest = {
 		captive_portal?: $teams_devices.CaptivePortal;
 		/** Whether the policy is the account default. WARP group profiles cannot set this field. */
 		default?: $teams_devices.Default;
-		/** A description of the policy. */
-		description?: $teams_devices.SchemasDescription;
+		/** A description of the profile. Set to null to unset. */
+		description?: $teams_devices.SchemasDescriptionRequest;
 		/** If the `dns_server` field of a fallback domain is not present, the client will fall back to a best guess of the default/system DNS resolvers unless this policy option is set to `true`. */
 		disable_auto_fallback?: $teams_devices.DisableAutoFallback;
 		/** List of DNS search suffixes to apply to clients. Suffixes are evaluated in order. Use an empty array to clear. */
@@ -180,11 +205,18 @@ export type UpdateRequest = {
 		name?: string;
 		/** The precedence of the policy. Lower values indicate higher precedence. Policies will be evaluated in ascending order of this field. */
 		precedence?: $teams_devices.Precedence;
+		/** The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates. */
+		profile_type?: $teams_devices.ProfileType;
 		/** Determines if the operating system will register WARP's local interface IP with your on-premises DNS server. */
 		register_interface_ip_with_dns?: $teams_devices.RegisterInterfaceIpWithDns;
 		/** Determines whether the WARP client indicates to SCCM that it is inside a VPN boundary. (Windows only). */
 		sccm_vpn_boundary_support?: $teams_devices.SccmVpnBoundarySupport;
 		service_mode_v2?: $teams_devices.ServiceModeV2;
+		/**
+		 * Deprecated and unused. This field is ignored by the server.
+		 * @deprecated
+		 */
+		speed_test_settings?: $teams_devices.SpeedTestSettingsRequest;
 		/** The URL to launch when the Send Feedback button is clicked. */
 		support_url?: $teams_devices.SupportUrl;
 		/** Whether to allow the user to turn off the WARP switch and disconnect the client. */
@@ -193,8 +225,8 @@ export type UpdateRequest = {
 		tunnel_protocol?: $teams_devices.TunnelProtocol;
 		/** Determines whether uninstalling the WARP client requires an override code. (Windows only). */
 		uninstall_protection?: $teams_devices.UninstallProtection;
-		/** Virtual network access settings for the device. */
-		virtual_networks?: $teams_devices.VirtualNetworks;
+		/** Virtual network access settings for the device. Both `allowed` and `default` are required when configuring `virtual_networks` for the first time; either may be omitted when updating an existing configuration. */
+		virtual_networks?: $teams_devices.VirtualNetworksUpdateRequest;
 	};
 };
 export type UpdateResult = $teams_devices.DeviceSettingsPolicy;

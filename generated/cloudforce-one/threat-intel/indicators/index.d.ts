@@ -152,6 +152,66 @@ export type DeleteResult = {
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
 
+export type EditRequest = {
+	/** Account ID. */
+	account_id: string;
+	/** Dataset ID. */
+	dataset_id: string;
+	/** Indicator UUID. */
+	indicator_id: string;
+	body?: {
+		indicatorType?: string;
+		relatedEvents?: {
+			datasetId: string;
+			eventId: string;
+		}[];
+		tags?: (string | {
+			categoryName?: string;
+			value: string;
+		})[];
+		/** Traffic Light Protocol designation. Case-insensitive on input, stored and returned as UPPERCASE. Allowed values: clear, green, amber, amber-strict, red, purple. */
+		tlp?: string;
+		value?: string;
+	};
+};
+export type EditResult = {
+	createdAt: string;
+	/** The dataset ID this indicator belongs to. Included in list responses. */
+	datasetId?: string;
+	indicatorType: string;
+	/** Related events, capped by `relatedEventsLimit` (default 2). Check `relatedEventsHasMore` to detect a capped list; pass `relatedEventsLimit=-1` to retrieve all of them. */
+	relatedEvents?: ({
+		datasetId: string;
+		/** ISO 8601 date of the related event. Null for legacy relationships created before event-date tracking was added. */
+		eventDate?: string | null;
+		eventId: string;
+	})[];
+	/** True when this indicator appears in more events than `relatedEvents` contains because `relatedEventsLimit` capped the list. Pass `relatedEventsLimit=-1` to retrieve every related event. */
+	relatedEventsHasMore?: boolean;
+	tags?: ({
+		/** The UUID of the tag category, or null when the tag is uncategorized. */
+		categoryId?: string | null;
+		categoryName?: string;
+		uuid?: string;
+		value?: string;
+	})[];
+	/** Traffic Light Protocol designation. UPPERCASE. Possible values: CLEAR, GREEN, AMBER, AMBER-STRICT, RED, PURPLE. Null when not set. */
+	tlp?: string | null;
+	updatedAt: string;
+	uuid: string;
+	value: string;
+};
+/**
+ * Update an indicator
+ *
+ * Updates the given fields of an indicator and leaves the other fields unchanged.
+ *
+ * `PATCH /accounts/{account_id}/cloudforce-one/events/dataset/{dataset_id}/indicators/{indicator_id}`
+ *
+ * Token permissions (any one): Cloudforce One Write.
+ */
+export declare const edit: Operation<EditRequest, EditResult>;
+
 export type GetRequest = {
 	/** Account ID. */
 	account_id: string;
@@ -366,63 +426,3 @@ export type ListResult = {
  * Token permissions (any one): Cloudforce One Write, Cloudforce One Read.
  */
 export declare const list: Operation<ListRequest, ListResult>;
-
-export type UpdateRequest = {
-	/** Account ID. */
-	account_id: string;
-	/** Dataset ID. */
-	dataset_id: string;
-	/** Indicator UUID. */
-	indicator_id: string;
-	body?: {
-		indicatorType?: string;
-		relatedEvents?: {
-			datasetId: string;
-			eventId: string;
-		}[];
-		tags?: (string | {
-			categoryName?: string;
-			value: string;
-		})[];
-		/** Traffic Light Protocol designation. Case-insensitive on input, stored and returned as UPPERCASE. Allowed values: clear, green, amber, amber-strict, red, purple. */
-		tlp?: string;
-		value?: string;
-	};
-};
-export type UpdateResult = {
-	createdAt: string;
-	/** The dataset ID this indicator belongs to. Included in list responses. */
-	datasetId?: string;
-	indicatorType: string;
-	/** Related events, capped by `relatedEventsLimit` (default 2). Check `relatedEventsHasMore` to detect a capped list; pass `relatedEventsLimit=-1` to retrieve all of them. */
-	relatedEvents?: ({
-		datasetId: string;
-		/** ISO 8601 date of the related event. Null for legacy relationships created before event-date tracking was added. */
-		eventDate?: string | null;
-		eventId: string;
-	})[];
-	/** True when this indicator appears in more events than `relatedEvents` contains because `relatedEventsLimit` capped the list. Pass `relatedEventsLimit=-1` to retrieve every related event. */
-	relatedEventsHasMore?: boolean;
-	tags?: ({
-		/** The UUID of the tag category, or null when the tag is uncategorized. */
-		categoryId?: string | null;
-		categoryName?: string;
-		uuid?: string;
-		value?: string;
-	})[];
-	/** Traffic Light Protocol designation. UPPERCASE. Possible values: CLEAR, GREEN, AMBER, AMBER-STRICT, RED, PURPLE. Null when not set. */
-	tlp?: string | null;
-	updatedAt: string;
-	uuid: string;
-	value: string;
-};
-/**
- * Update an indicator
- *
- * Updates the given fields of an indicator and leaves the other fields unchanged.
- *
- * `PATCH /accounts/{account_id}/cloudforce-one/events/dataset/{dataset_id}/indicators/{indicator_id}`
- *
- * Token permissions (any one): Cloudforce One Write.
- */
-export declare const update: Operation<UpdateRequest, UpdateResult>;

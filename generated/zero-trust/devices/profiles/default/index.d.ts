@@ -28,10 +28,22 @@ export type UpdateRequest = {
 		allow_updates?: $teams_devices.AllowUpdates;
 		/** Whether to allow devices to leave the organization. */
 		allowed_to_leave?: $teams_devices.AllowedToLeave;
+		/**
+		 * Deprecated and unused. This field is ignored by the server.
+		 * @deprecated
+		 */
+		always_exclude?: $teams_devices.AlwaysExcludeRequest;
+		/**
+		 * Deprecated and unused. This field is ignored by the server.
+		 * @deprecated
+		 */
+		always_include?: $teams_devices.AlwaysIncludeRequest;
 		/** The amount of time in seconds to reconnect after having been disabled. */
 		auto_connect?: $teams_devices.AutoConnect;
 		/** Turn on the captive portal after the specified amount of time. */
 		captive_portal?: $teams_devices.CaptivePortal;
+		/** A description of the profile. Set to null to unset. */
+		description?: $teams_devices.SchemasDescriptionRequest;
 		/** If the `dns_server` field of a fallback domain is not present, the client will fall back to a best guess of the default/system DNS resolvers unless this policy option is set to `true`. */
 		disable_auto_fallback?: $teams_devices.DisableAutoFallback;
 		/** List of DNS search suffixes to apply to clients. Suffixes are evaluated in order. Use an empty array to clear. */
@@ -57,6 +69,11 @@ export type UpdateRequest = {
 		/** Determines whether the WARP client indicates to SCCM that it is inside a VPN boundary. (Windows only). */
 		sccm_vpn_boundary_support?: $teams_devices.SccmVpnBoundarySupport;
 		service_mode_v2?: $teams_devices.ServiceModeV2;
+		/**
+		 * Deprecated and unused. This field is ignored by the server.
+		 * @deprecated
+		 */
+		speed_test_settings?: $teams_devices.SpeedTestSettingsRequest;
 		/** The URL to launch when the Send Feedback button is clicked. */
 		support_url?: $teams_devices.SupportUrl;
 		/** Whether to allow the user to turn off the WARP switch and disconnect the client. */
@@ -65,8 +82,8 @@ export type UpdateRequest = {
 		tunnel_protocol?: $teams_devices.TunnelProtocol;
 		/** Determines whether uninstalling the WARP client requires an override code. (Windows only). */
 		uninstall_protection?: $teams_devices.UninstallProtection;
-		/** Virtual network access settings for the device. */
-		virtual_networks?: $teams_devices.VirtualNetworks;
+		/** Virtual network access settings for the device. Both `allowed` and `default` are required when configuring `virtual_networks` for the first time; either may be omitted when updating an existing configuration. */
+		virtual_networks?: $teams_devices.VirtualNetworksUpdateRequest;
 	};
 };
 export type UpdateResult = $teams_devices.DefaultDeviceSettingsPolicy;

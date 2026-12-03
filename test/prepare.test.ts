@@ -373,6 +373,49 @@ test('a reference to a readOnly schema is marked readOnly, and keeps its documen
 	assert.deepEqual(properties.plain, { allOf: [{ $ref: '#/components/schemas/plain' }], readOnly: true });
 });
 
+test('a reference to a deprecated schema is marked deprecated, and keeps its documentation', () => {
+	const doc = document({});
+	doc.components.schemas = {
+		// As a Logpush job's `frequency`.
+		frequency: { type: 'string', description: 'Use max_upload_* instead.', deprecated: true },
+		current: { type: 'string' },
+		secret: { type: 'string', deprecated: true, writeOnly: true },
+		job: {
+			type: 'object',
+			properties: {
+				frequency: { $ref: '#/components/schemas/frequency' },
+				current: { $ref: '#/components/schemas/current' },
+				secret: { $ref: '#/components/schemas/secret' },
+			},
+		},
+		// As a Worker's `placement_mode`, inline and through a reference.
+		placed: {
+			type: 'object',
+			properties: {
+				mode: { allOf: [{ $ref: '#/components/schemas/current' }, { type: 'string', deprecated: true }] },
+				legacy: { allOf: [{ $ref: '#/components/schemas/frequency' }, { description: 'Legacy.' }] },
+				live: { allOf: [{ $ref: '#/components/schemas/current' }, { description: 'Live.' }] },
+			},
+		},
+		// Visited after the job's properties are wrapped, it still sees that `secret` is writeOnly.
+		built: { allOf: [{ $ref: '#/components/schemas/job' }], required: ['secret'] },
+	};
+	assert.deepEqual(normalizeFlags(doc), { readOnly: 0, writeOnly: 1, nullable: 0, deprecated: 4 });
+	const properties = doc.components.schemas['job']?.['properties'];
+	assert.deepEqual(properties.frequency, {
+		allOf: [{ $ref: '#/components/schemas/frequency' }],
+		description: 'Use max_upload_* instead.',
+		deprecated: true,
+	});
+	assert.deepEqual(properties.current, { $ref: '#/components/schemas/current' });
+	assert.deepEqual(properties.secret, { allOf: [{ $ref: '#/components/schemas/secret' }], deprecated: true, writeOnly: true });
+	assert.deepEqual(doc.components.schemas['built']?.['required'], []);
+	const placed = doc.components.schemas['placed']?.['properties'];
+	assert.equal(placed.mode.deprecated, true);
+	assert.equal(placed.legacy.deprecated, true);
+	assert.equal(placed.live.deprecated, undefined);
+});
+
 test('a writeOnly field stops being required, by its schema, by the branches of it and by a schema built on it', () => {
 	const doc = document({});
 	doc.components.schemas = {
@@ -598,7 +641,7 @@ test('data that looks like a schema is left as it is, and a name that looks like
 		return doc;
 	};
 	const doc = make();
-	assert.deepEqual(normalizeFlags(doc), { readOnly: 0, writeOnly: 0, nullable: 0 });
+	assert.deepEqual(normalizeFlags(doc), { readOnly: 0, writeOnly: 0, nullable: 0, deprecated: 0 });
 	// The response, the schema and the three properties.
 	assert.equal(restateRequired(doc), 5);
 	const restated: Schema = {

@@ -54,6 +54,38 @@ export type DeleteResult = {
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
 
+export type EditRequest = {
+	/** Account ID. */
+	account_id: string;
+	/** Category UUID. */
+	category_id: string;
+	body?: {
+		killChain?: number;
+		mitreAttack?: string[];
+		mitreCapec?: string[];
+		name?: string;
+		shortname?: string;
+	};
+};
+export type EditResult = {
+	killChain: number;
+	mitreAttack?: string[];
+	mitreCapec?: string[];
+	name: string;
+	shortname?: string;
+	uuid: string;
+};
+/**
+ * Update an event category
+ *
+ * Updates the given fields of an event category and leaves the other fields unchanged.
+ *
+ * `PATCH /accounts/{account_id}/cloudforce-one/events/event-categories/by-id/{category_id}`
+ *
+ * Token permissions (any one): Cloudforce One Write.
+ */
+export declare const edit: Operation<EditRequest, EditResult>;
+
 export type GetRequest = {
 	/** Account ID. */
 	account_id: string;
@@ -135,35 +167,3 @@ export type ReplaceResult = {
  * Token permissions (any one): Cloudforce One Write, Cloudforce One Read.
  */
 export declare const replace: Operation<ReplaceRequest, ReplaceResult>;
-
-export type UpdateRequest = {
-	/** Account ID. */
-	account_id: string;
-	/** Category UUID. */
-	category_id: string;
-	body?: {
-		killChain?: number;
-		mitreAttack?: string[];
-		mitreCapec?: string[];
-		name?: string;
-		shortname?: string;
-	};
-};
-export type UpdateResult = {
-	killChain: number;
-	mitreAttack?: string[];
-	mitreCapec?: string[];
-	name: string;
-	shortname?: string;
-	uuid: string;
-};
-/**
- * Update an event category
- *
- * Updates the given fields of an event category and leaves the other fields unchanged.
- *
- * `PATCH /accounts/{account_id}/cloudforce-one/events/event-categories/by-id/{category_id}`
- *
- * Token permissions (any one): Cloudforce One Write.
- */
-export declare const update: Operation<UpdateRequest, UpdateResult>;

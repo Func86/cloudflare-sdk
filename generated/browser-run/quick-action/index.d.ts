@@ -61,7 +61,7 @@ export type AccessibilityTreeRequest = {
 			timeout?: number;
 			waitUntil?: ("load" | "domcontentloaded" | "networkidle0" | "networkidle2")[] | "load" | "domcontentloaded" | "networkidle0" | "networkidle2";
 		};
-		/** Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. */
+		/** Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB. */
 		html?: string;
 		interestingOnly?: boolean;
 		/** Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'. */
@@ -173,7 +173,7 @@ export type ContentRequest = {
 			timeout?: number;
 			waitUntil?: ("load" | "domcontentloaded" | "networkidle0" | "networkidle2")[] | "load" | "domcontentloaded" | "networkidle0" | "networkidle2";
 		};
-		/** Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. */
+		/** Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB. */
 		html?: string;
 		/** Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'. */
 		rejectRequestPattern?: string[];
@@ -288,7 +288,7 @@ export type JsonRequest = {
 			timeout?: number;
 			waitUntil?: ("load" | "domcontentloaded" | "networkidle0" | "networkidle2")[] | "load" | "domcontentloaded" | "networkidle0" | "networkidle2";
 		};
-		/** Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. */
+		/** Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB. */
 		html?: string;
 		prompt?: string;
 		/** Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'. */
@@ -403,7 +403,7 @@ export type LinksRequest = {
 			timeout?: number;
 			waitUntil?: ("load" | "domcontentloaded" | "networkidle0" | "networkidle2")[] | "load" | "domcontentloaded" | "networkidle0" | "networkidle2";
 		};
-		/** Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. */
+		/** Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB. */
 		html?: string;
 		/** Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'. */
 		rejectRequestPattern?: string[];
@@ -512,7 +512,7 @@ export type MarkdownRequest = {
 			timeout?: number;
 			waitUntil?: ("load" | "domcontentloaded" | "networkidle0" | "networkidle2")[] | "load" | "domcontentloaded" | "networkidle0" | "networkidle2";
 		};
-		/** Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. */
+		/** Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB. */
 		html?: string;
 		/** Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'. */
 		rejectRequestPattern?: string[];
@@ -620,7 +620,7 @@ export type PdfRequest = {
 			timeout?: number;
 			waitUntil?: ("load" | "domcontentloaded" | "networkidle0" | "networkidle2")[] | "load" | "domcontentloaded" | "networkidle0" | "networkidle2";
 		};
-		/** Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. */
+		/** Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB. */
 		html?: string;
 		/** Check [options](https://pptr.dev/api/puppeteer.pdfoptions). */
 		pdfOptions?: {
@@ -771,7 +771,7 @@ export type ScrapeRequest = {
 			timeout?: number;
 			waitUntil?: ("load" | "domcontentloaded" | "networkidle0" | "networkidle2")[] | "load" | "domcontentloaded" | "networkidle0" | "networkidle2";
 		};
-		/** Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. */
+		/** Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB. */
 		html?: string;
 		/** Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'. */
 		rejectRequestPattern?: string[];
@@ -902,7 +902,7 @@ export type ScreenshotRequest = {
 			timeout?: number;
 			waitUntil?: ("load" | "domcontentloaded" | "networkidle0" | "networkidle2")[] | "load" | "domcontentloaded" | "networkidle0" | "networkidle2";
 		};
-		/** Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. */
+		/** Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB. */
 		html?: string;
 		/** Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'. */
 		rejectRequestPattern?: string[];
@@ -1051,7 +1051,7 @@ export type SnapshotRequest = {
 			timeout?: number;
 			waitUntil?: ("load" | "domcontentloaded" | "networkidle0" | "networkidle2")[] | "load" | "domcontentloaded" | "networkidle0" | "networkidle2";
 		};
-		/** Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. */
+		/** Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB. */
 		html?: string;
 		interestingOnly?: boolean;
 		/** Check [options](https://pptr.dev/api/puppeteer.pdfoptions). */
@@ -1190,7 +1190,7 @@ export type SnapshotResult = {
 /**
  * Capture multiple page formats.
  *
- * Capture at least two formats from one prepared page: HTML, screenshot, Markdown, accessibility tree, PDF, links, scrape, or JSON. Defaults to HTML and screenshot. Format-specific options use the same fields as standalone actions. Scrape requires elements. An origin 304 returns HTTP 200 with an empty result and meta.status 304, without captures or AI work, and is not cached. JSON snapshots share one actionTimeout budget across navigation, captures, retries, and AI (default 60 seconds, maximum 120 seconds). Other snapshots retain existing timeout behavior. Formats use a fixed capture order, not array order; a live page may change between captures. Any format failure fails the request.
+ * Capture at least two formats from one prepared page: HTML, screenshot, Markdown, accessibility tree, PDF, links, scrape, or JSON. Defaults to HTML and screenshot. Format-specific options use the same fields as standalone actions. Scrape requires elements. JSON snapshots share one actionTimeout budget across navigation, captures, retries, and AI (default 60 seconds, maximum 120 seconds). Other snapshots retain existing timeout behavior. Formats use a fixed capture order, not array order; a live page may change between captures. Any format failure fails the request.
  *
  * `POST /accounts/{account_id}/browser-rendering/snapshot`
  *

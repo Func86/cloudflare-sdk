@@ -59,6 +59,36 @@ export type DeleteResult = {
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
 
+export type EditRequest = {
+	/** Account ID. */
+	account_id: string;
+	/** Dataset UUID. */
+	dataset_id: string;
+	/** Indicator UUID. */
+	indicator_id: string;
+	/** Relationship UUID. */
+	rel_uuid: string;
+	body?: {
+		/** Updated confidence. null clears it. */
+		confidence?: number | null;
+		/** Updated metadata. null clears it. */
+		metadata?: { [key: string]: unknown } | null;
+		/** Updated relationship type. */
+		type?: string;
+	};
+};
+export type EditResult = { [key: string]: unknown };
+/**
+ * Update an indicator relationship
+ *
+ * Updates the given fields of an indicator relationship and leaves the other fields unchanged.
+ *
+ * `PATCH /accounts/{account_id}/cloudforce-one/events/dataset/{dataset_id}/indicators/{indicator_id}/relationships/{rel_uuid}`
+ *
+ * Token permissions (any one): Cloudforce One Write.
+ */
+export declare const edit: Operation<EditRequest, EditResult>;
+
 export type ListRequest = {
 	/** Account ID. */
 	account_id: string;
@@ -100,33 +130,3 @@ export type ListResult = {
  * Token permissions (any one): Cloudforce One Write, Cloudforce One Read.
  */
 export declare const list: Operation<ListRequest, ListResult>;
-
-export type UpdateRequest = {
-	/** Account ID. */
-	account_id: string;
-	/** Dataset UUID. */
-	dataset_id: string;
-	/** Indicator UUID. */
-	indicator_id: string;
-	/** Relationship UUID. */
-	rel_uuid: string;
-	body?: {
-		/** Updated confidence. null clears it. */
-		confidence?: number | null;
-		/** Updated metadata. null clears it. */
-		metadata?: { [key: string]: unknown } | null;
-		/** Updated relationship type. */
-		type?: string;
-	};
-};
-export type UpdateResult = { [key: string]: unknown };
-/**
- * Update an indicator relationship
- *
- * Updates the given fields of an indicator relationship and leaves the other fields unchanged.
- *
- * `PATCH /accounts/{account_id}/cloudforce-one/events/dataset/{dataset_id}/indicators/{indicator_id}/relationships/{rel_uuid}`
- *
- * Token permissions (any one): Cloudforce One Write.
- */
-export declare const update: Operation<UpdateRequest, UpdateResult>;

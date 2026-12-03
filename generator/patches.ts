@@ -56,6 +56,9 @@ const RULE_ACTION_PARAMETERS =
 const R2_ONE_SELECTOR =
 	'Temporary R2 credentials asked for with neither `permission` nor `actions`, or with both, got 400, 10040, "The JSON you provided was not well formed", on the playground account, 2026-11-20. Either alone got past that, to 401 for a made-up parent key. The descriptions say exactly one.';
 
+const SPLIT_TUNNEL_ONE_TARGET =
+	'Split Tunnel entries with neither `address` nor `host`, or with both, got 400, 2049, "host and Address both cannot be empty" or "cannot be present", in the exclude and include lists of a probe device profile and in its own `exclude`, on the playground account, 2026-12-03. Either alone was stored, and an unknown key was dropped. The descriptions say only one.';
+
 const PROFILE_IDS =
 	'Profiling a probe Worker\'s latest version with actor_id alone, and with namespace_id alone, got 400, 10004, on the playground account, 2026-11-25. Both, made up, got past that to 404, 10066, and neither to 404, 10393. The descriptions say they go together. A preview deployment\'s profile shares the body.';
 
@@ -393,6 +396,33 @@ export const SPEC_PATCHES: readonly SpecPatch[] = [
 			delete node['required'];
 		},
 	},
+	...(['teams-devices_split_tunnel_request', 'teams-devices_split_tunnel_include_request'] as const).map(
+		(name): SpecPatch => ({
+			id: `${name}-one-target`,
+			evidence: SPLIT_TUNNEL_ONE_TARGET,
+			pointer: `/components/schemas/${name}`,
+			applies: (node) =>
+				node['oneOf'] === undefined &&
+				node['properties']?.['address'] !== undefined &&
+				node['properties']?.['host'] !== undefined &&
+				!['address', 'host'].some((field) => node['required']?.includes(field)),
+			// An unknown key is dropped, so neither member takes one.
+			apply: (node) => {
+				const { address, host, ...shared } = node['properties'] as Record<string, Schema>;
+				const required = (node['required'] as string[] | undefined) ?? [];
+				const member = (field: string, schema: Schema): Schema => ({
+					type: 'object',
+					properties: { ...structuredClone(shared), [field]: schema },
+					required: [...required, field],
+				});
+				node['oneOf'] = [member('address', address!), member('host', host!)];
+				delete node['type'];
+				delete node['properties'];
+				delete node['required'];
+				delete node['additionalProperties'];
+			},
+		}),
+	),
 	...(['delete', 'get'] as const).flatMap((verb) => [tagAccessApplication(verb), tagZoneTypes(verb)]),
 	{
 		id: 'resource-tagging-update-zone-body',
@@ -614,6 +644,8 @@ export const COMMA_LISTS: Readonly<Record<string, readonly string[]>> = {
 export const EXCLUSIVE_MODELS: Readonly<Record<string, string>> = {
 	// A patch makes it a oneOf.
 	r2_temp_access_creds_request: R2_ONE_SELECTOR,
+	'teams-devices_split_tunnel_request': SPLIT_TUNNEL_ONE_TARGET,
+	'teams-devices_split_tunnel_include_request': SPLIT_TUNNEL_ONE_TARGET,
 	rulesets_RequestRule: `${RULE_ACTION_PARAMETERS} A managed_challenge rule saved with action_parameters {} on the playground zone, 2026-11-08, came back without the field, in the write's response and when read. So a rule whose action takes no parameters has none, sent or read, which action_parameters?: never says.`,
 };
 

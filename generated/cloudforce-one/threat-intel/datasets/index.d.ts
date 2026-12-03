@@ -52,6 +52,35 @@ export type DeleteResult = {
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
 
+export type EditRequest = {
+	/** Account ID. */
+	account_id: string;
+	/** Dataset ID. */
+	dataset_id: string;
+	body?: {
+		/** If true, then anyone can search the dataset. If false, then its limited to the account. */
+		isPublic: boolean;
+		/** Used to describe the dataset within the account context. */
+		name: string;
+	};
+};
+export type EditResult = {
+	isAnalytics: boolean;
+	isPublic: boolean;
+	name: string;
+	uuid: string;
+};
+/**
+ * Update a dataset
+ *
+ * Updates a dataset's `name` and `isPublic` setting. Both fields are required.
+ *
+ * `PATCH /accounts/{account_id}/cloudforce-one/events/dataset/{dataset_id}`
+ *
+ * Token permissions (any one): Cloudforce One Write.
+ */
+export declare const edit: Operation<EditRequest, EditResult>;
+
 export type GetRequest = {
 	/** Account ID. */
 	account_id: string;
@@ -275,32 +304,3 @@ export type ReplaceResult = {
  * Token permissions (any one): Cloudforce One Write, Cloudforce One Read.
  */
 export declare const replace: Operation<ReplaceRequest, ReplaceResult>;
-
-export type UpdateRequest = {
-	/** Account ID. */
-	account_id: string;
-	/** Dataset ID. */
-	dataset_id: string;
-	body?: {
-		/** If true, then anyone can search the dataset. If false, then its limited to the account. */
-		isPublic: boolean;
-		/** Used to describe the dataset within the account context. */
-		name: string;
-	};
-};
-export type UpdateResult = {
-	isAnalytics: boolean;
-	isPublic: boolean;
-	name: string;
-	uuid: string;
-};
-/**
- * Update a dataset
- *
- * Updates a dataset's `name` and `isPublic` setting. Both fields are required.
- *
- * `PATCH /accounts/{account_id}/cloudforce-one/events/dataset/{dataset_id}`
- *
- * Token permissions (any one): Cloudforce One Write.
- */
-export declare const update: Operation<UpdateRequest, UpdateResult>;

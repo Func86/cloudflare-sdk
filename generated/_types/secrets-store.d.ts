@@ -19,10 +19,10 @@ export type Identifier = string;
 export type StoreIdentifier = string;
 
 /** The list of services that can use this secret, or null when the secret inherits its store's scopes. Set it to null in a patch to inherit again. An empty list lets no service use the secret. */
-export type InheritableScopes = ("workers" | "ai_gateway" | "dex" | "access" | "containers" | "websearch")[] | null;
+export type InheritableScopes = ("workers" | "ai_gateway" | "dex" | "access" | "containers" | "websearch" | "agents")[] | null;
 
 /** The list of services that can use this secret. Omit it on create or duplicate to inherit the store's scopes. An empty list lets no service use the secret. */
-export type Scopes = ("workers" | "ai_gateway" | "dex" | "access" | "containers" | "websearch")[];
+export type Scopes = ("workers" | "ai_gateway" | "dex" | "access" | "containers" | "websearch" | "agents")[];
 
 /** The name of the secret. */
 export type SecretName = string;
