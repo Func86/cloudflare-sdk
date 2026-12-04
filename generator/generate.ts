@@ -22,7 +22,7 @@ import { prepare } from './prepare.ts';
 import type { OpenApiDocument } from './spec.ts';
 
 // Bump this SHA, a commit of cloudflare/api-schemas, to generate from a newer document.
-const OPENAPI_VERSION = '6ec8f104045b1c32c5f2e58975fb32f274d403a6';
+const OPENAPI_VERSION = 'fa73c6499d65b0367cbc40445bfff86b5c507db7';
 const OPENAPI_URL = `https://raw.githubusercontent.com/cloudflare/api-schemas/${OPENAPI_VERSION}/openapi.json`;
 
 async function loadDocument(path: string | undefined): Promise<OpenApiDocument> {

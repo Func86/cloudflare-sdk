@@ -2,6 +2,26 @@
 import type { Operation } from "#runtime";
 import type * as $magic from "../../_types/magic.js";
 
+export type BulkDeleteRequest = {
+	/** Identifier */
+	account_id: string;
+	body: $magic.RouteDeleteManyRequestInput;
+};
+export type BulkDeleteResult = {
+	deleted?: boolean;
+	deleted_routes?: $magic.Route[];
+};
+/**
+ * Delete Many Routes
+ *
+ * Delete multiple Magic static routes.
+ *
+ * `DELETE /accounts/{account_id}/magic/routes`
+ *
+ * Token permissions (any one): Magic WAN Write, Magic Transit Write.
+ */
+export declare const bulkDelete: Operation<BulkDeleteRequest, BulkDeleteResult>;
+
 export type BulkUpdateRequest = {
 	/** Identifier */
 	account_id: string;
@@ -60,26 +80,6 @@ export type DeleteResult = {
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
-
-export type EmptyRequest = {
-	/** Identifier */
-	account_id: string;
-	body: $magic.RouteDeleteManyRequestInput;
-};
-export type EmptyResult = {
-	deleted?: boolean;
-	deleted_routes?: $magic.Route[];
-};
-/**
- * Delete Many Routes
- *
- * Delete multiple Magic static routes.
- *
- * `DELETE /accounts/{account_id}/magic/routes`
- *
- * Token permissions (any one): Magic WAN Write, Magic Transit Write.
- */
-export declare const empty: Operation<EmptyRequest, EmptyResult>;
 
 export type GetRequest = {
 	/** Identifier */

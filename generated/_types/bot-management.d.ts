@@ -296,8 +296,6 @@ export type BaseConfig = {
 	is_robots_txt_managed?: IsRobotsTxtManaged;
 	/** Whether to use JavaScript Detection results submitted through the API for this zone. */
 	jsd_api_results_enabled?: JsdApiResultsEnabled;
-	/** Whether Cloudflare can collect and share site and page insights for this zone to help search and AI services discover your pages and keep up as they change. Omitted when no explicit choice is stored. */
-	site_insights_sharing_enabled?: SiteInsightsSharingEnabled;
 	/** A read-only field that indicates whether the zone currently is running the latest ML model. */
 	using_latest_model?: UsingLatestModel;
 };
@@ -330,8 +328,6 @@ export type BaseConfigInput = {
 	is_robots_txt_managed?: IsRobotsTxtManaged;
 	/** Whether to use JavaScript Detection results submitted through the API for this zone. */
 	jsd_api_results_enabled?: JsdApiResultsEnabled;
-	/** Whether Cloudflare can collect and share site and page insights for this zone to help search and AI services discover your pages and keep up as they change. Omitted when no explicit choice is stored. */
-	site_insights_sharing_enabled?: SiteInsightsSharingEnabled;
 	/** A read-only field that indicates whether the zone currently is running the latest ML model. */
 	using_latest_model?: UsingLatestModel;
 };
@@ -359,9 +355,6 @@ export type FeedbackType = "false_positive" | "false_negative";
 
 /** Use lightweight, invisible JavaScript detections to improve Bot Management. [Learn more about JavaScript Detections](https://developers.cloudflare.com/bots/reference/javascript-detections/). */
 export type EnableJs = boolean;
-
-/** Whether Cloudflare can collect and share site and page insights for this zone to help search and AI services discover your pages and keep up as they change. Omitted when no explicit choice is stored. */
-export type SiteInsightsSharingEnabled = boolean;
 
 /** Whether to disable tracking the highest bot score for a session in the Bot Management cookie. */
 export type SuppressSessionScore = boolean;

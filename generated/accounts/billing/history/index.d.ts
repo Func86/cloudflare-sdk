@@ -7,7 +7,7 @@ export type ListRequest = {
 	account_id: string;
 	/** Page number of paginated results. */
 	page?: number;
-	/** Number of items per page. */
+	/** Number of items per page. Values above 50 are capped at 50. */
 	per_page?: number;
 	/** Filter billing history by status. */
 	status?: string;

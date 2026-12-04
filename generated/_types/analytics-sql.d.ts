@@ -3,6 +3,16 @@
 /** Account or zone scope applied to the query. Include exactly one scope tag. Do not include account or zone tenancy predicates in the SQL query when this field is present. */
 export type SqlQueryScope = SqlQueryAccountScope | SqlQueryZoneScope;
 
+/** Execution statistics. All counters are zero for queries authorized through Worker script grants. */
+export type SqlQueryStatistics = {
+	/** Number of source bytes read while executing the query. */
+	bytes_read: number;
+	/** Backend execution time in milliseconds. */
+	elapsed_ms: number;
+	/** Number of source rows read while executing the query. */
+	rows_read: number;
+};
+
 /** Time bounds applied to the dataset's timestamp column. Do not include timestamp predicates in the SQL query when this field is present. */
 export type SqlQueryTimeRange = {
 	/** Inclusive upper bound for the dataset's timestamp column. */
@@ -53,6 +63,7 @@ export type ClickHouseJsonQueryResponse = {
 	rows: number;
 	/** ClickHouse pre-limit count, or rows when unavailable. */
 	rows_before_limit_at_least: number;
+	/** Execution statistics. All counters are zero for queries authorized through Worker script grants. */
 	statistics: SqlQueryStatistics;
 };
 
@@ -134,16 +145,8 @@ export type SqlQueryResponse = {
 	data: { [key: string]: unknown }[];
 	/** Number of rows in `data`. */
 	rows: number;
+	/** Execution statistics. All counters are zero for queries authorized through Worker script grants. */
 	statistics: SqlQueryStatistics;
-};
-
-export type SqlQueryStatistics = {
-	/** Number of source bytes read while executing the query. */
-	bytes_read: number;
-	/** Backend execution time in milliseconds. */
-	elapsed_ms: number;
-	/** Number of source rows read while executing the query. */
-	rows_read: number;
 };
 
 export type SqlQueryZoneScope = {

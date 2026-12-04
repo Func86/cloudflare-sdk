@@ -24,6 +24,13 @@ export type CreateRequest = {
 	};
 };
 export type CreateResult = {
+	/** Beta. Article stats of the feed, counted when the feed is read. */
+	articles: {
+		/** When the feed's newest stored article was fetched. Null when it has none. */
+		last_fetched_at: string | null;
+		/** Number of the feed's stored articles. */
+		total: number;
+	};
 	/** Feed category identifier. Null when unset. */
 	category_id: string | null;
 	/** Display name of the feed category. Null when unset or unresolvable. */
@@ -34,7 +41,21 @@ export type CreateResult = {
 	display_name: string | null;
 	enabled: boolean;
 	id: string;
+	/** Beta. Problems that affect the feed now. Empty when the last poll succeeded, the feed was not polled yet, or it is disabled. */
+	issues: {
+		/** Issue code. Known values: `feed_forbidden`: the feed's site denied access to the feed. `feed_not_found`: the feed URL returns not found or gone. `feed_unreadable`: the response is not a readable RSS or Atom feed, or is too large. `feed_unreachable`: the feed could not be reached (network, timeout, rate limit, redirect or other HTTP error); polling retries automatically. `content_blocked`: the feed polls, but its site blocks Threat Signals from reading its article pages (the newest articles were refused or got a bot-protection challenge). More codes may be added: treat an unknown code as a generic issue. */
+		code: string;
+		/** A general, human-readable description of the issue. */
+		message: string;
+	}[];
 	last_polled_at: string | null;
+	/** Beta. Polling health of the feed. */
+	poll: {
+		/** Failed polls since the last success. 0 after a successful poll. */
+		consecutive_failures: number;
+		/** When a poll of the feed last succeeded. Null when none has. */
+		last_success_at: string | null;
+	};
 	poll_interval_s: number;
 	/** `custom` for a feed added by URL, `curated` for a curated catalog feed. */
 	source_type: string;
@@ -119,6 +140,13 @@ export type EditRequest = {
 	};
 };
 export type EditResult = {
+	/** Beta. Article stats of the feed, counted when the feed is read. */
+	articles: {
+		/** When the feed's newest stored article was fetched. Null when it has none. */
+		last_fetched_at: string | null;
+		/** Number of the feed's stored articles. */
+		total: number;
+	};
 	/** Feed category identifier. Null when unset. */
 	category_id: string | null;
 	/** Display name of the feed category. Null when unset or unresolvable. */
@@ -129,7 +157,21 @@ export type EditResult = {
 	display_name: string | null;
 	enabled: boolean;
 	id: string;
+	/** Beta. Problems that affect the feed now. Empty when the last poll succeeded, the feed was not polled yet, or it is disabled. */
+	issues: {
+		/** Issue code. Known values: `feed_forbidden`: the feed's site denied access to the feed. `feed_not_found`: the feed URL returns not found or gone. `feed_unreadable`: the response is not a readable RSS or Atom feed, or is too large. `feed_unreachable`: the feed could not be reached (network, timeout, rate limit, redirect or other HTTP error); polling retries automatically. `content_blocked`: the feed polls, but its site blocks Threat Signals from reading its article pages (the newest articles were refused or got a bot-protection challenge). More codes may be added: treat an unknown code as a generic issue. */
+		code: string;
+		/** A general, human-readable description of the issue. */
+		message: string;
+	}[];
 	last_polled_at: string | null;
+	/** Beta. Polling health of the feed. */
+	poll: {
+		/** Failed polls since the last success. 0 after a successful poll. */
+		consecutive_failures: number;
+		/** When a poll of the feed last succeeded. Null when none has. */
+		last_success_at: string | null;
+	};
 	poll_interval_s: number;
 	/** `custom` for a feed added by URL, `curated` for a curated catalog feed. */
 	source_type: string;
@@ -180,9 +222,9 @@ export type ListRequest = {
 	per_page?: number;
 	/** Optional 1–100 alias for per_page. When provided, limit takes precedence. */
 	limit?: number;
-	/** Sort by created_at, title, category, or url. Prefix the field with - for descending order; defaults to -created_at. */
+	/** Sort by created_at, title, category (the category's display name), or url. Prefix the field with - for descending order; defaults to -created_at. */
 	sort?: string;
-	/** Exact feed-category filter, up to 100 characters. Omit to include all categories. */
+	/** Exact feed-category filter, up to 100 characters: a feed's `category_id` from the feed categories list, or the legacy free-form category of an older feed. Omit to include all categories. */
 	category?: string;
 	/** Filter by curated or custom feed source. Omit to include both source types. */
 	source_type?: "curated" | "custom";
@@ -199,6 +241,13 @@ export type ListResult = {
 	/** The resolved custom feed limit for the account. */
 	custom_feed_limit: number;
 	feeds: ({
+		/** Beta. Article stats of the feed, counted when the feed is read. */
+		articles: {
+			/** When the feed's newest stored article was fetched. Null when it has none. */
+			last_fetched_at: string | null;
+			/** Number of the feed's stored articles. */
+			total: number;
+		};
 		/** Feed category identifier. Null when unset. */
 		category_id: string | null;
 		/** Display name of the feed category. Null when unset or unresolvable. */
@@ -209,7 +258,21 @@ export type ListResult = {
 		display_name: string | null;
 		enabled: boolean;
 		id: string;
+		/** Beta. Problems that affect the feed now. Empty when the last poll succeeded, the feed was not polled yet, or it is disabled. */
+		issues: {
+			/** Issue code. Known values: `feed_forbidden`: the feed's site denied access to the feed. `feed_not_found`: the feed URL returns not found or gone. `feed_unreadable`: the response is not a readable RSS or Atom feed, or is too large. `feed_unreachable`: the feed could not be reached (network, timeout, rate limit, redirect or other HTTP error); polling retries automatically. `content_blocked`: the feed polls, but its site blocks Threat Signals from reading its article pages (the newest articles were refused or got a bot-protection challenge). More codes may be added: treat an unknown code as a generic issue. */
+			code: string;
+			/** A general, human-readable description of the issue. */
+			message: string;
+		}[];
 		last_polled_at: string | null;
+		/** Beta. Polling health of the feed. */
+		poll: {
+			/** Failed polls since the last success. 0 after a successful poll. */
+			consecutive_failures: number;
+			/** When a poll of the feed last succeeded. Null when none has. */
+			last_success_at: string | null;
+		};
 		poll_interval_s: number;
 		/** `custom` for a feed added by URL, `curated` for a curated catalog feed. */
 		source_type: string;

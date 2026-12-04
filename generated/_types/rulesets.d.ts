@@ -1173,6 +1173,8 @@ export type SetConfigRule = Rule & ({
 		 * @deprecated
 		 */
 		disable_apps?: true;
+		/** Whether to disable Google tag gateway for advertisers. */
+		disable_google_tag_gateway?: true;
 		/** Whether to disable Pay Per Crawl. */
 		disable_pay_per_crawl?: true;
 		/** Whether to disable Real User Monitoring (RUM). */
@@ -1237,6 +1239,8 @@ export type SetConfigRuleInput = RuleInput & ({
 		 * @deprecated
 		 */
 		disable_apps?: true;
+		/** Whether to disable Google tag gateway for advertisers. */
+		disable_google_tag_gateway?: true;
 		/** Whether to disable Pay Per Crawl. */
 		disable_pay_per_crawl?: true;
 		/** Whether to disable Real User Monitoring (RUM). */

@@ -152,6 +152,14 @@ export type AppName = string;
 /** FQDNs to associate with traffic decisions. */
 export type AppHostnames = string[];
 
+/** Fields that are omitted or null keep their current values. */
+export type UpdateBgpSettingsRequest = {
+	/** The ASN Cloudflare uses for BGP sessions with all of the account's BGP-enabled GRE tunnels, IPsec tunnels, and interconnects. Route advertisements from Cloudflare to these on-ramps use this ASN. Defaults to 13335 if never set. It must not equal the customer ASN of any BGP-enabled tunnel or interconnect in the account, and cannot be 23456 (AS_TRANS), 65535, or 4294967295. */
+	cloudflare_asn?: number;
+	/** Per-source toggles controlling which route sources are redistributed into BGP. Each property enables redistribution for one route source. Sources that are omitted or null keep their current values. */
+	redistribute?: UpdateBgpSettingsRedistributeSources;
+};
+
 /** IP Prefix in Classless Inter-Domain Routing format. */
 export type Prefix = string;
 
@@ -267,13 +275,13 @@ export type Cf1SiteUpdate = {
 
 /** Per-source toggles controlling which route sources are redistributed into BGP. Each property enables redistribution for one route source. */
 export type BgpRedistributeSources = {
-	/** Redistribute static WAN routes into BGP */
+	/** Whether the account's static WAN routes are redistributed into BGP and advertised to BGP peers. Defaults to true if never set. */
 	"static:wan": boolean;
 };
 
-/** Per-source toggles controlling which route sources are redistributed into BGP. Each property enables redistribution for one route source. */
+/** Per-source toggles controlling which route sources are redistributed into BGP. Each property enables redistribution for one route source. Sources that are omitted or null keep their current values. */
 export type UpdateBgpSettingsRedistributeSources = {
-	/** Redistribute static WAN routes into BGP */
+	/** Whether the account's static WAN routes are redistributed into BGP and advertised to BGP peers. Defaults to true if never set. */
 	"static:wan"?: boolean;
 };
 
@@ -595,8 +603,9 @@ export type BgpFilterProfile = {
 };
 
 export type BgpSettings = {
-	/** Route advertisements from Cloudflare to ramps in this account will use this ASN. */
+	/** The ASN Cloudflare uses for BGP sessions with all of the account's BGP-enabled GRE tunnels, IPsec tunnels, and interconnects. Route advertisements from Cloudflare to these on-ramps use this ASN. Defaults to 13335 if never set. */
 	cloudflare_asn: number;
+	/** When the BGP settings were last modified. Absent if the account's BGP settings have never been updated. */
 	modified_on?: string;
 	/** Per-source toggles controlling which route sources are redistributed into BGP. Each property enables redistribution for one route source. */
 	redistribute: BgpRedistributeSources;
@@ -1277,13 +1286,6 @@ export type TunnelHealthCheckInput = HealthCheckBaseInput & ({
 	/** The direction of the flow of the healthcheck. Either unidirectional, where the probe comes to you via the tunnel and the result comes back to Cloudflare via the open Internet, or bidirectional where both the probe and result come and go via the tunnel. */
 	direction?: "unidirectional" | "bidirectional";
 });
-
-export type UpdateBgpSettingsRequest = {
-	/** Route advertisements from Cloudflare to ramps in this account will use this ASN. */
-	cloudflare_asn?: number;
-	/** Per-source toggles controlling which route sources are redistributed into BGP. Each property enables redistribution for one route source. */
-	redistribute?: UpdateBgpSettingsRedistributeSources;
-};
 
 export type Wan = {
 	/** Magic WAN health check rate for tunnels created on this link. The default value is `mid`. */

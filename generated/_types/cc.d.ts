@@ -835,6 +835,14 @@ export type ApplicationName = string;
 /** The current lifecycle state of a container instance. */
 export type ContainerInstanceStatusState = "provisioning" | "running" | "failed" | "stopping" | "stopped" | "unhealthy" | "inactive" | "unknown";
 
+/** The deletion is still running and continues on its own. */
+export type SnapshotDeletionInProgress = {
+	/** The bytes of snapshot data this deletion has removed from the registry so far. */
+	bytes_reclaimed: number;
+	/** The ID of a snapshot. */
+	id: SnapshotID;
+};
+
 /** The jurisdiction of a managed registry. */
 export type SnapshotRegistryJurisdiction = "eu" | "fedramp" | "us";
 
@@ -1013,7 +1021,7 @@ export type ApplicationHealthErrors = ApplicationHealthError[];
 export type DefaultImageRegistryKind = "default";
 
 export type DeletedSnapshot = {
-	/** The bytes of snapshot data the delete removed from the registry, excluding data that another snapshot or image still uses. */
+	/** The bytes of snapshot data this deletion removed from the registry. Data still used by another snapshot or image is kept and not counted. */
 	bytes_reclaimed: number;
 	/** The ID of a snapshot. */
 	id: SnapshotID;

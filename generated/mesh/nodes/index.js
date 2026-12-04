@@ -9,4 +9,5 @@ export const list = {"method":"GET","route":"/accounts/{account_id}/warp_connect
 export * as configurations from "./configurations/index.js";
 export * as connections from "./connections/index.js";
 export * as connectors from "./connectors/index.js";
+export * as hostnames from "./hostnames/index.js";
 export * as token from "./token/index.js";

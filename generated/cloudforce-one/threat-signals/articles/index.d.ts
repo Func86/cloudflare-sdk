@@ -364,7 +364,7 @@ export type ListRequest = {
 	fetched_after?: string;
 	/** Include articles fetched at or before this ISO 8601 date-time with Z or a numeric UTC offset; normalized to UTC. */
 	fetched_before?: string;
-	/** Exact match on a feed's legacy free-form category after trimming. Omit to include every category; to filter by the categories shown on feeds, use feed_category_id. */
+	/** Exact match, after trimming, on a feed's `category_id` or the legacy free-form category of an older feed. Omit to include every category. To filter by several categories, use feed_category_id. */
 	feed_category?: string;
 	/** Repeatable feed category UUID filter, using the ids from the feed categories list. An article matches when its feed has any selected category; feeds without a category never match. */
 	feed_category_id?: ("b12a0fd6-f7b9-5393-9ef3-f888d506c550" | "d5b70eaa-626f-5761-b55b-6d9590df49fb" | "3b572d2b-890d-5286-9433-f18c85079030" | "17f90d3b-37d3-5241-8ad4-7d6abbc2006c" | "c68f28e9-7e8f-5d4b-853b-f3076893a9ee" | "bb0e4a94-38ab-5c14-80a7-28cee9f4b139" | "b1ef66d9-a73c-58dc-b269-22d34dfd11f4" | "ab02a976-0a20-5c76-a553-7f6325afacfe")[];

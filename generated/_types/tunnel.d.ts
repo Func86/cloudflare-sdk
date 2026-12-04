@@ -138,7 +138,7 @@ export type Configuration = {
 	/** Indicates if this is a locally or remotely configured tunnel. If `local`, manage the tunnel using a YAML file on the origin machine. If `cloudflare`, manage the tunnel's configuration on the Zero Trust dashboard. */
 	source?: ConfigSrc2;
 	/** UUID of the tunnel. */
-	tunnel_id?: TunnelId3;
+	tunnel_id?: TunnelId2;
 	/** The version of the Tunnel Configuration. */
 	version?: ConfigVersion2;
 };
@@ -414,7 +414,7 @@ export type HostnameRecord = {
 	/** UUID of the tunnel hostname. */
 	id: HostnameRecordId;
 	/** UUID of the tunnel. */
-	tunnel_id: TunnelId2;
+	tunnel_id: TunnelId3;
 };
 
 export type HostnameRoute = {
@@ -430,7 +430,7 @@ export type HostnameRoute = {
 	id?: HostnameRouteId;
 	tun_type?: TunnelType & ("cfd_tunnel" | "warp_connector");
 	/** UUID of the tunnel. */
-	tunnel_id?: TunnelId2;
+	tunnel_id?: TunnelId3;
 	/** A user-friendly name for a tunnel. */
 	tunnel_name?: TunnelName2;
 };
@@ -459,7 +459,7 @@ export type MeshConfigurationResponse = {
 	/** High-availability mode for the Mesh node. `none` means HA is enabled but no provider is configured yet (newly created nodes default to this). `disabled` means HA is explicitly turned off. `aws` uses AWS ENI move for failover. `local` uses virtual IPs (VIPs) on the local interface. */
 	ha_mode: MeshHaMode;
 	/** UUID of the tunnel. */
-	tunnel_id: TunnelId3;
+	tunnel_id: TunnelId2;
 	/** Timestamp of the last update. Null if never updated. */
 	updated_at?: UpdatedAt;
 };

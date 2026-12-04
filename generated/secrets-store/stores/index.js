@@ -3,4 +3,4 @@ export const create = {"method":"POST","route":"/accounts/{account_id}/secrets_s
 const delete_ = {"method":"DELETE","route":"/accounts/{account_id}/secrets_store/stores/{store_id}","query":["force"]};
 export { delete_ as delete };
 export const get = {"method":"GET","route":"/accounts/{account_id}/secrets_store/stores/{store_id}"};
-export const list = {"method":"GET","route":"/accounts/{account_id}/secrets_store/stores","query":["direction","page","per_page","order"],"page":{"kind":"page"}};
+export const list = {"method":"GET","route":"/accounts/{account_id}/secrets_store/stores","query":["direction","page","per_page","order","search"],"page":{"kind":"page"}};

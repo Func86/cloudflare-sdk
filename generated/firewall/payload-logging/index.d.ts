@@ -29,10 +29,10 @@ export type GetResult = $firewall.PayloadLoggingKey;
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
-export type UpdateRequest = AccountOrZone & {
+export type ReplaceRequest = AccountOrZone & {
 	body: $firewall.PayloadLoggingKey;
 };
-export type UpdateResult = $firewall.PayloadLoggingKey;
+export type ReplaceResult = $firewall.PayloadLoggingKey;
 /**
  * Set the payload logging key
  *
@@ -42,4 +42,4 @@ export type UpdateResult = $firewall.PayloadLoggingKey;
  *
  * @beta
  */
-export declare const update: Operation<UpdateRequest, UpdateResult>;
+export declare const replace: Operation<ReplaceRequest, ReplaceResult>;

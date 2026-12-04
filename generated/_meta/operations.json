@@ -432,7 +432,10 @@
   "id": "accounts.subscriptions.get",
   "method": "GET",
   "route": "/{account_or_zone}/{account_or_zone_id}/subscriptions",
-  "response": "envelope"
+  "response": "envelope",
+  "page": {
+   "kind": "page"
+  }
  },
  {
   "id": "accounts.subscriptions.getByIdentifier",
@@ -7796,7 +7799,7 @@
   "response": "envelope"
  },
  {
-  "id": "firewall.payload-logging.update",
+  "id": "firewall.payload-logging.replace",
   "method": "PUT",
   "route": "/{account_or_zone}/{account_or_zone_id}/firewall/payload_logging/key",
   "response": "envelope",
@@ -8606,7 +8609,7 @@
   "response": "json"
  },
  {
-  "id": "intel.attack-surface-report.issue-types.get",
+  "id": "intel.attack-surface-report.issue-types.list",
   "method": "GET",
   "route": "/accounts/{account_id}/intel/attack-surface-report/issue-types",
   "response": "envelope"
@@ -10160,24 +10163,24 @@
   "response": "envelope"
  },
  {
-  "id": "magic-transit.ipsec-tunnels.pskGenerate",
-  "method": "POST",
-  "route": "/accounts/{account_id}/magic/ipsec_tunnels/{ipsec_tunnel_id}/psk_generate",
-  "response": "envelope"
+  "id": "magic-transit.ipsec-tunnels.update",
+  "method": "PUT",
+  "route": "/accounts/{account_id}/magic/ipsec_tunnels/{ipsec_tunnel_id}",
+  "response": "envelope",
+  "body": "json"
  },
  {
-  "id": "magic-transit.ipsec-tunnels.pskSet",
+  "id": "magic-transit.ipsec-tunnels.psk.bulkSet",
   "method": "POST",
   "route": "/accounts/{account_id}/magic/ipsec_tunnels/psk",
   "response": "envelope",
   "body": "json"
  },
  {
-  "id": "magic-transit.ipsec-tunnels.update",
-  "method": "PUT",
-  "route": "/accounts/{account_id}/magic/ipsec_tunnels/{ipsec_tunnel_id}",
-  "response": "envelope",
-  "body": "json"
+  "id": "magic-transit.ipsec-tunnels.psk.generate",
+  "method": "POST",
+  "route": "/accounts/{account_id}/magic/ipsec_tunnels/{ipsec_tunnel_id}/psk_generate",
+  "response": "envelope"
  },
  {
   "id": "magic-transit.pcaps.create",
@@ -10269,6 +10272,13 @@
   "body": "json"
  },
  {
+  "id": "magic-transit.routes.bulkDelete",
+  "method": "DELETE",
+  "route": "/accounts/{account_id}/magic/routes",
+  "response": "envelope",
+  "body": "json"
+ },
+ {
   "id": "magic-transit.routes.bulkUpdate",
   "method": "PUT",
   "route": "/accounts/{account_id}/magic/routes",
@@ -10287,13 +10297,6 @@
   "method": "DELETE",
   "route": "/accounts/{account_id}/magic/routes/{route_id}",
   "response": "envelope"
- },
- {
-  "id": "magic-transit.routes.empty",
-  "method": "DELETE",
-  "route": "/accounts/{account_id}/magic/routes",
-  "response": "envelope",
-  "body": "json"
  },
  {
   "id": "magic-transit.routes.get",
@@ -10793,6 +10796,41 @@
   "method": "GET",
   "route": "/accounts/{account_id}/warp_connector/{tunnel_id}/connectors/{connector_id}",
   "response": "envelope"
+ },
+ {
+  "id": "mesh.nodes.hostnames.create",
+  "method": "POST",
+  "route": "/accounts/{account_id}/warp_connector/{tunnel_id}/hostnames",
+  "response": "envelope",
+  "body": "json"
+ },
+ {
+  "id": "mesh.nodes.hostnames.delete",
+  "method": "DELETE",
+  "route": "/accounts/{account_id}/warp_connector/{tunnel_id}/hostnames/{hostname_id}",
+  "response": "envelope"
+ },
+ {
+  "id": "mesh.nodes.hostnames.edit",
+  "method": "PATCH",
+  "route": "/accounts/{account_id}/warp_connector/{tunnel_id}/hostnames/{hostname_id}",
+  "response": "envelope",
+  "body": "json"
+ },
+ {
+  "id": "mesh.nodes.hostnames.get",
+  "method": "GET",
+  "route": "/accounts/{account_id}/warp_connector/{tunnel_id}/hostnames/{hostname_id}",
+  "response": "envelope"
+ },
+ {
+  "id": "mesh.nodes.hostnames.list",
+  "method": "GET",
+  "route": "/accounts/{account_id}/warp_connector/{tunnel_id}/hostnames",
+  "response": "envelope",
+  "page": {
+   "kind": "page"
+  }
  },
  {
   "id": "mesh.nodes.token.get",
@@ -16523,41 +16561,6 @@
   "response": "envelope"
  },
  {
-  "id": "tunnels.hostnames.create",
-  "method": "POST",
-  "route": "/accounts/{account_id}/tunnels/{tunnel_id}/hostnames",
-  "response": "envelope",
-  "body": "json"
- },
- {
-  "id": "tunnels.hostnames.delete",
-  "method": "DELETE",
-  "route": "/accounts/{account_id}/tunnels/{tunnel_id}/hostnames/{hostname_id}",
-  "response": "envelope"
- },
- {
-  "id": "tunnels.hostnames.edit",
-  "method": "PATCH",
-  "route": "/accounts/{account_id}/tunnels/{tunnel_id}/hostnames/{hostname_id}",
-  "response": "envelope",
-  "body": "json"
- },
- {
-  "id": "tunnels.hostnames.get",
-  "method": "GET",
-  "route": "/accounts/{account_id}/tunnels/{tunnel_id}/hostnames/{hostname_id}",
-  "response": "envelope"
- },
- {
-  "id": "tunnels.hostnames.list",
-  "method": "GET",
-  "route": "/accounts/{account_id}/tunnels/{tunnel_id}/hostnames",
-  "response": "envelope",
-  "page": {
-   "kind": "page"
-  }
- },
- {
   "id": "tunnels.management-token.create",
   "method": "POST",
   "route": "/accounts/{account_id}/cfd_tunnel/{tunnel_id}/management",
@@ -16991,7 +16994,10 @@
   "id": "user.subscriptions.list",
   "method": "GET",
   "route": "/user/subscriptions",
-  "response": "envelope"
+  "response": "envelope",
+  "page": {
+   "kind": "page"
+  }
  },
  {
   "id": "user.subscriptions.update",
@@ -20272,6 +20278,41 @@
   "route": "/accounts/{account_id}/devices/resilience/disconnect",
   "response": "envelope",
   "body": "json"
+ },
+ {
+  "id": "zero-trust.devices.hostnames.create",
+  "method": "POST",
+  "route": "/accounts/{account_id}/warp/{tunnel_id}/hostnames",
+  "response": "envelope",
+  "body": "json"
+ },
+ {
+  "id": "zero-trust.devices.hostnames.delete",
+  "method": "DELETE",
+  "route": "/accounts/{account_id}/warp/{tunnel_id}/hostnames/{hostname_id}",
+  "response": "envelope"
+ },
+ {
+  "id": "zero-trust.devices.hostnames.edit",
+  "method": "PATCH",
+  "route": "/accounts/{account_id}/warp/{tunnel_id}/hostnames/{hostname_id}",
+  "response": "envelope",
+  "body": "json"
+ },
+ {
+  "id": "zero-trust.devices.hostnames.get",
+  "method": "GET",
+  "route": "/accounts/{account_id}/warp/{tunnel_id}/hostnames/{hostname_id}",
+  "response": "envelope"
+ },
+ {
+  "id": "zero-trust.devices.hostnames.list",
+  "method": "GET",
+  "route": "/accounts/{account_id}/warp/{tunnel_id}/hostnames",
+  "response": "envelope",
+  "page": {
+   "kind": "page"
+  }
  },
  {
   "id": "zero-trust.devices.ip-profiles.create",

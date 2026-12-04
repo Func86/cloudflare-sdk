@@ -32,7 +32,7 @@ for await (const deployment of cf.paginate(list, { account_id, script_name })) {
   compile error, and a `TypeError` without types. A type made from it with `Omit` or `Pick` loses that rule, as it does
   for any union, so type a helper's scope as `AccountOrZone`. Where the account and the zone take different requests,
   as for `tags.resources.get`, `delete` and `update`, narrow such a scope first, by `scope.zone_id === undefined`.
-- `send` returns `undefined` when a success leaves out `result`, though result types don't say so. 1,286 of the 2,885
+- `send` returns `undefined` when a success leaves out `result`, though result types don't say so. 1,286 of the 2,890
   success envelopes declare `result` optional, mostly through shared base schemas, and adding `| undefined` would make
   nearly half of all calls check for a case not seen live. The official SDK types it the same way.
 - A ruleset write that takes `dry_run`, such as `rulesets.create`, returns what it changed, or `null` with
@@ -277,8 +277,8 @@ operations from `0c348dc4` on.
   reading its description, because some aren't plain lists: Workers' `tags` takes `tag:yes` pairs, a `status` can be
   `all`, and Page Shield's `urls` takes URLs encoded beforehand. The joining comma is sent encoded, as `%2C`, which
   Builds splits, as a live check showed.
-- **Names come from the spec, apart from its mistakes.** `x-fern-sdk-group-name` and `x-fern-sdk-method-name` name 3,689
-  of its 3,962 operations, and cf uses them too. They follow current product names, and a mistake in them shows in
+- **Names come from the spec, apart from its mistakes.** `x-fern-sdk-group-name` and `x-fern-sdk-method-name` name 3,694
+  of its 3,967 operations, and cf uses them too. They follow current product names, and a mistake in them shows in
   Cloudflare's own CLI. Forge would name the other 273 by their `operationId`, outside any group. 271 are hidden copies,
   on one account or one zone, of operations that take either, which stay out, as below. `UNNAMED_OPERATIONS` in
   `generator/patches.ts` leaves out the 2 for the NEL setting, as `zones.settings.get` and `edit` reach them with
@@ -452,6 +452,11 @@ Expect to write patches.
   got 400, 10014.
 - Split Tunnel entries of a device profile on a test account on 2026-12-03: neither `address` nor `host`, or both, got
   400, 2049, and either alone was stored. An unknown key was dropped.
+- Tunnel hostnames on a test account on 2026-12-04: `/tunnels/{tunnel_id}/hostnames` answered 404 without a body for a
+  cloudflared tunnel and a Mesh node. `/warp_connector/…/hostnames` listed the Mesh node's and refused the cloudflared
+  tunnel, 1002, as `/warp/…/hostnames` refused both.
+- Subscriptions on a test account on 2026-12-04: `accounts.subscriptions.get` paged through the account's 4 with
+  `per_page: 1`, each page stating `total_pages`, and a page past the end was empty.
 - Query parameters on a test account on 2026-11-20: Radar refuses `dateRange` beside `dateStart` and `dateEnd`, 2001,
   and `dateStart` alone.
 - Tags on a test account and zone on 2026-11-20: each route serves its own resource types and refuses the other's, 444
@@ -505,6 +510,11 @@ Expect to write patches.
 - `artifacts.namespaces.repos.raw.get`. Its two spec patches rest on its descriptions, as the test account gets a 403.
 - `notificationUrl` on `stream.webhooks.update`. Its spec patch rests on Stream's docs, as the test account has no
   Stream.
+- `zero-trust.devices.hostnames` on a device tunnel, which the test account has none of. Its types rest on the spec,
+  which gives `mesh.nodes.hostnames` the same ones.
+- `user.subscriptions.list`, and `accounts.subscriptions.get` on a zone, which got 403, 10000, with Billing Read
+  granted, as did the zone's own `/subscription` and `/available_plans`. The spec has no zone copy of that GET, so a
+  zone may not serve it.
 - That every cursor ends. A cursor list has no request limit, because a limit would silently cut it short. Most cursor
   endpoints weren't tried, and one that always sent a new cursor would never finish.
 - String entries in `errors` and `messages`. The spec declares them on 184 operations, but the responses tried had objects

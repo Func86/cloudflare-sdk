@@ -32,8 +32,8 @@ export type GetItem = ItemOf<GetResult, "events">;
 /**
  * Get risk event/score information for a specific user
  *
- * Gets the risk level, the last reset time, and the risk events of one user. The server reads
- * risk events from at most 180 days before the current time, and after the last reset of the user.
+ * Gets the highest recorded risk level after the user's last reset, the reset time, and the
+ * user's event history. History can include events before the reset, up to 180 days ago.
  * Returns 404 when the request reaches a server outside of the configured region of the account.
  *
  * `GET /accounts/{account_id}/zt_risk_scoring/{user_id}`

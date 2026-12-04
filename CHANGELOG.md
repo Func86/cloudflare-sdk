@@ -11,7 +11,7 @@ This release breaks calls: each breaking change below says how to update one.
 
 ### Breaking
 
-- **50 operations are renamed by the spec,** now generated from cloudflare/api-schemas `6ec8f104` rather than Forge's
+- **55 operations are renamed by the spec,** now generated from cloudflare/api-schemas `fa73c649` rather than Forge's
   `openapi@2b2a4d86`, as below. cf's commands take the same names. Each keeps the shape of its request and result, but
   their types take the new name, so import them from the new path under that name, such as `BulkDeleteRequest` from
   `vectorize/vectors` for `DeleteByIdsRequest` from `vectorize`:
@@ -28,7 +28,11 @@ This release breaks calls: each breaking change below says how to update one.
   | `cloudforce-one/threat-signals/articles`: `markRead`, `bulkMarkRead` | `cloudforce-one/threat-signals/articles`: `edit`, `bulkEdit` |
   | `update` in `cloudforce-one/threat-signals/feeds` and `cloudforce-one/threat-signals/skills` | `edit` |
   | `dns/settings/account/views`: `create`, `delete`, `edit`, `get`, `list` | `dns/views`: the same |
+  | `firewall/payload-logging`: `update` | `firewall/payload-logging`: `replace` |
+  | `intel/attack-surface-report/issue-types`: `get` | `intel/attack-surface-report/issue-types`: `list` |
   | `intel/indicator-feeds/permissions`: `create`, `delete` | `intel/indicator-feeds/permissions`: `grant`, `revoke` |
+  | `magic-transit/ipsec-tunnels`: `pskSet`, `pskGenerate` | `magic-transit/ipsec-tunnels/psk`: `bulkSet`, `generate` |
+  | `magic-transit/routes`: `empty` | `magic-transit/routes`: `bulkDelete` |
   | `o11y/telemetry`: `heartbeat`, `liveTail` | `observability/telemetry`: the same |
   | `organizations/members/batch`: `create` | `organizations/members`: `bulkCreate` |
   | `update` in `resource-sharing/recipients` and `resource-sharing/excluded-recipients` | `replace` |
@@ -56,10 +60,17 @@ This release breaks calls: each breaking change below says how to update one.
   route, nor any in its place. To keep calling it while the API serves it, write its `Operation` and types by hand, as
   `{ method: 'POST', route: '/accounts/{account_id}/cloudforce-one/events/create/bulk/relationships', body: 'json',
   envelope: false }`, or stay on 0.4.0.
+- **`tunnels.hostnames` is gone,** as its route, `/accounts/{account_id}/tunnels/{tunnel_id}/hostnames`, is gone from
+  the spec and the API. The spec has the same operations, with the same requests and results, for a device tunnel in
+  `zero-trust.devices.hostnames`, at `/warp/{tunnel_id}/hostnames`, and for a Mesh node in `mesh.nodes.hostnames`, at
+  `/warp_connector/{tunnel_id}/hostnames`: import from `zero-trust/devices/hostnames` or `mesh/nodes/hostnames` by the
+  kind of tunnel. Their token permissions differ from the old ones, and the spec gives none for
+  `zero-trust.devices.hostnames.create`, `delete` and `edit`. A cloudflared tunnel's hostnames have no route now, as
+  neither takes one.
 
 ### Added
 
-- 43 operations: `accounts.applications.references`; `accounts.transformations.workers.get`, `update` and `delete`, for
+- 53 operations: `accounts.applications.references`; `accounts.transformations.workers.get`, `update` and `delete`, for
   a Worker's own Image Transformations setting, which overrides the zone's; `ai-gateway.model-aliases.create`, `delete`,
   `get`, `list` and `update`; `ai-gateway.policies.create`, `delete`, `edit`, `get` and `list` and
   `ai-gateway.policies.usage.get`, in beta, for a gateway's policies, which limit spend on, block or allow requests by
@@ -69,24 +80,25 @@ This release breaks calls: each breaking change below says how to update one.
   `feedback.diagnose` and `feedback.send`, which reports a problem to Cloudflare, with a `User-Agent` the spec says
   starts with `cf-cli/` or `cloudflare-mcp`; `flagship.apps.ofrep.evaluate` and `evaluateAll`, by the OpenFeature Remote
   Evaluation Protocol; `hyperdrive.mtls.bind`, in beta, which enables or disables an uploaded mTLS certificate for
-  Hyperdrive; `images.config.get` and `edit`, for an account's Images settings; `network-quality.settings.get` and
-  `update` and `network-quality.tokens.create`, in beta, for Network Quality Tests; `o11y.destinations.get`;
+  Hyperdrive; `images.config.get` and `edit`, for an account's Images settings; `mesh.nodes.hostnames.create`, `delete`,
+  `edit`, `get` and `list` and `zero-trust.devices.hostnames.create`, `delete`, `edit`, `get` and `list`, for the
+  hostnames of a Mesh node or a device tunnel, in place of `tunnels.hostnames`, as above; `network-quality.settings.get`
+  and `update` and `network-quality.tokens.create`, in beta, for Network Quality Tests; `o11y.destinations.get`;
   `pay-per-use.agreements.create` and `list` and `pay-per-use.enabled-publishers.list`; `user.subscriptions.get`;
   `workers.previews.deployments.profile`, which returns the profile's bytes; and
   `zero-trust.risk-scoring.behaviours.high-dlp.get` and `update`, `zero-trust.risk-scoring.behaviours.single.get` and
   `update`, for a behavior with no other settings, and `zero-trust.risk-scoring.event-clusters.list`, which groups a
   user's risk events by day.
   `ai-gateway.model-aliases.list`, `ai-gateway.policies.list`, `containers.snapshots.list`,
-  `d1.insights.recommendations`, `pay-per-use.agreements.list` and `zero-trust.risk-scoring.event-clusters.list` are
-  paginated.
+  `d1.insights.recommendations`, `mesh.nodes.hostnames.list`, `pay-per-use.agreements.list`,
+  `zero-trust.devices.hostnames.list` and `zero-trust.risk-scoring.event-clusters.list` are paginated.
 - Doc comments say `flagship.apps.ofrep.evaluateAll` throws an `ApiError` with status 304 given a matching
   `If-None-Match`.
 - `queues.subscriptions.list` takes `queue_id`, `queues.create` takes `settings`, for a queue's `delivery_delay` and
-  `message_retention_period`, and Spectrum applications take `edge_alpn_protocols`. A zone's bot management settings
-  take `site_insights_sharing_enabled`, and the `configuration` of a Durable Object application, which
-  `containers.applications.create` takes and `containers.applications` returns, has defaults for its containers: an
-  `image`, an `instance_type` or `vcpu`, `memory_mib` and `disk`, and a `command`, `entrypoint` and
-  `environment_variables`. `d1.list` takes `fields`, the `parse_options` of an AI Search web crawler take
+  `message_retention_period`, and Spectrum applications take `edge_alpn_protocols`. The `configuration` of a Durable
+  Object application, which `containers.applications.create` takes and `containers.applications` returns, has defaults
+  for its containers: an `image`, an `instance_type` or `vcpu`, `memory_mib` and `disk`, and a `command`, `entrypoint`
+  and `environment_variables`. `d1.list` takes `fields`, the `parse_options` of an AI Search web crawler take
   `browser_rendering_wait_until`, `dns.records.list` orders by `created_on` or `modified_on`,
   `cloudforce-one.threat-signals.articles.list` takes `feed_category_id`, and RealtimeKit's storage configuration takes
   the type `cloudflare`, which requires an `account_id`. The `filters` of an alerting policy take `source`,
@@ -98,13 +110,20 @@ This release breaks calls: each breaking change below says how to update one.
   `zero-trust.devices.profiles.default.update` takes a `description`. Device settings profiles take `always_exclude`,
   `always_include` and `speed_test_settings`, which the spec says are deprecated and ignored, and
   `zero-trust.devices.profiles.custom.update` takes `profile_type`, which the API ignores on update.
+  `secrets-store.stores.list` takes `search`, `workflows.concurrency.create` takes `grouped`, for a limit on each group
+  value, `google-tag-gateway.config.update` takes, and `config.get` and `update` return, `forwardClientIpHeaders`, a
+  `set_config` rule takes `disable_google_tag_gateway`, and `abuse-reports.mitigations.list` takes and returns the
+  `entity_type` `workers_script`.
 - Results have new fields: `file_size`, `num_tables` and, when `fields` asks for it, `recommendation_count` on a
   database of `d1.list`; `scheduled_removal_date` on an abuse report's mitigation; `location.repo` on a finding of a
   vulnerability report; `active_rollout_id` and `version` on a Durable Object application of `containers.applications`;
   `customerCode` on a Stream video; `enterprise_provisioning_status` and `provisioning_mode` on an account of
   `organizations.accounts.list`; `name` on a WAF rule a vulnerability discovery report observed; `processing` on an
-  article of `cloudforce-one.threat-signals.articles.get` and `list`, with the status of each stage; and `description`
-  on the default device settings profile.
+  article of `cloudforce-one.threat-signals.articles.get` and `list`, with the status of each stage; `articles`,
+  `issues` and `poll`, in beta, on a feed of `cloudforce-one.threat-signals.feeds`; `grouped` on a key of
+  `workflows.concurrency`; `uri` on each selected GitLab group and project of a `zero-trust.casb.integrations`
+  integration; `enterprise_account_creation` in an organization's `meta.tenant_flags`; and `description` on the default
+  device settings profile.
 - `alert_enabled` in `cloudforce-one.threat-intel.events.queries` is no longer deprecated, as the spec says it sends
   notifications again.
 - `types/*` export the models that Forge's release wrote in place, such as `DnsFirewallCluster`, `DnsViewInput` and
@@ -147,6 +166,7 @@ This release breaks calls: each breaking change below says how to update one.
   account's `users`, and take an order. `get` also takes a time range and a time zone.
   `zero-trust.risk-scoring.behaviours.update` takes a behavior's `points` beside its `risk_level`, which it no longer
   requires.
+- `accounts.subscriptions.get` and `user.subscriptions.list` are paginated, and take `page` and `per_page`.
 - Forge is 0.4.0. From 0.3.0 on, it reads a `required` beside an `allOf`, as a restated branch already did, so no field
   changes. It writes some models in place, so `types/access` no longer exports `AppRespEmbeddedTargetCriteriaInfra` and
   `AppRespEmbeddedTargetCriteriaSelfHosted`, `types/dns-settings` `DnsView`, `types/smartshield`

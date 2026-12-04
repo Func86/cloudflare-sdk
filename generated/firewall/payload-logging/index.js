@@ -2,4 +2,4 @@
 const delete_ = {"method":"DELETE","route":"/{account_or_zone}/{account_or_zone_id}/firewall/payload_logging/key","accountOrZone":true};
 export { delete_ as delete };
 export const get = {"method":"GET","route":"/{account_or_zone}/{account_or_zone_id}/firewall/payload_logging/key","accountOrZone":true};
-export const update = {"method":"PUT","route":"/{account_or_zone}/{account_or_zone_id}/firewall/payload_logging/key","accountOrZone":true,"body":"json"};
+export const replace = {"method":"PUT","route":"/{account_or_zone}/{account_or_zone_id}/firewall/payload_logging/key","accountOrZone":true,"body":"json"};

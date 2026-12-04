@@ -6,7 +6,7 @@ export const createBulk = {"method":"POST","route":"/accounts/{account_id}/bulk/
 export const createCancelReason = {"method":"POST","route":"/accounts/{account_id}/subscriptions/{subscription_identifier}/cancel-reason","body":"json"};
 const delete_ = {"method":"DELETE","route":"/accounts/{account_id}/subscriptions/{subscription_identifier}"};
 export { delete_ as delete };
-export const get = {"method":"GET","route":"/{account_or_zone}/{account_or_zone_id}/subscriptions","accountOrZone":true};
+export const get = {"method":"GET","route":"/{account_or_zone}/{account_or_zone_id}/subscriptions","accountOrZone":true,"query":["page","per_page"],"page":{"kind":"page"}};
 export const getByIdentifier = {"method":"GET","route":"/accounts/{account_id}/subscriptions/{subscription_identifier}"};
 export const getCancelReason = {"method":"GET","route":"/accounts/{account_id}/subscriptions/{subscription_identifier}/cancel-reason"};
 export const update = {"method":"PUT","route":"/accounts/{account_id}/subscriptions/{subscription_identifier}","body":"json"};

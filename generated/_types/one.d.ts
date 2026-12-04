@@ -454,4 +454,6 @@ export type SelectedGitLabResource = {
 	id: string;
 	/** Full GitLab resource path. */
 	path: string;
+	/** URI of the GitLab resource page. */
+	uri: string;
 };

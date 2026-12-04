@@ -5,6 +5,5 @@ const delete_ = {"method":"DELETE","route":"/accounts/{account_id}/magic/ipsec_t
 export { delete_ as delete };
 export const get = {"method":"GET","route":"/accounts/{account_id}/magic/ipsec_tunnels/{ipsec_tunnel_id}","headers":["x-magic-new-hc-target"]};
 export const list = {"method":"GET","route":"/accounts/{account_id}/magic/ipsec_tunnels","headers":["x-magic-new-hc-target"]};
-export const pskGenerate = {"method":"POST","route":"/accounts/{account_id}/magic/ipsec_tunnels/{ipsec_tunnel_id}/psk_generate"};
-export const pskSet = {"method":"POST","route":"/accounts/{account_id}/magic/ipsec_tunnels/psk","query":["validate_only"],"body":"json"};
 export const update = {"method":"PUT","route":"/accounts/{account_id}/magic/ipsec_tunnels/{ipsec_tunnel_id}","headers":["x-magic-new-hc-target"],"body":"json"};
+export * as psk from "./psk/index.js";

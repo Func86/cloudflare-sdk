@@ -82,6 +82,8 @@ export type ListRequest = {
 	per_page?: number;
 	/** Order stores by values in the given field. */
 	order?: "name" | "created" | "modified";
+	/** Search stores using a filter string, filtering across name. */
+	search?: string;
 };
 export type ListResult = $secrets_store.StoreObject[];
 export type ListItem = RootItem<ListResult>;

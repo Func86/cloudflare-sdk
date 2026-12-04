@@ -33,6 +33,7 @@ export type OrganizationFlags = {
 	account_deletion: string;
 	account_migration: string;
 	account_mobility: string;
+	enterprise_account_creation: string;
 	enterprise_capability: string;
 	member_management: string;
 	sub_org_creation: string;

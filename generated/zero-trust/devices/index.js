@@ -7,6 +7,7 @@ export const update = {"method":"PATCH","route":"/accounts/{account_id}/devices/
 export * as clientVersions from "./client-versions/index.js";
 export * as deploymentGroups from "./deployment-groups/index.js";
 export * as emergencyDisconnect from "./emergency-disconnect/index.js";
+export * as hostnames from "./hostnames/index.js";
 export * as ipProfiles from "./ip-profiles/index.js";
 export * as networks from "./networks/index.js";
 export * as overrideCodes from "./override-codes/index.js";

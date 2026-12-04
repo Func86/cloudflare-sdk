@@ -55,7 +55,7 @@ export type DlpBehaviorConfig = {
 /** Empty result. */
 export type Empty = { [key: string]: unknown } | null;
 
-/** Highest risk level. The value is unset when no event maps to a configured behavior. */
+/** Highest recorded risk level. The value is unset when no event has a recognized level. */
 export type MaxRiskLevel = "unset" | "info" | "low" | "medium" | "high";
 
 /** One risk event of a user. */
@@ -83,7 +83,7 @@ export type Behaviors = {
 /** Risk level of a behavior or an event. */
 export type RiskLevel = "info" | "low" | "medium" | "high";
 
-/** Risk level, last reset time, and daily risk event clusters of one user. */
+/** Risk level, last reset time, and daily risk event clusters of one user. The server omits risk_level when no event after the last reset has a recognized level. */
 export type RiskEventClusters = {
 	/** Daily risk event clusters on this page. */
 	clusters: RiskEventCluster[];
@@ -99,7 +99,7 @@ export type RiskEventClusters = {
 	risk_level?: RiskLevel;
 };
 
-/** Risk level, last reset time, and risk events of one user. */
+/** Risk level, last reset time, and risk events of one user. The server omits risk_level when no event after the last reset has a recognized level. */
 export type RiskEvents = {
 	/** Email address of the user. */
 	email: string;
@@ -124,7 +124,7 @@ export type UserRiskInfo = {
 	event_count: number;
 	/** Time of the most recent risk event of the user. */
 	last_event: string;
-	/** Highest risk level. The value is unset when no event maps to a configured behavior. */
+	/** Highest recorded risk level. The value is unset when no event has a recognized level. */
 	max_risk_level: MaxRiskLevel;
 	/** Name of the user. */
 	name: string;
@@ -170,7 +170,7 @@ export type RiskEventCluster = {
 	events: RiskEvent[];
 	/** Time of the first event in the cluster. */
 	first_event_time: string;
-	/** Highest risk level. The value is unset when no event maps to a configured behavior. */
+	/** Highest recorded risk level. The value is unset when no event has a recognized level. */
 	highest_risk_level: MaxRiskLevel;
 	/** Time of the last event in the cluster. */
 	last_event_time: string;

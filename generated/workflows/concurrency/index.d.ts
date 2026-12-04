@@ -4,7 +4,9 @@ import type { Operation, PagedOperation, RootItem } from "#runtime";
 export type CreateRequest = {
 	account_id: string;
 	body: {
-		/** Maximum number of steps that may concurrently hold this key. */
+		/** Whether the limit applies to each group value separately. A step names a grouped key as `{ key, group }`. Set on creation and never changes. */
+		grouped?: boolean;
+		/** Maximum number of steps that may concurrently hold this key. On a grouped key this applies to each group value separately. */
 		limit: number;
 		/** Unique (per account) name of the concurrency key. Referenced by workflow steps via step config. */
 		name: string;
@@ -12,9 +14,11 @@ export type CreateRequest = {
 };
 export type CreateResult = {
 	created_on: string;
+	/** Whether the limit applies to each group value separately. A step names a grouped key as `{ key, group }`. Set on creation and never changes. */
+	grouped: boolean;
 	/** Stable identifier of the concurrency key. */
 	id: string;
-	/** Maximum number of steps that may concurrently hold this key. */
+	/** Maximum number of steps that may concurrently hold this key. On a grouped key this applies to each group value separately. */
 	limit: number;
 	/** Unique (per account) name of the concurrency key. Referenced by workflow steps via step config. */
 	name: string;
@@ -60,15 +64,17 @@ export type EditRequest = {
 	/** Identifier of the concurrency key. */
 	key_id: string;
 	body: {
-		/** Maximum number of steps that may concurrently hold this key. */
+		/** Maximum number of steps that may concurrently hold this key. On a grouped key this applies to each group value separately. */
 		limit: number;
 	};
 };
 export type EditResult = {
 	created_on: string;
+	/** Whether the limit applies to each group value separately. A step names a grouped key as `{ key, group }`. Set on creation and never changes. */
+	grouped: boolean;
 	/** Stable identifier of the concurrency key. */
 	id: string;
-	/** Maximum number of steps that may concurrently hold this key. */
+	/** Maximum number of steps that may concurrently hold this key. On a grouped key this applies to each group value separately. */
 	limit: number;
 	/** Unique (per account) name of the concurrency key. Referenced by workflow steps via step config. */
 	name: string;
@@ -93,9 +99,11 @@ export type GetRequest = {
 };
 export type GetResult = {
 	created_on: string;
+	/** Whether the limit applies to each group value separately. A step names a grouped key as `{ key, group }`. Set on creation and never changes. */
+	grouped: boolean;
 	/** Stable identifier of the concurrency key. */
 	id: string;
-	/** Maximum number of steps that may concurrently hold this key. */
+	/** Maximum number of steps that may concurrently hold this key. On a grouped key this applies to each group value separately. */
 	limit: number;
 	/** Unique (per account) name of the concurrency key. Referenced by workflow steps via step config. */
 	name: string;
@@ -125,9 +133,11 @@ export type ListRequest = {
 };
 export type ListResult = {
 	created_on: string;
+	/** Whether the limit applies to each group value separately. A step names a grouped key as `{ key, group }`. Set on creation and never changes. */
+	grouped: boolean;
 	/** Stable identifier of the concurrency key. */
 	id: string;
-	/** Maximum number of steps that may concurrently hold this key. */
+	/** Maximum number of steps that may concurrently hold this key. On a grouped key this applies to each group value separately. */
 	limit: number;
 	/** Unique (per account) name of the concurrency key. Referenced by workflow steps via step config. */
 	name: string;
