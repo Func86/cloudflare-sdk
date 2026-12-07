@@ -20,7 +20,7 @@ export type GetResult = $r2.ManagedDomainResponse;
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
-export type UpdateRequest = {
+export type ReplaceRequest = {
 	/** Cloudflare account ID that owns the R2 resource. */
 	account_id: string;
 	/** Name of the bucket. */
@@ -29,7 +29,7 @@ export type UpdateRequest = {
 	"cf-r2-jurisdiction"?: "default" | "eu" | "us" | "fedramp" | "fedramp-high";
 	body: $r2.EditManagedDomainRequest;
 };
-export type UpdateResult = $r2.ManagedDomainResponse;
+export type ReplaceResult = $r2.ManagedDomainResponse;
 /**
  * Update r2.dev Domain of Bucket
  *
@@ -37,4 +37,4 @@ export type UpdateResult = $r2.ManagedDomainResponse;
  *
  * `PUT /accounts/{account_id}/r2/buckets/{bucket_name}/domains/managed`
  */
-export declare const update: Operation<UpdateRequest, UpdateResult>;
+export declare const replace: Operation<ReplaceRequest, ReplaceResult>;

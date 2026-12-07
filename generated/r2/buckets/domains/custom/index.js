@@ -4,7 +4,7 @@ export const createLegacy = {"method":"POST","route":"/accounts/{account_id}/r2/
 const delete_ = {"method":"DELETE","route":"/accounts/{account_id}/r2/buckets/{bucket_name}/domains/custom/{domain}","headers":["cf-r2-jurisdiction"]};
 export { delete_ as delete };
 export const deleteLegacy = {"method":"DELETE","route":"/accounts/{account_id}/r2/buckets/{bucket_name}/custom_domains/{domain}","headers":["cf-r2-jurisdiction"]};
+export const edit = {"method":"PUT","route":"/accounts/{account_id}/r2/buckets/{bucket_name}/domains/custom/{domain}","headers":["cf-r2-jurisdiction"],"body":"json"};
 export const get = {"method":"GET","route":"/accounts/{account_id}/r2/buckets/{bucket_name}/domains/custom/{domain}","headers":["cf-r2-jurisdiction"]};
 export const list = {"method":"GET","route":"/accounts/{account_id}/r2/buckets/{bucket_name}/domains/custom","headers":["cf-r2-jurisdiction"]};
 export const listLegacy = {"method":"GET","route":"/accounts/{account_id}/r2/buckets/{bucket_name}/custom_domains","headers":["cf-r2-jurisdiction"]};
-export const update = {"method":"PUT","route":"/accounts/{account_id}/r2/buckets/{bucket_name}/domains/custom/{domain}","headers":["cf-r2-jurisdiction"],"body":"json"};

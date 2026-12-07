@@ -80,7 +80,7 @@ export type ListResult = $mq.ConsumerResponse[];
  */
 export declare const list: Operation<ListRequest, ListResult>;
 
-export type UpdateRequest = {
+export type ReplaceRequest = {
 	/** A Resource identifier. */
 	account_id: string;
 	/** A Resource identifier. */
@@ -89,7 +89,7 @@ export type UpdateRequest = {
 	consumer_id: string;
 	body: $mq.ConsumerRequest;
 };
-export type UpdateResult = $mq.ConsumerResponse;
+export type ReplaceResult = $mq.ConsumerResponse;
 /**
  * Update Queue Consumer
  *
@@ -99,4 +99,4 @@ export type UpdateResult = $mq.ConsumerResponse;
  *
  * Token permissions (any one): Workers Admin, Queues Write, Workers Scripts Write.
  */
-export declare const update: Operation<UpdateRequest, UpdateResult>;
+export declare const replace: Operation<ReplaceRequest, ReplaceResult>;

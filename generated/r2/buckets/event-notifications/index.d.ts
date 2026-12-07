@@ -2,6 +2,32 @@
 import type { Operation } from "#runtime";
 import type * as $r2 from "../../../_types/r2.js";
 
+export type CreateRequest = {
+	/** Cloudflare account ID that owns the R2 resource. */
+	account_id: string;
+	/** Name of the bucket. */
+	bucket_name: string;
+	/** ID of the Cloudflare Queue that receives notifications for matching R2 object events. */
+	queue_id: string;
+	/** Jurisdiction where objects in this bucket are guaranteed to be stored. */
+	"cf-r2-jurisdiction"?: "default" | "eu" | "us" | "fedramp" | "fedramp-high";
+	body: {
+		/** Array of rules to drive notifications. */
+		rules: $r2.Rule[];
+	};
+};
+export type CreateResult = { [key: string]: unknown };
+/**
+ * Create Event Notification Rules
+ *
+ * Creates rules that send notifications for matching R2 object events to the specified Cloudflare Queue. Rules can filter objects by key prefix and suffix. New rules are added to any existing rules for the queue; a rule that overlaps an existing rule is rejected.
+ *
+ * `PUT /accounts/{account_id}/event_notifications/r2/{bucket_name}/configuration/queues/{queue_id}`
+ *
+ * Token permissions (any one): Auto Rag Write Run Engine, Workers R2 Storage Write.
+ */
+export declare const create: Operation<CreateRequest, CreateResult>;
+
 export type DeleteRequest = {
 	/** Cloudflare account ID that owns the R2 resource. */
 	account_id: string;
@@ -70,29 +96,3 @@ export type ListResult = $r2.BucketConfig;
  * Token permissions (any one): Workers R2 Storage Metadata Read, AI Search Index Engine, Auto Rag Write Run Engine, Workers R2 Storage Write, Workers R2 Storage Read.
  */
 export declare const list: Operation<ListRequest, ListResult>;
-
-export type UpdateRequest = {
-	/** Cloudflare account ID that owns the R2 resource. */
-	account_id: string;
-	/** Name of the bucket. */
-	bucket_name: string;
-	/** ID of the Cloudflare Queue that receives notifications for matching R2 object events. */
-	queue_id: string;
-	/** Jurisdiction where objects in this bucket are guaranteed to be stored. */
-	"cf-r2-jurisdiction"?: "default" | "eu" | "us" | "fedramp" | "fedramp-high";
-	body: {
-		/** Array of rules to drive notifications. */
-		rules: $r2.Rule[];
-	};
-};
-export type UpdateResult = { [key: string]: unknown };
-/**
- * Create Event Notification Rules
- *
- * Creates rules that send notifications for matching R2 object events to the specified Cloudflare Queue. Rules can filter objects by key prefix and suffix. New rules are added to any existing rules for the queue; a rule that overlaps an existing rule is rejected.
- *
- * `PUT /accounts/{account_id}/event_notifications/r2/{bucket_name}/configuration/queues/{queue_id}`
- *
- * Token permissions (any one): Auto Rag Write Run Engine, Workers R2 Storage Write.
- */
-export declare const update: Operation<UpdateRequest, UpdateResult>;

@@ -39,7 +39,7 @@ export type GetResult = $r2.BucketLockRuleConfig;
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
-export type UpdateRequest = {
+export type ReplaceRequest = {
 	/** Cloudflare account ID that owns the R2 resource. */
 	account_id: string;
 	/** Name of the bucket. */
@@ -50,7 +50,7 @@ export type UpdateRequest = {
 		rules?: $r2.BucketLockRule[];
 	};
 };
-export type UpdateResult = { [key: string]: unknown };
+export type ReplaceResult = { [key: string]: unknown };
 /**
  * Set Bucket Lock Rules
  *
@@ -58,4 +58,4 @@ export type UpdateResult = { [key: string]: unknown };
  *
  * `PUT /accounts/{account_id}/r2/buckets/{bucket_name}/lock`
  */
-export declare const update: Operation<UpdateRequest, UpdateResult>;
+export declare const replace: Operation<ReplaceRequest, ReplaceResult>;

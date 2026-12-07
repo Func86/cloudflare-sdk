@@ -155,6 +155,9 @@ export type ApplicationScoreComposition = { [key: string]: unknown } | null;
 /** Support domains matched by the application. */
 export type ApplicationSupportDomains = string[];
 
+/** Tags as key-value pairs. An empty value makes a key-only tag. */
+export type ApplicationTags = { [key: string]: string };
+
 export type Application = {
 	/** Confidence score for the application. Returns -1 when no score is available. */
 	application_confidence_score: ApplicationConfidenceScore;
@@ -221,4 +224,9 @@ export type LookupApplicationsRequest = {
 	 * than tab and line breaks return `400`.
 	 */
 	lookup: string;
+};
+
+export type SetApplicationTagsRequest = {
+	/** Tags as key-value pairs. An empty value makes a key-only tag. */
+	tags: ApplicationTags;
 };

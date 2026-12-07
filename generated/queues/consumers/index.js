@@ -4,4 +4,4 @@ const delete_ = {"method":"DELETE","route":"/accounts/{account_id}/queues/{queue
 export { delete_ as delete };
 export const get = {"method":"GET","route":"/accounts/{account_id}/queues/{queue_id}/consumers/{consumer_id}"};
 export const list = {"method":"GET","route":"/accounts/{account_id}/queues/{queue_id}/consumers"};
-export const update = {"method":"PUT","route":"/accounts/{account_id}/queues/{queue_id}/consumers/{consumer_id}","body":"json"};
+export const replace = {"method":"PUT","route":"/accounts/{account_id}/queues/{queue_id}/consumers/{consumer_id}","body":"json"};

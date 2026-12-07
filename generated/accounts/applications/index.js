@@ -7,3 +7,4 @@ export const list = {"method":"GET","route":"/accounts/{account_id}/resource-lib
 export const lookup = {"method":"POST","route":"/accounts/{account_id}/resource-library/applications/lookup","query":["filter","limit","fields"],"body":"json"};
 export const references = {"method":"GET","route":"/accounts/{account_id}/resource-library/applications/{id}/references"};
 export const update = {"method":"PATCH","route":"/accounts/{account_id}/resource-library/applications/{id}","body":"json"};
+export * as tags from "./tags/index.js";

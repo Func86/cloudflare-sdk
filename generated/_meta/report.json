@@ -37,6 +37,7 @@
    "GET /accounts/{account_id}/magic/connectors/{connector_id}/telemetry/snapshots",
    "GET /accounts/{account_id}/pay-per-use/enabled-domains",
    "GET /accounts/{account_id}/pay-per-use/enabled-publishers",
+   "GET /accounts/{account_id}/pay-per-use/publishers",
    "GET /accounts/{account_id}/r2-catalog/{bucket_name}/namespaces/{namespace}/tables/{table_name}/maintenance-runs",
    "GET /accounts/{account_id}/stream",
    "GET /accounts/{account_id}/vectorize/v2/indexes/{index_name}/list",
@@ -63,7 +64,11 @@
    "GET /accounts/{account_id}/cloudforce-one/events/dataset/{dataset_id}/indicators/{indicator_id}/relationships",
    "GET /accounts/{account_id}/cloudforce-one/events/tags/{tag_uuid}/relationships"
   ],
+  "result has several arrays: data, publishers": [
+   "GET /accounts/{account_id}/pay-per-use/buyer/usage-stats"
+  ],
   "result has several arrays: buyers, data": [
+   "GET /accounts/{account_id}/pay-per-use/publisher/usage-stats",
    "GET /{account_or_zone}/{account_or_zone_id}/pay-per-use/usage-stats"
   ]
  },

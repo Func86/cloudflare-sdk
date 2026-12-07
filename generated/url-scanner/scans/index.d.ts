@@ -592,6 +592,38 @@ export type GetResult = {
 							};
 							status: string;
 						};
+						searchForAgents?: {
+							details?: { [key: string]: unknown };
+							durationMs?: number;
+							evidence?: {
+								action: string;
+								finding?: {
+									outcome: string;
+									summary: string;
+								};
+								label: string;
+								request?: {
+									headers?: { [key: string]: unknown };
+									method: string;
+									url: string;
+								};
+								response?: {
+									bodyPreview?: string;
+									bodySize?: number;
+									headers?: { [key: string]: unknown };
+									redirectedTo?: string;
+									status: number;
+									statusText: string;
+								};
+							}[];
+							message?: string;
+							messageRef?: {
+								/** Stable, translatable message code. */
+								code: string;
+								params?: { [key: string]: unknown };
+							};
+							status: string;
+						};
 					};
 					discoverability: {
 						dnsAid: {

@@ -15,7 +15,7 @@ export type ListOperatorsItem = ItemOf<ListOperatorsResult, "operators">;
 /**
  * List pay-per-use operators
  *
- * Lists a paginated set of enabled pay-per-use operators with verified names, matching billing classification, and their prices for a zone.
+ * Lists a paginated set of enabled pay-per-use operators with verified names and their prices for a zone.
  *
  * `GET /zones/{zone_id}/pay-per-use/operators`
  */
@@ -49,7 +49,7 @@ export type SetOperatorPriceResult = $pay_per_crawl.PPUPrice | null;
 /**
  * Set a pay-per-use operator price
  *
- * Proposes a required price, withdraws a pending proposal, accepts an operator's default pay-per-use price, or resumes an accepted price before its scheduled expiry. Propose, accept_default, and resume require an enabled operator with a verified name, an enabled publisher zone, and matching billing classifications.
+ * Proposes a required price, withdraws a pending proposal, accepts an operator's default pay-per-use price, or resumes an accepted price before its scheduled expiry. Propose, accept_default, and resume require an enabled operator with a verified name, and an enabled publisher zone.
  *
  * `POST /zones/{zone_id}/pay-per-use/operators/{operator_id}/price`
  */

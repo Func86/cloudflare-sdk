@@ -11,7 +11,7 @@ This release breaks calls: each breaking change below says how to update one.
 
 ### Breaking
 
-- **55 operations are renamed by the spec,** now generated from cloudflare/api-schemas `fa73c649` rather than Forge's
+- **71 operations are renamed by the spec,** now generated from cloudflare/api-schemas `8cca8c91` rather than Forge's
   `openapi@2b2a4d86`, as below. cf's commands take the same names. Each keeps the shape of its request and result, but
   their types take the new name, so import them from the new path under that name, such as `BulkDeleteRequest` from
   `vectorize/vectors` for `DeleteByIdsRequest` from `vectorize`:
@@ -35,7 +35,15 @@ This release breaks calls: each breaking change below says how to update one.
   | `magic-transit/routes`: `empty` | `magic-transit/routes`: `bulkDelete` |
   | `o11y/telemetry`: `heartbeat`, `liveTail` | `observability/telemetry`: the same |
   | `organizations/members/batch`: `create` | `organizations/members`: `bulkCreate` |
+  | `pay-per-crawl/zones`: `getCanBeEnabled`, `queryCanBeEnabled`, `setCanBeEnabled` | `pay-per-crawl/zones/eligibility`: `get`, `bulkGet`, `bulkEdit` |
+  | `pay-per-use/zones`: `getCanBeEnabled`, `setCanBeEnabled` | `pay-per-use/zones/eligibility`: `get`, `bulkEdit` |
+  | `pay-per-use/zones`: `getConfiguration`, `updateConfiguration` | `pay-per-use/zones/configuration`: `get`, `edit` |
+  | `queues/consumers`: `update` | `queues/consumers`: `replace` |
+  | `update` in `r2/buckets/cors`, `r2/buckets/domains/managed`, `r2/buckets/lifecycle`, `r2/buckets/local-uploads` and `r2/buckets/locks` | `replace` |
+  | `r2/buckets/domains/custom`: `update` | `r2/buckets/domains/custom`: `edit` |
+  | `r2/buckets/event-notifications`: `update` | `r2/buckets/event-notifications`: `create` |
   | `update` in `resource-sharing/recipients` and `resource-sharing/excluded-recipients` | `replace` |
+  | `stream/webhooks`: `update` | `stream/webhooks`: `replace` |
   | `vectorize`: `insert`, `upsert`, `query`, `listVectors`, `getByIds`, `deleteByIds` | `vectorize/vectors`: `insert`, `upsert`, `query`, `list`, `bulkGet`, `bulkDelete` |
   | `vectorize/metadata-index`: `create`, `delete`, `list` | `vectorize/metadata-indexes`: the same |
   | `waiting-rooms/rules`: `get` | `waiting-rooms/rules`: `list` |
@@ -67,31 +75,51 @@ This release breaks calls: each breaking change below says how to update one.
   kind of tunnel. Their token permissions differ from the old ones, and the spec gives none for
   `zero-trust.devices.hostnames.create`, `delete` and `edit`. A cloudflared tunnel's hostnames have no route now, as
   neither takes one.
+- **`pay-per-use.operator.getConfiguration`, `setConfiguration` and `updateConfiguration` are
+  `pay-per-use.buyer.configuration.get`, `replace` and `edit`,** as the spec moves their route from
+  `/pay-per-use/operator/configuration` to `/pay-per-use/buyer/configuration`: import them from
+  `pay-per-use/buyer/configuration`. `replace` no longer requires `default_price_usd_microcents` or `enabled`, which can
+  be `null`, but it replaces the whole configuration, an existing one too: leaving out `enabled` turns the operator off,
+  and leaving out the price clears it. Send both again, or change one field with `edit`. `replace` and `edit` return the
+  configuration with `cf_verified`, as `PPUOperatorConfigurationStatus`, and `get` returns `billing_method`,
+  `cf_verified` and `id` in place of `non_billable_since`. The `default_price_usd_microcents` they return is `null`
+  until one is set, so check it first.
 
 ### Added
 
-- 53 operations: `accounts.applications.references`; `accounts.transformations.workers.get`, `update` and `delete`, for
-  a Worker's own Image Transformations setting, which overrides the zone's; `ai-gateway.model-aliases.create`, `delete`,
-  `get`, `list` and `update`; `ai-gateway.policies.create`, `delete`, `edit`, `get` and `list` and
+- 80 operations: `accounts.applications.references`; `accounts.applications.tags.update`, in beta, which sets an
+  application's tags; `accounts.transformations.workers.get`, `update` and `delete`, for a Worker's own Image
+  Transformations setting, which overrides the zone's; `ai-gateway.model-aliases.create`, `delete`, `get`, `list` and
+  `update`, in beta; `ai-gateway.policies.create`, `delete`, `edit`, `get` and `list` and
   `ai-gateway.policies.usage.get`, in beta, for a gateway's policies, which limit spend on, block or allow requests by
   model, provider and actor; `cloudforce-one.threat-signals.articles.processing.get`, in beta, for the stages of an
   article's processing; `containers.snapshots.delete`, `get` and `list`, for snapshots of a container's root filesystem
-  or one of its directories; `d1.insights.recommendations` and `d1.insights.settings.get` and `update`;
+  or one of its directories; `d1.insights.recommendations` and `d1.insights.settings.get` and `update`, in beta;
   `feedback.diagnose` and `feedback.send`, which reports a problem to Cloudflare, with a `User-Agent` the spec says
-  starts with `cf-cli/` or `cloudflare-mcp`; `flagship.apps.ofrep.evaluate` and `evaluateAll`, by the OpenFeature Remote
-  Evaluation Protocol; `hyperdrive.mtls.bind`, in beta, which enables or disables an uploaded mTLS certificate for
-  Hyperdrive; `images.config.get` and `edit`, for an account's Images settings; `mesh.nodes.hostnames.create`, `delete`,
-  `edit`, `get` and `list` and `zero-trust.devices.hostnames.create`, `delete`, `edit`, `get` and `list`, for the
-  hostnames of a Mesh node or a device tunnel, in place of `tunnels.hostnames`, as above; `network-quality.settings.get`
-  and `update` and `network-quality.tokens.create`, in beta, for Network Quality Tests; `o11y.destinations.get`;
-  `pay-per-use.agreements.create` and `list` and `pay-per-use.enabled-publishers.list`; `user.subscriptions.get`;
-  `workers.previews.deployments.profile`, which returns the profile's bytes; and
-  `zero-trust.risk-scoring.behaviours.high-dlp.get` and `update`, `zero-trust.risk-scoring.behaviours.single.get` and
-  `update`, for a behavior with no other settings, and `zero-trust.risk-scoring.event-clusters.list`, which groups a
-  user's risk events by day.
+  starts with `cf-cli/` or `cloudflare-mcp`; `flagship.apps.ofrep.evaluate` and `evaluateAll`, in beta, by the
+  OpenFeature Remote Evaluation Protocol; `hyperdrive.mtls.bind`, in beta, which enables or disables an uploaded mTLS
+  certificate for Hyperdrive; `images.config.get` and `edit`, for an account's Images settings;
+  `mesh.nodes.hostnames.create`, `delete`, `edit`, `get` and `list` and `zero-trust.devices.hostnames.create`, `delete`,
+  `edit`, `get` and `list`, for the hostnames of a Mesh node or a device tunnel, in place of `tunnels.hostnames`, as
+  above; `network-quality.settings.get` and `update` and `network-quality.tokens.create`, in beta, for Network Quality
+  Tests; `o11y.destinations.get`; `pay-per-use.buyer.configuration.get`, `replace` and `edit`, in place of
+  `pay-per-use.operator`'s, as above; `pay-per-use.buyer.usage-stats.get`, in beta; `pay-per-use.deals.accept`,
+  `create`, `get` and `list`, in beta, for a deal between a buyer and a publisher, with its price agreements;
+  `pay-per-use.enabled-publishers.list`; `pay-per-use.publisher.balance.get`, `pay-per-use.publisher.configuration.get`,
+  `pay-per-use.publisher.suggested-pricing.get` and `replace` and `pay-per-use.publisher.usage-stats.get`, in beta;
+  `pay-per-use.publishers.list`, in beta; `radar.cves.get`, `list`, `summary`, `timeseries` and `timeseriesGroups`,
+  `radar.cves.capecs.get`, `radar.cves.cwes.get` and `radar.cves.epss.get`, for CVEs; `user.subscriptions.get`;
+  `workers.previews.deployments.profile`, which returns the profile's bytes; `zero-trust.gateway.profiles.create`,
+  `delete`, `get`, `list`, `references` and `update`, for policy profiles, which a Gateway rule's expressions reference
+  as `expand("<profile_id>")`; and `zero-trust.risk-scoring.behaviours.high-dlp.get` and `update`,
+  `zero-trust.risk-scoring.behaviours.single.get` and `update`, for a behavior with no other settings, and
+  `zero-trust.risk-scoring.event-clusters.list`, which groups a user's risk events by day.
   `ai-gateway.model-aliases.list`, `ai-gateway.policies.list`, `containers.snapshots.list`,
-  `d1.insights.recommendations`, `mesh.nodes.hostnames.list`, `pay-per-use.agreements.list`,
-  `zero-trust.devices.hostnames.list` and `zero-trust.risk-scoring.event-clusters.list` are paginated.
+  `d1.insights.recommendations`, `mesh.nodes.hostnames.list`, `pay-per-use.deals.list`, `radar.cves.list`,
+  `zero-trust.devices.hostnames.list` and `zero-trust.risk-scoring.event-clusters.list` are paginated, and so is
+  `pay-per-use.publisher.balance.get`, over its `statements`.
+  `radar.cves.list` and `radar.cves.epss.get` take `dateRange`, or `dateStart`, `dateEnd` or both, as the API refuses
+  `dateRange` beside either date.
 - Doc comments say `flagship.apps.ofrep.evaluateAll` throws an `ApiError` with status 304 given a matching
   `If-None-Match`.
 - `queues.subscriptions.list` takes `queue_id`, `queues.create` takes `settings`, for a queue's `delivery_delay` and
@@ -113,7 +141,10 @@ This release breaks calls: each breaking change below says how to update one.
   `secrets-store.stores.list` takes `search`, `workflows.concurrency.create` takes `grouped`, for a limit on each group
   value, `google-tag-gateway.config.update` takes, and `config.get` and `update` return, `forwardClientIpHeaders`, a
   `set_config` rule takes `disable_google_tag_gateway`, and `abuse-reports.mitigations.list` takes and returns the
-  `entity_type` `workers_script`.
+  `entity_type` `workers_script`. `radar.search.global` takes `CVES` as a search type to include or exclude.
+  `accounts.applications.list` takes several `filter`s, sent as repeated parameters: filters of different keys must all
+  match, and repeated values of one key, such as `name`, match any of them, though the spec says repeated `tag`s must
+  all match.
 - Results have new fields: `file_size`, `num_tables` and, when `fields` asks for it, `recommendation_count` on a
   database of `d1.list`; `scheduled_removal_date` on an abuse report's mitigation; `location.repo` on a finding of a
   vulnerability report; `active_rollout_id` and `version` on a Durable Object application of `containers.applications`;
@@ -122,8 +153,10 @@ This release breaks calls: each breaking change below says how to update one.
   article of `cloudforce-one.threat-signals.articles.get` and `list`, with the status of each stage; `articles`,
   `issues` and `poll`, in beta, on a feed of `cloudforce-one.threat-signals.feeds`; `grouped` on a key of
   `workflows.concurrency`; `uri` on each selected GitLab group and project of a `zero-trust.casb.integrations`
-  integration; `enterprise_account_creation` in an organization's `meta.tenant_flags`; and `description` on the default
-  device settings profile.
+  integration; `enterprise_account_creation` in an organization's `meta.tenant_flags`; `unit_count` on the buyers, data
+  points and totals of `pay-per-use.usage-stats.getAccount`, beside `usage_count`, which counts events;
+  `searchForAgents` in `meta.processors.agentReadiness.checks.contentAccessibility` of a `url-scanner.scans.get` result;
+  and `description` on the default device settings profile.
 - `alert_enabled` in `cloudforce-one.threat-intel.events.queries` is no longer deprecated, as the spec says it sends
   notifications again.
 - `types/*` export the models that Forge's release wrote in place, such as `DnsFirewallCluster`, `DnsViewInput` and
@@ -167,6 +200,7 @@ This release breaks calls: each breaking change below says how to update one.
   `zero-trust.risk-scoring.behaviours.update` takes a behavior's `points` beside its `risk_level`, which it no longer
   requires.
 - `accounts.subscriptions.get` and `user.subscriptions.list` are paginated, and take `page` and `per_page`.
+- `ai-gateway.billing.topup.getEligibility` is no longer in beta.
 - Forge is 0.4.0. From 0.3.0 on, it reads a `required` beside an `allOf`, as a restated branch already did, so no field
   changes. It writes some models in place, so `types/access` no longer exports `AppRespEmbeddedTargetCriteriaInfra` and
   `AppRespEmbeddedTargetCriteriaSelfHosted`, `types/dns-settings` `DnsView`, `types/smartshield`

@@ -5,7 +5,7 @@ import type * as $pay_per_crawl from "../../_types/pay-per-crawl.js";
 export type GetAccountRequest = AccountOrZone & {
 	/** Requested inclusive beginning of the statistics range as an RFC3339 timestamp. Rounded down to the selected UTC interval. */
 	since: string;
-	/** Requested exclusive end of the statistics range as an RFC3339 timestamp. Rounded down to the selected UTC interval. The requested duration from since cannot exceed 31 days. */
+	/** Requested exclusive end of the statistics range as an RFC3339 timestamp. Rounded down to the selected UTC interval. The requested duration from since cannot exceed 90 days. */
 	until: string;
 	/** Page number. */
 	page?: number;
@@ -16,7 +16,7 @@ export type GetAccountResult = $pay_per_crawl.PPUUsageStats;
 /**
  * Get pay-per-use usage statistics
  *
- * Returns reported usage and the full gross value across all Pay Per Use zones and the publisher of a publisher account or zone over an explicit UTC range of at most 31 days. Usage from every domain and snapshotted price is summed by buyer. Ranges up to and including 7 days use hourly data points; longer ranges use daily data points. Because source data is aggregated hourly, both requested bounds are rounded down to the selected UTC interval and the resolved bounds are returned in the response. The resolved range must contain at least one complete interval. Empty periods are omitted. Buyers and their data points are paginated, while totals cover every buyer in the range. Values are raw usage counts and USD microcents; total_price_usd_microcents is the full value before the publisher revenue share.
+ * Returns reported usage and the full gross value across all Pay Per Use zones and publisher usage for a publisher account or zone over an explicit UTC range of at most 90 days, summed by buyer. Ranges up to and including 7 days use hourly data points; longer ranges use daily data points. Both bounds are rounded down to the selected UTC interval. Empty periods are omitted. Buyers and their data points are paginated, while totals cover every buyer in the range.
  *
  * `GET /accounts/{account_id}/pay-per-use/usage-stats` or `GET /zones/{zone_id}/pay-per-use/usage-stats`
  */

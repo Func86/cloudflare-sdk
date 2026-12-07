@@ -174,6 +174,13 @@
   "body": "json"
  },
  {
+  "id": "accounts.applications.tags.update",
+  "method": "PUT",
+  "route": "/accounts/{account_id}/resource-library/applications/{id}/tags",
+  "response": "envelope",
+  "body": "json"
+ },
+ {
   "id": "accounts.billing.createSetupIntent",
   "method": "POST",
   "route": "/accounts/{account_id}/client-secret",
@@ -11973,40 +11980,79 @@
   "response": "json"
  },
  {
-  "id": "pay-per-crawl.zones.getCanBeEnabled",
-  "method": "GET",
-  "route": "/zones/{zone_id}/pay-per-crawl/can_be_enabled",
-  "response": "envelope"
- },
- {
-  "id": "pay-per-crawl.zones.queryCanBeEnabled",
-  "method": "POST",
-  "route": "/accounts/{account_id}/pay-per-crawl/zones_can_be_enabled/query",
-  "response": "envelope",
-  "body": "json"
- },
- {
-  "id": "pay-per-crawl.zones.setCanBeEnabled",
+  "id": "pay-per-crawl.zones.eligibility.bulkEdit",
   "method": "PATCH",
   "route": "/accounts/{account_id}/pay-per-crawl/zones_can_be_enabled",
   "response": "json",
   "body": "json"
  },
  {
-  "id": "pay-per-use.agreements.create",
+  "id": "pay-per-crawl.zones.eligibility.bulkGet",
   "method": "POST",
-  "route": "/accounts/{account_id}/pay-per-use/agreements",
+  "route": "/accounts/{account_id}/pay-per-crawl/zones_can_be_enabled/query",
   "response": "envelope",
   "body": "json"
  },
  {
-  "id": "pay-per-use.agreements.list",
+  "id": "pay-per-crawl.zones.eligibility.get",
   "method": "GET",
-  "route": "/accounts/{account_id}/pay-per-use/agreements",
+  "route": "/zones/{zone_id}/pay-per-crawl/can_be_enabled",
+  "response": "envelope"
+ },
+ {
+  "id": "pay-per-use.buyer.configuration.edit",
+  "method": "PATCH",
+  "route": "/accounts/{account_id}/pay-per-use/buyer/configuration",
+  "response": "envelope",
+  "body": "json"
+ },
+ {
+  "id": "pay-per-use.buyer.configuration.get",
+  "method": "GET",
+  "route": "/accounts/{account_id}/pay-per-use/buyer/configuration",
+  "response": "envelope"
+ },
+ {
+  "id": "pay-per-use.buyer.configuration.replace",
+  "method": "PUT",
+  "route": "/accounts/{account_id}/pay-per-use/buyer/configuration",
+  "response": "envelope",
+  "body": "json"
+ },
+ {
+  "id": "pay-per-use.buyer.usage-stats.get",
+  "method": "GET",
+  "route": "/accounts/{account_id}/pay-per-use/buyer/usage-stats",
+  "response": "envelope"
+ },
+ {
+  "id": "pay-per-use.deals.accept",
+  "method": "POST",
+  "route": "/accounts/{account_id}/pay-per-use/deals/{deal_id}",
+  "response": "envelope",
+  "body": "json"
+ },
+ {
+  "id": "pay-per-use.deals.create",
+  "method": "POST",
+  "route": "/accounts/{account_id}/pay-per-use/deals",
+  "response": "envelope",
+  "body": "json"
+ },
+ {
+  "id": "pay-per-use.deals.get",
+  "method": "GET",
+  "route": "/accounts/{account_id}/pay-per-use/deals/{deal_id}",
+  "response": "envelope"
+ },
+ {
+  "id": "pay-per-use.deals.list",
+  "method": "GET",
+  "route": "/accounts/{account_id}/pay-per-use/deals",
   "response": "envelope",
   "page": {
    "kind": "page",
-   "items": "agreements"
+   "items": "deals"
   }
  },
  {
@@ -12020,26 +12066,6 @@
   "method": "GET",
   "route": "/accounts/{account_id}/pay-per-use/enabled-publishers",
   "response": "envelope"
- },
- {
-  "id": "pay-per-use.operator.getConfiguration",
-  "method": "GET",
-  "route": "/accounts/{account_id}/pay-per-use/operator/configuration",
-  "response": "envelope"
- },
- {
-  "id": "pay-per-use.operator.setConfiguration",
-  "method": "PUT",
-  "route": "/accounts/{account_id}/pay-per-use/operator/configuration",
-  "response": "envelope",
-  "body": "json"
- },
- {
-  "id": "pay-per-use.operator.updateConfiguration",
-  "method": "PATCH",
-  "route": "/accounts/{account_id}/pay-per-use/operator/configuration",
-  "response": "envelope",
-  "body": "json"
  },
  {
   "id": "pay-per-use.pricing.listOperators",
@@ -12082,6 +12108,49 @@
   }
  },
  {
+  "id": "pay-per-use.publisher.balance.get",
+  "method": "GET",
+  "route": "/accounts/{account_id}/pay-per-use/publisher/balance",
+  "response": "envelope",
+  "page": {
+   "kind": "cursor",
+   "items": "statements",
+   "param": "cursor",
+   "next": "cursor"
+  }
+ },
+ {
+  "id": "pay-per-use.publisher.configuration.get",
+  "method": "GET",
+  "route": "/accounts/{account_id}/pay-per-use/publisher/configuration",
+  "response": "envelope"
+ },
+ {
+  "id": "pay-per-use.publisher.suggested-pricing.get",
+  "method": "GET",
+  "route": "/accounts/{account_id}/pay-per-use/publisher/suggested-pricing",
+  "response": "envelope"
+ },
+ {
+  "id": "pay-per-use.publisher.suggested-pricing.replace",
+  "method": "PUT",
+  "route": "/accounts/{account_id}/pay-per-use/publisher/suggested-pricing",
+  "response": "envelope",
+  "body": "json"
+ },
+ {
+  "id": "pay-per-use.publisher.usage-stats.get",
+  "method": "GET",
+  "route": "/accounts/{account_id}/pay-per-use/publisher/usage-stats",
+  "response": "envelope"
+ },
+ {
+  "id": "pay-per-use.publishers.list",
+  "method": "GET",
+  "route": "/accounts/{account_id}/pay-per-use/publishers",
+  "response": "envelope"
+ },
+ {
   "id": "pay-per-use.usage-reports.submit",
   "method": "POST",
   "route": "/accounts/{account_id}/pay-per-use/usage-reports",
@@ -12095,30 +12164,30 @@
   "response": "envelope"
  },
  {
-  "id": "pay-per-use.zones.getCanBeEnabled",
-  "method": "GET",
-  "route": "/zones/{zone_id}/pay-per-use/can_be_enabled",
-  "response": "envelope"
+  "id": "pay-per-use.zones.configuration.edit",
+  "method": "PATCH",
+  "route": "/zones/{zone_id}/pay-per-use/configuration",
+  "response": "envelope",
+  "body": "json"
  },
  {
-  "id": "pay-per-use.zones.getConfiguration",
+  "id": "pay-per-use.zones.configuration.get",
   "method": "GET",
   "route": "/zones/{zone_id}/pay-per-use/configuration",
   "response": "envelope"
  },
  {
-  "id": "pay-per-use.zones.setCanBeEnabled",
+  "id": "pay-per-use.zones.eligibility.bulkEdit",
   "method": "PATCH",
   "route": "/accounts/{account_id}/pay-per-use/zones_can_be_enabled",
   "response": "json",
   "body": "json"
  },
  {
-  "id": "pay-per-use.zones.updateConfiguration",
-  "method": "PATCH",
-  "route": "/zones/{zone_id}/pay-per-use/configuration",
-  "response": "envelope",
-  "body": "json"
+  "id": "pay-per-use.zones.eligibility.get",
+  "method": "GET",
+  "route": "/zones/{zone_id}/pay-per-use/can_be_enabled",
+  "response": "envelope"
  },
  {
   "id": "pipelines.create",
@@ -12350,7 +12419,7 @@
   "response": "envelope"
  },
  {
-  "id": "queues.consumers.update",
+  "id": "queues.consumers.replace",
   "method": "PUT",
   "route": "/accounts/{account_id}/queues/{queue_id}/consumers/{consumer_id}",
   "response": "envelope",
@@ -12518,7 +12587,7 @@
   "response": "envelope"
  },
  {
-  "id": "r2.buckets.cors.update",
+  "id": "r2.buckets.cors.replace",
   "method": "PUT",
   "route": "/accounts/{account_id}/r2/buckets/{bucket_name}/cors",
   "response": "envelope",
@@ -12551,6 +12620,13 @@
   "response": "envelope"
  },
  {
+  "id": "r2.buckets.domains.custom.edit",
+  "method": "PUT",
+  "route": "/accounts/{account_id}/r2/buckets/{bucket_name}/domains/custom/{domain}",
+  "response": "envelope",
+  "body": "json"
+ },
+ {
   "id": "r2.buckets.domains.custom.get",
   "method": "GET",
   "route": "/accounts/{account_id}/r2/buckets/{bucket_name}/domains/custom/{domain}",
@@ -12569,22 +12645,22 @@
   "response": "envelope"
  },
  {
-  "id": "r2.buckets.domains.custom.update",
-  "method": "PUT",
-  "route": "/accounts/{account_id}/r2/buckets/{bucket_name}/domains/custom/{domain}",
-  "response": "envelope",
-  "body": "json"
- },
- {
   "id": "r2.buckets.domains.managed.get",
   "method": "GET",
   "route": "/accounts/{account_id}/r2/buckets/{bucket_name}/domains/managed",
   "response": "envelope"
  },
  {
-  "id": "r2.buckets.domains.managed.update",
+  "id": "r2.buckets.domains.managed.replace",
   "method": "PUT",
   "route": "/accounts/{account_id}/r2/buckets/{bucket_name}/domains/managed",
+  "response": "envelope",
+  "body": "json"
+ },
+ {
+  "id": "r2.buckets.event-notifications.create",
+  "method": "PUT",
+  "route": "/accounts/{account_id}/event_notifications/r2/{bucket_name}/configuration/queues/{queue_id}",
   "response": "envelope",
   "body": "json"
  },
@@ -12606,13 +12682,6 @@
   "method": "GET",
   "route": "/accounts/{account_id}/event_notifications/r2/{bucket_name}/configuration",
   "response": "envelope"
- },
- {
-  "id": "r2.buckets.event-notifications.update",
-  "method": "PUT",
-  "route": "/accounts/{account_id}/event_notifications/r2/{bucket_name}/configuration/queues/{queue_id}",
-  "response": "envelope",
-  "body": "json"
  },
  {
   "id": "r2.buckets.jobs.create",
@@ -12640,7 +12709,7 @@
   "response": "envelope"
  },
  {
-  "id": "r2.buckets.lifecycle.update",
+  "id": "r2.buckets.lifecycle.replace",
   "method": "PUT",
   "route": "/accounts/{account_id}/r2/buckets/{bucket_name}/lifecycle",
   "response": "envelope",
@@ -12653,7 +12722,7 @@
   "response": "envelope"
  },
  {
-  "id": "r2.buckets.local-uploads.update",
+  "id": "r2.buckets.local-uploads.replace",
   "method": "PUT",
   "route": "/accounts/{account_id}/r2/buckets/{bucket_name}/local-uploads",
   "response": "envelope",
@@ -12672,7 +12741,7 @@
   "response": "envelope"
  },
  {
-  "id": "r2.buckets.locks.update",
+  "id": "r2.buckets.locks.replace",
   "method": "PUT",
   "route": "/accounts/{account_id}/r2/buckets/{bucket_name}/lock",
   "response": "envelope",
@@ -13346,6 +13415,58 @@
    "kind": "offset",
    "items": "certificateLogs"
   }
+ },
+ {
+  "id": "radar.cves.get",
+  "method": "GET",
+  "route": "/radar/cves/{cve_id}",
+  "response": "envelope"
+ },
+ {
+  "id": "radar.cves.list",
+  "method": "GET",
+  "route": "/radar/cves",
+  "response": "envelope",
+  "page": {
+   "kind": "offset",
+   "items": "cves"
+  }
+ },
+ {
+  "id": "radar.cves.summary",
+  "method": "GET",
+  "route": "/radar/cves/summary/{dimension}",
+  "response": "envelope"
+ },
+ {
+  "id": "radar.cves.timeseries",
+  "method": "GET",
+  "route": "/radar/cves/timeseries",
+  "response": "envelope"
+ },
+ {
+  "id": "radar.cves.timeseriesGroups",
+  "method": "GET",
+  "route": "/radar/cves/timeseries_groups/{dimension}",
+  "response": "envelope"
+ },
+ {
+  "id": "radar.cves.capecs.get",
+  "method": "GET",
+  "route": "/radar/cves/capecs/{capec_id}",
+  "response": "envelope"
+ },
+ {
+  "id": "radar.cves.cwes.get",
+  "method": "GET",
+  "route": "/radar/cves/cwes/{cwe_id}",
+  "response": "envelope"
+ },
+ {
+  "id": "radar.cves.epss.get",
+  "method": "GET",
+  "route": "/radar/cves/{cve_id}/epss",
+  "response": "envelope"
  },
  {
   "id": "radar.datasets.download",
@@ -16380,7 +16501,7 @@
   "response": "envelope"
  },
  {
-  "id": "stream.webhooks.update",
+  "id": "stream.webhooks.replace",
   "method": "PUT",
   "route": "/accounts/{account_id}/stream/webhook",
   "response": "envelope",
@@ -21783,6 +21904,44 @@
   "id": "zero-trust.gateway.pacfiles.update",
   "method": "PUT",
   "route": "/accounts/{account_id}/gateway/pacfiles/{pacfile_id}",
+  "response": "envelope",
+  "body": "json"
+ },
+ {
+  "id": "zero-trust.gateway.profiles.create",
+  "method": "POST",
+  "route": "/accounts/{account_id}/gateway/profiles",
+  "response": "envelope",
+  "body": "json"
+ },
+ {
+  "id": "zero-trust.gateway.profiles.delete",
+  "method": "DELETE",
+  "route": "/accounts/{account_id}/gateway/profiles/{profile_id}",
+  "response": "envelope"
+ },
+ {
+  "id": "zero-trust.gateway.profiles.get",
+  "method": "GET",
+  "route": "/accounts/{account_id}/gateway/profiles/{profile_id}",
+  "response": "envelope"
+ },
+ {
+  "id": "zero-trust.gateway.profiles.list",
+  "method": "GET",
+  "route": "/accounts/{account_id}/gateway/profiles",
+  "response": "envelope"
+ },
+ {
+  "id": "zero-trust.gateway.profiles.references",
+  "method": "GET",
+  "route": "/accounts/{account_id}/gateway/profiles/{profile_id}/references",
+  "response": "envelope"
+ },
+ {
+  "id": "zero-trust.gateway.profiles.update",
+  "method": "PUT",
+  "route": "/accounts/{account_id}/gateway/profiles/{profile_id}",
   "response": "envelope",
   "body": "json"
  },

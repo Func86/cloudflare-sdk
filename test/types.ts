@@ -7,7 +7,7 @@ import { createMockClient, withResultInfo } from '@libreflare/cloudflare-sdk/tes
 import { get as getEntitlements } from '@libreflare/cloudflare-sdk/accounts/entitlements';
 import { list as listModels } from '@libreflare/cloudflare-sdk/ai/models';
 import { create as createWatermark } from '@libreflare/cloudflare-sdk/stream/watermarks';
-import { update as updateWebhook } from '@libreflare/cloudflare-sdk/stream/webhooks';
+import { replace as replaceWebhook } from '@libreflare/cloudflare-sdk/stream/webhooks';
 import type { CreateResult as ScriptResult, ExecuteResult as SessionScriptResult } from '@libreflare/cloudflare-sdk/browser-run/script';
 import { get as getRawFile } from '@libreflare/cloudflare-sdk/artifacts/namespaces/repos/raw';
 import { screenshot } from '@libreflare/cloudflare-sdk/browser-run/quick-action';
@@ -58,6 +58,9 @@ import type {
 } from '@libreflare/cloudflare-sdk/tags/resources';
 import type { AccountResourceType } from '@libreflare/cloudflare-sdk/types/resource-tagging';
 import { list as listAnnotations, type ListRequest as AnnotationsRequest } from '@libreflare/cloudflare-sdk/radar/annotations';
+import type { ListRequest as CvesRequest } from '@libreflare/cloudflare-sdk/radar/cves';
+import type { GetRequest as EpssRequest } from '@libreflare/cloudflare-sdk/radar/cves/epss';
+import type { ListRequest as ApplicationsRequest } from '@libreflare/cloudflare-sdk/accounts/applications';
 import type { ListRequest as CustomHostnamesRequest } from '@libreflare/cloudflare-sdk/custom-hostnames';
 import type { ListRequest as ScimUsersRequest } from '@libreflare/cloudflare-sdk/zero-trust/identity-providers/scim/users';
 import type { ListRequest as InstancesRequest } from '@libreflare/cloudflare-sdk/workflows/instances';
@@ -190,9 +193,9 @@ export async function checks(): Promise<void> {
 	await cf.send(deployments.create, { ...scope, body: new FormData() });
 
 	// A spec patch declares the webhook URL under the name SDKs send.
-	await cf.send(updateWebhook, { account_id: 'a', body: { notificationUrl: 'https://example.com/hook' } });
+	await cf.send(replaceWebhook, { account_id: 'a', body: { notificationUrl: 'https://example.com/hook' } });
 	// @ts-expect-error The spec hides `notification_url` from SDKs, so it's an unknown field even beside `notificationUrl`.
-	await cf.send(updateWebhook, { account_id: 'a', body: { notificationUrl: 'https://example.com/hook', notification_url: 'https://example.com/hook' } });
+	await cf.send(replaceWebhook, { account_id: 'a', body: { notificationUrl: 'https://example.com/hook', notification_url: 'https://example.com/hook' } });
 
 	// A bare branch of a union is part of the result, and doesn't change the items.
 	const models = await cf.send(listModels, { account_id: 'a' });
@@ -494,6 +497,19 @@ export const rangeAndStart: AnnotationsRequest = { dateRange: '7d', dateStart: '
 export const startOnly: AnnotationsRequest = { dateStart: '2026-11-01T00:00:00Z' };
 // A request of only optional fields is still optional.
 export const annotations = cf.send(listAnnotations);
+// Radar's CVE routes take either date alone, but neither beside dateRange.
+export const cvesSince: CvesRequest = { dateStart: '2025-01-01T00:00:00Z' };
+export const cvesBetween: CvesRequest = { dateStart: '2025-01-01T00:00:00Z', dateEnd: '2025-02-01T00:00:00Z' };
+// @ts-expect-error Not beside dateRange.
+export const cvesRangeAndEnd: CvesRequest = { dateRange: '7d', dateEnd: '2026-12-01T00:00:00Z' };
+export const epssUntil: EpssRequest = { cve_id: 'CVE-2021-44228', dateEnd: '2025-01-31' };
+export const epssBetween: EpssRequest = { cve_id: 'CVE-2021-44228', dateStart: '2025-01-01', dateEnd: '2025-01-31' };
+// @ts-expect-error Not beside dateRange.
+export const epssRangeAndStart: EpssRequest = { cve_id: 'CVE-2021-44228', dateRange: '7d', dateStart: '2025-01-01' };
+
+// An application filter can be repeated, which a list sends as repeated parameters.
+export const oneApplicationFilter: ApplicationsRequest = { account_id: 'a', filter: 'name:Dropbox' };
+export const applicationFilters: ApplicationsRequest = { account_id: 'a', filter: ['name:Dropbox', 'supported:CASB'] };
 
 // A worker version's tags need its worker_id, which no other resource takes.
 const account = { account_id: 'a' };

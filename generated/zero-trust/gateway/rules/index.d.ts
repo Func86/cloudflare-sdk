@@ -38,7 +38,7 @@ export type CreateRequest = {
 		action: $zero_trust_gateway.Action;
 		/** Specify the rule description. */
 		description?: $zero_trust_gateway.Description2;
-		/** Specify the wirefilter expression used for device posture check. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response. */
+		/** Specify the wirefilter expression used for device posture check. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response. Reference a device-posture-section policy profile with expand("<profile_id>"). The profile must belong to the same account and support the rule's filters. */
 		device_posture?: $zero_trust_gateway.DevicePosture;
 		/** Specify whether the rule is enabled. */
 		enabled?: $zero_trust_gateway.Enabled;
@@ -46,7 +46,7 @@ export type CreateRequest = {
 		expiration?: $zero_trust_gateway.ExpirationInput;
 		/** Specify the protocol or layer to evaluate the traffic, identity, and device posture expressions. Can only contain a single value. */
 		filters?: $zero_trust_gateway.Filters;
-		/** Specify the wirefilter expression used for identity matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response. */
+		/** Specify the wirefilter expression used for identity matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response. Reference an identity-section policy profile with expand("<profile_id>"). The profile must belong to the same account and support the rule's filters. */
 		identity?: $zero_trust_gateway.Identity;
 		/** Specify the rule name. */
 		name: $zero_trust_gateway.Name3;
@@ -56,7 +56,7 @@ export type CreateRequest = {
 		rule_settings?: $zero_trust_gateway.RuleSettings;
 		/** Defines the schedule for activating DNS policies. Settable only for `dns` and `dns_resolver` rules. */
 		schedule?: $zero_trust_gateway.Schedule;
-		/** Specify the wirefilter expression used for traffic matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response. */
+		/** Specify the wirefilter expression used for traffic matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response. Reference a traffic-section policy profile with expand("<profile_id>"). The profile must belong to the same account and support the rule's filters. */
 		traffic?: $zero_trust_gateway.Traffic;
 	};
 };
@@ -222,7 +222,7 @@ export type UpdateRequest = {
 		action: $zero_trust_gateway.Action;
 		/** Specify the rule description. */
 		description?: $zero_trust_gateway.Description2;
-		/** Specify the wirefilter expression used for device posture check. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response. */
+		/** Specify the wirefilter expression used for device posture check. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response. Reference a device-posture-section policy profile with expand("<profile_id>"). The profile must belong to the same account and support the rule's filters. */
 		device_posture?: $zero_trust_gateway.DevicePosture;
 		/** Specify whether the rule is enabled. */
 		enabled?: $zero_trust_gateway.Enabled;
@@ -230,7 +230,7 @@ export type UpdateRequest = {
 		expiration?: $zero_trust_gateway.ExpirationInput;
 		/** Specify the protocol or layer to evaluate the traffic, identity, and device posture expressions. Can only contain a single value. */
 		filters?: $zero_trust_gateway.Filters;
-		/** Specify the wirefilter expression used for identity matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response. */
+		/** Specify the wirefilter expression used for identity matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response. Reference an identity-section policy profile with expand("<profile_id>"). The profile must belong to the same account and support the rule's filters. */
 		identity?: $zero_trust_gateway.Identity;
 		/** Specify the rule name. */
 		name: $zero_trust_gateway.Name3;
@@ -240,7 +240,7 @@ export type UpdateRequest = {
 		rule_settings?: $zero_trust_gateway.RuleSettings;
 		/** Defines the schedule for activating DNS policies. Settable only for `dns` and `dns_resolver` rules. */
 		schedule?: $zero_trust_gateway.Schedule;
-		/** Specify the wirefilter expression used for traffic matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response. */
+		/** Specify the wirefilter expression used for traffic matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response. Reference a traffic-section policy profile with expand("<profile_id>"). The profile must belong to the same account and support the rule's filters. */
 		traffic?: $zero_trust_gateway.Traffic;
 	};
 };

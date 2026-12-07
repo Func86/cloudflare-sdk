@@ -93,6 +93,27 @@ export type DeleteLegacyResult = $r2.CustomDomainLegacyResponse;
  */
 export declare const deleteLegacy: Operation<DeleteLegacyRequest, DeleteLegacyResult>;
 
+export type EditRequest = {
+	/** Cloudflare account ID that owns the R2 resource. */
+	account_id: string;
+	/** Name of the bucket. */
+	bucket_name: string;
+	/** Name of the custom domain. */
+	domain: string;
+	/** Jurisdiction where objects in this bucket are guaranteed to be stored. */
+	"cf-r2-jurisdiction"?: "default" | "eu" | "us" | "fedramp" | "fedramp-high";
+	body: $r2.EditCustomDomainRequest;
+};
+export type EditResult = $r2.EditCustomDomainResponse;
+/**
+ * Configure Custom Domain Settings
+ *
+ * Edit the configuration for a custom domain on an existing R2 bucket.
+ *
+ * `PUT /accounts/{account_id}/r2/buckets/{bucket_name}/domains/custom/{domain}`
+ */
+export declare const edit: Operation<EditRequest, EditResult>;
+
 export type GetRequest = {
 	/** Cloudflare account ID that owns the R2 resource. */
 	account_id: string;
@@ -154,24 +175,3 @@ export type ListLegacyResult = $r2.ListCustomDomainsLegacyResponse;
  * @deprecated
  */
 export declare const listLegacy: Operation<ListLegacyRequest, ListLegacyResult>;
-
-export type UpdateRequest = {
-	/** Cloudflare account ID that owns the R2 resource. */
-	account_id: string;
-	/** Name of the bucket. */
-	bucket_name: string;
-	/** Name of the custom domain. */
-	domain: string;
-	/** Jurisdiction where objects in this bucket are guaranteed to be stored. */
-	"cf-r2-jurisdiction"?: "default" | "eu" | "us" | "fedramp" | "fedramp-high";
-	body: $r2.EditCustomDomainRequest;
-};
-export type UpdateResult = $r2.EditCustomDomainResponse;
-/**
- * Configure Custom Domain Settings
- *
- * Edit the configuration for a custom domain on an existing R2 bucket.
- *
- * `PUT /accounts/{account_id}/r2/buckets/{bucket_name}/domains/custom/{domain}`
- */
-export declare const update: Operation<UpdateRequest, UpdateResult>;

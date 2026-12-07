@@ -7,6 +7,7 @@ export * as attacks from "./attacks/index.js";
 export * as bgp from "./bgp/index.js";
 export * as bots from "./bots/index.js";
 export * as ct from "./ct/index.js";
+export * as cves from "./cves/index.js";
 export * as datasets from "./datasets/index.js";
 export * as dns from "./dns/index.js";
 export * as email from "./email/index.js";

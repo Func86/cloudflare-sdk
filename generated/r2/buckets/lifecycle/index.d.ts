@@ -20,7 +20,7 @@ export type GetResult = $r2.LifecycleConfig;
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
-export type UpdateRequest = {
+export type ReplaceRequest = {
 	/** Cloudflare account ID that owns the R2 resource. */
 	account_id: string;
 	/** Name of the bucket. */
@@ -31,7 +31,7 @@ export type UpdateRequest = {
 		rules?: $r2.LifecycleRule[];
 	};
 };
-export type UpdateResult = { [key: string]: unknown };
+export type ReplaceResult = { [key: string]: unknown };
 /**
  * Set Object Lifecycle Rules
  *
@@ -39,4 +39,4 @@ export type UpdateResult = { [key: string]: unknown };
  *
  * `PUT /accounts/{account_id}/r2/buckets/{bucket_name}/lifecycle`
  */
-export declare const update: Operation<UpdateRequest, UpdateResult>;
+export declare const replace: Operation<ReplaceRequest, ReplaceResult>;

@@ -2,4 +2,4 @@
 const delete_ = {"method":"DELETE","route":"/accounts/{account_id}/r2/buckets/{bucket_name}/lock","headers":["cf-r2-jurisdiction"]};
 export { delete_ as delete };
 export const get = {"method":"GET","route":"/accounts/{account_id}/r2/buckets/{bucket_name}/lock","headers":["cf-r2-jurisdiction"]};
-export const update = {"method":"PUT","route":"/accounts/{account_id}/r2/buckets/{bucket_name}/lock","headers":["cf-r2-jurisdiction"],"body":"json"};
+export const replace = {"method":"PUT","route":"/accounts/{account_id}/r2/buckets/{bucket_name}/lock","headers":["cf-r2-jurisdiction"],"body":"json"};

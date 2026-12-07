@@ -425,6 +425,16 @@ export const SPEC_PATCHES: readonly SpecPatch[] = [
 	),
 	...(['delete', 'get'] as const).flatMap((verb) => [tagAccessApplication(verb), tagZoneTypes(verb)]),
 	{
+		id: 'resource-library-applications-filters',
+		evidence:
+			'GET /accounts/{id}/resource-library/applications with filter repeated matched either value of one key, as name:Adobe and name:Airtable did, and all of different keys, as name:Dropbox and supported:CASB did, 2026-12-08. Its description says to repeat tag, which the playground account refuses, 400, 1000, "unknown filter key: tag".',
+		pointer: `${operationPointer('/accounts/{account_id}/resource-library/applications', 'get')}/parameters/1`,
+		applies: (node) => node['name'] === 'filter' && node['in'] === 'query' && node['schema']?.['type'] === 'string',
+		apply: (node) => {
+			node['schema'] = { anyOf: [node['schema'], { type: 'array', items: node['schema'] }] };
+		},
+	},
+	{
 		id: 'resource-tagging-update-zone-body',
 		evidence: TAG_SCOPES,
 		pointer: `${operationPointer(TAGS, 'put')}/requestBody/content/application~1json/schema`,
@@ -817,6 +827,9 @@ export const PAGINATION_OVERRIDES: Readonly<Record<string, Pagination>> = {
 		param: 'cursor',
 		next: 'next_cursor',
 	},
+	// It pages its statements, beside its payouts, by the cursor in result_info. Not called: the
+	// playground account got 403, "account is not entitled", 2026-12-08.
+	'GET /accounts/{account_id}/pay-per-use/publisher/balance': { kind: 'cursor', items: 'statements', param: 'cursor', next: 'cursor' },
 	'GET /radar/bgp/hijacks/events': { kind: 'page', items: 'events' },
 	'GET /radar/bgp/leaks/events': { kind: 'page', items: 'events' },
 	// Without a cursor, the API pages by number and sends no cursor back. With one, even
@@ -868,6 +881,12 @@ const RADAR_DATES: RequestVariants = {
 		'GET /radar/annotations with dateRange beside dateStart and dateEnd got 400, 2001, "dateRange cannot be used together with dateStart and dateEnd", and with dateStart alone 400, "The dateEnd must be after dateStart", 2026-11-20. Each listed operation says dateRange is mutually exclusive with dateStart and dateEnd, which go together.',
 	variants: [{ takes: ['dateRange'] }, { takes: ['dateStart', 'dateEnd'], requires: ['dateStart', 'dateEnd'] }],
 };
+
+const RADAR_CVE_DATES = exclusive(
+	'GET /radar/cves and /radar/cves/{cve_id}/epss with dateRange beside dateStart, dateEnd or both got 400, 2001, "dateRange cannot be used together with dateStart and dateEnd", and either date alone, or both, answered 200, 2026-12-07. Each says dateRange is mutually exclusive with them.',
+	['dateRange'],
+	['dateStart', 'dateEnd'],
+);
 
 const TAGGED_RESOURCES: RequestVariants = {
 	evidence: `${TAG_SCOPES} A worker version got 444 without its worker_id, as did the ID beside a worker or a zone.`,
@@ -945,6 +964,7 @@ export const REQUEST_VARIANTS: Readonly<Record<string, RequestVariants>> = byKey
 		'/radar/traffic_anomalies',
 		'/radar/traffic_anomalies/locations',
 	].map((path) => [`GET ${path}`, RADAR_DATES] as const),
+	...['/radar/cves', '/radar/cves/{cve_id}/epss'].map((path) => [`GET ${path}`, RADAR_CVE_DATES] as const),
 	[
 		'GET /zones/{zone_id}/custom_hostnames',
 		exclusive(

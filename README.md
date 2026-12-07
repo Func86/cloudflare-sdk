@@ -32,7 +32,7 @@ for await (const deployment of cf.paginate(list, { account_id, script_name })) {
   compile error, and a `TypeError` without types. A type made from it with `Omit` or `Pick` loses that rule, as it does
   for any union, so type a helper's scope as `AccountOrZone`. Where the account and the zone take different requests,
   as for `tags.resources.get`, `delete` and `update`, narrow such a scope first, by `scope.zone_id === undefined`.
-- `send` returns `undefined` when a success leaves out `result`, though result types don't say so. 1,286 of the 2,890
+- `send` returns `undefined` when a success leaves out `result`, though result types don't say so. 1,294 of the 2,914
   success envelopes declare `result` optional, mostly through shared base schemas, and adding `| undefined` would make
   nearly half of all calls check for a case not seen live. The official SDK types it the same way.
 - A ruleset write that takes `dry_run`, such as `rulesets.create`, returns what it changed, or `null` with
@@ -171,14 +171,15 @@ of a bump stays by hand: the CHANGELOG, the patches and notes the changes touch,
 
 - **Pagination is inferred from the response shape.** Only 3 operations state it with `x-fern-pagination`. A GET with
   page, cursor or offset parameters paginates over `result`, or over the one array inside it. Anything ambiguous isn't
-  paginated and is listed in `generated/_meta/report.json` (48 operations today). An override in `generator/patches.ts`
+  paginated and is listed in `generated/_meta/report.json` (51 operations today). An override in `generator/patches.ts`
   decides what the shape gets wrong. `d1.insights.recommendations` keeps its array two levels down, at
-  `recommendations.items`. `dns.records.list` pages by number, as its cursor starts only when the first request sends
-  one, even empty. When the caller sends `cursor`, it follows that instead, as the API refuses a page
-  number beside one, and when the caller sends `prev_cursor`, it goes back to the first page, which comes last.
+  `recommendations.items`, and `pay-per-use.publisher.balance.get` pages its `statements` beside its `payouts`.
+  `dns.records.list` pages by number, as its cursor starts only when the first request sends one, even empty. When the
+  caller sends `cursor`, it follows that instead, as the API refuses a page number beside one, and when the caller sends
+  `prev_cursor`, it goes back to the first page, which comes last.
 - **`readOnly` fields get a separate input type,** `FooInput`, where they're optional. A value read from the API can
   still be sent back.
-- **Lengths and ranges aren't typed.** The spec has 427 arrays with `minItems: 1`, such as R2's `actions`, but a type
+- **Lengths and ranges aren't typed.** The spec has 428 arrays with `minItems: 1`, such as R2's `actions`, but a type
   for a non-empty array, `[T, ...T[]]`, refuses an ordinary one, such as an array from `filter`, so every caller would
   need a cast or a check. The same goes for string lengths, patterns and number ranges. The API refuses what's out of
   range.
@@ -199,16 +200,17 @@ of a bump stays by hand: the CHANGELOG, the patches and notes the changes touch,
 - **A query parameter named as a template is a pattern.** Images' `meta.<field>[<operator>]` is typed as any key
   matching `` `meta.${string}[${string}]` ``, such as `meta.status[eq]`, and each one given is sent.
 - **Query parameters that exclude or require each other are a union,** where `REQUEST_VARIANTS` in
-  `generator/patches.ts` names them, 15 operations for now; its entry for `tags.resources.update` gives each scope its
+  `generator/patches.ts` names them, 17 operations for now; its entry for `tags.resources.update` gives each scope its
   body, as below. `dns.records.list` takes one of `page`, `cursor` and `prev_cursor`; `zero-trust.dex.isps.list` and
   `workflows.instances.list` one of `page` and `cursor`; `custom-hostnames.list` one hostname filter or `id`; SCIM's
   user and group lists one kind of lookup; 7 Radar operations, 5 of them lists, take `dateRange` or both `dateStart` and
-  `dateEnd`; and `tags.resources.get` and `delete` take `worker_id` for a `worker_version`, and `access_application_id`
-  for an `access_application_policy`, and only then. Each variant gives the others' parameters `?: never`. `paginate`
+  `dateEnd`, and `radar.cves.list` and `radar.cves.epss.get` take `dateRange`, or `dateStart`, `dateEnd` or both; and
+  `tags.resources.get` and `delete` take `worker_id` for a `worker_version`, and `access_application_id` for an
+  `access_application_policy`, and only then. Each variant gives the others' parameters `?: never`. `paginate`
   refuses, before sending anything and whatever the list's length, a request that sets a parameter the API refuses
   beside the page number or cursor it moves on, such as a cursor for `zero-trust.dex.isps.list`, which it pages by
   number; `client.page` reads one page of it. Each entry is added after reading its descriptions: a search for wordings
-  such as "mutually exclusive" finds about as many parameters that exclude nothing, and Radar's other 93 generated
+  such as "mutually exclusive" finds about as many parameters that exclude nothing, and Radar's other 96 generated
   operations with `dateRange` don't say theirs do.
 - **A declared `Accept` or `Content-Type` parameter is a request field.** `r2.objects.put` takes the object's
   `Content-Type`, which otherwise defaults to the declared `application/octet-stream`, and 2 operations choose a format
@@ -230,12 +232,13 @@ of a bump stays by hand: the CHANGELOG, the patches and notes the changes touch,
 - **A cursor list ends when its cursor does.** An empty page can have more after it: KV documents this for deleted
   keys, and R2 does it for keys grouped by a delimiter.
 - **A page list ends at the total `result_info` gives,** or at a short page when it states the page size. An offset list
-  ends at `total_count`, which none of the 22 declares. Only `ai-search.items.chunks` declares `result_info` fields,
-  `limit` and `total`, and the runtime doesn't read them. Otherwise either ends at an empty page, at the cost of one
-  more request, because the API may cap the size asked for. A repeated page ends it only when there's no total, since
-  two pages alike can be real data. A page list whose `offset` says it takes precedence over the page number is read by
-  offset when the caller gives one: the mTLS and origin TLS certificate lists and `zones.hostnames.settings.tls.get`.
-  Others, such as `ssl.client-certificates.list`, keep the offset and move the page number on.
+  ends at `total_count`, which none of the 23 declares. Only `ai-search.items.chunks` declares `result_info` fields,
+  `limit` and `total`, and `radar.cves.list` a `totalCount` in its `result`, and the runtime doesn't read them.
+  Otherwise either ends at an empty page, at the cost of one more request, because the API may cap the size asked for. A
+  repeated page ends it only when there's no total, since two pages alike can be real data. A page list whose `offset`
+  says it takes precedence over the page number is read by offset when the caller gives one: the mTLS and origin TLS
+  certificate lists and `zones.hostnames.settings.tls.get`. Others, such as `ssl.client-certificates.list`, keep the
+  offset and move the page number on.
 - **A binary field in a form is `Blob | string`,** whether it's inline or in a model, so a KV value can be text. A model
   is printed once, so generation stops if one with such a field is used in JSON, where it would need a variant.
 - **A declared 204 is part of the result type.** 4 operations that answer in JSON add `undefined`.
@@ -251,7 +254,7 @@ of a bump stays by hand: the CHANGELOG, the patches and notes the changes touch,
 - **An operation served from another host is left out.** K2's 9 data-plane operations declare
   `https://{stream_id}.k2.cloudflarestorage.com`, and the runtime would send them to the API's base URL.
 - **A numeric path parameter takes a number or its text.** Other path parameters are strings, whatever model names
-  them, but the 58 declared as integers or numbers, such as a Logpush `job_id`, also take the number the API sends as
+  them, but the 59 declared as integers or numbers, such as a Logpush `job_id`, also take the number the API sends as
   the ID. Text keeps an int64 above 2^53, or a decimal such as a Magic connector event's timestamp, exact.
 - **Spec patches expire.** A patch whose defect has gone stops generation, so an upstream fix retires it. So does a
   pagination override whose operation is gone, now states its own pagination, or no longer has the page parameter, the
@@ -262,31 +265,31 @@ of a bump stays by hand: the CHANGELOG, the patches and notes the changes touch,
   rule's `action`, which the API rejects a rule without and the spec names as the discriminator, apart from an update
   that only moves a rule, by its `position` with no field of a rule beside it; take each rule's `action_parameters` from
   its action alone, as the API refuses any other key; let a ruleset's `rules` be absent, as an empty ruleset leaves them
-  out; say that Builds keys builds by the version ID asked for; let a Browser Run script's result hold nested arrays;
-  put Domain Connect's routes under `/dns/domainconnect`, where the API serves them, and its `verify` at `v2`; add the 3
-  fields a Logpush job has undeclared and stop a listed job from being `null`; require the `notificationUrl` of Stream's
-  webhook body, which takes it or the `notification_url` that the spec hides from SDKs; give a patch of a Worker's
-  latest version a body of its own, whose `env` entries can be `null` to remove one binding, as creating a version
-  shares the body; let the tags route take a zone's resource types and body, and an Access policy's
-  `access_application_id`; let only the GET of a Worker's Image Transformations setting be `null`, for a Worker with
-  none of its own, as a PUT answers the setting it stored; make temporary R2 credentials take exactly one of
-  `permission` and `actions`, and a device profile's Split Tunnel entry one of `address` and `host`, as the API
-  refuses a request or an entry with neither or with both; and make a Worker's profile take a Durable Object's
-  `actor_id` and `namespace_id` together or not at all, as the API refuses either alone. `RequestRule`, R2's
-  `TempAccessCredsRequest` and the Split Tunnel entries list their variants so that each declares `?: never` for the
-  fields only others have, as `EXCLUSIVE_MODELS` in `generator/patches.ts` says. The six rule actions that take no
-  parameters, such as `log`, have `action_parameters?: never`, though the API also accepts `{}`. Code can read
-  `action_parameters` on any `RequestRule` or `ResponseRule`, but not on `Rule`, the base every variant shares, which no
-  longer declares it. One action's rule is `Extract<ResponseRule, { action: 'rewrite' }>`, with that action's
-  parameters.
+  out; let `accounts.applications.list` take several `filter`s, as the API reads a repeated one; say that Builds keys
+  builds by the version ID asked for; let a Browser Run script's result hold nested arrays; put Domain Connect's routes
+  under `/dns/domainconnect`, where the API serves them, and its `verify` at `v2`; add the 3 fields a Logpush job has
+  undeclared and stop a listed job from being `null`; require the `notificationUrl` of Stream's webhook body, which
+  takes it or the `notification_url` that the spec hides from SDKs; give a patch of a Worker's latest version a body of
+  its own, whose `env` entries can be `null` to remove one binding, as creating a version shares the body; let the tags
+  route take a zone's resource types and body, and an Access policy's `access_application_id`; let only the GET of a
+  Worker's Image Transformations setting be `null`, for a Worker with none of its own, as a PUT answers the setting it
+  stored; make temporary R2 credentials take exactly one of `permission` and `actions`, and a device profile's Split
+  Tunnel entry one of `address` and `host`, as the API refuses a request or an entry with neither or with both; and make
+  a Worker's profile take a Durable Object's `actor_id` and `namespace_id` together or not at all, as the API refuses
+  either alone. `RequestRule`, R2's `TempAccessCredsRequest` and the Split Tunnel entries list their variants so that
+  each declares `?: never` for the fields only others have, as `EXCLUSIVE_MODELS` in `generator/patches.ts` says. The
+  six rule actions that take no parameters, such as `log`, have `action_parameters?: never`, though the API also accepts
+  `{}`. Code can read `action_parameters` on any `RequestRule` or `ResponseRule`, but not on `Rule`, the base every
+  variant shares, which no longer declares it. One action's rule is `Extract<ResponseRule, { action: 'rewrite' }>`, with
+  that action's parameters.
 - **A string described as a comma-separated list is a list,** sent joined with commas, where `COMMA_LISTS` in
   `generator/patches.ts` names it: Builds' `version_ids` and `external_script_ids` for now. Of the 52 query strings
   whose description says comma-separated, comma-delimited or separated by commas, each of the other 50 is added after
   reading its description, because some aren't plain lists: Workers' `tags` takes `tag:yes` pairs, a `status` can be
   `all`, and Page Shield's `urls` takes URLs encoded beforehand. The joining comma is sent encoded, as `%2C`, which
   Builds splits, as a live check showed.
-- **Names come from the spec, apart from its mistakes.** `x-fern-sdk-group-name` and `x-fern-sdk-method-name` name 3,694
-  of its 3,967 operations, and cf uses them too. They follow current product names, and a mistake in them shows in
+- **Names come from the spec, apart from its mistakes.** `x-fern-sdk-group-name` and `x-fern-sdk-method-name` name 3,718
+  of its 3,991 operations, and cf uses them too. They follow current product names, and a mistake in them shows in
   Cloudflare's own CLI. Forge would name the other 273 by their `operationId`, outside any group. 271 are hidden copies,
   on one account or one zone, of operations that take either, which stay out, as below. `UNNAMED_OPERATIONS` in
   `generator/patches.ts` leaves out the 2 for the NEL setting, as `zones.settings.get` and `edit` reach them with
@@ -314,7 +317,7 @@ output with a direct reading of the spec. No type check catches them, because th
 | In the spec | What Forge does | What `prepare.ts` does |
 | --- | --- | --- |
 | `required` beside a `oneOf`, beside an `allOf` for a property no branch declares, such as one only an `anyOf` in a branch has, or in a branch that doesn't declare the property, such as a `oneOf` branch of a schema that does, also within its `allOf` | Ignores it, so the field is optional | Restates it in a branch that declares the property (182 names) |
-| `readOnly` only on the schema a `$ref` points at | Doesn't see it, and ignores keys beside a `$ref` | Wraps the reference in `allOf` with the flag and the schema's description (559 properties) |
+| `readOnly` only on the schema a `$ref` points at | Doesn't see it, and ignores keys beside a `$ref` | Wraps the reference in `allOf` with the flag and the schema's description (562 properties) |
 | `deprecated` only on the schema a `$ref` points at, or on a branch of a property's `allOf` | The same, so the field has no `@deprecated` | Wraps the reference the same way, with the flag, or marks the property (57 properties) |
 | `writeOnly` | Has no such flag | Stops requiring the field (21), also where a branch of its schema, or a schema built on it with `allOf`, requires it, so responses don't promise it |
 | An operation's extensions, such as its token permissions and availability, where `x-forge-aliases` names it | Gives the method its alias's own extensions, of which five state an availability and the rest none | Gives each alias those of the operation that it doesn't state (47) |
@@ -467,6 +470,12 @@ Expect to write patches.
   `per_page: 1`, each page stating `total_pages`, and a page past the end was empty.
 - Query parameters on a test account on 2026-11-20: Radar refuses `dateRange` beside `dateStart` and `dateEnd`, 2001,
   and `dateStart` alone.
+- Radar's CVE routes on 2026-12-07: `radar.cves.list` and `radar.cves.epss.get` refused `dateRange` beside `dateStart`,
+  `dateEnd` or both, 2001, and answered 200 to either date alone or both.
+- Application filters on a test account on 2026-12-08: `accounts.applications.list` with `filter` repeated matched
+  either value of one key, as `name:Adobe` and `name:Airtable` did, and all of different keys, as `name:Dropbox` and
+  `supported:CASB` did. `tag`, which the spec says to repeat for tags that must all match, got 400, 1000, "unknown
+  filter key: tag", as the account has no application tags.
 - Tags on a test account and zone on 2026-11-20: each route serves its own resource types and refuses the other's, 444
   and 1016. A worker version got 444 without its `worker_id`, and an Access policy without its `access_application_id`,
   as did each ID beside a zone or a worker; no real policy was tried.
@@ -513,10 +522,12 @@ Expect to write patches.
   tool passes a path unchanged. They're kept because the spec requires them. `PUT` and `DELETE` weren't tried.
 - `d1.insights.recommendations`, whose route got 404 on the test account on 2026-11-25. Its pagination rests on the
   spec.
+- `pay-per-use.publisher.balance.get`, which got 403, "account is not entitled", on the test account on 2026-12-08. Its
+  pagination rests on the spec.
 - That a preview deployment's profile refuses what a version's does, as the two share a body.
 - That a transferable domain always has its `pricing`, and a CF1 site ramp one of its kinds. The spec's `oneOf` says so.
 - `artifacts.namespaces.repos.raw.get`. Its two spec patches rest on its descriptions, as the test account gets a 403.
-- `notificationUrl` on `stream.webhooks.update`. Its spec patch rests on Stream's docs, as the test account has no
+- `notificationUrl` on `stream.webhooks.replace`. Its spec patch rests on Stream's docs, as the test account has no
   Stream.
 - `zero-trust.devices.hostnames` on a device tunnel, which the test account has none of. Its types rest on the spec,
   which gives `mesh.nodes.hostnames` the same ones.

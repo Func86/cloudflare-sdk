@@ -9,9 +9,9 @@ export type GlobalRequest = {
 	/** String used to perform the search operation. */
 	query: string;
 	/** Search types included in results. */
-	include?: ("ADM1S" | "ASNS" | "BOTS" | "BOT_OPERATORS" | "CERTIFICATE_AUTHORITIES" | "CERTIFICATE_LOGS" | "ORIGINS" | "ORIGIN_REGIONS" | "INDUSTRIES" | "LOCATIONS" | "NOTEBOOKS" | "TLDS" | "VERTICALS")[];
+	include?: ("ADM1S" | "ASNS" | "BOTS" | "BOT_OPERATORS" | "CERTIFICATE_AUTHORITIES" | "CERTIFICATE_LOGS" | "CVES" | "ORIGINS" | "ORIGIN_REGIONS" | "INDUSTRIES" | "LOCATIONS" | "NOTEBOOKS" | "TLDS" | "VERTICALS")[];
 	/** Search types excluded from results. */
-	exclude?: ("ADM1S" | "ASNS" | "BOTS" | "BOT_OPERATORS" | "CERTIFICATE_AUTHORITIES" | "CERTIFICATE_LOGS" | "ORIGINS" | "ORIGIN_REGIONS" | "INDUSTRIES" | "LOCATIONS" | "NOTEBOOKS" | "TLDS" | "VERTICALS")[];
+	exclude?: ("ADM1S" | "ASNS" | "BOTS" | "BOT_OPERATORS" | "CERTIFICATE_AUTHORITIES" | "CERTIFICATE_LOGS" | "CVES" | "ORIGINS" | "ORIGIN_REGIONS" | "INDUSTRIES" | "LOCATIONS" | "NOTEBOOKS" | "TLDS" | "VERTICALS")[];
 	/** Format in which results will be returned. */
 	format?: "JSON" | "CSV";
 };
@@ -52,7 +52,7 @@ export type GlobalResult = {
 /**
  * Search for locations, ASes, reports, and more
  *
- * Searches for locations, autonomous systems, reports, bots, bot operators, certificate logs, certificate authorities, industries and verticals. Location names can be localized by sending an `Accept-Language` HTTP header with a BCP 47 language tag (e.g., `Accept-Language: pt-PT`). The full quality-value chain is supported (e.g., `pt-PT,pt;q=0.9,en;q=0.8`). ASN, ADM1 and ADM2 results include an `entity` with details about the matched entity.
+ * Searches for locations, autonomous systems, reports, bots, bot operators, certificate logs, certificate authorities, industries, verticals and CVEs. Location names can be localized by sending an `Accept-Language` HTTP header with a BCP 47 language tag (e.g., `Accept-Language: pt-PT`). The full quality-value chain is supported (e.g., `pt-PT,pt;q=0.9,en;q=0.8`). ASN, ADM1 and ADM2 results include an `entity` with details about the matched entity.
  *
  * `GET /radar/search/global`
  *

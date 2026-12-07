@@ -42,12 +42,12 @@ export type GetResult = {
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
-export type UpdateRequest = {
+export type ReplaceRequest = {
 	/** The account identifier tag. */
 	account_id: string;
 	body: $stream.WebhookRequest;
 };
-export type UpdateResult = {
+export type ReplaceResult = {
 	/** The date and time the webhook was last modified. */
 	modified?: string;
 	/** The URL where webhooks will be sent. */
@@ -64,4 +64,4 @@ export type UpdateResult = {
  *
  * Token permissions (any one): Stream Write.
  */
-export declare const update: Operation<UpdateRequest, UpdateResult>;
+export declare const replace: Operation<ReplaceRequest, ReplaceResult>;

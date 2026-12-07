@@ -12,7 +12,7 @@ export type DecideResult = $pay_per_crawl.PPUPrice | null;
 /**
  * Decide a pay-per-use price proposal
  *
- * Accepts or rejects the pending pay-per-use price proposal identified by price_id in the request body. Acceptance requires an enabled operator with a verified name, an enabled publisher zone, and matching billing classifications; rejection remains available for cleanup.
+ * Accepts or rejects the pending pay-per-use price proposal identified by price_id in the request body. Acceptance requires an enabled operator with a verified name, and an enabled publisher zone; rejection remains available for cleanup.
  *
  * `POST /accounts/{account_id}/pay-per-use/proposals`
  */

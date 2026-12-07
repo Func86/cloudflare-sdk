@@ -20,7 +20,7 @@ export type GetResult = $r2.LocalUploadsConfiguration;
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
-export type UpdateRequest = {
+export type ReplaceRequest = {
 	/** Cloudflare account ID that owns the R2 resource. */
 	account_id: string;
 	/** Name of the bucket. */
@@ -30,7 +30,7 @@ export type UpdateRequest = {
 		enabled: boolean;
 	};
 };
-export type UpdateResult = { [key: string]: unknown };
+export type ReplaceResult = { [key: string]: unknown };
 /**
  * Set Local Uploads Configuration
  *
@@ -40,4 +40,4 @@ export type UpdateResult = { [key: string]: unknown };
  *
  * @beta
  */
-export declare const update: Operation<UpdateRequest, UpdateResult>;
+export declare const replace: Operation<ReplaceRequest, ReplaceResult>;

@@ -12,6 +12,7 @@ export * as locations from "./locations/index.js";
 export * as logging from "./logging/index.js";
 export * as operations from "./operations/index.js";
 export * as pacfiles from "./pacfiles/index.js";
+export * as profiles from "./profiles/index.js";
 export * as proxyEndpoints from "./proxy-endpoints/index.js";
 export * as rules from "./rules/index.js";
 

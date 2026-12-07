@@ -55,6 +55,10 @@ test('an override names an array that is further down than the shape is read', (
 	});
 });
 
+test('an override names the one array that is paged beside others', () => {
+	assert.deepEqual(pageOf('pay-per-use.publisher.balance.get'), { kind: 'cursor', items: 'statements', param: 'cursor', next: 'cursor' });
+});
+
 test('a result that is the array itself has no items key', () => {
 	assert.deepEqual(pageOf('accounts.list'), { kind: 'page' });
 	assert.deepEqual(pageOf('zones.list'), { kind: 'page' });
