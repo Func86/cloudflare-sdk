@@ -38,6 +38,7 @@
 		"generate": "npm run generate:plugin && node generator/generate.ts",
 		"generate:plugin": "forge-plugin build generator/entry.ts -o generator/sdk.wasm",
 		"names": "node generator/names.ts",
+		"update-spec": "node generator/update-spec.ts",
 		"build": "tsc -p tsconfig.build.json",
 		"test": "node --test \"test/*.test.ts\"",
 		"check:type": "tsc -p tsconfig.json && tsc -p generator && tsc -p generator/plugin && tsc -p test && tsc -p tsconfig.generated.json",

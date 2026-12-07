@@ -123,6 +123,7 @@ const cf = createMockClient()
 ```sh
 npm install
 npm run generate    # builds generator/sdk.wasm, downloads the pinned document, replaces generated/ when it succeeds
+npm run update-spec # moves the pin to the newest spec commit, regenerates, and reports what changed
 npm run build       # compiles src/ to dist/; the generated types import from it
 npm run check:type
 npm run lint        # ESLint with type information, and Knip for unused files, exports and dependencies
@@ -139,9 +140,16 @@ Forge comes from npm, pinned to the release cf pins. The spec is the `openapi.js
 as cf's has been since 2026-11-23. Forge's `openapi.forge.json` releases of it hide and leave unnamed the account-or-zone
 operations from `0c348dc4` on.
 
+`npm run update-spec` moves the spec to the newest commit, or to one given as `-- <sha>`. It first checks that the old
+pin still generates `generated/` as it is, so the output's changes are the new spec's alone. Then it regenerates, prints
+what the document and the output changed against the git index, and updates the README counts it can recount. The rest
+of a bump stays by hand: the CHANGELOG, the patches and notes the changes touch, and the counts it lists.
+
 | File | What it does |
 | --- | --- |
 | `generator/generate.ts` | Holds the pin, and pipes the document through `forge normalize` into the plugin |
+| `generator/document.ts` | Loads the document, and fetches a commit's once into `.cache/` |
+| `generator/update-spec.ts` | Moves the pin to a newer spec, regenerates, and reports what changed |
 | `generator/prepare.ts` | Changes the document for what the plugin can't decide (see below) |
 | `generator/patches.ts` | Spec corrections with evidence, pagination overrides, hidden and unnamed operations left out, renames, comma-separated lists |
 | `generator/entry.ts` | The plugin's entry module, which `forge-plugin build` compiles |

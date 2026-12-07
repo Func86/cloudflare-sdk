@@ -29,7 +29,14 @@ export default defineConfig(
 	},
 	{
 		// These read the OpenAPI document, whose nodes are `Schema`, typed by shape as `any`.
-		files: ['generator/conformance.ts', 'generator/patches.ts', 'generator/prepare.ts', 'generator/spec.ts', 'test/prepare.test.ts'],
+		files: [
+			'generator/conformance.ts',
+			'generator/patches.ts',
+			'generator/prepare.ts',
+			'generator/spec.ts',
+			'generator/update-spec.ts',
+			'test/prepare.test.ts',
+		],
 		rules: {
 			'@typescript-eslint/no-unsafe-argument': 'off',
 			'@typescript-eslint/no-unsafe-assignment': 'off',

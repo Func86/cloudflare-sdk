@@ -5,54 +5,25 @@
  *
  *     npm run generate   # builds the plugin to generator/sdk.wasm, then runs this
  *     node generator/generate.ts [--spec PATH] [--out DIR]
+ *     npm run update-spec   # moves the pin to the newest commit, then runs this and reports
  *
  * `OPENAPI_BUNDLE` also names a local document, as it does in cf.
  */
 import { type ChildProcess, spawn } from 'node:child_process';
 import { once } from 'node:events';
-import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, renameSync, rmSync, statSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
+import { loadDocument } from './document.ts';
 import { type ManifestEntry, nameChanges, reportNameChanges } from './manifest.ts';
 import { prepare } from './prepare.ts';
-import type { OpenApiDocument } from './spec.ts';
 
-// Bump this SHA, a commit of cloudflare/api-schemas, to generate from a newer document.
+// The commit of cloudflare/api-schemas to generate from, which `npm run update-spec` moves.
 const OPENAPI_VERSION = 'fa73c6499d65b0367cbc40445bfff86b5c507db7';
-const OPENAPI_URL = `https://raw.githubusercontent.com/cloudflare/api-schemas/${OPENAPI_VERSION}/openapi.json`;
-
-async function loadDocument(path: string | undefined): Promise<OpenApiDocument> {
-	if (path !== undefined) {
-		return JSON.parse(readFileSync(path, 'utf8')) as OpenApiDocument;
-	}
-	// Not `openapi.<sha>.json`, which held Forge's release of the same commit, a different document.
-	const cached = join('.cache', `api-schemas.${OPENAPI_VERSION}.json`);
-	if (existsSync(cached)) {
-		return JSON.parse(readFileSync(cached, 'utf8')) as OpenApiDocument;
-	}
-	const response = await fetch(OPENAPI_URL);
-	if (!response.ok) {
-		throw new Error(`Failed to fetch ${OPENAPI_URL}: ${response.status} ${response.statusText}`);
-	}
-	const text = await response.text();
-	// Parsed before it's kept, and written beside it first, under a name of this process's own,
-	// so neither a cut write nor another generator's write is read as the document.
-	const doc = JSON.parse(text) as OpenApiDocument;
-	mkdirSync('.cache', { recursive: true });
-	const partial = `${cached}.${process.pid}.partial`;
-	try {
-		writeFileSync(partial, text);
-		renameSync(partial, cached);
-	} catch (error) {
-		rmSync(partial, { force: true });
-		throw error;
-	}
-	return doc;
-}
 
 /** Pipes the document through `forge normalize` into the plugin. */
 async function runForge(document: string, plugin: string, out: string): Promise<void> {
@@ -118,7 +89,7 @@ if (!existsSync(plugin)) {
 
 const started = performance.now();
 // An empty OPENAPI_BUNDLE, as a CI env may export, is unset rather than a path.
-const doc = await loadDocument(values.spec ?? (process.env['OPENAPI_BUNDLE'] || undefined));
+const doc = await loadDocument(OPENAPI_VERSION, values.spec ?? (process.env['OPENAPI_BUNDLE'] || undefined));
 const { skipped, flags, restatedRequired } = prepare(doc);
 
 const out = values.out.replace(/[\\/]+$/, '');
