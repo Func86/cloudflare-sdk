@@ -18,6 +18,8 @@ export type ListOperatorsItem = ItemOf<ListOperatorsResult, "operators">;
  * Lists a paginated set of enabled pay-per-use operators with verified names and their prices for a zone.
  *
  * `GET /zones/{zone_id}/pay-per-use/operators`
+ *
+ * Token permissions (any one): Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Zone Settings Write, Zone Settings Read, Workers Routes Write, Workers Routes Read.
  */
 export declare const listOperators: PagedOperation<ListOperatorsRequest, ListOperatorsResult, ListOperatorsItem>;
 
@@ -34,6 +36,8 @@ export type OptOutOperatorPriceResult = $pay_per_crawl.ApiNoResultResponse;
  * Opts a zone out by scheduling the current accepted pay-per-use operator price to expire at the start of the next UTC month. Use the withdraw action for a pending proposal.
  *
  * `DELETE /zones/{zone_id}/pay-per-use/operators/{operator_id}/price`
+ *
+ * Token permissions (any one): Zone Settings Write, Workers Routes Write.
  */
 export declare const optOutOperatorPrice: Operation<OptOutOperatorPriceRequest, OptOutOperatorPriceResult>;
 
@@ -52,5 +56,7 @@ export type SetOperatorPriceResult = $pay_per_crawl.PPUPrice | null;
  * Proposes a required price, withdraws a pending proposal, accepts an operator's default pay-per-use price, or resumes an accepted price before its scheduled expiry. Propose, accept_default, and resume require an enabled operator with a verified name, and an enabled publisher zone.
  *
  * `POST /zones/{zone_id}/pay-per-use/operators/{operator_id}/price`
+ *
+ * Token permissions (any one): Zone Settings Write, Workers Routes Write.
  */
 export declare const setOperatorPrice: Operation<SetOperatorPriceRequest, SetOperatorPriceResult>;

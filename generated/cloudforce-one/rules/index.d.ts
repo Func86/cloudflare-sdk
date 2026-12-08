@@ -20,6 +20,8 @@ export type CreateResult = $cloudforce_one.Rule | $cloudforce_one.ApprovalPendin
  * Create a new detection rule.
  *
  * `POST /accounts/{account_id}/cloudforce-one/rules`
+ *
+ * Token permissions (any one): Cloudforce One Write.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -37,6 +39,8 @@ export type DeleteResult = $cloudforce_one.SuccessResponse | $cloudforce_one.App
  * Delete an existing rule.
  *
  * `DELETE /accounts/{account_id}/cloudforce-one/rules/{id}`
+ *
+ * Token permissions (any one): Cloudforce One Write.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -52,6 +56,8 @@ export type DeleteAllResult = $cloudforce_one.DeleteAllResponse;
  * Delete all rules in an account.
  *
  * `DELETE /accounts/{account_id}/cloudforce-one/rules`
+ *
+ * Token permissions (any one): Cloudforce One Write.
  */
 export declare const deleteAll: Operation<DeleteAllRequest, DeleteAllResult>;
 
@@ -68,6 +74,8 @@ export type GetResult = $cloudforce_one.RulePreview;
  * Get a single rule by ID.
  *
  * `GET /accounts/{account_id}/cloudforce-one/rules/{id}`
+ *
+ * Token permissions (any one): Cloudforce One Write, Cloudforce One Read.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -93,6 +101,8 @@ export type ListResult = $cloudforce_one.RulesPreviewListResponse;
  * Returns all rules for an account with optional filtering.
  *
  * `GET /accounts/{account_id}/cloudforce-one/rules`
+ *
+ * Token permissions (any one): Cloudforce One Write, Cloudforce One Read.
  */
 export declare const list: Operation<ListRequest, ListResult>;
 
@@ -124,6 +134,8 @@ export type SearchResult = $cloudforce_one.RulesSearchResponse;
  * Search rules using hybrid, vector, keyword, or exact retrieval, backed by AI Search with a SQL fallback.
  *
  * `GET /accounts/{account_id}/cloudforce-one/rules/search`
+ *
+ * Token permissions (any one): Cloudforce One Write, Cloudforce One Read.
  */
 export declare const search: Operation<SearchRequest, SearchResult>;
 
@@ -141,6 +153,8 @@ export type UpdateResult = $cloudforce_one.RulePreview | $cloudforce_one.Approva
  * Updates an existing rule.
  *
  * `PUT /accounts/{account_id}/cloudforce-one/rules/{id}`
+ *
+ * Token permissions (any one): Cloudforce One Write.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;
 
@@ -162,5 +176,7 @@ export type ValidateResult = $cloudforce_one.ValidationResponse;
  * Validates rule syntax, name uniqueness, namespace, and metadata.
  *
  * `POST /accounts/{account_id}/cloudforce-one/rules/validate`
+ *
+ * Token permissions (any one): Cloudforce One Write, Cloudforce One Read.
  */
 export declare const validate: Operation<ValidateRequest, ValidateResult>;

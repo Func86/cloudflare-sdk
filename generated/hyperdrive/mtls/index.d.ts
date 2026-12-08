@@ -15,7 +15,7 @@ export type BindResult = $hyperdrive.HyperdriveMtlsCertificateBindingResponse;
  *
  * `POST /accounts/{account_id}/hyperdrive/mtls/bind`
  *
- * Token permissions (any one): Account: SSL and Certificates Read, Account: SSL and Certificates Write.
+ * Token permissions (any one): Hyperdrive Write.
  *
  * @beta
  */

@@ -24,5 +24,7 @@ export type InspectResult = $email_auth.SpfTree;
  * - Detailed error information with context
  *
  * `GET /zones/{zone_id}/email/auth/spf/inspect`
+ *
+ * Token permissions (any one): Email Security DMARC Reports Write, Email Security DMARC Reports Read, Zone Settings Write, Zone Settings Read.
  */
 export declare const inspect: Operation<InspectRequest, InspectResult>;

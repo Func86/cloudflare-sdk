@@ -20,7 +20,7 @@ export type DismissResult = {
  *
  * `POST /accounts/{account_id}/cloudforce-one/v2/brand-protection/queries/{query_id}/matches/{domain_id}/dismiss`
  *
- * Token permissions (any one): Cloudforce One Write.
+ * Token permissions (any one): Cloudforce One Write, Intel Write.
  */
 export declare const dismiss: Operation<DismissRequest, DismissResult>;
 
@@ -67,7 +67,7 @@ export type GetResult = ({
  *
  * `GET /accounts/{account_id}/cloudforce-one/v2/brand-protection/domain/queries`
  *
- * Token permissions (any one): Cloudforce One Write, Cloudforce One Read.
+ * Token permissions (any one): Cloudforce One Write, Cloudforce One Read, Intel Write, Intel Read.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -90,6 +90,6 @@ export type UndismissResult = {
  *
  * `POST /accounts/{account_id}/cloudforce-one/v2/brand-protection/queries/{query_id}/matches/{domain_id}/undismiss`
  *
- * Token permissions (any one): Cloudforce One Write.
+ * Token permissions (any one): Cloudforce One Write, Intel Write.
  */
 export declare const undismiss: Operation<UndismissRequest, UndismissResult>;

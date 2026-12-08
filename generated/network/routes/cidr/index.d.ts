@@ -88,6 +88,8 @@ export type GetResult = $tunnel.Route;
  * Get a private network route in an account.
  *
  * `GET /accounts/{account_id}/teamnet/routes/{route_id}`
+ *
+ * Token permissions (any one): Cloudflare One Networks Write, Cloudflare One Networks Read, Cloudflare Tunnel Write, Cloudflare Tunnel Read.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 

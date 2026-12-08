@@ -180,10 +180,10 @@ export type IncludeCounts = boolean;
 export type LiveInputRecordingRequireSignedURLs = boolean;
 
 /** Indicates the date and time at which the video will be deleted. Omit the field to indicate no change, or include with a `null` value to remove an existing scheduled deletion. If specified, must be at least 30 days from upload time. */
-export type ScheduledDeletion = string;
+export type ScheduledDeletion = string | null;
 
 /** Indicates the number of days after which the live inputs recordings will be deleted. When a stream completes and the recording is ready, the value is used to calculate a scheduled deletion date for that recording. Omit the field to indicate no change, or include with a `null` value to remove an existing scheduled deletion. */
-export type LiveInputRecordingDeletion = number;
+export type LiveInputRecordingDeletion = number | null;
 
 /** Indicates the progress as a percentage between 0 and 100. */
 export type DownloadPercentComplete = number;
@@ -242,7 +242,7 @@ export type LiveInputRecordingSettings = {
 export type PreviewStatus = "pending" | "ready" | "error" | "not-eligible-container" | "not-eligible-video-codec" | "not-eligible-audio-codec" | "not-eligible-resolution" | "not-eligible-bitrate" | "not-eligible-gop" | "not-eligible-pixel-format" | "not-eligible-edit-list" | null;
 
 /** Sets the creator ID asssociated with this live input. */
-export type LiveInputDefaultCreator = string;
+export type LiveInputDefaultCreator = string | null;
 
 /** Specifies a detailed status for a video. If the `state` is `inprogress` or `error`, the `step` field returns `encoding` or `manifest`. If the `state` is `inprogress`, `pctComplete` returns a number between 0 and 100 to indicate the approximate percent of completion. If the `state` is `error`, `errorReasonCode` and `errorReasonText` provide additional details. */
 export type MediaStatus = {

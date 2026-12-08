@@ -14,6 +14,8 @@ export type GetResult = $pay_per_crawl.PPUPublisherSuggestedPricing;
  *
  * `GET /accounts/{account_id}/pay-per-use/publisher/suggested-pricing`
  *
+ * Token permissions (any one): Observability Write, Observability Read, Account Security Insights Partner Integrations Write, Account Security Insights Partner Integrations Read, Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Account Abuse Protection PII Read, Workers R2 Storage Metadata Read, AI Search Index Engine, Account Security Center Insights Write, Account Security Center Insights Read, Auto Rag Write Run Engine, Trust and Safety Write, Trust and Safety Read, DNS View Write, DNS View Read, SCIM Provisioning, Load Balancers Account Write, Load Balancers Account Read, Zero Trust: PII Read, DDoS Botnet Feed Write, DDoS Botnet Feed Read, Workers R2 Storage Write, Workers R2 Storage Read, DDoS Protection Write, DDoS Protection Read, Workers Tail Read, Workers KV Storage Write, Workers KV Storage Read, Workers Scripts Write, Workers Scripts Read, Load Balancing: Monitors and Pools Write, Load Balancing: Monitors and Pools Read, Account Firewall Access Rules Write, Account Firewall Access Rules Read, DNS Firewall Write, DNS Firewall Read, Billing Write, Billing Read, Account Settings Write, Account Settings Read.
+ *
  * @beta
  */
 export declare const get: Operation<GetRequest, GetResult>;
@@ -30,6 +32,8 @@ export type ReplaceResult = $pay_per_crawl.PPUPublisherSuggestedPricing;
  * Replaces the publisher's complete ordered suggested-price list. Each row names a content type and unit, either of which may be a known label slug or free text, and may explain custom values with a description. An empty prices list clears all suggestions.
  *
  * `PUT /accounts/{account_id}/pay-per-use/publisher/suggested-pricing`
+ *
+ * Token permissions (any one): Account Settings Write.
  *
  * @beta
  */

@@ -58,6 +58,8 @@ export type DeleteResult = {
  *
  * `DELETE /accounts/{account_id}/email-security/investigate/bulk/{job_id}`
  *
+ * Token permissions (any one): Cloud Email Security: Write.
+ *
  * @beta
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;

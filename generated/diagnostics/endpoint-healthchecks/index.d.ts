@@ -32,6 +32,8 @@ export type DeleteResult = $magic_transit.ApiResponseCommon;
  * Delete Endpoint Health Check.
  *
  * `DELETE /accounts/{account_id}/diagnostics/endpoint-healthchecks/{id}`
+ *
+ * Token permissions (any one): Magic Transit Write.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -84,5 +86,7 @@ export type UpdateResult = $magic_transit.EndpointHealthCheckResponse;
  * Update an Endpoint Health Check.
  *
  * `PUT /accounts/{account_id}/diagnostics/endpoint-healthchecks/{id}`
+ *
+ * Token permissions (any one): Magic Transit Write.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

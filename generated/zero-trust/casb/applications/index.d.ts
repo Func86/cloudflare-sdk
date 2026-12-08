@@ -19,6 +19,8 @@ export type GetResult = $one.ApplicationDetail;
  * Returns full application details including auth methods, use cases, and permissions.
  *
  * `GET /accounts/{account_id}/one/applications/{application_id}`
+ *
+ * Token permissions (any one): CASB Write, CASB Read, Zero Trust Read, Zero Trust Write.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -40,5 +42,7 @@ export type ListItem = RootItem<ListResult>;
  * Returns a list of available applications with use cases and permissions.
  *
  * `GET /accounts/{account_id}/one/applications`
+ *
+ * Token permissions (any one): CASB Write, CASB Read, Zero Trust Read, Zero Trust Write.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;

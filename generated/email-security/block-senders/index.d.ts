@@ -176,6 +176,8 @@ export type UpdateResult = $email_security.BlockedSender;
  *
  * `PUT /accounts/{account_id}/email-security/settings/block_senders/{pattern_id}`
  *
+ * Token permissions (any one): Cloud Email Security: Write.
+ *
  * @beta
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

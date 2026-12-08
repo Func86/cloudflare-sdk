@@ -14,6 +14,8 @@ export type GetResult = $workers_observability.UsageLimit;
  *
  * `GET /accounts/{account_id}/observability/usage/limit`
  *
+ * Token permissions (any one): Observability Write, Observability Read, Workers Metadata Read-Only, Workers Observability Write, Workers Observability Read.
+ *
  * @beta
  */
 export declare const get: Operation<GetRequest, GetResult>;

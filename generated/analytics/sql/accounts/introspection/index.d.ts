@@ -5,7 +5,7 @@ import type * as $analytics_sql from "../../../../_types/analytics-sql.js";
 export type GetRequest = {
 	/** 32-character hexadecimal account identifier (account tag). */
 	account_id: string;
-	/** Include column metadata for each returned dataset. */
+	/** Include column metadata for each returned dataset. Defaults to true when `dataset_name` is supplied, false otherwise. */
 	include_columns?: boolean;
 	/** Include a capped set of custom attribute names and types observed during the preceding seven days, as `custom_attributes`. Requires a nonempty dataset_name. Deprecated in favor of `include_attributes`. */
 	include_custom_attributes?: boolean;

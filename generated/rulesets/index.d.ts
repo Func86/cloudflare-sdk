@@ -122,7 +122,7 @@ export type ListItem = RootItem<ListResult>;
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
 
-export type UpdateRequest = AccountOrZone & {
+export type ReplaceRequest = AccountOrZone & {
 	/** The unique ID of the ruleset. */
 	ruleset_id: string;
 	/** Validates the request without persisting changes when set to `true`. Responses that normally return 200 return `result: null`; endpoints that normally return 204 continue to return 204. */
@@ -136,7 +136,7 @@ export type UpdateRequest = AccountOrZone & {
 		rules?: $rulesets.RequestRulesInput;
 	};
 };
-export type UpdateResult = $rulesets.Ruleset & {
+export type ReplaceResult = $rulesets.Ruleset & {
 	/** The kind of the ruleset. */
 	kind: $rulesets.RulesetKind;
 	name: string;
@@ -156,4 +156,4 @@ export type UpdateResult = $rulesets.Ruleset & {
  *
  * Token permissions on a zone (any one): Account Custom Error Rules Write, Response Compression Write, Account Custom Pages Write, Custom Pages Write, Config Settings Write, Dynamic URL Redirects Write, Cache Settings Write, Custom Errors Write, Origin Write, Managed headers Write, Zone Transform Rules Write, Mass URL Redirects Write, Magic Firewall Write, L4 DDoS Managed Ruleset Write, HTTP DDoS Managed Ruleset Write, Sanitize Write, Transform Rules Write, Select Configuration Write, Bot Management Write, Zone WAF Write, Account WAF Write, Account Rulesets Write, Logs Write.
  */
-export declare const update: DryRunOperation<UpdateRequest, UpdateResult>;
+export declare const replace: DryRunOperation<ReplaceRequest, ReplaceResult>;

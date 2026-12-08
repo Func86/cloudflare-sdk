@@ -17,6 +17,8 @@ export type BulkApplyResult = $cws.TenantNodeBatchResult;
  *
  * `POST /accounts/{account_id}/cws/tenant-structures/{structure_id}/nodes/batch`
  *
+ * Token permissions (any one): Cloud Workload Security Write.
+ *
  * @beta
  */
 export declare const bulkApply: Operation<BulkApplyRequest, BulkApplyResult>;
@@ -35,6 +37,8 @@ export type CreateResult = $cws.TenantStructureNode;
  * Adds a validated cloud-native node to the tenant hierarchy.
  *
  * `POST /accounts/{account_id}/cws/tenant-structures/{structure_id}/nodes`
+ *
+ * Token permissions (any one): Cloud Workload Security Write.
  *
  * @beta
  */
@@ -77,6 +81,8 @@ export type GetResult = $cws.TenantStructureNode;
  *
  * `GET /accounts/{account_id}/cws/tenant-structures/{structure_id}/nodes/{node_id}`
  *
+ * Token permissions (any one): Cloud Workload Security Write, Cloud Workload Security Read.
+ *
  * @beta
  */
 export declare const get: Operation<GetRequest, GetResult>;
@@ -111,6 +117,8 @@ export type ListItem = RootItem<ListResult>;
  * Returns a paginated list of nodes in the tenant structure.
  *
  * `GET /accounts/{account_id}/cws/tenant-structures/{structure_id}/nodes`
+ *
+ * Token permissions (any one): Cloud Workload Security Write, Cloud Workload Security Read.
  *
  * @beta
  */

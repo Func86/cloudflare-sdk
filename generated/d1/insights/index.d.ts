@@ -40,6 +40,8 @@ export type DatabasesResult = $d1.InsightsDatabaseUsage[];
  *
  * `GET /accounts/{account_id}/d1/insights/databases`
  *
+ * Token permissions (any one): D1 Metadata Read, AI Search Index Engine, D1 Read, D1 Write.
+ *
  * @beta
  */
 export declare const databases: Operation<DatabasesRequest, DatabasesResult>;
@@ -79,6 +81,8 @@ export type QueriesResult = $d1.InsightsQueryUsage[];
  *
  * `GET /accounts/{account_id}/d1/insights/queries`
  *
+ * Token permissions (any one): D1 Metadata Read, AI Search Index Engine, D1 Read, D1 Write.
+ *
  * @beta
  */
 export declare const queries: Operation<QueriesRequest, QueriesResult>;
@@ -116,6 +120,8 @@ export type RecommendationsItem = ItemOf<RecommendationsResult, "recommendations
  * setting, use `GET` or `PUT /accounts/{account_id}/d1/insights/settings`.
  *
  * `GET /accounts/{account_id}/d1/insights/recommendations`
+ *
+ * Token permissions (any one): D1 Metadata Read, AI Search Index Engine, D1 Read, D1 Write.
  *
  * @beta
  */

@@ -184,6 +184,8 @@ export type UpdateResult = $email_security.AllowPolicy;
  *
  * `PUT /accounts/{account_id}/email-security/settings/allow_policies/{policy_id}`
  *
+ * Token permissions (any one): Cloud Email Security: Write.
+ *
  * @beta
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

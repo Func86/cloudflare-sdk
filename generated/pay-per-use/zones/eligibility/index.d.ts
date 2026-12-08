@@ -15,6 +15,8 @@ export type BulkEditResult = $pay_per_crawl.ApiNoResultResponse;
  * Sets pay-per-use eligibility for a list of account zones. An omitted can_be_enabled value leaves that zone unchanged. Revoking eligibility disables the zone immediately while existing accepted licenses remain active until the start of the next UTC month.
  *
  * `PATCH /accounts/{account_id}/pay-per-use/zones_can_be_enabled`
+ *
+ * Token permissions (any one): Account Settings Write.
  */
 export declare const bulkEdit: Operation<BulkEditRequest, BulkEditResult>;
 
@@ -29,5 +31,7 @@ export type GetResult = $pay_per_crawl.PPUZoneCanBeEnabled;
  * Gets whether pay-per-use can be enabled for a zone and the current zone-level grace period.
  *
  * `GET /zones/{zone_id}/pay-per-use/can_be_enabled`
+ *
+ * Token permissions (any one): Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Zone Settings Write, Zone Settings Read, Workers Routes Write, Workers Routes Read.
  */
 export declare const get: Operation<GetRequest, GetResult>;

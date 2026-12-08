@@ -13,5 +13,7 @@ export type GetResult = $cloudforce_one.TreeResponse;
  * Get the folder tree structure for rules navigation.
  *
  * `GET /accounts/{account_id}/cloudforce-one/rules/tree`
+ *
+ * Token permissions (any one): Cloudforce One Write, Cloudforce One Read.
  */
 export declare const get: Operation<GetRequest, GetResult>;

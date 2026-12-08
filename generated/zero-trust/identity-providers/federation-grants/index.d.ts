@@ -19,6 +19,8 @@ export type CreateResult = $access.IdpFederationGrant;
  * can federate at most five identity providers at a time.
  *
  * `POST /accounts/{account_id}/access/idp_federation_grants`
+ *
+ * Token permissions (any one): Access: Identity Providers Write, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -39,6 +41,8 @@ export type DeleteResult = {
  * but it is no longer available for federation to other accounts.
  *
  * `DELETE /accounts/{account_id}/access/idp_federation_grants/{grant_id}`
+ *
+ * Token permissions (any one): Access: Identity Providers Write, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -56,6 +60,8 @@ export type GetResult = $access.IdpFederationGrant;
  * Retrieves a single IdP federation grant by its UID.
  *
  * `GET /accounts/{account_id}/access/idp_federation_grants/{grant_id}`
+ *
+ * Token permissions (any one): Access: Identity Providers Write, Access: Identity Providers Read, Zero Trust Read, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write, Access: Organizations, Identity Providers, and Groups Read.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -70,5 +76,7 @@ export type ListResult = $access.IdpFederationGrant[];
  * Lists the IdP federation grants owned by the account.
  *
  * `GET /accounts/{account_id}/access/idp_federation_grants`
+ *
+ * Token permissions (any one): Access: Identity Providers Write, Access: Identity Providers Read, Zero Trust Read, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write, Access: Organizations, Identity Providers, and Groups Read.
  */
 export declare const list: Operation<ListRequest, ListResult>;

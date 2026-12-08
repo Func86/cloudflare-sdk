@@ -41,5 +41,7 @@ export type GetResult = $tunnel.Subnet;
  * Returns the account's default Cloudflare Source subnet for the given address family.
  *
  * `GET /accounts/{account_id}/zerotrust/subnets/cloudflare_source/{address_family}`
+ *
+ * Token permissions (any one): Cloudflare One Networks Write, Cloudflare One Networks Read.
  */
 export declare const get: Operation<GetRequest, GetResult>;

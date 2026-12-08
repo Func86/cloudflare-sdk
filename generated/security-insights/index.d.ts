@@ -19,6 +19,10 @@ export type ClassifyResult = $security_center.ApiResponseSingle;
  * Updates the user classification for a Security Center insight. Valid values are 'false_positive' or 'accept_risk'. To reset, set classification to null. Cannot change directly between classification values - must reset to null first.
  *
  * `PATCH /accounts/{account_id}/security-center/insights/{issue_id}/classification` or `PATCH /zones/{zone_id}/security-center/insights/{issue_id}/classification`
+ *
+ * Token permissions on an account (any one): Account Security Center Insights Write.
+ *
+ * Token permissions on a zone (any one): Zone Settings Write.
  */
 export declare const classify: Operation<ClassifyRequest, ClassifyResult>;
 
@@ -35,6 +39,8 @@ export type DismissResult = $security_center.ApiResponseSingle;
  * Archives a Security Center insight for an account or zone, removing it from the active insights list while preserving historical data.
  *
  * `PUT /accounts/{account_id}/security-center/insights/{issue_id}/dismiss` or `PUT /zones/{zone_id}/security-center/insights/{issue_id}/dismiss`
+ *
+ * Token permissions on an account (any one): Account Security Center Insights Write.
  *
  * Token permissions on a zone (any one): Zone Settings Write.
  */
@@ -72,6 +78,8 @@ export type ListItem = ItemOf<ListResult, "issues">;
  * Lists all Security Center insights for the account or zone, showing security findings and recommendations.
  *
  * `GET /accounts/{account_id}/security-center/insights` or `GET /zones/{zone_id}/security-center/insights`
+ *
+ * Token permissions on an account (any one): Account Security Center Insights Write, Account Security Center Insights Read.
  *
  * Token permissions on a zone (any one): Zone Settings Write, Zone Settings Read.
  */

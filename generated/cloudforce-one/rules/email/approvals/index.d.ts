@@ -69,5 +69,7 @@ export type ResubmitResult = $cloudforce_one.ResubmitApprovalResponse;
  * Validates and compiles a complete structured email rule, then creates an immutable pending revision of its rejected approval.
  *
  * `POST /accounts/{account_id}/cloudforce-one/rules/structured/approvals/{id}/resubmit`
+ *
+ * Token permissions (any one): Cloudforce One Write.
  */
 export declare const resubmit: Operation<ResubmitRequest, ResubmitResult>;

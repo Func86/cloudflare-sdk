@@ -13,5 +13,7 @@ export type ListSupportedResult = $cache_settings.SupportedCloudRegionsResult;
  * Returns the cloud vendors and regions that are valid values for origin cloud region mappings. Each region includes the Tiered Cache upper-tier colocation codes that will be used for cache routing when a mapping targeting that region is active. Requires the zone to have Tiered Cache enabled.
  *
  * `GET /zones/{zone_id}/origin/cloud_regions/supported_regions`
+ *
+ * Token permissions (any one): Zone Settings Write, Zone Settings Read, Zone Read, Zone Write.
  */
 export declare const listSupported: Operation<ListSupportedRequest, ListSupportedResult>;

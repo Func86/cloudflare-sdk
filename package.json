@@ -1,6 +1,6 @@
 {
 	"name": "@libreflare/cloudflare-sdk",
-	"version": "0.4.0",
+	"version": "0.5.0",
 	"private": false,
 	"description": "A slim Cloudflare API client generated from Cloudflare's OpenAPI document with Forge.",
 	"type": "module",

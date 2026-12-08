@@ -5,13 +5,15 @@ import type * as $r2 from "../../_types/r2.js";
 export type CreateRequest = {
 	/** Cloudflare account ID that owns the R2 resource. */
 	account_id: string;
+	/** Jurisdiction where objects in this bucket are guaranteed to be stored. */
+	"cf-r2-jurisdiction"?: "default" | "eu" | "us" | "fedramp" | "fedramp-high";
 	body: $r2.TempAccessCredsRequest;
 };
 export type CreateResult = $r2.TempAccessCredsResponse;
 /**
  * Create Temporary Access Credentials
  *
- * Creates temporary access credentials on a bucket that can be optionally scoped to prefixes or objects. The credentials grant either a permission level or an explicit list of S3 actions.
+ * Creates temporary access credentials on a bucket that can be optionally scoped to prefixes or objects. The credentials grant either a permission level or an explicit list of S3 actions. Set `cf-r2-jurisdiction` to the bucket's jurisdiction; without the header the default jurisdiction is used. Credentials created for a non-default jurisdiction only work on that jurisdiction's S3 endpoint.
  *
  * `POST /accounts/{account_id}/r2/temp-access-credentials`
  */

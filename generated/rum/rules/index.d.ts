@@ -39,6 +39,8 @@ export type CreateResult = $rum.Rule;
  * Creates a new rule in a Web Analytics ruleset.
  *
  * `POST /accounts/{account_id}/rum/v2/{ruleset_id}/rule`
+ *
+ * Token permissions (any one): Account Settings Write.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -60,6 +62,8 @@ export type DeleteResult = {
  * Deletes an existing rule from a Web Analytics ruleset.
  *
  * `DELETE /accounts/{account_id}/rum/v2/{ruleset_id}/rule/{rule_id}`
+ *
+ * Token permissions (any one): Account Settings Write.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -81,6 +85,8 @@ export type ListResult = {
  * Lists all the rules in a Web Analytics ruleset.
  *
  * `GET /accounts/{account_id}/rum/v2/{ruleset_id}/rules`
+ *
+ * Token permissions (any one): Account Settings Read.
  */
 export declare const list: Operation<ListRequest, ListResult>;
 
@@ -100,5 +106,7 @@ export type UpdateResult = $rum.Rule;
  * Updates a rule in a Web Analytics ruleset.
  *
  * `PUT /accounts/{account_id}/rum/v2/{ruleset_id}/rule/{rule_id}`
+ *
+ * Token permissions (any one): Account Settings Write.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

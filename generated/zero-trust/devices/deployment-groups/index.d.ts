@@ -14,6 +14,8 @@ export type CreateResult = $teams_devices.DeploymentGroup;
  *
  * `POST /accounts/{account_id}/devices/deployment-groups`
  *
+ * Token permissions (any one): Zero Trust Write.
+ *
  * @beta
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
@@ -32,6 +34,8 @@ export type DeleteResult = {
  * Deletes a deployment group. Associated policies no longer apply and devices stop receiving version targets. This endpoint is in Beta.
  *
  * `DELETE /accounts/{account_id}/devices/deployment-groups/{group_id}`
+ *
+ * Token permissions (any one): Zero Trust Write.
  *
  * @beta
  */
@@ -90,6 +94,8 @@ export type UpdateResult = $teams_devices.DeploymentGroup;
  * Updates a deployment group. Returns 409 if any newly added policy IDs already belong to another deployment group. This endpoint is in Beta.
  *
  * `PATCH /accounts/{account_id}/devices/deployment-groups/{group_id}`
+ *
+ * Token permissions (any one): Zero Trust Write.
  *
  * @beta
  */

@@ -13,6 +13,8 @@ export type GetResult = $magic.BgpSettings;
  * Gets the BGP settings for an account, including the default ASN and redistribution configuration.
  *
  * `GET /accounts/{account_id}/magic/bgp/settings`
+ *
+ * Token permissions (any one): Magic WAN Write, Magic WAN Read, Magic Transit Read, Magic Transit Write.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -28,5 +30,7 @@ export type UpdateResult = $magic.BgpSettings;
  * Modifies the BGP settings for an account, including the default ASN and redistribution configuration.
  *
  * `PUT /accounts/{account_id}/magic/bgp/settings`
+ *
+ * Token permissions (any one): Magic WAN Write, Magic Transit Write.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

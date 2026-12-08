@@ -13,6 +13,8 @@ export type GetResult = $security_center.AccountStateResponse;
  * Returns account-level Security Center state: whether scans are enabled for the account and whether the account was recently reactivated from a dormant state.
  *
  * `GET /accounts/{account_id}/security-center/state`
+ *
+ * Token permissions (any one): Account Security Center Insights Write, Account Security Center Insights Read.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -28,5 +30,7 @@ export type UpdateResult = $security_center.AccountStateResponse;
  * Updates account-level Security Center state. Currently supports enabling or disabling scans for the account. Returns the account's state after the update.
  *
  * `PUT /accounts/{account_id}/security-center/state`
+ *
+ * Token permissions (any one): Account Security Center Insights Write.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

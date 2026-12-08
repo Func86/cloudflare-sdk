@@ -155,6 +155,8 @@ export type RotateResult = {
  * Generates a new Client Secret for a service token and revokes the old one.
  *
  * `POST /accounts/{account_id}/access/service_tokens/{service_token_id}/rotate`
+ *
+ * Token permissions (any one): Access: Service Tokens Write, Zero Trust Write.
  */
 export declare const rotate: Operation<RotateRequest, RotateResult>;
 

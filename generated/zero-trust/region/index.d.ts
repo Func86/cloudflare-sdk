@@ -13,6 +13,8 @@ export type DeleteResult = $tunnel.ActiveAccountRegion;
  * Clears the account's active region. This operation is idempotent. Clearing an account without an active region returns success with a `null` `region_key`.
  *
  * `DELETE /accounts/{account_id}/zerotrust/region`
+ *
+ * Token permissions (any one): Zero Trust Write.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -28,6 +30,8 @@ export type GetResult = $tunnel.ActiveAccountRegion;
  * Gets the region that the account is using for Cloudflare One. `region_key` is `null` if the account has not selected a region.
  *
  * `GET /accounts/{account_id}/zerotrust/region`
+ *
+ * Token permissions (any one): Zero Trust Read, Zero Trust Write.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -43,5 +47,7 @@ export type UpdateResult = $tunnel.ActiveAccountRegion;
  * Selects the region that the account uses for Cloudflare One. The region must be one of the account's available regions. Selecting the active region again has no effect.
  *
  * `PUT /accounts/{account_id}/zerotrust/region`
+ *
+ * Token permissions (any one): Zero Trust Write.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

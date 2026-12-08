@@ -34,7 +34,7 @@ export type CreateResult = {
  *
  * `POST /accounts/{account_id}/cloudforce-one/v2/brand-protection/domain/queries`
  *
- * Token permissions (any one): Cloudforce One Write.
+ * Token permissions (any one): Cloudforce One Write, Intel Write.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -54,7 +54,7 @@ export type DeleteResult = {
  *
  * `DELETE /accounts/{account_id}/cloudforce-one/v2/brand-protection/domain/queries/{query_id}`
  *
- * Token permissions (any one): Cloudforce One Write.
+ * Token permissions (any one): Cloudforce One Write, Intel Write.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -94,6 +94,6 @@ export type UpdateResult = {
  *
  * `PATCH /accounts/{account_id}/cloudforce-one/v2/brand-protection/domain/queries/{query_id}`
  *
- * Token permissions (any one): Cloudforce One Write.
+ * Token permissions (any one): Cloudforce One Write, Intel Write.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

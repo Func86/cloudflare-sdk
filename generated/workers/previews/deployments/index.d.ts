@@ -20,6 +20,8 @@ export type CreateResult = $workers.PreviewDeployment;
  *
  * `POST /accounts/{account_id}/workers/workers/{worker_id}/previews/{preview_id}/deployments`
  *
+ * Token permissions (any one): Workers Editor, Workers Admin, Individual Workers Editor, Individual Workers Admin, Workers Scripts Write.
+ *
  * @beta
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
@@ -42,7 +44,7 @@ export type DeleteResult = $workers.ApiResponseCommon;
  *
  * `DELETE /accounts/{account_id}/workers/workers/{worker_id}/previews/{preview_id}/deployments/{deployment_id}`
  *
- * Token permissions (any one): Workers Admin, Individual Workers Admin, Workers Scripts Write.
+ * Token permissions (any one): Workers Admin, Individual Workers Editor, Individual Workers Admin, Workers Scripts Write.
  *
  * @beta
  */

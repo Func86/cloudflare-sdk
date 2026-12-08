@@ -15,6 +15,8 @@ export type GetResult = $access.SamlCertificateSet2;
  * Retrieves a specific SAML encryption certificate set by its UID, including both current and previous certificates if available.
  *
  * `GET /accounts/{account_id}/access/saml_certificates/{saml_cert_set_id}`
+ *
+ * Token permissions (any one): Access: SAML Certificates Write, Access: SAML Certificates Read.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -31,6 +33,8 @@ export type GetPemResult = Uint8Array;
  * Downloads the current SAML encryption certificate's public key in PEM format for the specified certificate set. This endpoint is useful for providing the certificate to Identity Providers for SAML assertion encryption configuration.
  *
  * `GET /accounts/{account_id}/access/saml_certificates/{saml_cert_set_id}/pem`
+ *
+ * Token permissions (any one): Access: SAML Certificates Write, Access: SAML Certificates Read.
  */
 export declare const getPem: Operation<GetPemRequest, GetPemResult>;
 
@@ -53,6 +57,8 @@ export type ListItem = RootItem<ListResult>;
  * Each certificate set includes the current and (if present) previous certificates.
  *
  * `GET /accounts/{account_id}/access/saml_certificates`
+ *
+ * Token permissions (any one): Access: SAML Certificates Write, Access: SAML Certificates Read.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
 
@@ -75,5 +81,7 @@ export type RotateResult = $access.SamlCertificateSet2;
  * happens 30 days before a current certificate's expiration.
  *
  * `POST /accounts/{account_id}/access/saml_certificates/{saml_cert_set_id}/rotate`
+ *
+ * Token permissions (any one): Access: SAML Certificates Write.
  */
 export declare const rotate: Operation<RotateRequest, RotateResult>;

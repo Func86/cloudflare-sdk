@@ -21,6 +21,8 @@ export type GetResult = {
  *
  * `GET /accounts/{account_id}/security-center/partners/{partner}/settings`
  *
+ * Token permissions (any one): Account Security Insights Partner Integrations Write, Account Security Insights Partner Integrations Read.
+ *
  * @beta
  */
 export declare const get: Operation<GetRequest, GetResult>;
@@ -41,6 +43,8 @@ export type UpdateResult = $security_center.PartnerSettings;
  * Disabling the integration will purge all partner integration-related data, including partner insights, shadow zones, and shadow hosts.
  *
  * `POST /accounts/{account_id}/security-center/partners/{partner}/settings`
+ *
+ * Token permissions (any one): Account Security Insights Partner Integrations Write.
  *
  * @beta
  */

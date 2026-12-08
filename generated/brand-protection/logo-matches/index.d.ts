@@ -45,6 +45,6 @@ export type GetResult = {
  *
  * `GET /accounts/{account_id}/cloudforce-one/v2/brand-protection/logo/matches`
  *
- * Token permissions (any one): Cloudforce One Write, Cloudforce One Read.
+ * Token permissions (any one): Cloudforce One Write, Cloudforce One Read, Intel Write, Intel Read.
  */
 export declare const get: Operation<GetRequest, GetResult>;

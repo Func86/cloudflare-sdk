@@ -15,6 +15,8 @@ export type CreateResult = $cws.Deployment;
  *
  * `POST /accounts/{account_id}/cws/deployments`
  *
+ * Token permissions (any one): Cloud Workload Security Write.
+ *
  * @beta
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
@@ -52,6 +54,8 @@ export type GetResult = $cws.Deployment;
  *
  * `GET /accounts/{account_id}/cws/deployments/{deployment_id}`
  *
+ * Token permissions (any one): Cloud Workload Security Write, Cloud Workload Security Read.
+ *
  * @beta
  */
 export declare const get: Operation<GetRequest, GetResult>;
@@ -78,6 +82,8 @@ export type ListItem = RootItem<ListResult>;
  * Returns a paginated list of deployments in the account.
  *
  * `GET /accounts/{account_id}/cws/deployments`
+ *
+ * Token permissions (any one): Cloud Workload Security Write, Cloud Workload Security Read.
  *
  * @beta
  */

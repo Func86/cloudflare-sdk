@@ -508,5 +508,7 @@ export type WebsearchResult = {
  * Run a web search through a configured AI Gateway.
  *
  * `POST /accounts/{account_id}/ai/websearch`
+ *
+ * Token permissions (any one): AI Search Index Engine, Auto Rag Write Run Engine, Workers AI Write, Workers AI Read.
  */
 export declare const websearch: Operation<WebsearchRequest, WebsearchResult>;

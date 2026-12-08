@@ -74,6 +74,8 @@ export type DeleteResult = {
  * Deletes the suppression and its note, allowing future delivery attempts to the address.
  *
  * `DELETE /accounts/{account_id}/email/sending/suppressions/{suppression_id}`
+ *
+ * Token permissions (any one): Email Sending Write.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -124,6 +126,8 @@ export type EditResult = {
  * Updates expiry or advisory note fields. Scope cannot be changed.
  *
  * `PATCH /accounts/{account_id}/email/sending/suppressions/{suppression_id}`
+ *
+ * Token permissions (any one): Email Sending Write.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 

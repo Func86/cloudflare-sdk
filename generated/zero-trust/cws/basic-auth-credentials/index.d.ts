@@ -16,6 +16,8 @@ export type CreateResult = $cws.BasicAuthCredential;
  *
  * `POST /accounts/{account_id}/cws/basic-auth-credentials`
  *
+ * Token permissions (any one): Cloud Workload Security Write.
+ *
  * @beta
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
@@ -53,6 +55,8 @@ export type GetResult = $cws.BasicAuthCredential;
  *
  * `GET /accounts/{account_id}/cws/basic-auth-credentials/{credential_id}`
  *
+ * Token permissions (any one): Cloud Workload Security Write, Cloud Workload Security Read.
+ *
  * @beta
  */
 export declare const get: Operation<GetRequest, GetResult>;
@@ -81,6 +85,8 @@ export type ListItem = RootItem<ListResult>;
  * Returns a paginated list of basic-auth credentials in the account.
  *
  * `GET /accounts/{account_id}/cws/basic-auth-credentials`
+ *
+ * Token permissions (any one): Cloud Workload Security Write, Cloud Workload Security Read.
  *
  * @beta
  */

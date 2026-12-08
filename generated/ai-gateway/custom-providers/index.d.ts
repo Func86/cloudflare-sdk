@@ -44,7 +44,7 @@ export type CreateResult = {
  *
  * `POST /accounts/{account_id}/ai-gateway/custom-providers`
  *
- * Token permissions (any one): AI Search Index Engine, Auto Rag Write Run Engine, AI Gateway Write.
+ * Token permissions (any one): AI Gateway Write.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -150,7 +150,7 @@ export type ListItem = RootItem<ListResult>;
  *
  * `GET /accounts/{account_id}/ai-gateway/custom-providers`
  *
- * Token permissions (any one): AI Gateway Metadata Read, AI Search Index Engine, Auto Rag Write Run Engine, AI Gateway Write, AI Gateway Read.
+ * Token permissions (any one): AI Gateway Write, AI Gateway Read.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
 

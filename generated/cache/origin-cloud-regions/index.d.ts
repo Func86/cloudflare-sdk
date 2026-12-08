@@ -15,6 +15,8 @@ export type BulkDeleteResult = $cache_settings.OriginCloudRegionV2BatchResult;
  * Removes up to 100 IP-to-cloud-region mappings in a single request. Each IP is validated independently — successfully deleted items are returned in the `succeeded` array and IPs that could not be found or are invalid are returned in the `failed` array.
  *
  * `DELETE /zones/{zone_id}/origin/cloud_regions/batch`
+ *
+ * Token permissions (any one): Zone Settings Write, Zone Write.
  */
 export declare const bulkDelete: Operation<BulkDeleteRequest, BulkDeleteResult>;
 
@@ -30,6 +32,8 @@ export type BulkReplaceResult = $cache_settings.OriginCloudRegionV2BatchResult;
  * Upserts up to 100 IP-to-cloud-region mappings in a single request. Items in the request body are created or replaced; mappings not included in the request body are preserved unchanged (this is a merge operation, not a full collection replacement). Each item is validated independently — valid items are applied and invalid items are returned in the `failed` array. The vendor and region for every item are validated against the list from `GET /zones/{zone_id}/origin/cloud_regions/supported_regions`.
  *
  * `PUT /zones/{zone_id}/origin/cloud_regions/batch`
+ *
+ * Token permissions (any one): Zone Settings Write, Zone Write.
  */
 export declare const bulkReplace: Operation<BulkReplaceRequest, BulkReplaceResult>;
 
@@ -63,6 +67,8 @@ export type DeleteResult = $cache_settings.OriginCloudRegionV2DeleteResult;
  * Removes the cloud region mapping for a single origin IP address. The IP path parameter is normalized before lookup. Returns the deleted IP on success. Returns 404 if no mapping exists for the specified IP. When the last mapping for the zone is removed the underlying rule record is also deleted.
  *
  * `DELETE /zones/{zone_id}/origin/cloud_regions/{origin_ip}`
+ *
+ * Token permissions (any one): Zone Settings Write, Zone Write.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -97,6 +103,8 @@ export type GetResult = $cache_settings.OriginCloudRegionV2Entry;
  * Returns the cloud region mapping for a single origin IP address. The IP path parameter is normalized before lookup (RFC 5952 for IPv6). Returns 404 if the zone has no mappings or if the specified IP has no mapping.
  *
  * `GET /zones/{zone_id}/origin/cloud_regions/{origin_ip}`
+ *
+ * Token permissions (any one): Zone Settings Write, Zone Settings Read, Zone Read, Zone Write.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -116,6 +124,8 @@ export type ListItem = RootItem<ListResult>;
  * Returns all IP-to-cloud-region mappings configured for the zone with pagination support. Each mapping tells Cloudflare which cloud vendor and region hosts the origin at that IP, enabling the edge to route via the nearest Tiered Cache upper-tier co-located with that cloud provider. Returns an empty array when no mappings exist.
  *
  * `GET /zones/{zone_id}/origin/cloud_regions`
+ *
+ * Token permissions (any one): Zone Settings Write, Zone Settings Read, Zone Read, Zone Write.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
 
@@ -149,5 +159,7 @@ export type UpdateResult = $cache_settings.OriginCloudRegionV2Entry;
  * Creates a new IP-to-cloud-region mapping or replaces the existing mapping for the specified IP. PUT is idempotent — calling it repeatedly with the same body produces the same result. The IP path parameter is normalized to canonical form (RFC 5952 for IPv6) before storage. The vendor and region are validated against the list from `GET /zones/{zone_id}/origin/cloud_regions/supported_regions`. Returns 400 if the `origin_ip` in the body does not match the URL path parameter. Returns 403 (code 1164) when the zone has reached the limit of 3,500 IP mappings.
  *
  * `PUT /zones/{zone_id}/origin/cloud_regions/{origin_ip}`
+ *
+ * Token permissions (any one): Zone Settings Write, Zone Write.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

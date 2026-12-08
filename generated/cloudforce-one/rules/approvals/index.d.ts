@@ -15,6 +15,8 @@ export type CancelResult = $cloudforce_one.SuccessResponse;
  * Cancel a pending rule approval. Only its original requester may cancel it.
  *
  * `POST /accounts/{account_id}/cloudforce-one/rules/approvals/{id}/cancel`
+ *
+ * Token permissions (any one): Cloudforce One Write.
  */
 export declare const cancel: Operation<CancelRequest, CancelResult>;
 
@@ -31,6 +33,8 @@ export type GetResult = $cloudforce_one.RuleApprovalDetailResponse;
  * Get a single rule approval with current rule data.
  *
  * `GET /accounts/{account_id}/cloudforce-one/rules/approvals/{id}`
+ *
+ * Token permissions (any one): Cloudforce One Write, Cloudforce One Read.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -57,6 +61,8 @@ export type ListResult = $cloudforce_one.RuleApprovalsListResponse;
  * Returns rule approvals with optional status, revision, reviewer-scope, and mutation-type filtering.
  *
  * `GET /accounts/{account_id}/cloudforce-one/rules/approvals`
+ *
+ * Token permissions (any one): Cloudforce One Write, Cloudforce One Read.
  */
 export declare const list: Operation<ListRequest, ListResult>;
 
@@ -74,5 +80,7 @@ export type ResubmitResult = $cloudforce_one.ResubmitApprovalResponse;
  * Create a new pending revision from a rejected rule approval. Only the original requester may resubmit the latest revision.
  *
  * `POST /accounts/{account_id}/cloudforce-one/rules/approvals/{id}/resubmit`
+ *
+ * Token permissions (any one): Cloudforce One Write.
  */
 export declare const resubmit: Operation<ResubmitRequest, ResubmitResult>;

@@ -13,6 +13,8 @@ export type CreateResult = $teams_devices.OverrideCode;
  * Generates an account-wide or device-specific uninstall protection override code.
  *
  * `POST /accounts/{account_id}/devices/override_codes`
+ *
+ * Token permissions (any one): Zero Trust Read, Zero Trust Write.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 

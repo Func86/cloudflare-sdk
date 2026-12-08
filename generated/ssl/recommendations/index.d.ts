@@ -13,8 +13,6 @@ export type GetResult = $cache.Result;
  *
  * `GET /zones/{zone_id}/ssl/recommendation`
  *
- * Token permissions (any one): Zone Settings Write, Zone Settings Read, SSL and Certificates Write, SSL and Certificates Read.
- *
  * @deprecated SSL/TLS Recommender has been decommissioned in favor of Automatic SSL/TLS
  */
 export declare const get: Operation<GetRequest, GetResult>;

@@ -15,6 +15,8 @@ export type EditResult = $pay_per_crawl.PPUOperatorConfigurationStatus;
  * Updates one or more fields of an existing pay-per-use operator configuration. Re-enabling a disabled operator billed through Stripe requires completed Stripe onboarding, while an operator billed manually does not; an already-enabled operator is not affected by later Stripe status changes. A Cloudflare-verified operator's name cannot be changed, but its default price can.
  *
  * `PATCH /accounts/{account_id}/pay-per-use/buyer/configuration`
+ *
+ * Token permissions (any one): Account Settings Write.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 
@@ -29,6 +31,8 @@ export type GetResult = $pay_per_crawl.PPUOperatorConfigurationResult;
  * Gets the pay-per-use operator configuration for an account, including the buyer's stable ID, the one deals and the publisher's usage stats name, whether Cloudflare has verified it, and its read-only billing method: manual until the account's Stripe onboarding is OK, then stripe.
  *
  * `GET /accounts/{account_id}/pay-per-use/buyer/configuration`
+ *
+ * Token permissions (any one): Observability Write, Observability Read, Account Security Insights Partner Integrations Write, Account Security Insights Partner Integrations Read, Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Account Abuse Protection PII Read, Workers R2 Storage Metadata Read, AI Search Index Engine, Account Security Center Insights Write, Account Security Center Insights Read, Auto Rag Write Run Engine, Trust and Safety Write, Trust and Safety Read, DNS View Write, DNS View Read, SCIM Provisioning, Load Balancers Account Write, Load Balancers Account Read, Zero Trust: PII Read, DDoS Botnet Feed Write, DDoS Botnet Feed Read, Workers R2 Storage Write, Workers R2 Storage Read, DDoS Protection Write, DDoS Protection Read, Workers Tail Read, Workers KV Storage Write, Workers KV Storage Read, Workers Scripts Write, Workers Scripts Read, Load Balancing: Monitors and Pools Write, Load Balancing: Monitors and Pools Read, Account Firewall Access Rules Write, Account Firewall Access Rules Read, DNS Firewall Write, DNS Firewall Read, Billing Write, Billing Read, Account Settings Write, Account Settings Read.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -45,5 +49,7 @@ export type ReplaceResult = $pay_per_crawl.PPUOperatorConfigurationStatus;
  * Creates or updates the pay-per-use operator configuration for an account. The request replaces the whole configuration and only name is required: enabled is false and default_price_usd_microcents is unset when they are omitted or null, for an existing operator too. Re-enabling a disabled operator billed through Stripe requires completed Stripe onboarding, while an operator billed manually does not; an already-enabled operator is not affected by later Stripe status changes. A Cloudflare-verified operator's name cannot be changed, but its default price can.
  *
  * `PUT /accounts/{account_id}/pay-per-use/buyer/configuration`
+ *
+ * Token permissions (any one): Account Settings Write.
  */
 export declare const replace: Operation<ReplaceRequest, ReplaceResult>;

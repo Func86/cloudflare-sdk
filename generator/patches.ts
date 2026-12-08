@@ -692,6 +692,9 @@ export const EXCLUDED_IGNORED: Readonly<Record<string, string>> = {
 	'DELETE /zones/{zone_id}/subscriptions': USE_SINGULAR_PATH,
 };
 
+const COMPATIBLE_AI_API =
+	"Hidden, and the spec names neither the group nor the method. Its description makes it Workers AI's OpenAI- or Anthropic-compatible API, which no generated operation reaches.";
+
 const SETTING_ID_REACHES_IT =
 	"The spec names neither the group nor the method. zones.settings.get and edit reach the same URL with setting_id 'nel', as their setting_id takes any string.";
 
@@ -704,6 +707,10 @@ const SETTING_ID_REACHES_IT =
 export const UNNAMED_OPERATIONS: Readonly<Record<string, string>> = {
 	'GET /zones/{zone_id}/settings/nel': SETTING_ID_REACHES_IT,
 	'PATCH /zones/{zone_id}/settings/nel': SETTING_ID_REACHES_IT,
+	'POST /accounts/{account_id}/ai/v1/chat/completions': COMPATIBLE_AI_API,
+	'POST /accounts/{account_id}/ai/v1/embeddings': COMPATIBLE_AI_API,
+	'POST /accounts/{account_id}/ai/v1/messages': COMPATIBLE_AI_API,
+	'POST /accounts/{account_id}/ai/v1/responses': COMPATIBLE_AI_API,
 };
 
 export interface OperationRename {

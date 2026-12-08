@@ -4,7 +4,7 @@ const delete_ = {"method":"DELETE","route":"/{account_or_zone}/{account_or_zone_
 export { delete_ as delete };
 export const get = {"method":"GET","route":"/{account_or_zone}/{account_or_zone_id}/rulesets/{ruleset_id}","accountOrZone":true};
 export const list = {"method":"GET","route":"/{account_or_zone}/{account_or_zone_id}/rulesets","accountOrZone":true,"query":["cursor","per_page"],"page":{"kind":"cursor","param":"cursor","next":"cursors.after"}};
-export const update = {"method":"PUT","route":"/{account_or_zone}/{account_or_zone_id}/rulesets/{ruleset_id}","accountOrZone":true,"query":["dry_run"],"body":"json","dryRun":true};
+export const replace = {"method":"PUT","route":"/{account_or_zone}/{account_or_zone_id}/rulesets/{ruleset_id}","accountOrZone":true,"query":["dry_run"],"body":"json","dryRun":true};
 export * as entrypoint from "./entrypoint/index.js";
 export * as rules from "./rules/index.js";
 export * as versions from "./versions/index.js";

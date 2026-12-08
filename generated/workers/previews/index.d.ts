@@ -24,6 +24,8 @@ export type CreateResult = $workers.Preview;
  *
  * `POST /accounts/{account_id}/workers/workers/{worker_id}/previews`
  *
+ * Token permissions (any one): Workers Editor, Workers Admin, Individual Workers Editor, Individual Workers Admin, Workers Scripts Write.
+ *
  * @beta
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
@@ -45,6 +47,8 @@ export type EditResult = $workers.Preview;
  * Perform a partial update on a Preview, where omitted properties are left unchanged.
  *
  * `PATCH /accounts/{account_id}/workers/workers/{worker_id}/previews/{preview_id}`
+ *
+ * Token permissions (any one): Workers Editor, Workers Admin, Individual Workers Editor, Individual Workers Admin, Workers Scripts Write.
  *
  * @beta
  */

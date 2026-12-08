@@ -28,6 +28,8 @@ export type GetItem = RootItem<GetResult>;
  *
  * `GET /accounts/{account_id}/security-center/insights/{issue_id}/audit-log` or `GET /zones/{zone_id}/security-center/insights/{issue_id}/audit-log`
  *
+ * Token permissions on an account (any one): Account Security Center Insights Write, Account Security Center Insights Read.
+ *
  * Token permissions on a zone (any one): Zone Settings Write, Zone Settings Read.
  */
 export declare const get: PagedOperation<GetRequest, GetResult, GetItem>;
@@ -56,6 +58,8 @@ export type ListItem = RootItem<ListResult>;
  * Lists audit log entries for all Security Center insights in the account or zone, showing changes to insight status and classification.
  *
  * `GET /accounts/{account_id}/security-center/insights/audit-log` or `GET /zones/{zone_id}/security-center/insights/audit-log`
+ *
+ * Token permissions on an account (any one): Account Security Center Insights Write, Account Security Center Insights Read.
  *
  * Token permissions on a zone (any one): Zone Settings Write, Zone Settings Read.
  */

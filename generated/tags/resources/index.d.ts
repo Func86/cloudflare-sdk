@@ -55,6 +55,8 @@ export type DeleteResult = void;
  *
  * `DELETE /accounts/{account_id}/tags` or `DELETE /zones/{zone_id}/tags`
  *
+ * Token permissions (any one): Tag Write.
+ *
  * @beta
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
@@ -106,6 +108,8 @@ export type GetResult = $resource_tagging.TaggedResourceObject;
  *
  * `GET /accounts/{account_id}/tags` or `GET /zones/{zone_id}/tags`
  *
+ * Token permissions (any one): Tag Write, Tag Read.
+ *
  * @beta
  */
 export declare const get: Operation<GetRequest, GetResult>;
@@ -147,6 +151,8 @@ export type ListItem = RootItem<ListResult>;
  *
  * `GET /accounts/{account_id}/tags/resources`
  *
+ * Token permissions (any one): Tag Write, Tag Read.
+ *
  * @beta
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
@@ -177,6 +183,8 @@ export type UpdateResult = $resource_tagging.TaggedResourceObject;
  * Creates or updates tags for a specific account or zone-level resource. Replaces all existing tags for the resource.
  *
  * `PUT /accounts/{account_id}/tags` or `PUT /zones/{zone_id}/tags`
+ *
+ * Token permissions (any one): Tag Write.
  *
  * @beta
  */

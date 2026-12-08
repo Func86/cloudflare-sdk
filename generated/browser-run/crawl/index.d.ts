@@ -212,6 +212,8 @@ export type DeleteResult = {
  * Cancels an ongoing crawl job by setting its status to cancelled and stopping all queued URLs.
  *
  * `DELETE /accounts/{account_id}/browser-rendering/crawl/{job_id}`
+ *
+ * Token permissions (any one): AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };

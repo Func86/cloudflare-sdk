@@ -22,5 +22,7 @@ export type ListItem = RootItem<ListResult>;
  * Returns available auth methods for the specified vendor, including credential schema, instructions, and example payloads. Use this to understand what credentials are required before calling POST /v2/integrations.
  *
  * `GET /accounts/{account_id}/one/applications/{application_id}/auth-methods`
+ *
+ * Token permissions (any one): CASB Write, CASB Read, Zero Trust Read, Zero Trust Write.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;

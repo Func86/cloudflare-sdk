@@ -48,6 +48,8 @@ export type GetResult = {
  * Get the current transformation flows configuration for a zone.
  *
  * `GET /zones/{zone_id}/images/v1/flows`
+ *
+ * Token permissions (any one): Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Zone Settings Write, Zone Settings Read, Workers Routes Write, Workers Routes Read.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -135,5 +137,7 @@ export type UpdateResult = {
  * Replace the entire transformation flows configuration for a zone.
  *
  * `PUT /zones/{zone_id}/images/v1/flows`
+ *
+ * Token permissions (any one): Zone Settings Write, Workers Routes Write.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

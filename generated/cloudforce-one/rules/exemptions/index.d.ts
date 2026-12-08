@@ -14,6 +14,8 @@ export type CreateResult = $cloudforce_one.AccountExemptions;
  * Add regex patterns to per-account exemption rules (union semantics). Missing keys leave that type untouched; duplicates are silently deduped.
  *
  * `POST /accounts/{account_id}/cloudforce-one/rules/exemptions`
+ *
+ * Token permissions (any one): Cloudforce One Write.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -29,6 +31,8 @@ export type DeleteResult = $cloudforce_one.AccountExemptions;
  * Remove regex patterns from per-account exemption rules. Missing keys leave that type untouched; non-existent patterns are silently skipped.
  *
  * `DELETE /accounts/{account_id}/cloudforce-one/rules/exemptions`
+ *
+ * Token permissions (any one): Cloudforce One Write.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -44,6 +48,8 @@ export type GetResult = $cloudforce_one.AccountExemptions;
  * Get all exemption rule patterns for the account, grouped by type.
  *
  * `GET /accounts/{account_id}/cloudforce-one/rules/exemptions`
+ *
+ * Token permissions (any one): Cloudforce One Write, Cloudforce One Read.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 

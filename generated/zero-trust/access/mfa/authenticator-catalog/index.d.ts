@@ -13,5 +13,7 @@ export type ListResult = $access.AuthenticatorDeviceAaguid[];
  * Returns a list of Authenticator Device AAGUIDs for MFA configuration.
  *
  * `GET /accounts/{account_id}/access/authenticator_device_aaguids`
+ *
+ * Token permissions (any one): Access: Organizations Write, Access: Organizations Revoke, Access: Organizations Read, Access: Organizations, Identity Providers, and Groups Revoke, Zero Trust Read, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write, Access: Organizations, Identity Providers, and Groups Read.
  */
 export declare const list: Operation<ListRequest, ListResult>;

@@ -15,6 +15,8 @@ export type CreateResult = $cws.PolicySet;
  *
  * `POST /accounts/{account_id}/cws/policy-sets`
  *
+ * Token permissions (any one): Cloud Workload Security Write.
+ *
  * @beta
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
@@ -52,6 +54,8 @@ export type GetResult = $cws.PolicySet;
  *
  * `GET /accounts/{account_id}/cws/policy-sets/{policy_set_id}`
  *
+ * Token permissions (any one): Cloud Workload Security Write, Cloud Workload Security Read.
+ *
  * @beta
  */
 export declare const get: Operation<GetRequest, GetResult>;
@@ -80,6 +84,8 @@ export type ListItem = RootItem<ListResult>;
  * Returns a paginated list of policy sets in the account.
  *
  * `GET /accounts/{account_id}/cws/policy-sets`
+ *
+ * Token permissions (any one): Cloud Workload Security Write, Cloud Workload Security Read.
  *
  * @beta
  */

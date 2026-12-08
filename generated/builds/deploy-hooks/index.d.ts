@@ -16,8 +16,6 @@ export type CreateResult = $builds.DeployHookResponse;
  * Create an HTTP hook that starts a build for a selected Worker branch.
  *
  * `POST /accounts/{account_id}/builds/workers/{script_name}/deploy_hooks`
- *
- * Token permissions (any one): Workers CI Write.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -36,8 +34,6 @@ export type DeleteResult = $builds.DeployHookResponse;
  * Delete a deploy hook so its UUID can no longer start builds.
  *
  * `DELETE /accounts/{account_id}/builds/workers/{script_name}/deploy_hooks/{deploy_hook_uuid}`
- *
- * Token permissions (any one): Workers CI Write.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -58,7 +54,7 @@ export type GetResult = $builds.DeployHookResponse;
  *
  * `GET /accounts/{account_id}/builds/workers/{script_name}/deploy_hooks/{deploy_hook_uuid}`
  *
- * Token permissions (any one): Workers Metadata Read-Only, Workers CI Write, Workers CI Read.
+ * Token permissions (any one): Workers CI Write.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -76,7 +72,7 @@ export type ListResult = $builds.DetailedDeployHookResponse[];
  *
  * `GET /accounts/{account_id}/builds/workers/{script_name}/deploy_hooks`
  *
- * Token permissions (any one): Workers Metadata Read-Only, Workers CI Write, Workers CI Read.
+ * Token permissions (any one): Workers CI Write.
  */
 export declare const list: Operation<ListRequest, ListResult>;
 
@@ -96,8 +92,6 @@ export type ReplaceResult = $builds.DeployHookResponse;
  * Replace the name and target branch for a deploy hook.
  *
  * `PUT /accounts/{account_id}/builds/workers/{script_name}/deploy_hooks/{deploy_hook_uuid}`
- *
- * Token permissions (any one): Workers CI Write.
  */
 export declare const replace: Operation<ReplaceRequest, ReplaceResult>;
 

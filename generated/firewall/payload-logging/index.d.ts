@@ -11,6 +11,10 @@ export type DeleteResult = $firewall.PayloadLoggingKey;
  *
  * `DELETE /accounts/{account_id}/firewall/payload_logging/key` or `DELETE /zones/{zone_id}/firewall/payload_logging/key`
  *
+ * Token permissions on an account (any one): Account WAF Write.
+ *
+ * Token permissions on a zone (any one): Firewall Services Write.
+ *
  * @beta
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
@@ -24,6 +28,10 @@ export type GetResult = $firewall.PayloadLoggingKey;
  * Fetches the public key that payload logging uses to encrypt matched payloads for the account or zone.
  *
  * `GET /accounts/{account_id}/firewall/payload_logging/key` or `GET /zones/{zone_id}/firewall/payload_logging/key`
+ *
+ * Token permissions on an account (any one): Account WAF Write, Account WAF Read.
+ *
+ * Token permissions on a zone (any one): Firewall Services Write, Firewall Services Read.
  *
  * @beta
  */
@@ -39,6 +47,10 @@ export type ReplaceResult = $firewall.PayloadLoggingKey;
  * Creates or replaces the public key that payload logging uses to encrypt matched payloads for the account or zone. It applies to every zone in the account or zone that has no zone key. Requires a plan that includes payload logging (Enterprise); otherwise it returns 403.
  *
  * `PUT /accounts/{account_id}/firewall/payload_logging/key` or `PUT /zones/{zone_id}/firewall/payload_logging/key`
+ *
+ * Token permissions on an account (any one): Account WAF Write.
+ *
+ * Token permissions on a zone (any one): Firewall Services Write.
  *
  * @beta
  */

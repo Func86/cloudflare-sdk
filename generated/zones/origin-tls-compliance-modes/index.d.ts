@@ -13,6 +13,8 @@ export type DeleteResult = $cache_settings.ResultObjectDelete & $cache_settings.
  * Delete the Origin TLS Compliance Modes setting for the zone, removing any configured compliance constraint. After deletion, Cloudflare's default behavior applies (no compliance filtering of the key-exchange algorithm list sent to the origin).
  *
  * `DELETE /zones/{zone_id}/settings/origin_tls_compliance_modes`
+ *
+ * Token permissions (any one): Zone Settings Write, Zone Write.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -35,6 +37,8 @@ export type EditResult = $cache_settings.ResultObject & ($cache_settings.OriginT
  * Update the set of TLS compliance modes for the zone. PATCH performs a full replace of the modes list, not a merge — the request body is treated as the complete new list, and any modes not present in it are removed. (To remove a single mode from an existing configuration, send the updated list without it.) The request body must be of the form `{"value": ["fips", "pqh"]}`. Currently supported modes are `fips` and `pqh`; an empty list clears the constraint. Future modes (e.g. `cnsa2`) may be added; clients should treat unknown values as opaque strings. Invalid mode values are rejected with a 4xx response.
  *
  * `PATCH /zones/{zone_id}/settings/origin_tls_compliance_modes`
+ *
+ * Token permissions (any one): Zone Settings Write, Zone Write.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 
@@ -52,6 +56,8 @@ export type GetResult = $cache_settings.ResultObject & ($cache_settings.OriginTl
  * Origin TLS Compliance Modes constrains the set of TLS key-exchange algorithms Cloudflare may use when establishing the TLS connection to the zone's origin. The value is a list of named compliance modes (currently `fips` and `pqh`). Multiple modes are combined as the intersection of their permitted algorithm lists. An empty list (or no rule configured) means no compliance constraint is applied.
  *
  * `GET /zones/{zone_id}/settings/origin_tls_compliance_modes`
+ *
+ * Token permissions (any one): Zone Settings Write, Zone Settings Read, Zone Read, Zone Write.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -73,5 +79,7 @@ export type UpdateResult = $cache_settings.ResultObject & ($cache_settings.Origi
  * Replace the entire set of TLS compliance modes for the zone with the list provided in the request body. PUT performs a full replace, not a merge — any modes not present in the request body are removed. The request body must be of the form `{"value": ["fips", "pqh"]}`. Currently supported modes are `fips` and `pqh`; an empty list clears the constraint. Future modes (e.g. `cnsa2`) may be added; clients should treat unknown values as opaque strings. Invalid mode values are rejected with a 4xx response.
  *
  * `PUT /zones/{zone_id}/settings/origin_tls_compliance_modes`
+ *
+ * Token permissions (any one): Zone Settings Write, Zone Write.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

@@ -46,6 +46,8 @@ export type DeleteResult = {
  * Delete a finetune. Any in-flight requests referencing the lora will fail after the files are deleted.
  *
  * `DELETE /accounts/{account_id}/ai/finetunes/{finetune_id}`
+ *
+ * Token permissions (any one): AI Search Index Engine, Auto Rag Write Run Engine, Workers AI Write.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };

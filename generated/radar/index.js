@@ -25,3 +25,4 @@ export * as search from "./search/index.js";
 export * as tcpResetsTimeouts from "./tcp-resets-timeouts/index.js";
 export * as tlds from "./tlds/index.js";
 export * as trafficAnomalies from "./traffic-anomalies/index.js";
+export * as zeroWire from "./zero-wire/index.js";

@@ -30,6 +30,8 @@ export type ListItem = ItemOf<ListResult, "items">;
  *
  * `GET /accounts/{account_id}/security-center/partners/{partner}/shadow-zones`
  *
+ * Token permissions (any one): Account Security Insights Partner Integrations Write, Account Security Insights Partner Integrations Read.
+ *
  * @beta
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;

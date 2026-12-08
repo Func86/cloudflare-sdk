@@ -72,7 +72,7 @@ export type GetResult = {
  *
  * `GET /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/logs/{id}`
  *
- * Token permissions (any one): AI Gateway Metadata Read, AI Search Index Engine, Auto Rag Write Run Engine, AI Gateway Write, AI Gateway Read.
+ * Token permissions (any one): AI Gateway Write, AI Gateway Read.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -90,7 +90,7 @@ export type GetRequestResult = { [key: string]: unknown };
  *
  * `GET /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/logs/{id}/request`
  *
- * Token permissions (any one): AI Gateway Metadata Read, AI Search Index Engine, Auto Rag Write Run Engine, AI Gateway Write, AI Gateway Read.
+ * Token permissions (any one): AI Gateway Write, AI Gateway Read.
  */
 export declare const getRequest: Operation<GetRequestRequest, GetRequestResult>;
 
@@ -108,7 +108,7 @@ export type GetResponseResult = { [key: string]: unknown };
  *
  * `GET /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/logs/{id}/response`
  *
- * Token permissions (any one): AI Gateway Metadata Read, AI Search Index Engine, Auto Rag Write Run Engine, AI Gateway Write, AI Gateway Read.
+ * Token permissions (any one): AI Gateway Write, AI Gateway Read.
  */
 export declare const getResponse: Operation<GetResponseRequest, GetResponseResult>;
 
@@ -207,6 +207,6 @@ export type UpdateResult = { [key: string]: unknown };
  *
  * `PATCH /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/logs/{id}`
  *
- * Token permissions (any one): AI Search Index Engine, Auto Rag Write Run Engine, AI Gateway Write.
+ * Token permissions (any one): AI Gateway Write.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

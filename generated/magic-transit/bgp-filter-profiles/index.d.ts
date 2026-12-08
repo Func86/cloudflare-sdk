@@ -14,6 +14,8 @@ export type CreateResult = $magic.BgpFilterProfile;
  * Creates a new BGP filter profile for an account.
  *
  * `POST /accounts/{account_id}/magic/bgp/filter_profiles`
+ *
+ * Token permissions (any one): Magic WAN Write, Magic Transit Write.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -30,6 +32,8 @@ export type DeleteResult = $magic.BgpFilterProfile;
  * Deletes a BGP filter profile.
  *
  * `DELETE /accounts/{account_id}/magic/bgp/filter_profiles/{profile_id}`
+ *
+ * Token permissions (any one): Magic WAN Write, Magic Transit Write.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -47,6 +51,8 @@ export type GetResult = $magic.BgpFilterProfile;
  * Gets a specific BGP filter profile for an account.
  *
  * `GET /accounts/{account_id}/magic/bgp/filter_profiles/{profile_id}`
+ *
+ * Token permissions (any one): Magic WAN Write, Magic WAN Read, Magic Transit Read, Magic Transit Write.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -61,6 +67,8 @@ export type ListResult = $magic.BgpFilterProfile[];
  * Lists all BGP filter profiles for an account.
  *
  * `GET /accounts/{account_id}/magic/bgp/filter_profiles`
+ *
+ * Token permissions (any one): Magic WAN Write, Magic WAN Read, Magic Transit Read, Magic Transit Write.
  */
 export declare const list: Operation<ListRequest, ListResult>;
 
@@ -78,5 +86,7 @@ export type UpdateResult = $magic.BgpFilterProfile;
  * Updates a BGP filter profile. Omitted properties are left unchanged. To clear an existing description send `description: ""`.
  *
  * `PUT /accounts/{account_id}/magic/bgp/filter_profiles/{profile_id}`
+ *
+ * Token permissions (any one): Magic WAN Write, Magic Transit Write.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

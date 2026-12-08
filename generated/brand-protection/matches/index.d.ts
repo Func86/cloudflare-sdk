@@ -40,7 +40,7 @@ export type BulkDismissResult = {
  *
  * `POST /accounts/{account_id}/cloudforce-one/v2/brand-protection/domain/matches/bulk-dismiss`
  *
- * Token permissions (any one): Cloudforce One Write.
+ * Token permissions (any one): Cloudforce One Write, Intel Write.
  */
 export declare const bulkDismiss: Operation<BulkDismissRequest, BulkDismissResult>;
 
@@ -113,6 +113,6 @@ export type GetResult = {
  *
  * `GET /accounts/{account_id}/cloudforce-one/v2/brand-protection/domain/matches`
  *
- * Token permissions (any one): Cloudforce One Write, Cloudforce One Read.
+ * Token permissions (any one): Cloudforce One Write, Cloudforce One Read, Intel Write, Intel Read.
  */
 export declare const get: Operation<GetRequest, GetResult>;

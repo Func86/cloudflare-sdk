@@ -16,6 +16,8 @@ export type DeleteResult = $monetization.MonetizationRuleCollection;
  *
  * `DELETE /zones/{zone_id}/monetization/rules/{rule_id}`
  *
+ * Token permissions (any one): Payments Gateway Write.
+ *
  * @beta
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
@@ -32,6 +34,8 @@ export type DeleteAllResult = $monetization.MonetizationRuleCollection;
  * Removes every Payment Required rule from the zone. Any rules the service does not own are preserved. Deleting a zone with no payment rules is a no-op. Returns the resulting (empty) rule collection.
  *
  * `DELETE /zones/{zone_id}/monetization/rules`
+ *
+ * Token permissions (any one): Payments Gateway Write.
  *
  * @beta
  */
@@ -52,6 +56,8 @@ export type EditResult = $monetization.MonetizationRuleCollection;
  *
  * `PATCH /zones/{zone_id}/monetization/rules/{rule_id}`
  *
+ * Token permissions (any one): Payments Gateway Write.
+ *
  * @beta
  */
 export declare const edit: Operation<EditRequest, EditResult>;
@@ -70,6 +76,8 @@ export type GetResult = $monetization.MonetizationRule;
  *
  * `GET /zones/{zone_id}/monetization/rules/{rule_id}`
  *
+ * Token permissions (any one): Payments Gateway Write, Payments Gateway Read.
+ *
  * @beta
  */
 export declare const get: Operation<GetRequest, GetResult>;
@@ -85,6 +93,8 @@ export type ListResult = $monetization.MonetizationRuleCollection;
  * Returns the currently deployed Payment Required rules for a zone. A zone with no Payment Required ruleset returns 404.
  *
  * `GET /zones/{zone_id}/monetization/rules`
+ *
+ * Token permissions (any one): Payments Gateway Write, Payments Gateway Read.
  *
  * @beta
  */
@@ -102,6 +112,8 @@ export type UpdateResult = $monetization.MonetizationRuleCollection;
  * Replaces the zone's Payment Required ruleset with the submitted desired state. Submit an empty rules array to clear all payment rules.
  *
  * `PUT /zones/{zone_id}/monetization/rules`
+ *
+ * Token permissions (any one): Payments Gateway Write.
  *
  * @beta
  */

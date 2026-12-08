@@ -23,6 +23,8 @@ export type DeleteResult = $cc.DeletedSnapshot | $cc.SnapshotDeletionInProgress;
  * means the deletion finished.
  *
  * `DELETE /accounts/{account_id}/containers/snapshots/{snapshot_id}`
+ *
+ * Token permissions (any one): Workers Containers Write.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -42,6 +44,8 @@ export type GetResult = $cc.Snapshot;
  * Returns a snapshot from the managed registry it was saved in.
  *
  * `GET /accounts/{account_id}/containers/snapshots/{snapshot_id}`
+ *
+ * Token permissions (any one): Workers Containers Write, Workers Containers Read.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 

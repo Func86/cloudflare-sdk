@@ -93,6 +93,6 @@ export type GraphqlResult = {
  *
  * `POST /accounts/{account_id}/cloudforce-one/v2/events/graphql`
  *
- * Token permissions (any one): Cloudforce One Write.
+ * Token permissions (any one): Cloudforce One Write, Cloudforce One Read.
  */
 export declare const graphql: Operation<GraphqlRequest, GraphqlResult>;

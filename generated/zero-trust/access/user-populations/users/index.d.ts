@@ -16,6 +16,8 @@ export type CreateResult = $access.ScimUser;
  * Creates a SCIM user in a user population.
  *
  * `POST /accounts/{account_id}/access/user_populations/{user_population_id}/users`
+ *
+ * Token permissions (any one): Access: Organizations Write, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -34,6 +36,8 @@ export type DeleteResult = void;
  * Deletes a SCIM user from a user population.
  *
  * `DELETE /accounts/{account_id}/access/user_populations/{user_population_id}/users/{user_id}`
+ *
+ * Token permissions (any one): Access: Organizations Write, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -57,6 +61,8 @@ export type GetResult = $access.ScimUser;
  * Fetches a SCIM user from a user population.
  *
  * `GET /accounts/{account_id}/access/user_populations/{user_population_id}/users/{user_id}`
+ *
+ * Token permissions (any one): Access: Organizations Write, Access: Organizations Revoke, Access: Organizations Read, Access: Organizations, Identity Providers, and Groups Revoke, Zero Trust Read, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write, Access: Organizations, Identity Providers, and Groups Read.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -83,6 +89,8 @@ export type ListResult = $access.ScimUserListResponse;
  * Lists SCIM users in a user population.
  *
  * `GET /accounts/{account_id}/access/user_populations/{user_population_id}/users`
+ *
+ * Token permissions (any one): Access: Organizations Write, Access: Organizations Revoke, Access: Organizations Read, Access: Organizations, Identity Providers, and Groups Revoke, Zero Trust Read, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write, Access: Organizations, Identity Providers, and Groups Read.
  */
 export declare const list: Operation<ListRequest, ListResult>;
 
@@ -102,6 +110,8 @@ export type ReplaceResult = $access.ScimUser;
  * Replaces a SCIM user in a user population.
  *
  * `PUT /accounts/{account_id}/access/user_populations/{user_population_id}/users/{user_id}`
+ *
+ * Token permissions (any one): Access: Organizations Write, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write.
  */
 export declare const replace: Operation<ReplaceRequest, ReplaceResult>;
 
@@ -121,5 +131,7 @@ export type UpdateResult = $access.ScimUser;
  * Updates a SCIM user in a user population.
  *
  * `PATCH /accounts/{account_id}/access/user_populations/{user_population_id}/users/{user_id}`
+ *
+ * Token permissions (any one): Access: Organizations Write, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

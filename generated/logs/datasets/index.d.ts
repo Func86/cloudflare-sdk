@@ -56,6 +56,8 @@ export type DeleteResult = $lex.DatasetResponse;
  * be protected.
  *
  * `DELETE /accounts/{account_id}/logs/explorer/datasets/{dataset_id}` or `DELETE /zones/{zone_id}/logs/explorer/datasets/{dataset_id}`
+ *
+ * Token permissions (any one): Observability Write, Logs Write.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };

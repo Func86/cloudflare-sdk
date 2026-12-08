@@ -15,6 +15,8 @@ export type CreateResult = $access.UserPopulation;
  * Creates a user population in an account. Requires permission to update the account's Access organization.
  *
  * `POST /accounts/{account_id}/access/user_populations`
+ *
+ * Token permissions (any one): Access: Organizations Write, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -34,6 +36,8 @@ export type DeleteResult = {
  * Deletes a user population that is not attached to an application.
  *
  * `DELETE /accounts/{account_id}/access/user_populations/{user_population_id}`
+ *
+ * Token permissions (any one): Access: Organizations Write, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -51,6 +55,8 @@ export type GetResult = $access.UserPopulation;
  * Fetches a user population.
  *
  * `GET /accounts/{account_id}/access/user_populations/{user_population_id}`
+ *
+ * Token permissions (any one): Access: Organizations Write, Access: Organizations Revoke, Access: Organizations Read, Access: Organizations, Identity Providers, and Groups Revoke, Zero Trust Read, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write, Access: Organizations, Identity Providers, and Groups Read.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -70,6 +76,8 @@ export type ListItem = RootItem<ListResult>;
  * Lists the user populations in an account.
  *
  * `GET /accounts/{account_id}/access/user_populations`
+ *
+ * Token permissions (any one): Access: Organizations Write, Access: Organizations Revoke, Access: Organizations Read, Access: Organizations, Identity Providers, and Groups Revoke, Zero Trust Read, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write, Access: Organizations, Identity Providers, and Groups Read.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
 
@@ -87,5 +95,7 @@ export type UpdateResult = $access.UserPopulation;
  * Updates a user population's name.
  *
  * `PUT /accounts/{account_id}/access/user_populations/{user_population_id}`
+ *
+ * Token permissions (any one): Access: Organizations Write, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

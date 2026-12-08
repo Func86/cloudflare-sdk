@@ -56,6 +56,8 @@ export type DeleteResult = {
  * Closes an existing browser session.
  *
  * `DELETE /accounts/{account_id}/browser-rendering/devtools/browser/{session_id}`
+ *
+ * Token permissions (any one): AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -97,7 +99,7 @@ export type ProtocolResult = {
  *
  * `GET /accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/json/protocol`
  *
- * Token permissions (any one): AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write, Browser Run Read.
+ * Token permissions (any one): AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
  */
 export declare const protocol: Operation<ProtocolRequest, ProtocolResult>;
 
@@ -126,6 +128,6 @@ export type VersionResult = {
  *
  * `GET /accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/json/version`
  *
- * Token permissions (any one): AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write, Browser Run Read.
+ * Token permissions (any one): AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
  */
 export declare const version: Operation<VersionRequest, VersionResult>;

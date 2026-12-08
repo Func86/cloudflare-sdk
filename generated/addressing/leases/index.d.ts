@@ -13,5 +13,7 @@ export type ListResult = $addressing.Lease[];
  * List all leases owned by the account.
  *
  * `GET /accounts/{account_id}/addressing/leases`
+ *
+ * Token permissions (any one): Magic Transit Read, Magic Transit Write.
  */
 export declare const list: Operation<ListRequest, ListResult>;

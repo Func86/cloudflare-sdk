@@ -18,6 +18,9 @@ export type ItemComment = string;
 /** Defines the unique ID of the item in the List. */
 export type ItemId = string;
 
+/** Deprecated. Always returns 0. This field does not count Rulesets references. */
+export type NumReferencingFilters = number;
+
 /** Hostnames support ASCII(7) letters from a to z, the digits from 0 to 9, wildcards (*), and the hyphen (-). */
 export type ItemHostname = {
 	/** Only applies to wildcard hostnames (e.g., *.example.com). When true (default), the rule blocks only subdomains. When false, the rule blocks both the root domain and subdomains. */
@@ -50,9 +53,6 @@ export type ItemRedirect = {
 	subpath_matching?: boolean;
 	target_url: string;
 };
-
-/** The number of [filters](/api/resources/filters/) referencing the list. */
-export type NumReferencingFilters = number;
 
 /** The number of items in the list. */
 export type NumItems = number;
@@ -130,7 +130,10 @@ export type List = {
 	name: Name;
 	/** The number of items in the list. */
 	num_items: NumItems;
-	/** The number of [filters](/api/resources/filters/) referencing the list. */
+	/**
+	 * Deprecated. Always returns 0. This field does not count Rulesets references.
+	 * @deprecated
+	 */
 	num_referencing_filters: NumReferencingFilters;
 };
 

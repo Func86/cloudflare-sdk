@@ -139,7 +139,7 @@ export type ChatCompletionsResult = {
  *
  * `POST /accounts/{account_id}/ai-search/namespaces/{namespace}/instances/{id}/chat/completions`
  *
- * Token permissions (any one): AI Search Write, Auto Rag Write.
+ * Token permissions (any one): AI Search Run.
  *
  * @beta
  */
@@ -1306,7 +1306,7 @@ export type MultiSearchResult = {
  *
  * `POST /accounts/{account_id}/ai-search/namespaces/{name}/search`
  *
- * Token permissions (any one): AI Search Write, Auto Rag Write.
+ * Token permissions (any one): AI Search Run.
  *
  * @beta
  */
@@ -1443,7 +1443,7 @@ export type SearchResult = {
  *
  * `POST /accounts/{account_id}/ai-search/namespaces/{namespace}/instances/{id}/search`
  *
- * Token permissions (any one): AI Search Write, Auto Rag Write.
+ * Token permissions (any one): AI Search Run.
  *
  * @beta
  */

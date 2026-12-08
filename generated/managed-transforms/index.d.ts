@@ -10,7 +10,7 @@ export type DeleteResult = void;
 /**
  * Delete Managed Transforms
  *
- * Disables all Managed Transforms.
+ * Disables all Managed Transforms for a zone.
  *
  * `DELETE /zones/{zone_id}/managed_headers`
  *
@@ -27,7 +27,7 @@ export type ListResult = $managed_transforms.ManagedTransforms;
 /**
  * List Managed Transforms
  *
- * Fetches a list of all Managed Transforms.
+ * Lists the available Managed Transforms for a zone, including their enabled state, grouped by request and response headers.
  *
  * `GET /zones/{zone_id}/managed_headers`
  *
@@ -44,7 +44,7 @@ export type UpdateResult = $managed_transforms.ManagedTransforms;
 /**
  * Update Managed Transforms
  *
- * Updates the status of one or more Managed Transforms.
+ * Updates the enabled state of one or more Managed Transforms for a zone. Returns the available Managed Transforms and their updated state, grouped by request and response headers.
  *
  * `PATCH /zones/{zone_id}/managed_headers`
  *

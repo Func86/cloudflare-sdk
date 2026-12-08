@@ -15,6 +15,8 @@ export type ListItem = RootItem<ListResult>;
  *
  * `GET /accounts/{account_id}/tags/keys`
  *
+ * Token permissions (any one): Tag Write, Tag Read.
+ *
  * @beta
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;

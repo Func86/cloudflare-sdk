@@ -441,6 +441,7 @@ const COUNTS: readonly { at: string; count: (state: State) => number | undefined
 	},
 	{ at: 'name # of its', count: (state) => countOperations(state.raw, (operation) => nameOf(operation) !== undefined) },
 	{ at: 'of its # operations, and cf uses them', count: (state) => countOperations(state.raw, () => true) },
+	{ at: 'leaves out the other #:', count: (state) => Object.keys(state.generator.UNNAMED_OPERATIONS).length },
 	{ at: 'Forge would name the other # by', count: (state) => countOperations(state.raw, (operation) => nameOf(operation) === undefined) },
 	{
 		at: '# are hidden copies',
@@ -464,6 +465,7 @@ const UNCOUNTED = [
 	'comma-separated query strings',
 	"`prepare.ts`'s aliases given extensions, and schemas made nullable",
 	'operations with no declared response under `cloudforce-one`',
+	'the unnamed operations left out, by kind, in "Names come from the spec" and the Hidden operations table',
 ];
 
 /** Matches a count's text, with any whitespace where it has a space, as the README wraps lines. */

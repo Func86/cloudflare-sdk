@@ -13,5 +13,7 @@ export type ListResult = $tunnel.AccountRegion[];
  * Lists the regions that the account can select for Cloudflare One. Returns an empty list if no regions are available to the account.
  *
  * `GET /accounts/{account_id}/zerotrust/regions`
+ *
+ * Token permissions (any one): Zero Trust Read, Zero Trust Write.
  */
 export declare const list: Operation<ListRequest, ListResult>;

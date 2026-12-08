@@ -16,6 +16,8 @@ export type DeleteResult = $speed.WorkerTransformationsDeleted;
  * Image Transformations settings apply again.
  *
  * `DELETE /accounts/{account_id}/settings/transformations/workers/{script_name}`
+ *
+ * Token permissions (any one): Workers Editor, Workers Admin, Individual Workers Editor, Individual Workers Admin, Workers Scripts Write.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -36,7 +38,7 @@ export type GetResult = $speed.WorkerTransformationsResult | null;
  *
  * `GET /accounts/{account_id}/settings/transformations/workers/{script_name}`
  *
- * Token permissions (any one): Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Zone Settings Write, Zone Settings Read, Workers Routes Write, Workers Routes Read.
+ * Token permissions (any one): Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Individual Workers Metadata Read-Only, Individual Workers Editor, Individual Workers Content Read-Only, Individual Workers Admin, Workers Tail Read, Workers Scripts Write, Workers Scripts Read.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -56,5 +58,7 @@ export type UpdateResult = $speed.WorkerTransformationsResult;
  * requests handled by the Worker.
  *
  * `PUT /accounts/{account_id}/settings/transformations/workers/{script_name}`
+ *
+ * Token permissions (any one): Workers Editor, Workers Admin, Individual Workers Editor, Individual Workers Admin, Workers Scripts Write.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

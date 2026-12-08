@@ -92,8 +92,6 @@ export type ListItem = RootItem<ListResult>;
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
 
 export type RevokeRequest = AccountOrZone & {
-	/** When set to `true`, all devices associated with the user will be revoked. */
-	devices?: boolean;
 	body: {
 		/** When set to `true`, all devices associated with the user will be revoked. */
 		devices?: boolean;

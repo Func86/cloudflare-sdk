@@ -13,6 +13,8 @@ export type EditResult = $cache.AutoOriginTlsKexResult;
  * Enable or disable Auto-Origin TLS KEX selection for the zone by sending `{"enabled": true}` or `{"enabled": false}`. When enabled, Cloudflare runs a periodic scan of the zone's origins to determine the preferred key-exchange algorithm and writes that preference to the edge so it is sent first in the TLS ClientHello to the origin.
  *
  * `PATCH /zones/{zone_id}/settings/auto_origin_tls_kex`
+ *
+ * Token permissions (any one): Zone Settings Write, Workers Routes Write, SSL and Certificates Write.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 
@@ -26,5 +28,7 @@ export type GetResult = $cache.AutoOriginTlsKexResult;
  * When enabled, Cloudflare automatically selects the preferred TLS key-exchange algorithm to use when establishing the TLS connection to the zone's origin, picking from the algorithms permitted by the zone's `origin_tls_compliance_modes` setting. When disabled, the default key-exchange ordering is used.
  *
  * `GET /zones/{zone_id}/settings/auto_origin_tls_kex`
+ *
+ * Token permissions (any one): Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Zone Settings Write, Zone Settings Read, Workers Routes Write, Workers Routes Read, SSL and Certificates Write, SSL and Certificates Read.
  */
 export declare const get: Operation<GetRequest, GetResult>;

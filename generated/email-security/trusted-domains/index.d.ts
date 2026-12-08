@@ -175,6 +175,8 @@ export type UpdateResult = $email_security.TrustedDomain;
  *
  * `PUT /accounts/{account_id}/email-security/settings/trusted_domains/{trusted_domain_id}`
  *
+ * Token permissions (any one): Cloud Email Security: Write.
+ *
  * @beta
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

@@ -16,6 +16,8 @@ export type GetItem = RootItem<GetResult>;
  *
  * `GET /accounts/{account_id}/tags/summary`
  *
+ * Token permissions (any one): Tag Write, Tag Read.
+ *
  * @beta
  */
 export declare const get: PagedOperation<GetRequest, GetResult, GetItem>;

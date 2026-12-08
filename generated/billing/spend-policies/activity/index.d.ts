@@ -21,6 +21,8 @@ export type ListItem = RootItem<ListResult>;
  *
  * `GET /accounts/{account_id}/billing/spend-policies/activity`
  *
+ * Token permissions (any one): Billing Write, Billing Read.
+ *
  * @beta
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;

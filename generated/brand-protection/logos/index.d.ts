@@ -27,7 +27,7 @@ export type CreateResult = {
  *
  * `POST /accounts/{account_id}/cloudforce-one/v2/brand-protection/logo/queries`
  *
- * Token permissions (any one): Cloudforce One Write.
+ * Token permissions (any one): Cloudforce One Write, Intel Write.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -47,7 +47,7 @@ export type DeleteResult = {
  *
  * `DELETE /accounts/{account_id}/cloudforce-one/v2/brand-protection/logo/queries/{query_id}`
  *
- * Token permissions (any one): Cloudforce One Write.
+ * Token permissions (any one): Cloudforce One Write, Intel Write.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -81,6 +81,6 @@ export type GetResult = ({
  *
  * `GET /accounts/{account_id}/cloudforce-one/v2/brand-protection/logo/queries`
  *
- * Token permissions (any one): Cloudforce One Write, Cloudforce One Read.
+ * Token permissions (any one): Cloudforce One Write, Cloudforce One Read, Intel Write, Intel Read.
  */
 export declare const get: Operation<GetRequest, GetResult>;

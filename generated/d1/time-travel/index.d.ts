@@ -22,7 +22,7 @@ export type GetBookmarkResult = {
  *
  * `GET /accounts/{account_id}/d1/database/{database_id}/time_travel/bookmark`
  *
- * Token permissions (any one): D1 Metadata Read, AI Search Index Engine, D1 Read, D1 Write.
+ * Token permissions (any one): AI Search Index Engine, D1 Read, D1 Write.
  */
 export declare const getBookmark: Operation<GetBookmarkRequest, GetBookmarkResult>;
 
@@ -43,5 +43,7 @@ export type RestoreResult = $d1.TimeTravelRestoreResponse;
  * Restore a D1 database to a previous point in time either via a bookmark or a timestamp.
  *
  * `POST /accounts/{account_id}/d1/database/{database_id}/time_travel/restore`
+ *
+ * Token permissions (any one): D1 Write.
  */
 export declare const restore: Operation<RestoreRequest, RestoreResult>;

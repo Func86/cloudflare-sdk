@@ -32,6 +32,8 @@ export type CreateResult = $moq.TokensEnvelope;
  *
  * `POST /accounts/{account_id}/moq/relays/{relay_id}/tokens`
  *
+ * Token permissions (any one): MoQ Write.
+ *
  * @beta
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
@@ -55,6 +57,8 @@ export type DeleteResult = $moq.ApiResponseCommon;
  *
  * `DELETE /accounts/{account_id}/moq/relays/{relay_id}/tokens/{jti}`
  *
+ * Token permissions (any one): MoQ Write.
+ *
  * @beta
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
@@ -76,6 +80,8 @@ export type ListResult = $moq.TokensEnvelope;
  * to tell which ones have lapsed.
  *
  * `GET /accounts/{account_id}/moq/relays/{relay_id}/tokens`
+ *
+ * Token permissions (any one): MoQ Write, MoQ Read.
  *
  * @beta
  */

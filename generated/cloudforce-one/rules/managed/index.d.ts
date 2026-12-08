@@ -21,5 +21,7 @@ export type GetResult = {
  * Get DFP managed rule metadata (name and description) from YARA rules.
  *
  * `GET /accounts/{account_id}/cloudforce-one/rules/managed`
+ *
+ * Token permissions (any one): Cloudforce One Write, Cloudforce One Read.
  */
 export declare const get: Operation<GetRequest, GetResult>;

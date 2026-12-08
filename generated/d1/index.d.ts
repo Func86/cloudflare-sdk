@@ -124,6 +124,8 @@ export type ExportResult = {
  * blocking your DB unnecessarily, an in-progress export must be continually polled or will automatically cancel.
  *
  * `POST /accounts/{account_id}/d1/database/{database_id}/export`
+ *
+ * Token permissions (any one): D1 Write.
  */
 declare const export_: Operation<ExportRequest, ExportResult>;
 export { export_ as export };
@@ -212,6 +214,8 @@ export type ImportResult = {
  * and poll it for status updates. Imports block the D1 for their duration.
  *
  * `POST /accounts/{account_id}/d1/database/{database_id}/import`
+ *
+ * Token permissions (any one): D1 Write.
  */
 declare const import_: Operation<ImportRequest, ImportResult>;
 export { import_ as import };
@@ -256,7 +260,7 @@ export type QueryResult = $d1.QueryResultResponse[];
  *
  * `POST /accounts/{account_id}/d1/database/{database_id}/query`
  *
- * Token permissions (any one): D1 Metadata Read, AI Search Index Engine, D1 Read, D1 Write.
+ * Token permissions (any one): AI Search Index Engine, D1 Read, D1 Write.
  */
 export declare const query: Operation<QueryRequest, QueryResult>;
 
@@ -275,7 +279,7 @@ export type RawResult = $d1.RawResultResponse[];
  *
  * `POST /accounts/{account_id}/d1/database/{database_id}/raw`
  *
- * Token permissions (any one): D1 Metadata Read, AI Search Index Engine, D1 Read, D1 Write.
+ * Token permissions (any one): AI Search Index Engine, D1 Read, D1 Write.
  */
 export declare const raw: Operation<RawRequest, RawResult>;
 
@@ -302,6 +306,8 @@ export type UndeleteResult = $d1.DatabaseDetailsResponse;
  * timestamp at or before the undeletion. Only states after the undeletion can be restored.
  *
  * `POST /accounts/{account_id}/d1/database/{database_id}/undelete`
+ *
+ * Token permissions (any one): D1 Write.
  */
 export declare const undelete: Operation<UndeleteRequest, UndeleteResult>;
 

@@ -14,6 +14,8 @@ export type GetResult = $access.JitRequestLogDetail;
  * Gets an account-scoped Access JIT request summary and its lifecycle events in chronological order.
  *
  * `GET /accounts/{account_id}/access/logs/jit_requests/{knock_request_id}`
+ *
+ * Token permissions (any one): Access: Audit Logs Read, Zero Trust Read, Zero Trust Write.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -41,5 +43,7 @@ export type ListItem = RootItem<ListResult>;
  * Lists account-wide Access JIT request logs reconstructed from request lifecycle events.
  *
  * `GET /accounts/{account_id}/access/logs/jit_requests`
+ *
+ * Token permissions (any one): Access: Audit Logs Read, Zero Trust Read, Zero Trust Write.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;

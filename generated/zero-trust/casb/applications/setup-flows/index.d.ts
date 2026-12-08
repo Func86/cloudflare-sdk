@@ -24,5 +24,7 @@ export type ListItem = RootItem<ListResult>;
  * Returns all available setup flows for the application, one per auth method.
  *
  * `GET /accounts/{account_id}/one/applications/{application_id}/setup-flows`
+ *
+ * Token permissions (any one): CASB Write, CASB Read, Zero Trust Read, Zero Trust Write.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;

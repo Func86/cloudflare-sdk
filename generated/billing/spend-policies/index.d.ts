@@ -17,6 +17,8 @@ export type CreateResult = $billing_spend_policies.Policy;
  *
  * `POST /accounts/{account_id}/billing/spend-policies`
  *
+ * Token permissions (any one): Billing Write.
+ *
  * @beta
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
@@ -40,6 +42,8 @@ export type DeleteResult = {
  *
  * `DELETE /accounts/{account_id}/billing/spend-policies/{policy_id}`
  *
+ * Token permissions (any one): Billing Write.
+ *
  * @beta
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
@@ -59,6 +63,8 @@ export type GetResult = $billing_spend_policies.Policy;
  *
  * `GET /accounts/{account_id}/billing/spend-policies/{policy_id}`
  *
+ * Token permissions (any one): Billing Write, Billing Read.
+ *
  * @beta
  */
 export declare const get: Operation<GetRequest, GetResult>;
@@ -74,6 +80,8 @@ export type ListResult = $billing_spend_policies.Policy[];
  * Returns every spend policy on the account that has not been deleted, including disabled ones. Results are sorted by `name`, then `id`. There is no pagination.
  *
  * `GET /accounts/{account_id}/billing/spend-policies`
+ *
+ * Token permissions (any one): Billing Write, Billing Read.
  *
  * @beta
  */
@@ -95,6 +103,8 @@ export type UpdateResult = $billing_spend_policies.Policy;
  * Replaces the whole spend policy. Every field is required, as on create; there are no partial updates and `PATCH` is not supported. The `If-Match` header must equal the policy's current `version`. On success, `version` goes up by one and the new value is returned in `ETag`.
  *
  * `PUT /accounts/{account_id}/billing/spend-policies/{policy_id}`
+ *
+ * Token permissions (any one): Billing Write.
  *
  * @beta
  */

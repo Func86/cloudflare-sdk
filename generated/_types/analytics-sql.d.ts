@@ -5,6 +5,8 @@ export type SqlQueryScope = SqlQueryAccountScope | SqlQueryZoneScope;
 
 /** Execution statistics. All counters are zero for queries authorized through Worker script grants. */
 export type SqlQueryStatistics = {
+	/** Sampling interval of the ABR tier that answered the query on the ClickHouse backend — the thinning factor of the ladder table that was queried, not the effective ratio of original rows represented by the returned rows (compute that with `COUNT(*) / SUM(1/sampleInterval)`; see the SQL reference). `1` means full resolution — an unsampled dataset, a full-resolution tier, a cached response, or no tier reported. Weighted aggregates such as `COUNT(*)` are already resolution-stable and must not be divided by this value. Log Explorer responses have no `statistics` envelope. */
+	abr_multiplier: number;
 	/** Number of source bytes read while executing the query. */
 	bytes_read: number;
 	/** Backend execution time in milliseconds. */
@@ -27,24 +29,24 @@ export type IntrospectionDatasetKind = {
 	availability?: DatasetAvailability[];
 	/** Row-per-event analytics dataset. Aggregations describe the cumulative effect of those events. */
 	events?: {
-		/** Whether the dataset is sampled. `unsampled` means every row is recorded. `adaptive` means Adaptive Bit Rate (ABR) sampling is applied, and aggregates must be weighted accordingly. */
+		/** Whether the dataset is sampled. `unsampled` means every row is recorded. `adaptive` means Adaptive Bit Rate (ABR) sampling is applied: each stored row represents one or more original events. Aggregates that count, total, or average values (`COUNT(*)`, `countIf`, `SUM`, `AVG`, `topK`) apply the stored sample weight automatically. Do not weight them again by aggregating the weight column itself (usually `sampleInterval`): for example, `SUM(sampleInterval)` applies the weight twice and over-counts. Functions with an explicit weight argument (`quantileWeighted`, `topKWeighted`) use the weight the caller passes. */
 		sampling: IntrospectionSampling;
 	};
 	/** Row-per-log dataset intended for record retrieval. */
 	logs?: {
-		/** Whether the dataset is sampled. `unsampled` means every row is recorded. `adaptive` means Adaptive Bit Rate (ABR) sampling is applied, and aggregates must be weighted accordingly. */
+		/** Whether the dataset is sampled. `unsampled` means every row is recorded. `adaptive` means Adaptive Bit Rate (ABR) sampling is applied: each stored row represents one or more original events. Aggregates that count, total, or average values (`COUNT(*)`, `countIf`, `SUM`, `AVG`, `topK`) apply the stored sample weight automatically. Do not weight them again by aggregating the weight column itself (usually `sampleInterval`): for example, `SUM(sampleInterval)` applies the weight twice and over-counts. Functions with an explicit weight argument (`quantileWeighted`, `topKWeighted`) use the weight the caller passes. */
 		sampling: IntrospectionSampling;
 	};
 	/** Snapshot/state dataset. Only `valid_aggregations` are valid aggregations for this dataset. */
 	states?: {
-		/** Whether the dataset is sampled. `unsampled` means every row is recorded. `adaptive` means Adaptive Bit Rate (ABR) sampling is applied, and aggregates must be weighted accordingly. */
+		/** Whether the dataset is sampled. `unsampled` means every row is recorded. `adaptive` means Adaptive Bit Rate (ABR) sampling is applied: each stored row represents one or more original events. Aggregates that count, total, or average values (`COUNT(*)`, `countIf`, `SUM`, `AVG`, `topK`) apply the stored sample weight automatically. Do not weight them again by aggregating the weight column itself (usually `sampleInterval`): for example, `SUM(sampleInterval)` applies the weight twice and over-counts. Functions with an explicit weight argument (`quantileWeighted`, `topKWeighted`) use the weight the caller passes. */
 		sampling: IntrospectionSampling;
 		/** Which aggregation function names are allowed for this dataset. */
 		valid_aggregations: string[];
 	};
 };
 
-/** Whether the dataset is sampled. `unsampled` means every row is recorded. `adaptive` means Adaptive Bit Rate (ABR) sampling is applied, and aggregates must be weighted accordingly. */
+/** Whether the dataset is sampled. `unsampled` means every row is recorded. `adaptive` means Adaptive Bit Rate (ABR) sampling is applied: each stored row represents one or more original events. Aggregates that count, total, or average values (`COUNT(*)`, `countIf`, `SUM`, `AVG`, `topK`) apply the stored sample weight automatically. Do not weight them again by aggregating the weight column itself (usually `sampleInterval`): for example, `SUM(sampleInterval)` applies the weight twice and over-counts. Functions with an explicit weight argument (`quantileWeighted`, `topKWeighted`) use the weight the caller passes. */
 export type IntrospectionSampling = "unsampled" | "adaptive";
 
 export type Attribute = {
@@ -97,7 +99,7 @@ export type IntrospectionDataset = {
 	attributes?: Attribute[];
 	/** Human-readable dataset category from the catalogue metadata. */
 	category: string;
-	/** Present when `include_columns` is true. */
+	/** Present when `include_columns` is true, which also defaults to true when `dataset_name` is supplied. */
 	columns?: IntrospectionColumn[];
 	/** Present when `include_custom_attributes` is true and the dataset supports custom attributes. Deprecated in favor of `attributes`. */
 	custom_attributes?: CustomAttribute[];

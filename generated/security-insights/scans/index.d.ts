@@ -11,6 +11,8 @@ export type ListResult = $security_center.ScansListResponse;
  *
  * `GET /accounts/{account_id}/security-center/insights/scans` or `GET /zones/{zone_id}/security-center/insights/scans`
  *
+ * Token permissions on an account (any one): Account Security Center Insights Write, Account Security Center Insights Read.
+ *
  * Token permissions on a zone (any one): Zone Settings Write, Zone Settings Read.
  */
 export declare const list: Operation<ListRequest, ListResult>;
@@ -25,6 +27,8 @@ export type StartResult = $security_center.NewScanResponse;
  * Initiates an on-demand security scan for the entire account or zone, scanning all zones associated with the account or zone. Rate limited to 5 scans per account or zone per 24-hour window.
  *
  * `POST /accounts/{account_id}/security-center/insights/scans` or `POST /zones/{zone_id}/security-center/insights/scans`
+ *
+ * Token permissions on an account (any one): Account Security Center Insights Write.
  *
  * Token permissions on a zone (any one): Zone Settings Write.
  */

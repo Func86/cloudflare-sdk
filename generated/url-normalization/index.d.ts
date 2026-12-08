@@ -8,13 +8,13 @@ export type DeleteRequest = {
 };
 export type DeleteResult = void;
 /**
- * Delete URL Normalization settings
+ * Delete URL normalization settings for a zone
  *
- * Deletes the URL Normalization settings.
+ * Deletes the URL normalization settings for the zone.
  *
  * `DELETE /zones/{zone_id}/url_normalization`
  *
- * Token permissions (any one): Account Custom Error Rules Write, Response Compression Write, Account Custom Pages Write, Custom Pages Write, Config Settings Write, Dynamic URL Redirects Write, Cache Settings Write, Custom Errors Write, Origin Write, Managed headers Write, Zone Transform Rules Write, Mass URL Redirects Write, Magic Firewall Write, L4 DDoS Managed Ruleset Write, HTTP DDoS Managed Ruleset Write, Sanitize Write, Transform Rules Write, Select Configuration Write, Bot Management Write, Zone WAF Write, Account WAF Write, Account Rulesets Write, Logs Write.
+ * Token permissions (any one): Sanitize Write.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -25,13 +25,13 @@ export type GetRequest = {
 };
 export type GetResult = $url_normalization.UrlNormalization;
 /**
- * Get URL Normalization settings
+ * Get URL normalization settings for a zone
  *
- * Fetches the current URL Normalization settings.
+ * Returns the URL normalization type and scope configured for the zone.
  *
  * `GET /zones/{zone_id}/url_normalization`
  *
- * Token permissions (any one): Account Custom Error Rules Write, Account Custom Error Rules Read, Response Compression Write, Response Compression Read, Account Custom Pages Write, Account Custom Pages Read, Custom Pages Write, Custom Pages Read, Config Settings Write, Config Settings Read, Dynamic URL Redirects Write, Dynamic URL Redirects Read, Cache Settings Write, Cache Settings Read, Custom Errors Write, Custom Errors Read, Origin Write, Origin Read, Managed headers Write, Managed headers Read, Zone Transform Rules Write, Zone Transform Rules Read, Mass URL Redirects Write, Mass URL Redirects Read, Magic Firewall Write, Magic Firewall Read, L4 DDoS Managed Ruleset Write, L4 DDoS Managed Ruleset Read, HTTP DDoS Managed Ruleset Write, HTTP DDoS Managed Ruleset Read, Sanitize Write, Sanitize Read, Transform Rules Write, Transform Rules Read, Select Configuration Write, Select Configuration Read, Bot Management Write, Bot Management Read, Zone WAF Write, Zone WAF Read, Account WAF Write, Account WAF Read, Account Rulesets Read, Account Rulesets Write, Logs Write, Logs Read.
+ * Token permissions (any one): Sanitize Write, Sanitize Read.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -42,12 +42,12 @@ export type UpdateRequest = {
 };
 export type UpdateResult = $url_normalization.UrlNormalization;
 /**
- * Update URL Normalization settings
+ * Update URL normalization settings for a zone
  *
- * Updates the URL Normalization settings.
+ * Sets the URL normalization type and scope for the zone and returns the updated settings. The scope selects whether to normalize incoming URLs only, both incoming URLs and URLs sent to the origin, or neither. Cloudflare's baseline URL normalization still applies when the scope is none.
  *
  * `PUT /zones/{zone_id}/url_normalization`
  *
- * Token permissions (any one): Account Custom Error Rules Write, Response Compression Write, Account Custom Pages Write, Custom Pages Write, Config Settings Write, Dynamic URL Redirects Write, Cache Settings Write, Custom Errors Write, Origin Write, Managed headers Write, Zone Transform Rules Write, Mass URL Redirects Write, Magic Firewall Write, L4 DDoS Managed Ruleset Write, HTTP DDoS Managed Ruleset Write, Sanitize Write, Transform Rules Write, Select Configuration Write, Bot Management Write, Zone WAF Write, Account WAF Write, Account Rulesets Write, Logs Write.
+ * Token permissions (any one): Sanitize Write.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

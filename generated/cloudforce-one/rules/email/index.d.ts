@@ -32,6 +32,8 @@ export type CreateResult = $cloudforce_one.RulePreview | $cloudforce_one.Approva
  * Create a structured email rule.
  *
  * `POST /accounts/{account_id}/cloudforce-one/rules/structured`
+ *
+ * Token permissions (any one): Cloudforce One Write.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -48,6 +50,8 @@ export type DeleteResult = $cloudforce_one.SuccessResponse | $cloudforce_one.App
  * Delete an existing structured email rule.
  *
  * `DELETE /accounts/{account_id}/cloudforce-one/rules/structured/{id}`
+ *
+ * Token permissions (any one): Cloudforce One Write.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -65,6 +69,8 @@ export type GetResult = $cloudforce_one.RulePreview;
  * Get a structured email rule by ID.
  *
  * `GET /accounts/{account_id}/cloudforce-one/rules/structured/{id}`
+ *
+ * Token permissions (any one): Cloudforce One Write, Cloudforce One Read.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -82,6 +88,8 @@ export type ListResult = $cloudforce_one.EmailRulesListResponse;
  * Returns structured email rules.
  *
  * `GET /accounts/{account_id}/cloudforce-one/rules/structured`
+ *
+ * Token permissions (any one): Cloudforce One Write, Cloudforce One Read.
  */
 export declare const list: Operation<ListRequest, ListResult>;
 
@@ -105,6 +113,8 @@ export type TestResult = {
  * Test a structured email rule against sample email JSON.
  *
  * `POST /accounts/{account_id}/cloudforce-one/rules/structured/{id}/test`
+ *
+ * Token permissions (any one): Cloudforce One Write.
  */
 export declare const test: Operation<TestRequest, TestResult>;
 
@@ -171,5 +181,7 @@ export type ValidateResult = $cloudforce_one.EmailRuleValidationResponse;
  * Validates structured email rule syntax and metadata.
  *
  * `POST /accounts/{account_id}/cloudforce-one/rules/structured/validate`
+ *
+ * Token permissions (any one): Cloudforce One Write.
  */
 export declare const validate: Operation<ValidateRequest, ValidateResult>;

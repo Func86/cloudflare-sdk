@@ -20,6 +20,8 @@ export type ListResult = $billing_spend_policies.PolicyAuditEntry[];
  *
  * `GET /accounts/{account_id}/billing/spend-policies/{policy_id}/audit`
  *
+ * Token permissions (any one): Billing Write, Billing Read.
+ *
  * @beta
  */
 export declare const list: Operation<ListRequest, ListResult>;

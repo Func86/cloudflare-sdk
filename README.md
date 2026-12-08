@@ -32,7 +32,7 @@ for await (const deployment of cf.paginate(list, { account_id, script_name })) {
   compile error, and a `TypeError` without types. A type made from it with `Omit` or `Pick` loses that rule, as it does
   for any union, so type a helper's scope as `AccountOrZone`. Where the account and the zone take different requests,
   as for `tags.resources.get`, `delete` and `update`, narrow such a scope first, by `scope.zone_id === undefined`.
-- `send` returns `undefined` when a success leaves out `result`, though result types don't say so. 1,294 of the 2,914
+- `send` returns `undefined` when a success leaves out `result`, though result types don't say so. 1,294 of the 2,916
   success envelopes declare `result` optional, mostly through shared base schemas, and adding `| undefined` would make
   nearly half of all calls check for a case not seen live. The official SDK types it the same way.
 - A ruleset write that takes `dry_run`, such as `rulesets.create`, returns what it changed, or `null` with
@@ -92,7 +92,7 @@ import * as zones from '@libreflare/cloudflare-sdk/zones';
 const cf = createMockClient()
 	.on(rulesets.get, (request) => ruleset(request.ruleset_id)) // typed from the operation
 	.on(zones.list, ({ page = 1 }) => withResultInfo(page === 1 ? [a, b] : [c], { page, total_pages: 2 }))
-	.on(rulesets.update, () => {
+	.on(rulesets.replace, () => {
 		throw new ApiError({ status: 409 }, { success: false, errors: [{ code: 20200, message: 'conflict' }] });
 	});
 ```
@@ -232,13 +232,13 @@ of a bump stays by hand: the CHANGELOG, the patches and notes the changes touch,
 - **A cursor list ends when its cursor does.** An empty page can have more after it: KV documents this for deleted
   keys, and R2 does it for keys grouped by a delimiter.
 - **A page list ends at the total `result_info` gives,** or at a short page when it states the page size. An offset list
-  ends at `total_count`, which none of the 23 declares. Only `ai-search.items.chunks` declares `result_info` fields,
-  `limit` and `total`, and `radar.cves.list` a `totalCount` in its `result`, and the runtime doesn't read them.
-  Otherwise either ends at an empty page, at the cost of one more request, because the API may cap the size asked for. A
-  repeated page ends it only when there's no total, since two pages alike can be real data. A page list whose `offset`
-  says it takes precedence over the page number is read by offset when the caller gives one: the mTLS and origin TLS
-  certificate lists and `zones.hostnames.settings.tls.get`. Others, such as `ssl.client-certificates.list`, keep the
-  offset and move the page number on.
+  ends at `total_count`, which none of the 24 declares. Only `ai-search.items.chunks` declares `result_info` fields,
+  `limit` and `total`, and `radar.cves.list` and `radar.zero-wire.briefings.list` a `totalCount` in their `result`, and
+  the runtime doesn't read them. Otherwise either ends at an empty page, at the cost of one more request, because the
+  API may cap the size asked for. A repeated page ends it only when there's no total, since two pages alike can be real
+  data. A page list whose `offset` says it takes precedence over the page number is read by offset when the caller gives
+  one: the mTLS and origin TLS certificate lists and `zones.hostnames.settings.tls.get`. Others, such as
+  `ssl.client-certificates.list`, keep the offset and move the page number on.
 - **A binary field in a form is `Blob | string`,** whether it's inline or in a model, so a KV value can be text. A model
   is printed once, so generation stops if one with such a field is used in JSON, where it would need a variant.
 - **A declared 204 is part of the result type.** 4 operations that answer in JSON add `undefined`.
@@ -288,18 +288,19 @@ of a bump stays by hand: the CHANGELOG, the patches and notes the changes touch,
   reading its description, because some aren't plain lists: Workers' `tags` takes `tag:yes` pairs, a `status` can be
   `all`, and Page Shield's `urls` takes URLs encoded beforehand. The joining comma is sent encoded, as `%2C`, which
   Builds splits, as a live check showed.
-- **Names come from the spec, apart from its mistakes.** `x-fern-sdk-group-name` and `x-fern-sdk-method-name` name 3,718
-  of its 3,991 operations, and cf uses them too. They follow current product names, and a mistake in them shows in
-  Cloudflare's own CLI. Forge would name the other 273 by their `operationId`, outside any group. 271 are hidden copies,
+- **Names come from the spec, apart from its mistakes.** `x-fern-sdk-group-name` and `x-fern-sdk-method-name` name 3,720
+  of its 3,997 operations, and cf uses them too. They follow current product names, and a mistake in them shows in
+  Cloudflare's own CLI. Forge would name the other 277 by their `operationId`, outside any group. 271 are hidden copies,
   on one account or one zone, of operations that take either, which stay out, as below. `UNNAMED_OPERATIONS` in
-  `generator/patches.ts` leaves out the 2 for the NEL setting, as `zones.settings.get` and `edit` reach them with
-  `setting_id: 'nel'`. Another operation without a name stops generation. A rename in `generator/patches.ts` fixes a
-  mistake, with its reason, and stops generation once the spec names the operation otherwise. 33 are renamed, to the
-  official SDK's names where it has them: an `account-` group from before account and zone routes were merged, such as
-  `logpush.account-jobs` for `logpush.jobs`; Logpush validations named `delete` and `create`; 5 hidden Cloudforce One
-  v1 request methods, 4 of which the spec names as the v2 ones that replace them, which move to
-  `cloudforce-one.requests.legacy`, as the spec's other legacy Cloudforce One routes do; and the hidden Email Security
-  move described below. Forge stops when two operations take one name, so a rename
+  `generator/patches.ts` leaves out the other 6: the 2 for the NEL setting, as `zones.settings.get` and `edit` reach
+  them with `setting_id: 'nel'`, and the 4 hidden operations of Workers AI's OpenAI- and Anthropic-compatible API, under
+  `/ai/v1`, which no generated operation reaches. Another operation without a name stops generation. A rename in
+  `generator/patches.ts` fixes a mistake, with its reason, and stops generation once the spec names the operation
+  otherwise. 33 are renamed, to the official SDK's names where it has them: an `account-` group from before account and
+  zone routes were merged, such as `logpush.account-jobs` for `logpush.jobs`; Logpush validations named `delete` and
+  `create`; 5 hidden Cloudforce One v1 request methods, 4 of which the spec names as the v2 ones that replace them,
+  which move to `cloudforce-one.requests.legacy`, as the spec's other legacy Cloudforce One routes do; and the hidden
+  Email Security move described below. Forge stops when two operations take one name, so a rename
   can't take another's. Every name passes three rules, which `npm test` checks: its verb is one its HTTP method does,
   apart from an RPC-style route such as `POST …/bulk/delete`, a read by POST whose body says what to read, such as
   `ai-audit.robots.bulkGet`, and a bulk method by POST whose body lists what it acts on, such as
@@ -318,7 +319,7 @@ output with a direct reading of the spec. No type check catches them, because th
 | --- | --- | --- |
 | `required` beside a `oneOf`, beside an `allOf` for a property no branch declares, such as one only an `anyOf` in a branch has, or in a branch that doesn't declare the property, such as a `oneOf` branch of a schema that does, also within its `allOf` | Ignores it, so the field is optional | Restates it in a branch that declares the property (182 names) |
 | `readOnly` only on the schema a `$ref` points at | Doesn't see it, and ignores keys beside a `$ref` | Wraps the reference in `allOf` with the flag and the schema's description (562 properties) |
-| `deprecated` only on the schema a `$ref` points at, or on a branch of a property's `allOf` | The same, so the field has no `@deprecated` | Wraps the reference the same way, with the flag, or marks the property (57 properties) |
+| `deprecated` only on the schema a `$ref` points at, or on a branch of a property's `allOf` | The same, so the field has no `@deprecated` | Wraps the reference the same way, with the flag, or marks the property (58 properties) |
 | `writeOnly` | Has no such flag | Stops requiring the field (21), also where a branch of its schema, or a schema built on it with `allOf`, requires it, so responses don't promise it |
 | An operation's extensions, such as its token permissions and availability, where `x-forge-aliases` names it | Gives the method its alias's own extensions, of which five state an availability and the rest none | Gives each alias those of the operation that it doesn't state (47) |
 | `nullable` in one `allOf` branch, such as Pages' `latest_deployment` | Drops it, or intersects it away | Makes the `allOf` nullable (9 that reach a type, and an error body), whether a property, an item or a map's values, as the official SDK types Pages' |
@@ -344,7 +345,7 @@ the two say different things.
 
 ### Hidden operations
 
-The spec marks 799 operations `x-fern-ignore` without saying why, and Forge drops them. This generator removes the mark
+The spec marks 803 operations `x-fern-ignore` without saying why, and Forge drops them. This generator removes the mark
 unless there's a concrete reason not to, because the mark doesn't mean an operation is broken: Libreflare calls
 `POST /secrets_store/stores`, which is one of them.
 
@@ -353,6 +354,7 @@ unless there's a concrete reason not to, because the mark doesn't mean an operat
 | Deprecated | 344 | The spec marks them deprecated |
 | Copies, on one account or one zone, of an operation that takes either | 215 | The operation that takes either is generated, as above, and its doc comment lists the token permissions of every copy, deprecated ones too, for an account and a zone apart where they differ |
 | For Terraform alone | 9 | `x-fern-audiences` names only Terraform |
+| Workers AI's OpenAI- and Anthropic-compatible API, under `/ai/v1` | 4 | The spec names neither their group nor their method, so `UNNAMED_OPERATIONS` leaves them out, as above |
 | `PUT` and `DELETE /zones/{zone_id}/subscriptions` | 2 | Documented as replaced by the singular `/zones/{zone_id}/subscription` |
 | `cloudforce-one/requests/{constants,quota,types}` | 3 | Replaced by generally available `/v2/` routes, whose groups take these names |
 

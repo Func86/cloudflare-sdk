@@ -50,6 +50,8 @@ export type InvalidateResult = {
  * Rate limits and the number of items you can send in one request depend on your plan. See [Purge cache: availability and limits](https://developers.cloudflare.com/cache/how-to/purge-cache/#availability-and-limits).
  *
  * `POST /zones/{zone_id}/invalidate_cache`
+ *
+ * Token permissions (any one): Cache Purge.
  */
 export declare const invalidate: Operation<InvalidateRequest, InvalidateResult>;
 
@@ -78,7 +80,7 @@ export type InvalidateEnvironmentResult = {
  *
  * `POST /zones/{zone_id}/environments/{environment_id}/invalidate_cache`
  *
- * Token permissions (any one): Zone Versioning Write.
+ * Token permissions (any one): Cache Purge.
  */
 export declare const invalidateEnvironment: Operation<InvalidateEnvironmentRequest, InvalidateEnvironmentResult>;
 

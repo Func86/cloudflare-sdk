@@ -13,6 +13,8 @@ export type GetResult = $waf_product_api_bundle.CustomTopics;
  * Get the custom topic categories defined for the zone. While AI Security for Apps is enabled, it scores every incoming prompt against these topics and writes the scores to the `cf.llm.prompt.custom_topic_categories` field, keyed by topic label. Topics can be configured while the detection is disabled, but no prompt is scored until you enable it.
  *
  * `GET /zones/{zone_id}/ai-security/custom-topics`
+ *
+ * Token permissions (any one): Firewall for AI Write, Firewall for AI Read.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -39,5 +41,7 @@ export type UpdateResult = $waf_product_api_bundle.CustomTopics;
  * - Labels must be unique within the zone, and so must topic descriptions.
  *
  * `PUT /zones/{zone_id}/ai-security/custom-topics`
+ *
+ * Token permissions (any one): Firewall for AI Write.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

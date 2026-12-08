@@ -54,6 +54,8 @@ export type GetAccountBillableMetricsResult = $billable_usage_api.V2AccountBilla
  * the current month through today. The maximum date range is 31 days.
  *
  * `GET /accounts/{account_id}/billable/usage/billable-metrics`
+ *
+ * Token permissions (any one): Billing Write, Billing Read.
  */
 export declare const getAccountBillableMetrics: Operation<GetAccountBillableMetricsRequest, GetAccountBillableMetricsResult>;
 
@@ -85,6 +87,8 @@ export type GetAccountUsageV2Result = $billable_usage_api.CostAndUsageData[];
  * month through today. The maximum date range is 31 days.
  *
  * `GET /accounts/{account_id}/billable/usage`
+ *
+ * Token permissions (any one): Billing Write, Billing Read.
  */
 export declare const getAccountUsageV2: Operation<GetAccountUsageV2Request, GetAccountUsageV2Result>;
 
@@ -114,6 +118,8 @@ export type GetInfoV1Result = {
  * and subscription metadata.
  *
  * `GET /accounts/{account_id}/billable-usage/info`
+ *
+ * Token permissions (any one): Billing Write, Billing Read.
  */
 export declare const getInfoV1: Operation<GetInfoV1Request, GetInfoV1Result>;
 
@@ -134,6 +140,8 @@ export type GetV1Result = $billable_usage_api.UsageRecord[];
  * billing period.
  *
  * `GET /accounts/{account_id}/billable-usage`
+ *
+ * Token permissions (any one): Billing Write, Billing Read.
  */
 export declare const getV1: Operation<GetV1Request, GetV1Result>;
 
@@ -200,5 +208,7 @@ export type QueryResult = $billable_usage_api.CostAndUsageData[];
  * when the underlying usage data source does not support it.
  *
  * `POST /accounts/{account_id}/billable/usage`
+ *
+ * Token permissions (any one): Billing Write, Billing Read.
  */
 export declare const query: Operation<QueryRequest, QueryResult>;

@@ -182,6 +182,8 @@ export type UpdateResult = $email_security.Domain;
  *
  * `PUT /accounts/{account_id}/email-security/settings/domains/{domain_id}`
  *
+ * Token permissions (any one): Cloud Email Security: Write.
+ *
  * @beta
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

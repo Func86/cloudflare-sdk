@@ -13,5 +13,7 @@ export type GetResult = $cloudforce_one.StatsResponse;
  * Get statistics about rules for the dashboard.
  *
  * `GET /accounts/{account_id}/cloudforce-one/rules/stats`
+ *
+ * Token permissions (any one): Cloudforce One Write, Cloudforce One Read.
  */
 export declare const get: Operation<GetRequest, GetResult>;

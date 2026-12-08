@@ -27,6 +27,8 @@ export type ByClassResult = {
  *
  * `GET /accounts/{account_id}/security-center/insights/class` or `GET /zones/{zone_id}/security-center/insights/class`
  *
+ * Token permissions on an account (any one): Account Security Center Insights Write, Account Security Center Insights Read.
+ *
  * Token permissions on a zone (any one): Zone Settings Write, Zone Settings Read.
  */
 export declare const byClass: Operation<ByClassRequest, ByClassResult>;
@@ -43,6 +45,8 @@ export type ByPartnerResult = {
  * Retrieves the uncapped count of active, non-dismissed, unclassified RiskRecon insights for the account or zone.
  *
  * `GET /accounts/{account_id}/security-center/insights/partner-count` or `GET /zones/{zone_id}/security-center/insights/partner-count`
+ *
+ * Token permissions on an account (any one): Account Security Center Insights Write, Account Security Center Insights Read.
  *
  * Token permissions on a zone (any one): Zone Settings Write, Zone Settings Read.
  *
@@ -75,6 +79,8 @@ export type BySeverityResult = {
  *
  * `GET /accounts/{account_id}/security-center/insights/severity` or `GET /zones/{zone_id}/security-center/insights/severity`
  *
+ * Token permissions on an account (any one): Account Security Center Insights Write, Account Security Center Insights Read.
+ *
  * Token permissions on a zone (any one): Zone Settings Write, Zone Settings Read.
  */
 export declare const bySeverity: Operation<BySeverityRequest, BySeverityResult>;
@@ -103,6 +109,8 @@ export type ByTypeResult = {
  * Retrieves Security Center insight counts aggregated by insight type.
  *
  * `GET /accounts/{account_id}/security-center/insights/type` or `GET /zones/{zone_id}/security-center/insights/type`
+ *
+ * Token permissions on an account (any one): Account Security Center Insights Write, Account Security Center Insights Read.
  *
  * Token permissions on a zone (any one): Zone Settings Write, Zone Settings Read.
  */

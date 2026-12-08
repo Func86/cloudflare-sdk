@@ -7,11 +7,13 @@ change something few callers rely on; its entry says how to update a call.
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-09
+
 This release breaks calls: each breaking change below says how to update one.
 
 ### Breaking
 
-- **71 operations are renamed by the spec,** now generated from cloudflare/api-schemas `8cca8c91` rather than Forge's
+- **73 operations are renamed by the spec,** now generated from cloudflare/api-schemas `431b573b` rather than Forge's
   `openapi@2b2a4d86`, as below. cf's commands take the same names. Each keeps the shape of its request and result, but
   their types take the new name, so import them from the new path under that name, such as `BulkDeleteRequest` from
   `vectorize/vectors` for `DeleteByIdsRequest` from `vectorize`:
@@ -43,6 +45,7 @@ This release breaks calls: each breaking change below says how to update one.
   | `r2/buckets/domains/custom`: `update` | `r2/buckets/domains/custom`: `edit` |
   | `r2/buckets/event-notifications`: `update` | `r2/buckets/event-notifications`: `create` |
   | `update` in `resource-sharing/recipients` and `resource-sharing/excluded-recipients` | `replace` |
+  | `update` in `rulesets` and `rulesets/entrypoint` | `replace` |
   | `stream/webhooks`: `update` | `stream/webhooks`: `replace` |
   | `vectorize`: `insert`, `upsert`, `query`, `listVectors`, `getByIds`, `deleteByIds` | `vectorize/vectors`: `insert`, `upsert`, `query`, `list`, `bulkGet`, `bulkDelete` |
   | `vectorize/metadata-index`: `create`, `delete`, `list` | `vectorize/metadata-indexes`: the same |
@@ -87,7 +90,7 @@ This release breaks calls: each breaking change below says how to update one.
 
 ### Added
 
-- 80 operations: `accounts.applications.references`; `accounts.applications.tags.update`, in beta, which sets an
+- 82 operations: `accounts.applications.references`; `accounts.applications.tags.update`, in beta, which sets an
   application's tags; `accounts.transformations.workers.get`, `update` and `delete`, for a Worker's own Image
   Transformations setting, which overrides the zone's; `ai-gateway.model-aliases.create`, `delete`, `get`, `list` and
   `update`, in beta; `ai-gateway.policies.create`, `delete`, `edit`, `get` and `list` and
@@ -108,40 +111,45 @@ This release breaks calls: each breaking change below says how to update one.
   `pay-per-use.enabled-publishers.list`; `pay-per-use.publisher.balance.get`, `pay-per-use.publisher.configuration.get`,
   `pay-per-use.publisher.suggested-pricing.get` and `replace` and `pay-per-use.publisher.usage-stats.get`, in beta;
   `pay-per-use.publishers.list`, in beta; `radar.cves.get`, `list`, `summary`, `timeseries` and `timeseriesGroups`,
-  `radar.cves.capecs.get`, `radar.cves.cwes.get` and `radar.cves.epss.get`, for CVEs; `user.subscriptions.get`;
-  `workers.previews.deployments.profile`, which returns the profile's bytes; `zero-trust.gateway.profiles.create`,
-  `delete`, `get`, `list`, `references` and `update`, for policy profiles, which a Gateway rule's expressions reference
-  as `expand("<profile_id>")`; and `zero-trust.risk-scoring.behaviours.high-dlp.get` and `update`,
-  `zero-trust.risk-scoring.behaviours.single.get` and `update`, for a behavior with no other settings, and
-  `zero-trust.risk-scoring.event-clusters.list`, which groups a user's risk events by day.
+  `radar.cves.capecs.get`, `radar.cves.cwes.get` and `radar.cves.epss.get`, for CVEs; `radar.zero-wire.briefings.get`
+  and `list`, for Zero Wire vulnerability briefings; `user.subscriptions.get`; `workers.previews.deployments.profile`,
+  which returns the profile's bytes; `zero-trust.gateway.profiles.create`, `delete`, `get`, `list`, `references` and
+  `update`, for policy profiles, which a Gateway rule's expressions reference as `expand("<profile_id>")`; and
+  `zero-trust.risk-scoring.behaviours.high-dlp.get` and `update`, `zero-trust.risk-scoring.behaviours.single.get` and
+  `update`, for a behavior with no other settings, and `zero-trust.risk-scoring.event-clusters.list`, which groups a
+  user's risk events by day.
   `ai-gateway.model-aliases.list`, `ai-gateway.policies.list`, `containers.snapshots.list`,
   `d1.insights.recommendations`, `mesh.nodes.hostnames.list`, `pay-per-use.deals.list`, `radar.cves.list`,
-  `zero-trust.devices.hostnames.list` and `zero-trust.risk-scoring.event-clusters.list` are paginated, and so is
-  `pay-per-use.publisher.balance.get`, over its `statements`.
+  `radar.zero-wire.briefings.list`, `zero-trust.devices.hostnames.list` and
+  `zero-trust.risk-scoring.event-clusters.list` are paginated, and so is `pay-per-use.publisher.balance.get`, over its
+  `statements`.
   `radar.cves.list` and `radar.cves.epss.get` take `dateRange`, or `dateStart`, `dateEnd` or both, as the API refuses
   `dateRange` beside either date.
 - Doc comments say `flagship.apps.ofrep.evaluateAll` throws an `ApiError` with status 304 given a matching
   `If-None-Match`.
-- `queues.subscriptions.list` takes `queue_id`, `queues.create` takes `settings`, for a queue's `delivery_delay` and
-  `message_retention_period`, and Spectrum applications take `edge_alpn_protocols`. The `configuration` of a Durable
-  Object application, which `containers.applications.create` takes and `containers.applications` returns, has defaults
-  for its containers: an `image`, an `instance_type` or `vcpu`, `memory_mib` and `disk`, and a `command`, `entrypoint`
-  and `environment_variables`. `d1.list` takes `fields`, the `parse_options` of an AI Search web crawler take
-  `browser_rendering_wait_until`, `dns.records.list` orders by `created_on` or `modified_on`,
-  `cloudforce-one.threat-signals.articles.list` takes `feed_category_id`, and RealtimeKit's storage configuration takes
-  the type `cloudflare`, which requires an `account_id`. The `filters` of an alerting policy take `source`,
-  `execution_interval`, `alert_trigger_preferences_operator`, `alert_trigger_preferences_short_window`,
-  `alert_trigger_preferences_long_window` and `alert_trigger_preferences_minimum_threshold`, mostly for
-  `custom_analytics` alerts. A load balancer pool's `load_shedding` takes `mode: 'dynamic'`, in limited availability,
-  with `target_load` and `scaling_factor`, to shed traffic by the load its origins report. An Access application's
-  `oauth_configuration` takes `device_authorization`, secrets in a Secrets Store take the scope `agents`, and
-  `zero-trust.devices.profiles.default.update` takes a `description`. Device settings profiles take `always_exclude`,
-  `always_include` and `speed_test_settings`, which the spec says are deprecated and ignored, and
-  `zero-trust.devices.profiles.custom.update` takes `profile_type`, which the API ignores on update.
+- `queues.subscriptions.list` takes `queue_id`, `queues.create` takes `settings`, for a queue's `delivery_delay`,
+  `delivery_paused` and `message_retention_period`, and Spectrum applications take `edge_alpn_protocols`. The
+  `configuration` of a Durable Object application, which `containers.applications.create` takes and
+  `containers.applications` returns, has defaults for its containers: an `image`, an `instance_type` or `vcpu`,
+  `memory_mib` and `disk`, and a `command`, `entrypoint` and `environment_variables`. `d1.list` takes `fields`, the
+  `parse_options` of an AI Search web crawler take `browser_rendering_wait_until`, `dns.records.list` orders by
+  `created_on` or `modified_on`, `cloudforce-one.threat-signals.articles.list` takes `feed_category_id`, and
+  RealtimeKit's storage configuration takes the type `cloudflare`, which requires an `account_id`. The `filters` of an
+  alerting policy take `source`, `execution_interval`, `alert_trigger_preferences_operator`,
+  `alert_trigger_preferences_short_window`, `alert_trigger_preferences_long_window` and
+  `alert_trigger_preferences_minimum_threshold`, mostly for `custom_analytics` alerts. A load balancer pool's
+  `load_shedding` takes `mode: 'dynamic'`, in beta, with `target_load` and `scaling_factor`, to shed traffic by the load
+  its origins report. An Access application's `oauth_configuration` takes `device_authorization`, secrets in a Secrets
+  Store take the scope `agents`, and `zero-trust.devices.profiles.default.update` takes a `description`. Device settings
+  profiles take `always_exclude`, `always_include` and `speed_test_settings`, which the spec says are deprecated and
+  ignored, and `zero-trust.devices.profiles.custom.update` takes `profile_type`, which the API ignores on update.
   `secrets-store.stores.list` takes `search`, `workflows.concurrency.create` takes `grouped`, for a limit on each group
   value, `google-tag-gateway.config.update` takes, and `config.get` and `update` return, `forwardClientIpHeaders`, a
   `set_config` rule takes `disable_google_tag_gateway`, and `abuse-reports.mitigations.list` takes and returns the
-  `entity_type` `workers_script`. `radar.search.global` takes `CVES` as a search type to include or exclude.
+  `entity_type` `workers_script`. `radar.search.global` takes `CVES` and `ZERO_WIRE_BRIEFINGS` as search types to
+  include or exclude. `r2.temporary-credentials.create` takes a `cf-r2-jurisdiction` header,
+  `abuse-reports.mitigations.review` takes the appeal `type` `misclassified`, for a report made by mistake, and
+  `o11y.telemetry.query` and `o11y.shared-queries.create` take the `view` `trace-summaries`.
   `accounts.applications.list` takes several `filter`s, sent as repeated parameters: filters of different keys must all
   match, and repeated values of one key, such as `name`, match any of them, though the spec says repeated `tag`s must
   all match.
@@ -156,11 +164,15 @@ This release breaks calls: each breaking change below says how to update one.
   integration; `enterprise_account_creation` in an organization's `meta.tenant_flags`; `unit_count` on the buyers, data
   points and totals of `pay-per-use.usage-stats.getAccount`, beside `usage_count`, which counts events;
   `searchForAgents` in `meta.processors.agentReadiness.checks.contentAccessibility` of a `url-scanner.scans.get` result;
-  and `description` on the default device settings profile.
+  `abr_multiplier` in the `statistics` of an Analytics SQL query, such as `sql.query`'s; `initiated_by` and
+  `superseded_by` on a scan of `managed-defense.vulnerability-discovery.scans`; and `description` on the default device
+  settings profile.
 - `alert_enabled` in `cloudforce-one.threat-intel.events.queries` is no longer deprecated, as the spec says it sends
   notifications again.
 - `types/*` export the models that Forge's release wrote in place, such as `DnsFirewallCluster`, `DnsViewInput` and
   the `ApiResponseCommon` of several modules.
+- `ItemOf` takes a dotted key, for items further down in a result, as `d1.insights.recommendations` pages
+  `result.recommendations.items`, and a `Pagination`'s `items` can be one.
 
 ### Changed
 
@@ -181,6 +193,13 @@ This release breaks calls: each breaking change below says how to update one.
 - Doc comments of the `workers-for-platforms.dispatch-namespaces` operations list the token permissions the spec now
   gives them beside `Workers Scripts Write`, such as `Workers Admin` and `Workers Namespace Admin`, and 3 that listed
   none list theirs.
+- Doc comments of other operations list the token permissions the spec now gives them: 425 that listed none, such as
+  those in `zero-trust.access`, `zero-trust.cws` and `zero-trust.gateway`, and 577 that listed others, most of them
+  more, such as `Workers Admin` or `AI Search Index Engine`. Some reads list only a write permission:
+  `builds.deploy-hooks.get` and `list` list `Workers CI Write` without `Workers CI Read`, and
+  `browser-run.devtools.browser.targets.get` and `list` list `Browser Run Write` without `Browser Run Read`.
+  `builds.deploy-hooks.create`, `delete` and `replace`, `browser-run.devtools.browser.live-view.create` and
+  `ssl.recommendations.get` list none, as the spec no longer gives them any.
 - What the spec requires in a branch of a `oneOf` or `anyOf`, of a field that a schema around it declares, is required:
   - `builds.create`, `builds.previews.createBuild` and `builds.triggers.createBuild` need `branch` or `commit_hash`;
     `stream.videos.copy` `input` or `url`; `abuse-reports.mitigations.review` `appeals` or `type`;
@@ -211,6 +230,11 @@ This release breaks calls: each breaking change below says how to update one.
   `self_hosted_domains`, a tunnel's `connections`, D1's `num_tables` and a Worker script's `placement_mode`.
 - `brand-protection.urls.get` and `submit` are deprecated, where they were in beta: the spec says they're unused, aren't
   the same as Brand Protection's v1 URL routes, and will be removed on 2027-03-01.
+- A list's `num_referencing_filters`, from `rules.lists`, is `@deprecated`, as the spec says it always returns 0 and
+  doesn't count references from rulesets.
+- Doc comments of `r2.buckets.domains.custom.createLegacy`, `deleteLegacy` and `listLegacy` say they will be removed on
+  2027-06-30. Those of `deleteLegacy` and `createLegacy` say that removing a domain disables it, so attaching it again
+  no longer enables it, and that `deleteLegacy` fails with 404 for a bucket that doesn't exist.
 - Device settings profiles take `null` on update to unset a `description`, and on create and update for a fallback
   domain's `description` and `dns_server`. A profile's `virtual_networks` needs `allowed` and `default` only when
   first set, and the `excludes` and `includes` updates of a profile take `null` as their body.
@@ -236,6 +260,11 @@ This release breaks calls: each breaking change below says how to update one.
     `ExcludeSplitTunnelWithHostRequest`, `IncludeSplitTunnelWithAddressRequest` and
     `IncludeSplitTunnelWithHostRequest`, the two kinds of a device settings profile's Split Tunnel entry. Name
     `SplitTunnelRequest` or `SplitTunnelIncludeRequest` instead, which list them.
+  - `zero-trust.access.users.revoke` takes `devices` only in its `body`, which already took it, and no longer as a query
+    parameter: move it into `body`.
+  - `scheduledDeletion` of a Stream video and `deleteRecordingAfterDays` of a live input can be `null` in a result, so
+    check them first. A request can send `null` for them, which their descriptions say removes a scheduled deletion, and
+    for a live input's `defaultCreator`.
 
 ## [0.4.0] - 2026-11-22
 

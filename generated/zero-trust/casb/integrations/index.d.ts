@@ -14,6 +14,8 @@ export type CreateResult = $one.IntegrationV2Detail;
  * Creates a new integration for the specified application. For other auth methods, use `GET /v2/applications/{application_id}/credential-guide` to see the required credential structure and example payloads for each vendor.
  *
  * `POST /accounts/{account_id}/one/integrations`
+ *
+ * Token permissions (any one): CASB Write, Zero Trust Write.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -30,6 +32,8 @@ export type DeleteResult = void;
  * Delete an integration by soft-deleting it.
  *
  * `DELETE /accounts/{account_id}/one/integrations/{id}`
+ *
+ * Token permissions (any one): CASB Write, Zero Trust Write.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -47,6 +51,8 @@ export type GetResult = $one.IntegrationV2Detail;
  * Returns full integration details including use cases and permissions.
  *
  * `GET /accounts/{account_id}/one/integrations/{id}`
+ *
+ * Token permissions (any one): CASB Write, CASB Read, Zero Trust Read, Zero Trust Write.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -80,6 +86,8 @@ export type ListItem = RootItem<ListResult>;
  * Returns a paginated list of integrations for the account.
  *
  * `GET /accounts/{account_id}/one/integrations`
+ *
+ * Token permissions (any one): CASB Write, CASB Read, Zero Trust Read, Zero Trust Write.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
 
@@ -96,6 +104,8 @@ export type PauseResult = $one.IntegrationV2Detail;
  * Pauses an integration, stopping all crawlers.
  *
  * `POST /accounts/{account_id}/one/integrations/{id}/pause`
+ *
+ * Token permissions (any one): CASB Write, Zero Trust Write.
  */
 export declare const pause: Operation<PauseRequest, PauseResult>;
 
@@ -112,6 +122,8 @@ export type ResumeResult = $one.IntegrationV2Detail;
  * Resumes a paused integration, restarting crawlers.
  *
  * `POST /accounts/{account_id}/one/integrations/{id}/resume`
+ *
+ * Token permissions (any one): CASB Write, Zero Trust Write.
  */
 export declare const resume: Operation<ResumeRequest, ResumeResult>;
 
@@ -129,5 +141,7 @@ export type UpdateResult = $one.IntegrationV2Detail;
  * Updates an integration's name, permissions, DLP profiles, use cases, credentials, or GitLab resources.
  *
  * `PATCH /accounts/{account_id}/one/integrations/{id}`
+ *
+ * Token permissions (any one): CASB Write, Zero Trust Write.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

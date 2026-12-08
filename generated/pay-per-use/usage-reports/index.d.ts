@@ -14,5 +14,7 @@ export type SubmitResult = $pay_per_crawl.UsageReportCreated;
  * Validates and submits a usage report for an active Pay Per Use participant. The complete report is rejected if any item is invalid.
  *
  * `POST /accounts/{account_id}/pay-per-use/usage-reports`
+ *
+ * Token permissions (any one): Account Settings Write.
  */
 export declare const submit: Operation<SubmitRequest, SubmitResult>;

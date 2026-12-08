@@ -13,7 +13,7 @@ export type EligibilityResult = $abuse_reports.AppealEligibility;
  * Check whether a report can be appealed
  *
  * Returns whether the report is currently appealable, along with the signals behind that decision: whether it already has an open appeal, how many appeals have been submitted against it, and whether it has at least one mitigation that an appeal could reverse.
- * Report-level appeals are currently available only for DMCA (copyright) reports. For other report types this operation returns the same `404 Report not found` response as a report that does not exist for the account.
+ * Report-level appeals are available for DMCA (copyright) reports, and for trademark reports where enabled. For other report types this operation returns the same `404 Report not found` response as a report that does not exist for the account.
  *
  * `GET /accounts/{account_id}/abuse-reports/{report_id}/appeals/eligibility`
  *

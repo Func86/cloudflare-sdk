@@ -42,5 +42,7 @@ export type ReplaceResult = $tunnel.Subnet;
  * family. The new CIDR must not conflict with existing private routes in the account.
  *
  * `PUT /accounts/{account_id}/zerotrust/subnets/initial_resolved_ip/{address_family}`
+ *
+ * Token permissions (any one): Cloudflare One Networks Write.
  */
 export declare const replace: Operation<ReplaceRequest, ReplaceResult>;

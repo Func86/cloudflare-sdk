@@ -15,6 +15,8 @@ export type EditResult = $pay_per_crawl.PPUZoneConfiguration;
  * Enables or disables an existing pay-per-use zone configuration. Omitting enabled leaves the zone unchanged. Enabling a disabled billable zone requires completed publisher Stripe onboarding, while non-billable zones do not; an already-enabled zone is not affected by later Stripe status changes. Disabling starts a disabled period immediately while existing accepted licenses remain active until the start of the next UTC month; re-enabling before expiry clears the schedule and restores those licenses.
  *
  * `PATCH /zones/{zone_id}/pay-per-use/configuration`
+ *
+ * Token permissions (any one): Zone Settings Write, Workers Routes Write.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 
@@ -29,5 +31,7 @@ export type GetResult = $pay_per_crawl.PPUZoneConfigurationResult;
  * Gets the pay-per-use configuration, zone-level grace period, and read-only non-billable classification timestamp for a zone.
  *
  * `GET /zones/{zone_id}/pay-per-use/configuration`
+ *
+ * Token permissions (any one): Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Zone Settings Write, Zone Settings Read, Workers Routes Write, Workers Routes Read.
  */
 export declare const get: Operation<GetRequest, GetResult>;

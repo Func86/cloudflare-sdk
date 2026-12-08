@@ -23,6 +23,8 @@ export type CreateResult = {
  *
  * `POST /accounts/{account_id}/email-security/submissions`
  *
+ * Token permissions (any one): Cloud Email Security: Write.
+ *
  * @beta
  */
 export declare const create: Operation<CreateRequest, CreateResult>;

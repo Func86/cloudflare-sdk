@@ -26,6 +26,8 @@ export type CreateNamespaceResult = {
  *
  * `POST /accounts/{account_id}/agent-memory/namespaces`
  *
+ * Token permissions (any one): Agent Memory Write.
+ *
  * @beta
  */
 export declare const createNamespace: Operation<CreateNamespaceRequest, CreateNamespaceResult>;
@@ -160,6 +162,8 @@ export type GetMemoryResult = {
  *
  * `GET /accounts/{account_id}/agent-memory/namespaces/{namespace_name}/profiles/{profile_name}/memories/{memory_id}`
  *
+ * Token permissions (any one): Agent Memory Write.
+ *
  * @beta
  */
 export declare const getMemory: Operation<GetMemoryRequest, GetMemoryResult>;
@@ -186,6 +190,8 @@ export type GetNamespaceResult = {
  * Gets a namespace by name.
  *
  * `GET /accounts/{account_id}/agent-memory/namespaces/{namespace_name}`
+ *
+ * Token permissions (any one): Agent Memory Write.
  *
  * @beta
  */
@@ -219,6 +225,8 @@ export type IngestResult = { [key: string]: unknown } | null;
  * Processes a conversation and extracts structured memories from it. Agent Memory identifies facts, events, instructions, and tasks automatically.
  *
  * `POST /accounts/{account_id}/agent-memory/namespaces/{namespace_name}/profiles/{profile_name}/ingest`
+ *
+ * Token permissions (any one): Agent Memory Write.
  *
  * @beta
  */
@@ -262,6 +270,8 @@ export type ListMemoriesItem = RootItem<ListMemoriesResult>;
  *
  * `GET /accounts/{account_id}/agent-memory/namespaces/{namespace_name}/profiles/{profile_name}/memories`
  *
+ * Token permissions (any one): Agent Memory Write.
+ *
  * @beta
  */
 export declare const listMemories: PagedOperation<ListMemoriesRequest, ListMemoriesResult, ListMemoriesItem>;
@@ -296,6 +306,8 @@ export type ListNamespacesItem = RootItem<ListNamespacesResult>;
  *
  * `GET /accounts/{account_id}/agent-memory/namespaces`
  *
+ * Token permissions (any one): Agent Memory Write.
+ *
  * @beta
  */
 export declare const listNamespaces: PagedOperation<ListNamespacesRequest, ListNamespacesResult, ListNamespacesItem>;
@@ -323,6 +335,8 @@ export type ListProfilesItem = RootItem<ListProfilesResult>;
  * Lists the profiles of a namespace, ordered by name. A profile appears once it has been used.
  *
  * `GET /accounts/{account_id}/agent-memory/namespaces/{namespace_name}/profiles`
+ *
+ * Token permissions (any one): Agent Memory Write.
  *
  * @beta
  */
@@ -370,6 +384,8 @@ export type RecallResult = {
  *
  * `POST /accounts/{account_id}/agent-memory/namespaces/{namespace_name}/profiles/{profile_name}/recall`
  *
+ * Token permissions (any one): Agent Memory Write.
+ *
  * @beta
  */
 export declare const recall: Operation<RecallRequest, RecallResult>;
@@ -411,6 +427,8 @@ export type RememberResult = {
  *
  * `POST /accounts/{account_id}/agent-memory/namespaces/{namespace_name}/profiles/{profile_name}/remember`
  *
+ * Token permissions (any one): Agent Memory Write.
+ *
  * @beta
  */
 export declare const remember: Operation<RememberRequest, RememberResult>;
@@ -437,6 +455,8 @@ export type SummaryResult = {
  * Generates a paste-ready prompt block summarizing everything stored in a memory profile.
  *
  * `POST /accounts/{account_id}/agent-memory/namespaces/{namespace_name}/profiles/{profile_name}/summary`
+ *
+ * Token permissions (any one): Agent Memory Write.
  *
  * @beta
  */

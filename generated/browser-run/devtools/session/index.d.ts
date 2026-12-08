@@ -38,7 +38,7 @@ export type GetResult = {
  *
  * `GET /accounts/{account_id}/browser-rendering/devtools/session/{session_id}`
  *
- * Token permissions (any one): AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write, Browser Run Read.
+ * Token permissions (any one): AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 

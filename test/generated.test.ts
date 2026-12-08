@@ -7,6 +7,7 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
+import { DRY_RUNS } from '../generator/patches.ts';
 import { createClient, type Operation, type PagedOperation } from '../src/client.ts';
 
 interface Entry {
@@ -323,17 +324,25 @@ test('names the spec gets wrong are renamed, so every name passes the naming rul
 	assert.deepEqual(report.naming, {});
 });
 
-test('the ruleset writes whose dry run returns null say so, and a write that answers 204 does not', async () => {
-	type Module = Record<string, Operation>;
-	const rulesets = (await import('../generated/rulesets/index.js')) as unknown as Module;
-	const rules = (await import('../generated/rulesets/rules/index.js')) as unknown as Module;
-	const entrypoint = (await import('../generated/rulesets/entrypoint/index.js')) as unknown as Module;
-	const marked = [rulesets['create'], rulesets['update'], rules['create'], rules['update'], rules['delete'], entrypoint['update']];
-	assert.deepEqual(marked.map((operation) => operation?.dryRun), [true, true, true, true, true, true]);
-	// A ruleset's DELETE answers 204, dry run or not.
-	assert.equal(rulesets['delete']?.dryRun, undefined);
+test('the operations DRY_RUNS lists say their dry run returns null, and a ruleset delete, which answers 204, does not', async () => {
+	// Found by route, as DRY_RUNS lists them, so a rename needs no edit here.
+	const aoz = '/{account_or_zone}/{account_or_zone_id}';
+	const operationAt = async (key: string): Promise<Operation | undefined> => {
+		const entry = manifest.find(({ method, route }) => `${method} ${route}` === key);
+		assert.ok(entry, `${key} is not generated`);
+		const dot = entry.id.lastIndexOf('.');
+		const module = (await import(`../generated/${entry.id.slice(0, dot).replaceAll('.', '/')}/index.js`)) as Record<string, Operation>;
+		return module[entry.id.slice(dot + 1)];
+	};
+	const marked = await Promise.all(DRY_RUNS.map(operationAt));
+	assert.deepEqual(DRY_RUNS.filter((_, index) => marked[index]?.dryRun !== true), []);
+	const remove = await operationAt(`DELETE ${aoz}/rulesets/{ruleset_id}`);
+	assert.ok(remove);
+	assert.equal(remove.dryRun, undefined);
+	const create = await operationAt(`POST ${aoz}/rulesets`);
+	assert.ok(create);
 	const { cf } = client(() => Response.json({ success: true, errors: [], result: null }));
-	assert.equal(await cf.send(rulesets['create']!, { zone_id: 'z', dry_run: true, body: {} }), null);
+	assert.equal(await cf.send(create, { zone_id: 'z', dry_run: true, body: {} }), null);
 });
 
 test('a numeric path parameter is sent as given, and Builds lists are joined with commas', async () => {

@@ -22,11 +22,20 @@ export type QueueMetrics = {
 /** Destination configuration for the subscription */
 export type EventDestination = EventDestinationQueue;
 
+/** Indicates if this queue will attempt delivery of messages to any attached consumers. */
+export type QueueSettingsDeliveryPaused = boolean;
+
 /** Maximum number of concurrent consumers that may consume from this Queue. Set to `null` to automatically opt in to the platform's maximum (recommended). */
 export type MaxConcurrency = number;
 
 /** Name of a Worker */
 export type ScriptName = string;
+
+/** Number of seconds to delay delivery of all messages to consumers. */
+export type QueueSettingsDeliveryDelay = number;
+
+/** Number of seconds to retain unconsumed messages before they expire. The maximum is 86400 seconds (24 hours) on the Workers Free plan. */
+export type QueueSettingsMessageRetentionPeriod = number;
 
 /** Request body for creating or updating a consumer */
 export type ConsumerRequest = WorkerConsumerRequest | HttpConsumerRequest;
@@ -217,6 +226,7 @@ export type Queue = {
 	producers_total_count?: number;
 	queue_id?: string;
 	queue_name?: QueueName;
+	/** Delivery and message retention settings for the queue. */
 	settings?: QueueSettings;
 };
 
@@ -236,6 +246,7 @@ export type QueueInput = {
 	producers_total_count?: number;
 	queue_id?: string;
 	queue_name?: QueueName;
+	/** Delivery and message retention settings for the queue. */
 	settings?: QueueSettings;
 };
 
@@ -277,12 +288,9 @@ export type QueuePullBatch = {
 }[];
 
 export type QueueSettings = {
-	/** Number of seconds to delay delivery of all messages to consumers. */
-	delivery_delay?: number;
-	/** Indicates if message delivery to consumers is currently paused. */
-	delivery_paused?: boolean;
-	/** Number of seconds after which an unconsumed message will be delayed. */
-	message_retention_period?: number;
+	delivery_delay?: QueueSettingsDeliveryDelay;
+	delivery_paused?: QueueSettingsDeliveryPaused;
+	message_retention_period?: QueueSettingsMessageRetentionPeriod;
 };
 
 export type R2Producer = {

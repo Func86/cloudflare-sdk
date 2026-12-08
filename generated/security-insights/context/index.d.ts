@@ -13,5 +13,7 @@ export type GetResult = { [key: string]: unknown };
  * Returns the full context payload for an insight. This endpoint is used for insights with large payloads that are not included inline in the list response.
  *
  * `GET /accounts/{account_id}/security-center/insights/{issue_id}/context`
+ *
+ * Token permissions (any one): Account Security Center Insights Write, Account Security Center Insights Read.
  */
 export declare const get: Operation<GetRequest, GetResult>;

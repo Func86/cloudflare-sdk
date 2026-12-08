@@ -119,7 +119,7 @@ export type GetBlobResult = Uint8Array;
  *
  * `GET /accounts/{account_id}/images/v1/{image_id}/blob`
  *
- * Token permissions (any one): Images Metadata Read, Images Read, Images Write.
+ * Token permissions (any one): Images Read.
  */
 export declare const getBlob: Operation<GetBlobRequest, GetBlobResult>;
 

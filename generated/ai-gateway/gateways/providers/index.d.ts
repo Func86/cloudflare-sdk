@@ -38,7 +38,7 @@ export type CreateResult = {
  *
  * `POST /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/provider_configs`
  *
- * Token permissions (any one): Secrets Store Write, AI Gateway Write.
+ * Token permissions (any one): AI Gateway Write.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -70,7 +70,7 @@ export type DeleteResult = {
  *
  * `DELETE /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/provider_configs/{id}`
  *
- * Token permissions (any one): Secrets Store Write, AI Gateway Write.
+ * Token permissions (any one): AI Gateway Write.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -102,6 +102,8 @@ export type GetResult = {
  * Retrieves a provider key configuration for an AI Gateway. The response shows a masked preview of the key, never the key itself.
  *
  * `GET /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/provider_configs/{id}`
+ *
+ * Token permissions (any one): AI Gateway Write, AI Gateway Read.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -134,6 +136,8 @@ export type ListItem = RootItem<ListResult>;
  * Lists the provider keys stored for an AI Gateway. Responses show a masked preview of each key, never the key itself.
  *
  * `GET /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/provider_configs`
+ *
+ * Token permissions (any one): AI Gateway Write, AI Gateway Read.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
 
@@ -157,7 +161,7 @@ export type TestResult = {
  *
  * `POST /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/provider_configs/{id}/test`
  *
- * Token permissions (any one): Secrets Store Write, AI Gateway Write.
+ * Token permissions (any one): AI Gateway Write.
  */
 export declare const test: Operation<TestRequest, TestResult>;
 
@@ -193,6 +197,6 @@ export type UpdateResult = {
  *
  * `PUT /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/provider_configs/{id}`
  *
- * Token permissions (any one): Secrets Store Write, AI Gateway Write.
+ * Token permissions (any one): AI Gateway Write.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

@@ -31,7 +31,7 @@ export type EmailListItem = {
 /** An enum value that represents the status of an abuse record */
 export type ReportStatus = "accepted" | "in_review";
 
-/** Counter-notice details supporting an appeal. */
+/** Counter-notice details supporting an appeal. Used for a DMCA counter notice and for a trademark counter-statement. */
 export type DMCACounterNotice = {
 	city: string;
 	company?: string;
@@ -81,21 +81,21 @@ export type AppealReason = "removed" | "misclassified";
 /** Status visible to the account that submitted the report. */
 export type SubmittedAbuseReportStatus = "submitted" | "accepted" | "denied";
 
-/** Submit an appeal for a report. Provide either a list of mitigations to appeal, or an appeal type with its supporting details, but not both. When type is "counter_notice", the counter-notice details are required. A "content_removed" appeal takes an optional explanation instead and is accepted only while the report is in its Notice and Takedown notice period (`has_pending_notice` on the eligibility response). Reports that allow a single appeal (`max_appeals` of 1) never have a notice period and accept it whenever `appealable` is true. */
+/** Submit an appeal for a report. Provide either a list of mitigations to appeal, or an appeal type with its supporting details, but not both. When type is "counter_notice", the counter-notice details are required. "content_removed" and "misclassified" take an optional explanation instead. On DMCA and Trademark reports, "content_removed" is accepted only while the report is in its Notice and Takedown notice period (`has_pending_notice` on the eligibility response). Reports that allow a single appeal (`max_appeals` of 1) never have a notice period and accept it whenever `appealable` is true. Other report types accept "content_removed" whenever `appealable` is true. "misclassified" is not accepted on a report that is or was a DMCA report, or on a Trademark report with no recorded original type, and "counter_notice" is accepted only on DMCA and Trademark reports. */
 export type MitigationAppealRequest = {
 	/** List of mitigations to appeal. */
 	appeals?: MitigationAppeal[];
-	/** Counter-notice details supporting an appeal. */
+	/** Counter-notice details supporting an appeal. Used for a DMCA counter notice and for a trademark counter-statement. */
 	data?: DMCACounterNotice;
-	/** Optional explanation for a "content_removed" appeal, such as how the content was removed. Not accepted for other appeal types. */
+	/** Optional explanation for a "content_removed" appeal, such as how the content was removed, or for a "misclassified" appeal, such as why the report is a mistake. Not accepted for "counter_notice". */
 	explanation?: string;
-	/** The type of appeal being submitted. */
+	/** The type of appeal being submitted. "misclassified" says the report is a mistake (shown as "False positive"). */
 	type?: AppealType;
 } & ({
 	/** List of mitigations to appeal. */
 	appeals: MitigationAppeal[];
 } | {
-	/** The type of appeal being submitted. */
+	/** The type of appeal being submitted. "misclassified" says the report is a mistake (shown as "False positive"). */
 	type: AppealType;
 });
 
@@ -111,8 +111,8 @@ export type SubmissionReportType = string;
 /** The status of a mitigation */
 export type MitigationStatus = "pending" | "active" | "in_review" | "cancelled" | "removed";
 
-/** The type of appeal being submitted. */
-export type AppealType = "counter_notice" | "content_removed";
+/** The type of appeal being submitted. "misclassified" says the report is a mistake (shown as "False positive"). */
+export type AppealType = "counter_notice" | "content_removed" | "misclassified";
 
 /** The type of entity targeted by a mitigation. */
 export type MitigatedEntityType = "url_pattern" | "account" | "zone" | "domain" | "workers_script" | "custom_expression";

@@ -49,5 +49,7 @@ export type GetResult = {
  * Get the field catalog for structured email rules.
  *
  * `GET /accounts/{account_id}/cloudforce-one/rules/structured/schema`
+ *
+ * Token permissions (any one): Cloudforce One Write, Cloudforce One Read.
  */
 export declare const get: Operation<GetRequest, GetResult>;

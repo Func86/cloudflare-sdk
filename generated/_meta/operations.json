@@ -14024,6 +14024,22 @@
   "response": "envelope"
  },
  {
+  "id": "radar.zero-wire.briefings.get",
+  "method": "GET",
+  "route": "/radar/zero_wire/briefings/{slug}",
+  "response": "envelope"
+ },
+ {
+  "id": "radar.zero-wire.briefings.list",
+  "method": "GET",
+  "route": "/radar/zero_wire/briefings",
+  "response": "envelope",
+  "page": {
+   "kind": "offset",
+   "items": "briefings"
+  }
+ },
+ {
   "id": "rate-limit-analytics.get",
   "method": "GET",
   "route": "/zones/{zone_id}/rate_limit_analytics",
@@ -15003,7 +15019,7 @@
   }
  },
  {
-  "id": "rulesets.update",
+  "id": "rulesets.replace",
   "method": "PUT",
   "route": "/{account_or_zone}/{account_or_zone_id}/rulesets/{ruleset_id}",
   "response": "envelope",
@@ -15016,7 +15032,7 @@
   "response": "envelope"
  },
  {
-  "id": "rulesets.entrypoint.update",
+  "id": "rulesets.entrypoint.replace",
   "method": "PUT",
   "route": "/{account_or_zone}/{account_or_zone_id}/rulesets/phases/{ruleset_phase}/entrypoint",
   "response": "envelope",

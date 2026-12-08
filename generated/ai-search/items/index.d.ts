@@ -36,7 +36,7 @@ export type ChunksItem = RootItem<ChunksResult>;
  *
  * `GET /accounts/{account_id}/ai-search/namespaces/{namespace}/instances/{id}/items/{item_id}/chunks`
  *
- * Token permissions (any one): AI Search Metadata Read, AI Search Write, AI Search Read, Auto Rag Write, Auto Rag Read.
+ * Token permissions (any one): AI Search Write, AI Search Read.
  *
  * @beta
  */
@@ -60,7 +60,7 @@ export type DeleteResult = {
  *
  * `DELETE /accounts/{account_id}/ai-search/namespaces/{namespace}/instances/{id}/items/{item_id}`
  *
- * Token permissions (any one): AI Search Write, Auto Rag Write.
+ * Token permissions (any one): AI Search Write.
  *
  * @beta
  */
@@ -83,7 +83,7 @@ export type DownloadResult = Uint8Array;
  *
  * `GET /accounts/{account_id}/ai-search/namespaces/{namespace}/instances/{id}/items/{item_id}/download`
  *
- * Token permissions (any one): AI Search Metadata Read, AI Search Write, AI Search Read, Auto Rag Write, Auto Rag Read.
+ * Token permissions (any one): AI Search Write, AI Search Read.
  *
  * @beta
  */
@@ -121,7 +121,7 @@ export type GetResult = {
  *
  * `GET /accounts/{account_id}/ai-search/namespaces/{namespace}/instances/{id}/items/{item_id}`
  *
- * Token permissions (any one): AI Search Metadata Read, AI Search Write, AI Search Read, Auto Rag Write, Auto Rag Read.
+ * Token permissions (any one): AI Search Write, AI Search Read.
  *
  * @beta
  */
@@ -173,7 +173,7 @@ export type ListItem = RootItem<ListResult>;
  *
  * `GET /accounts/{account_id}/ai-search/namespaces/{namespace}/instances/{id}/items`
  *
- * Token permissions (any one): AI Search Metadata Read, AI Search Write, AI Search Read, Auto Rag Write, Auto Rag Read.
+ * Token permissions (any one): AI Search Write, AI Search Read.
  *
  * @beta
  */
@@ -206,7 +206,7 @@ export type LogsItem = RootItem<LogsResult>;
  *
  * `GET /accounts/{account_id}/ai-search/namespaces/{namespace}/instances/{id}/items/{item_id}/logs`
  *
- * Token permissions (any one): AI Search Metadata Read, AI Search Write, AI Search Read, Auto Rag Write, Auto Rag Read.
+ * Token permissions (any one): AI Search Write, AI Search Read.
  *
  * @beta
  */
@@ -249,7 +249,7 @@ export type SyncResult = {
  *
  * `PATCH /accounts/{account_id}/ai-search/namespaces/{namespace}/instances/{id}/items/{item_id}`
  *
- * Token permissions (any one): AI Search Write, Auto Rag Write.
+ * Token permissions (any one): AI Search Write.
  *
  * @beta
  */
@@ -302,7 +302,7 @@ export type UploadResult = {
  *
  * `POST /accounts/{account_id}/ai-search/namespaces/{namespace}/instances/{id}/items`
  *
- * Token permissions (any one): AI Search Write, Auto Rag Write.
+ * Token permissions (any one): AI Search Write.
  *
  * @beta
  */
@@ -346,7 +346,7 @@ export type UpsertResult = {
  *
  * `PUT /accounts/{account_id}/ai-search/namespaces/{namespace}/instances/{id}/items`
  *
- * Token permissions (any one): AI Search Write, Auto Rag Write.
+ * Token permissions (any one): AI Search Write.
  *
  * @beta
  */

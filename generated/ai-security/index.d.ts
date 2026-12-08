@@ -14,6 +14,8 @@ export type GetResult = $waf_product_api_bundle.Settings;
  * Get the current AI Security for Apps status for the zone. While enabled, Cloudflare scans prompts sent to endpoints labeled `cf-llm` for personally identifiable information, unsafe topics, and prompt injection attempts.
  *
  * `GET /zones/{zone_id}/ai-security/settings`
+ *
+ * Token permissions (any one): Firewall for AI Write, Firewall for AI Read.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -29,5 +31,7 @@ export type UpdateResult = $waf_product_api_bundle.Settings;
  * Update the AI Security for Apps status for the zone, enabling or disabling the detection. The detection results are exposed as `cf.llm.prompt.*` fields for use in custom rules and rate limiting rules; changes can take up to a minute to propagate.
  *
  * `PUT /zones/{zone_id}/ai-security/settings`
+ *
+ * Token permissions (any one): Firewall for AI Write.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;
