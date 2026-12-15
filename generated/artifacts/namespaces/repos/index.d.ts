@@ -5,6 +5,7 @@ export * as commits from "./commits/index.js";
 export * as files from "./files/index.js";
 export * as logs from "./logs/index.js";
 export * as raw from "./raw/index.js";
+export * as refs from "./refs/index.js";
 export * as tokens from "./tokens/index.js";
 export * as trees from "./trees/index.js";
 
@@ -210,3 +211,47 @@ export type ListResult = ({
  * @beta
  */
 export declare const list: Operation<ListRequest, ListResult>;
+
+export type ShallowForkRequest = {
+	/** Cloudflare account ID. */
+	account_id: string;
+	/** Artifacts namespace name. */
+	namespace: string;
+	/** Repository name. */
+	name: string;
+	body: {
+		/** 40-character hexadecimal Git commit hash. */
+		commit: string;
+		/** Optional commit message for the parentless commit. Must not contain NUL bytes. */
+		message?: string;
+		/** Source repository to copy the commit tree from. */
+		source: {
+			/** Source repository name. */
+			name: string;
+			/** Source Artifacts namespace name. */
+			namespace: string;
+		};
+	};
+};
+export type ShallowForkResult = {
+	/** 40-character hexadecimal SHA-1 of the new head commit. */
+	head: string;
+	/** Number of Git objects stored in the target repository. */
+	objects: number;
+	/** 40-character lowercase hexadecimal SHA-1 of the source commit. */
+	source_commit: string;
+	/** 40-character hexadecimal SHA-1 of the copied root tree. */
+	tree: string;
+};
+/**
+ * Shallow fork a repository
+ *
+ * Copies the tree of one commit from a source repository into an existing empty repository as a single parentless commit.
+ *
+ * `POST /accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}/shallow-fork`
+ *
+ * Token permissions (any one): Artifacts Edit.
+ *
+ * @beta
+ */
+export declare const shallowFork: Operation<ShallowForkRequest, ShallowForkResult>;

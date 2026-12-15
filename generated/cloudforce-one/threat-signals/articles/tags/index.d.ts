@@ -5,7 +5,7 @@ export type AddRequest = {
 	account_id: string;
 	/** Threat Signals article UUID */
 	article_id: string;
-	body?: {
+	body: {
 		/** UUID of a tag from the account's catalog to apply to the article. */
 		tag_id: string;
 	};

@@ -856,6 +856,8 @@ export type ContainerInstanceBase = {
 	id: ContainerInstanceID;
 	/** The image for the current container placement, when one is available. */
 	image?: Image;
+	/** The most recent retained termination of this logical instance, independent of its current state. Shutdown attribution varies by runtime and may be unavailable. */
+	last_termination?: ContainerInstanceTermination;
 	/** The location of the instance's current container placement. */
 	location?: ContainerInstanceLocation;
 	/** The customer-provided instance name, when available. Its UTF-8 encoding uses at most 1,024 bytes. */
@@ -882,6 +884,29 @@ export type ContainerInstanceLocation = {
 	name: LocationID;
 	/** Represents a group of datacenters. Choose one of "AFR", "APAC", "EEUR", "ENAM", "WNAM", "ME", "OC", "SAM", or "WEUR". */
 	region: Region;
+};
+
+/** The most recent retained termination of this logical instance, independent of its current state. Shutdown attribution varies by runtime and may be unavailable. */
+export type ContainerInstanceTermination = {
+	/** The reported process exit code. Omitted when unknown. */
+	exit_code?: number;
+	/** The last successful caller signal request. This does not establish that the signal caused termination. */
+	last_signal?: {
+		/** UTC timestamp string in ISO 8601 format. */
+		requested_at: ISO8601Timestamp;
+		signal: number;
+	};
+	placement_id: string;
+	/** The runtime stop reason requested by the host, before compatibility mapping. */
+	requested_stop_reason?: string;
+	/** The runtime's reported stop reason, when available. */
+	runtime_reason?: string;
+	/** The signal received by the launcher when shutdown_trigger is launcher_signal. */
+	shutdown_signal?: number;
+	/** The observed request that initiated runtime shutdown, when known. */
+	shutdown_trigger?: string;
+	/** UTC timestamp string in ISO 8601 format. */
+	stopped_at: ISO8601Timestamp;
 };
 
 /** The public Containers API returns a list of applications. */

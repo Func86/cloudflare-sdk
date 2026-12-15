@@ -511,10 +511,7 @@ export type CreateAccount = {
 	name: string;
 	/** Set to `true` and omit `unit` to create a standalone Free Account. If provided, this field must be `true`. */
 	standalone?: true;
-	/**
-	 * the type of account being created. For self-serve customers, use standard. for enterprise customers, use enterprise.
-	 * @deprecated
-	 */
+	/** The type of Account to create. Use `enterprise` only with a `unit` in an Organization that is entitled to create Enterprise Accounts; otherwise the request is rejected. Standalone Accounts must be `standard`. The type cannot be changed after the Account is created. */
 	type?: AccountType;
 	/** Information related to the tenant unit. Provide its ID and omit `standalone` to create the Account within an Organization. See https://developers.cloudflare.com/tenant/how-to/manage-accounts/. */
 	unit?: {

@@ -5,7 +5,7 @@ import type * as $access from "../../../_types/access.js";
 export type CreateRequest = {
 	/** Identifier. */
 	account_id: string;
-	body?: $access.CustomPage;
+	body: $access.CustomPage;
 };
 export type CreateResult = $access.CustomPageWithoutHtml;
 /**
@@ -79,7 +79,7 @@ export type UpdateRequest = {
 	account_id: string;
 	/** UUID. */
 	custom_page_id: string;
-	body?: $access.CustomPage;
+	body: $access.CustomPage;
 };
 export type UpdateResult = $access.CustomPageWithoutHtml;
 /**
@@ -94,7 +94,7 @@ export declare const update: Operation<UpdateRequest, UpdateResult>;
 export type ValidateRequest = {
 	/** Identifier. */
 	account_id: string;
-	body?: $access.CustomPageValidate;
+	body: $access.CustomPageValidate;
 };
 export type ValidateResult = $access.ValidationResult;
 /**

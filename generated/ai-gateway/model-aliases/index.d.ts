@@ -4,7 +4,7 @@ import type { Operation, PagedOperation, RootItem } from "#runtime";
 export type CreateRequest = {
 	account_id: string;
 	gateway_id: string;
-	body?: {
+	body: {
 		models: {
 			model: string;
 			providers?: string[];
@@ -150,7 +150,7 @@ export type UpdateRequest = {
 	account_id: string;
 	gateway_id: string;
 	id: string;
-	body?: {
+	body: {
 		models: {
 			model: string;
 			providers?: string[];

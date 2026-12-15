@@ -40,7 +40,7 @@ export type UpdateRequest = {
 	account_id: string;
 	/** UUID of the Threat Signals feed */
 	feed_id: string;
-	body?: {
+	body: {
 		/** Ordered array of Custom Skill UUIDs (max 20). Replaces the feed's custom skill assignments. Free accounts cannot assign custom skills. Managed default skills are unaffected. */
 		skill_ids: string[];
 	};

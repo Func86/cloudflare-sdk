@@ -98,7 +98,7 @@ export declare const aggregateSeverity: Operation<AggregateSeverityRequest, Aggr
 
 export type BulkEditRequest = {
 	account_id: string;
-	body?: {
+	body: {
 		/** Array of article UUIDs to mark (1-50). */
 		article_ids: string[];
 		/** True to mark read, false to mark unread. */
@@ -123,7 +123,7 @@ export type EditRequest = {
 	account_id: string;
 	/** Threat Signals article UUID */
 	article_id: string;
-	body?: {
+	body: {
 		/** True to mark the article read, false to mark unread. */
 		read: boolean;
 	};

@@ -5,7 +5,7 @@ import type * as $cloudflare_pipelines from "../../_types/cloudflare-pipelines.j
 export type CreateRequest = {
 	/** Specifies the public ID of the account. */
 	account_id: string;
-	body?: {
+	body: {
 		/** Defines the data format of the events. */
 		format?: $cloudflare_pipelines.Format;
 		http?: {

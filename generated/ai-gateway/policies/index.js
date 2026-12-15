@@ -5,4 +5,5 @@ export { delete_ as delete };
 export const edit = {"method":"PATCH","route":"/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policies/{id}","body":"json"};
 export const get = {"method":"GET","route":"/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policies/{id}"};
 export const list = {"method":"GET","route":"/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policies","query":["page","per_page"],"page":{"kind":"page"}};
+export const simulate = {"method":"POST","route":"/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policies/simulate","body":"json"};
 export * as usage from "./usage/index.js";

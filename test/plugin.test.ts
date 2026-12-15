@@ -98,6 +98,7 @@ test('a pagination override must name an array of the result, as the types read 
 		alternatives: [],
 		noContent: false,
 		jsonTypes: [],
+		data: false,
 	});
 	// Two arrays, so the shape alone can't say which is paged.
 	const events = object(field('events', array(string)), field('asn_info', array(string)));
@@ -430,6 +431,7 @@ test('a listed dry run needs a boolean dry_run and a result that can be null', (
 		alternatives: [],
 		noContent: false,
 		jsonTypes: [],
+		data: false,
 	});
 	const nullable = response({ kind: 'union', members: [ruleset, nothing], exclusive: true, discriminator: undefined } as unknown as Type);
 	const flag = (type: Type): Param[] => [{ name: 'dry_run', in: 'query', required: false, description: '', type }];

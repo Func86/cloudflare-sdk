@@ -151,9 +151,18 @@ export type GraphResult = {
 					timeout: number | string;
 				};
 				name: string;
-				/** Statically known step.runner() options. A null field is not statically known (a non-literal value, an options object passed as a variable, or a field a spread may set). */
+				/** Statically known step.runner() options. A null field is not statically known (a non-literal value, an options object passed as a variable, or a field a spread may set). cache is absent from graphs stored before it was added. env is never included. */
 				options: {
 					allow_failure: boolean | null;
+					/** The step.runner() cache option: off (false or unset), manual (true or { key }; key is null when unset or not a literal) or auto ("auto"). */
+					cache?: {
+						mode: "off";
+					} | {
+						key: string | null;
+						mode: "manual";
+					} | {
+						mode: "auto";
+					} | null;
 					command: string | null;
 					image: string | null;
 					instance_size: string | null;

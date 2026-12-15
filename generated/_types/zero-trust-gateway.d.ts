@@ -362,6 +362,9 @@ export type Type = "custom" | "gateway_managed";
 /** Indicate the read-only deployment status of the certificate on Cloudflare's edge. Gateway TLS interception can use certificates in the 'available' (previously called 'active') state. */
 export type BindingStatus = "pending_deployment" | "available" | "pending_deletion" | "inactive";
 
+/** Indicate the read-only public key algorithm of the certificate authority. Omitted for certificates without recorded key metadata. */
+export type ReadOnlyKeyType = KeyType;
+
 /** Indicate the version number of the rule(read-only). */
 export type Version = number;
 
@@ -693,6 +696,9 @@ export type Filters = ("http" | "dns" | "l4" | "egress" | "dns_resolver")[];
 /** Specify the provider name (usually Cloudflare). */
 export type ProviderName = string;
 
+/** Specify the public key algorithm of a certificate authority. */
+export type KeyType = "rsa" | "ecdsa" | "mldsa";
+
 /** Specify the rule description. */
 export type Description2 = string;
 
@@ -833,6 +839,8 @@ export type Certificates = {
 	issuer_org?: string;
 	/** Provide the entire issuer field of the certificate (read-only). */
 	issuer_raw?: string;
+	/** Indicate the read-only public key algorithm of the certificate authority. Omitted for certificates without recorded key metadata. */
+	key_type?: ReadOnlyKeyType;
 	/** Indicate the read-only Data Localization Suite region the certificate authority's key material is pinned to. This corresponds to one of the regions selected for the account via the account region setting (`GET`/`PUT /accounts/{account_id}/zerotrust/region`). Omitted for certificates that were created without a region. */
 	region?: Region;
 	/** Indicate the read-only certificate type, BYO-PKI (custom) or Gateway-managed. */

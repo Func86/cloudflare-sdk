@@ -39,7 +39,7 @@ export declare const accountToolCallAnalytics: Operation<AccountToolCallAnalytic
 
 export type CreateRequest = {
 	account_id: string;
-	body?: {
+	body: {
 		/**
 		 * Deprecated: use `code_mode` for new integrations. `true` maps to any non-off Code Mode policy; `false` maps to `code_mode: off`. If both fields are sent, they must be consistent or the request returns a 400.
 		 * @deprecated

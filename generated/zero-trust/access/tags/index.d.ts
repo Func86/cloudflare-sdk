@@ -80,7 +80,7 @@ export type UpdateRequest = {
 	account_id: string;
 	/** The name of the tag */
 	tag_name: string;
-	body?: $access.TagWithoutAppCount;
+	body: $access.TagWithoutAppCount;
 };
 export type UpdateResult = $access.Tag;
 /**

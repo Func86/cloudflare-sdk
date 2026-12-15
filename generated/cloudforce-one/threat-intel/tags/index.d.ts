@@ -8,7 +8,7 @@ export * as relationships from "./relationships/index.js";
 export type CreateRequest = {
 	/** Account ID. */
 	account_id: string;
-	body?: {
+	body: {
 		activeDuration?: string | {
 			confidence?: number;
 			tlp?: "red" | "amber" | "amber-strict" | "green" | "clear" | "purple" | "amber+strict";

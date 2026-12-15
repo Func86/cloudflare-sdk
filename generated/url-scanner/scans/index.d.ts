@@ -47,7 +47,7 @@ export declare const bulkCreate: Operation<BulkCreateRequest, BulkCreateResult>;
 export type CreateRequest = {
 	/** Account ID. */
 	account_id: string;
-	body?: {
+	body: {
 		/** Enable agent readiness checks. */
 		agentReadiness?: boolean;
 		/** Country to geo egress from */

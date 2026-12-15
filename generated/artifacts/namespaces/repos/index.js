@@ -7,10 +7,12 @@ export const get = {"method":"GET","route":"/accounts/{account_id}/artifacts/nam
 const import_ = {"method":"POST","route":"/accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}/import","body":"json"};
 export { import_ as import };
 export const list = {"method":"GET","route":"/accounts/{account_id}/artifacts/namespaces/{namespace}/repos","query":["limit","cursor","search","sort","direction"]};
+export const shallowFork = {"method":"POST","route":"/accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}/shallow-fork","body":"json"};
 export * as blobs from "./blobs/index.js";
 export * as commits from "./commits/index.js";
 export * as files from "./files/index.js";
 export * as logs from "./logs/index.js";
 export * as raw from "./raw/index.js";
+export * as refs from "./refs/index.js";
 export * as tokens from "./tokens/index.js";
 export * as trees from "./trees/index.js";

@@ -8,7 +8,7 @@ export * as tags from "./tags/index.js";
 export type SearchRequest = {
 	/** Account ID. */
 	account_id: string;
-	body?: {
+	body: {
 		/** Entity types to search. Omit to search articles, actors, tags, events, and indicators. */
 		entity_types?: ("article" | "actor" | "tag" | "event" | "indicator")[];
 		/** Whether to include Event and Indicator matches from analytics datasets. Defaults to false because these datasets can take longer to search. When omitted or false, those matches are intentionally excluded and source completeness covers only the backends that were queried. */

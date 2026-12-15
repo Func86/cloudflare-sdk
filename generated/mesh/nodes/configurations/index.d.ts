@@ -10,9 +10,9 @@ export type GetRequest = {
 };
 export type GetResult = $tunnel.MeshConfigurationResponse;
 /**
- * Get Mesh node HA configuration
+ * Get Mesh node configuration
  *
- * Gets the high-availability configuration for a Mesh node.
+ * Gets the configuration for a Mesh node.
  *
  * `GET /accounts/{account_id}/warp_connector/{tunnel_id}/configurations`
  *
@@ -20,21 +20,21 @@ export type GetResult = $tunnel.MeshConfigurationResponse;
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
-export type UpdateRequest = {
+export type ReplaceRequest = {
 	/** Identifier. */
 	account_id: string;
 	/** UUID of the tunnel. */
 	tunnel_id: string;
 	body: $tunnel.MeshConfigurationRequestBody;
 };
-export type UpdateResult = $tunnel.MeshConfigurationResponse;
+export type ReplaceResult = $tunnel.MeshConfigurationResponse;
 /**
- * Update Mesh node HA configuration
+ * Update Mesh node configuration
  *
- * Adds or updates the high-availability configuration for a Mesh node.
+ * Adds or updates the configuration for a Mesh node.
  *
  * `PUT /accounts/{account_id}/warp_connector/{tunnel_id}/configurations`
  *
  * Token permissions (any one): Cloudflare One Connectors Write, Cloudflare One Connector: WARP Write.
  */
-export declare const update: Operation<UpdateRequest, UpdateResult>;
+export declare const replace: Operation<ReplaceRequest, ReplaceResult>;

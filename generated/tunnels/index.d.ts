@@ -94,6 +94,41 @@ export declare const get: Operation<GetRequest, GetResult>;
 export type ListRequest = {
 	/** Cloudflare account ID */
 	account_id: string;
+	/** A user-friendly name for a tunnel. */
+	name?: $tunnel.TunnelName;
+	/** If `true`, only include deleted tunnels. If `false`, exclude deleted tunnels. If empty, all tunnels will be included. */
+	is_deleted?: boolean;
+	/** If provided, include only resources that were created (and not deleted) before this time. URL encoded. */
+	existed_at?: $tunnel.ExistedAt;
+	/** UUID of the tunnel. */
+	uuid?: $tunnel.TunnelId;
+	was_active_at?: string;
+	was_inactive_at?: string;
+	include_prefix?: string;
+	exclude_prefix?: string;
+	/** The status of the tunnel. Valid values are `inactive` (tunnel has never been run), `degraded` (tunnel is active and able to serve traffic but in an unhealthy state), `healthy` (tunnel is active and able to serve traffic), or `down` (tunnel can not serve traffic as it has no connections to the Cloudflare Edge). */
+	status?: $tunnel.Status;
+	/** Number of results to display. */
+	per_page?: $tunnel.PerPage;
+	/** Page number of paginated results. */
+	page?: $tunnel.PageNumber;
+};
+export type ListResult = $tunnel.CfdTunnel[];
+export type ListItem = RootItem<ListResult>;
+/**
+ * List Cloudflare Tunnels
+ *
+ * Lists and filters Cloudflare Tunnels in an account.
+ *
+ * `GET /accounts/{account_id}/cfd_tunnel`
+ *
+ * Token permissions (any one): Connectivity Directory Read, Connectivity Directory Bind, Connectivity Directory Admin, Cloudflare One Connectors Write, Cloudflare One Connectors Read, Cloudflare One Connector: cloudflared Write, Cloudflare One Connector: cloudflared Read, Cloudflare Tunnel Write, Cloudflare Tunnel Read.
+ */
+export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
+
+export type ListAllRequest = {
+	/** Cloudflare account ID */
+	account_id: string;
 	/** A user-friendly name for the tunnel. */
 	name?: string;
 	/** If `true`, only include deleted tunnels. If `false`, exclude deleted tunnels. If empty, all tunnels will be included. */
@@ -115,8 +150,8 @@ export type ListRequest = {
 	/** Page number of paginated results. */
 	page?: $tunnel.PageNumber;
 };
-export type ListResult = ($tunnel.CfdTunnel | $tunnel.WarpConnectorTunnel)[];
-export type ListItem = RootItem<ListResult>;
+export type ListAllResult = ($tunnel.CfdTunnel | $tunnel.WarpConnectorTunnel)[];
+export type ListAllItem = RootItem<ListAllResult>;
 /**
  * List All Tunnels
  *
@@ -126,4 +161,4 @@ export type ListItem = RootItem<ListResult>;
  *
  * Token permissions (any one): Connectivity Directory Read, Connectivity Directory Bind, Connectivity Directory Admin, Cloudflare One Connectors Write, Cloudflare One Connectors Read, Cloudflare One Connector: cloudflared Write, Cloudflare One Connector: cloudflared Read, Cloudflare Tunnel Write, Cloudflare Tunnel Read.
  */
-export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
+export declare const listAll: PagedOperation<ListAllRequest, ListAllResult, ListAllItem>;

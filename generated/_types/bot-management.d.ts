@@ -272,8 +272,6 @@ export type SbfmDefinitelyConfigInput = BaseConfigInput & {
 export type BaseConfig = {
 	/** Configure blocking behavior for supported personal AI agents. */
 	ai_agents?: AiAgents;
-	/** Temporary migration flag tracking zones opted out of AI bots managed-rule updates. */
-	ai_bots_migration_opt_out?: AiBotsMigrationOptOut;
 	/** Enable rule to block AI Scrapers and Crawlers. */
 	ai_bots_protection?: AiBotsProtection;
 	/** Configure robots.txt policy for AI search bots. */
@@ -304,8 +302,6 @@ export type BaseConfig = {
 export type BaseConfigInput = {
 	/** Configure blocking behavior for supported personal AI agents. */
 	ai_agents?: AiAgents;
-	/** Temporary migration flag tracking zones opted out of AI bots managed-rule updates. */
-	ai_bots_migration_opt_out?: AiBotsMigrationOptOut;
 	/** Enable rule to block AI Scrapers and Crawlers. */
 	ai_bots_protection?: AiBotsProtection;
 	/** Configure robots.txt policy for AI search bots. */
@@ -343,9 +339,6 @@ export type SbfmLikelyAutomated = "allow" | "block" | "managed_challenge";
 
 /** Super Bot Fight Mode (SBFM) action to take on verified bots requests. */
 export type SbfmVerifiedBots = "allow" | "block";
-
-/** Temporary migration flag tracking zones opted out of AI bots managed-rule updates. */
-export type AiBotsMigrationOptOut = boolean;
 
 /** Top attributes contributing to the feedback sample. Keys include topASNs, topCountries, topHosts, topIPs, topJA3Hashes, topJA4s, topPaths, topUserAgents. */
 export type RequestsByAttribute = { [key: string]: MetricRequests[] };

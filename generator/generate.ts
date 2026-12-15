@@ -23,7 +23,7 @@ import { type ManifestEntry, nameChanges, reportNameChanges } from './manifest.t
 import { prepare } from './prepare.ts';
 
 // The commit of cloudflare/api-schemas to generate from, which `npm run update-spec` moves.
-const OPENAPI_VERSION = '431b573bf5794196b6f6fa56bcb9f87453f47544';
+const OPENAPI_VERSION = 'bc71a698c3327127375bcd235e858653cfca0ad3';
 
 /** Pipes the document through `forge normalize` into the plugin. */
 async function runForge(document: string, plugin: string, out: string): Promise<void> {
@@ -90,7 +90,7 @@ if (!existsSync(plugin)) {
 const started = performance.now();
 // An empty OPENAPI_BUNDLE, as a CI env may export, is unset rather than a path.
 const doc = await loadDocument(OPENAPI_VERSION, values.spec ?? (process.env['OPENAPI_BUNDLE'] || undefined));
-const { skipped, flags, restatedRequired } = prepare(doc);
+const { skipped, flags, requiredBodies, restatedRequired } = prepare(doc);
 
 const out = values.out.replace(/[\\/]+$/, '');
 const manifestPath = join(out, '_meta', 'operations.json');
@@ -125,7 +125,7 @@ const megabytes = (bytes: number): string => `${(bytes / 1024 / 1024).toFixed(2)
 const total = sizes(out);
 console.log(`${manifest.length} operations, ${manifest.filter((operation) => operation.page).length} paginated`);
 console.log(`skipped before Forge: ${JSON.stringify(skipped)}`);
-console.log(`flags moved: ${JSON.stringify(flags)}; required restated: ${restatedRequired}`);
+console.log(`flags moved: ${JSON.stringify(flags)}; bodies required: ${requiredBodies}; required restated: ${restatedRequired}`);
 console.log(`not paginated, needs a look: ${counts(report.pagination)}`);
 console.log(`names that need a look, in _meta/report.json: ${counts(report.naming)}`);
 if (previous !== undefined) {

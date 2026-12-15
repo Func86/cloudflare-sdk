@@ -6,7 +6,7 @@ export type AiSearchRequest = {
 	account_id: string;
 	/** rag id */
 	id: string;
-	body?: {
+	body: {
 		filters?: {
 			key: string;
 			type: "eq" | "ne" | "gt" | "gte" | "lt" | "lte";
@@ -92,7 +92,7 @@ export type SearchRequest = {
 	account_id: string;
 	/** rag id */
 	id: string;
-	body?: {
+	body: {
 		filters?: {
 			key: string;
 			type: "eq" | "ne" | "gt" | "gte" | "lt" | "lte";

@@ -5,7 +5,7 @@ export * as members from "./members/index.js";
 export type CreateRequest = {
 	/** Account ID. */
 	account_id: string;
-	body?: {
+	body: {
 		description: string;
 		name: string;
 	};
@@ -105,7 +105,7 @@ export type UpdateRequest = {
 	/** Account ID. */
 	account_id: string;
 	group_id: string;
-	body?: {
+	body: {
 		description: string;
 		name: string;
 	};

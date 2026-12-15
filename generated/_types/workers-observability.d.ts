@@ -101,7 +101,7 @@ export type TelemetryEvent = {
 		durableObjectId?: string;
 		entrypoint?: string;
 		event?: { [key: string]: unknown };
-		eventType: "fetch" | "scheduled" | "alarm" | "cron" | "queue" | "email" | "tail" | "rpc" | "jsrpc" | "websocket" | "workflow" | "unknown";
+		eventType: "fetch" | "scheduled" | "alarm" | "cron" | "queue" | "email" | "tail" | "rpc" | "jsrpc" | "websocket" | "workflow" | "connect" | "custom" | "hibernate" | "unknown";
 		executionModel?: "durableObject" | "stateless";
 		gateway?: {
 			requestId: string;
@@ -134,7 +134,7 @@ export type TelemetryEvent = {
 		durableObjectId?: string;
 		entrypoint?: string;
 		event?: { [key: string]: unknown };
-		eventType: "fetch" | "scheduled" | "alarm" | "cron" | "queue" | "email" | "tail" | "rpc" | "jsrpc" | "websocket" | "workflow" | "unknown";
+		eventType: "fetch" | "scheduled" | "alarm" | "cron" | "queue" | "email" | "tail" | "rpc" | "jsrpc" | "websocket" | "workflow" | "connect" | "custom" | "hibernate" | "unknown";
 		executionModel?: "durableObject" | "stateless";
 		gateway?: {
 			requestId: string;
@@ -160,6 +160,8 @@ export type TelemetryEvent = {
 	};
 	/** The dataset this event belongs to (e.g. cloudflare-workers). */
 	dataset: string;
+	/** Span links recorded on this span: the spans it points at, usually in another trace. Empty when it has none; absent where links aren't read, such as live tail. */
+	links?: SpanLink[];
 	/** Raw log payload. May be a string or a structured object depending on how the log was emitted. */
 	source: string | { [key: string]: unknown };
 	/** Event timestamp as a Unix epoch in milliseconds. */
@@ -400,7 +402,7 @@ export type QueryRun = {
 	created?: string;
 	/** Whether this was a dry run (results not persisted). */
 	dry: boolean;
-	/** Number of time-series buckets used for the query. Higher values produce more detailed series data. */
+	/** Time-series bucket size in milliseconds used for the query. */
 	granularity: number;
 	/** Unique identifier for this query run. */
 	id: string;
@@ -596,6 +598,13 @@ export type Query = {
 	};
 	updated: string;
 	updatedBy: string;
+};
+
+export type SpanLink = {
+	/** Span ID of the linked span. */
+	spanId: string;
+	/** Trace ID of the linked span. */
+	traceId: string;
 };
 
 export type TraceSummary = {

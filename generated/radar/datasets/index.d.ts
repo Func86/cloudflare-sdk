@@ -4,7 +4,7 @@ import type { ItemOf, Operation, PagedOperation } from "#runtime";
 export type DownloadRequest = {
 	/** Format in which results will be returned. */
 	format?: "JSON" | "CSV";
-	body?: {
+	body: {
 		datasetId: number;
 	};
 };

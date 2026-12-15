@@ -9,6 +9,7 @@ import {
 	joinCommaLists,
 	markLiteralSlashes,
 	normalizeFlags,
+	requireBodies,
 	restateRequired,
 	selectOperations,
 } from '../generator/prepare.ts';
@@ -246,22 +247,6 @@ test('an operation without a group or method name is left out when listed, and o
 		() => select(undescribed, {}, {}, { 'GET /nel': reason }),
 		/or another rule leaves them out first\. Check them and remove them: GET \/nel$/,
 	);
-});
-
-test('the Domain Connect patch stops applying once its routes move or declare their servers', () => {
-	const patch = SPEC_PATCHES.find(({ id }) => id === 'dns-domainconnect-routes')!;
-	const paths = (extra: Schema = {}): Schema => ({
-		'/v2/{domain}/settings': { get: op(), ...extra },
-		'/v2/provconf/{provider}/{service}/{account}': { get: op() },
-		'/v2/domainTemplates/providers/{provider}/services/{service}': { get: op() },
-		'/v1/verify': { post: op() },
-	});
-	const doc = { paths: {}, components: { schemas: {} } } as OpenApiDocument;
-	assert.equal(patch.applies(paths(), doc), true);
-	const servers = [{ url: 'https://api.cloudflare.com/client/v4/dns/domainconnect' }];
-	assert.equal(patch.applies(paths({ servers }), doc), false);
-	assert.equal(patch.applies(paths({ get: { ...op(), servers } }), doc), false);
-	assert.equal(patch.applies({ ...paths(), '/dns/domainconnect/v2/verify': { post: op() } }, doc), false);
 });
 
 test('the tags patches read the query parameters an operation takes, however the spec declares them', () => {
@@ -511,6 +496,39 @@ test('a required that Forge does not read is restated where it does', () => {
 	});
 	// `required` means nothing to a string.
 	assert.deepEqual(text, { $ref: '#/components/schemas/text' });
+});
+
+test('a body the spec does not call required is, when each of its formats requires a field that is sent', () => {
+	const named: Schema = { type: 'object', properties: { name: { type: 'string' } }, required: ['name'] };
+	const optional: Schema = { type: 'object', properties: { name: { type: 'string' } } };
+	const id: Schema = { type: 'object', properties: { id: { type: 'string', readOnly: true } } };
+	const body = (...schemas: Schema[]): Schema => ({ content: Object.fromEntries(schemas.map((schema, index) => [`application/${index}`, { schema }])) });
+	const cases: [why: string, requestBody: Schema, required: boolean | undefined][] = [
+		['requires a field', body(named), true],
+		['requires it in both formats', body(named, named), true],
+		['requires it in one format only', body(named, optional), undefined],
+		['requires nothing', body(optional), undefined],
+		['requires it in a branch of an allOf', body({ allOf: [optional, { required: ['name'] }] }), true],
+		['requires one in each alternative', body({ oneOf: [named, { ...named }] }), true],
+		['has an alternative with none', body({ anyOf: [named, optional] }), undefined],
+		['requires only what is never sent', body({ ...id, required: ['id'] }), undefined],
+		['requires only that, from a sibling branch', body({ allOf: [id, { required: ['id'] }] }), undefined],
+		['requires a secret', body({ type: 'object', properties: { key: { type: 'string', writeOnly: true } }, required: ['key'] }), true],
+		['can be null', body({ ...named, nullable: true }), undefined],
+		['is said to be optional', { ...body(named), required: false }, false],
+		['has no format', {}, undefined],
+	];
+	for (const [why, requestBody, required] of cases) {
+		const doc = document({ '/a': { post: op({ requestBody }) } });
+		assert.equal(requireBodies(doc), required === true ? 1 : 0, why);
+		assert.equal(doc.paths['/a']?.['post']?.['requestBody']['required'], required, why);
+	}
+	// Each operation that shares one counts, apart from one that isn't generated.
+	const $ref = '#/components/requestBodies/shared';
+	const doc = document({ '/a': { post: op({ requestBody: { $ref } }), put: op({ requestBody: { $ref } }), patch: hidden({ requestBody: { $ref } }) } });
+	doc.components['requestBodies'] = { shared: body(named) };
+	assert.equal(requireBodies(doc), 2);
+	assert.equal(doc.components['requestBodies']['shared']?.['required'], true);
 });
 
 test('what a branch of a oneOf or anyOf requires of the schema it is in is restated there, once', () => {

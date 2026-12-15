@@ -21,7 +21,7 @@ export declare const get: Operation<GetRequest, GetResult>;
 export type UpdateRequest = {
 	/** Cloudflare public account ID (32-character hexadecimal string) */
 	account_id: string;
-	body?: $reports.PatchAccountIndustryBody;
+	body: $reports.PatchAccountIndustryBody;
 };
 export type UpdateResult = $reports.AccountIndustryPatchResponse;
 /**

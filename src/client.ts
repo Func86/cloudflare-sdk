@@ -68,6 +68,12 @@ export interface Operation<Req = unknown, Res = unknown> {
 	/** Whether the JSON response is the Cloudflare envelope; true when absent. */
 	envelope?: false;
 	/**
+	 * Whether a JSON response outside the envelope is data that can have any key, such as what a
+	 * crawl extracted from a page. A `success: false` in it is then the data's own, where it
+	 * otherwise is a failure, so only the status says whether the call failed.
+	 */
+	data?: true;
+	/**
 	 * How the response is read: enveloped JSON when absent, and by its content type when
 	 * `auto`. A `stream`, such as server-sent events, is the body, unread. A list is the
 	 * formats of an operation with no JSON, read by the content type, and as the first
@@ -829,7 +835,7 @@ export function createClient(options: ClientOptions = {}): Client {
 		if (body === undefined) {
 			throw fail(text, "the body isn't JSON");
 		}
-		if (isRecord(body) && body['success'] === false) {
+		if (operation.data !== true && isRecord(body) && body['success'] === false) {
 			throw fail(body);
 		}
 		return body;

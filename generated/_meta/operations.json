@@ -174,13 +174,6 @@
   "body": "json"
  },
  {
-  "id": "accounts.applications.tags.update",
-  "method": "PUT",
-  "route": "/accounts/{account_id}/resource-library/applications/{id}/tags",
-  "response": "envelope",
-  "body": "json"
- },
- {
   "id": "accounts.billing.createSetupIntent",
   "method": "POST",
   "route": "/accounts/{account_id}/client-secret",
@@ -1603,10 +1596,65 @@
   }
  },
  {
+  "id": "ai-gateway.policies.simulate",
+  "method": "POST",
+  "route": "/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policies/simulate",
+  "response": "envelope",
+  "body": "json"
+ },
+ {
   "id": "ai-gateway.policies.usage.get",
   "method": "GET",
   "route": "/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policies/{id}/usage",
   "response": "envelope"
+ },
+ {
+  "id": "ai-gateway.policy-drafts.commit",
+  "method": "POST",
+  "route": "/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policy_drafts/commit",
+  "response": "envelope",
+  "body": "json"
+ },
+ {
+  "id": "ai-gateway.policy-drafts.create",
+  "method": "POST",
+  "route": "/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policy_drafts",
+  "response": "envelope",
+  "body": "json"
+ },
+ {
+  "id": "ai-gateway.policy-drafts.delete",
+  "method": "DELETE",
+  "route": "/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policy_drafts/{id}",
+  "response": "envelope"
+ },
+ {
+  "id": "ai-gateway.policy-drafts.deleteAll",
+  "method": "DELETE",
+  "route": "/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policy_drafts",
+  "response": "envelope"
+ },
+ {
+  "id": "ai-gateway.policy-drafts.get",
+  "method": "GET",
+  "route": "/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policy_drafts/{id}",
+  "response": "envelope"
+ },
+ {
+  "id": "ai-gateway.policy-drafts.list",
+  "method": "GET",
+  "route": "/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policy_drafts",
+  "response": "envelope",
+  "page": {
+   "kind": "page"
+  }
+ },
+ {
+  "id": "ai-gateway.policy-drafts.update",
+  "method": "PUT",
+  "route": "/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policy_drafts/{id}",
+  "response": "envelope",
+  "body": "json"
  },
  {
   "id": "ai-search.chatCompletions",
@@ -2565,6 +2613,12 @@
   "body": "json"
  },
  {
+  "id": "api-versioning.list",
+  "method": "GET",
+  "route": "/versions/calendar",
+  "response": "envelope"
+ },
+ {
   "id": "argo.smart-routing.countZonesEnabledForAccount",
   "method": "GET",
   "route": "/accounts/{account_id}/argo/count_zones_enabled",
@@ -2667,6 +2721,13 @@
   "response": "envelope"
  },
  {
+  "id": "artifacts.namespaces.repos.shallowFork",
+  "method": "POST",
+  "route": "/accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}/shallow-fork",
+  "response": "envelope",
+  "body": "json"
+ },
+ {
   "id": "artifacts.namespaces.repos.blobs.get",
   "method": "GET",
   "route": "/accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}/blob/{hash}",
@@ -2700,6 +2761,18 @@
   "response": "bytes"
  },
  {
+  "id": "artifacts.namespaces.repos.refs.list",
+  "method": "GET",
+  "route": "/accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}/refs",
+  "response": "envelope",
+  "page": {
+   "kind": "cursor",
+   "items": "refs",
+   "param": "cursor",
+   "next": "cursor"
+  }
+ },
+ {
   "id": "artifacts.namespaces.repos.tokens.list",
   "method": "GET",
   "route": "/accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}/tokens",
@@ -2713,6 +2786,18 @@
   "method": "GET",
   "route": "/accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}/tree/{hash}",
   "response": "envelope"
+ },
+ {
+  "id": "artifacts.namespaces.repos.trees.list",
+  "method": "GET",
+  "route": "/accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}/tree",
+  "response": "envelope",
+  "page": {
+   "kind": "cursor",
+   "items": "entries",
+   "param": "cursor",
+   "next": "cursor"
+  }
  },
  {
   "id": "artifacts.namespaces.tokens.create",
@@ -3160,6 +3245,38 @@
   "response": "envelope"
  },
  {
+  "id": "browser.watermarks.create",
+  "method": "POST",
+  "route": "/accounts/{account_id}/browser-isolation/watermarks",
+  "response": "envelope",
+  "body": "form"
+ },
+ {
+  "id": "browser.watermarks.delete",
+  "method": "DELETE",
+  "route": "/accounts/{account_id}/browser-isolation/watermarks/{watermarkId}",
+  "response": "envelope"
+ },
+ {
+  "id": "browser.watermarks.get",
+  "method": "GET",
+  "route": "/accounts/{account_id}/browser-isolation/watermarks/{watermarkId}",
+  "response": "envelope"
+ },
+ {
+  "id": "browser.watermarks.list",
+  "method": "GET",
+  "route": "/accounts/{account_id}/browser-isolation/watermarks",
+  "response": "envelope"
+ },
+ {
+  "id": "browser.watermarks.replace",
+  "method": "PUT",
+  "route": "/accounts/{account_id}/browser-isolation/watermarks/{watermarkId}",
+  "response": "envelope",
+  "body": "form"
+ },
+ {
   "id": "browser-extension.config.create",
   "method": "POST",
   "route": "/accounts/{account_id}/browser-extension/config",
@@ -3234,6 +3351,15 @@
   "method": "GET",
   "route": "/accounts/{account_id}/browser-rendering/crawl/{job_id}",
   "response": "envelope"
+ },
+ {
+  "id": "browser-run.crawl.records.get",
+  "method": "GET",
+  "route": "/accounts/{account_id}/browser-rendering/crawl/{job_id}/records/{record_id}/{format}",
+  "response": "json",
+  "alternatives": [
+   "text"
+  ]
  },
  {
   "id": "browser-run.devtools.browser.create",
@@ -6408,23 +6534,10 @@
   "response": "json"
  },
  {
-  "id": "dns.domainconnect.getProviderConfiguration",
-  "method": "GET",
-  "route": "/dns/domainconnect/v2/provconf/{provider}/{service}/{account}",
-  "response": "json"
- },
- {
   "id": "dns.domainconnect.getProviderTemplate",
   "method": "GET",
   "route": "/dns/domainconnect/v2/domainTemplates/providers/{provider}/services/{service}",
   "response": "json"
- },
- {
-  "id": "dns.domainconnect.postVerify",
-  "method": "POST",
-  "route": "/dns/domainconnect/v2/verify",
-  "response": "json",
-  "body": "json"
  },
  {
   "id": "dns.records.bulkApply",
@@ -10786,7 +10899,7 @@
   "response": "envelope"
  },
  {
-  "id": "mesh.nodes.configurations.update",
+  "id": "mesh.nodes.configurations.replace",
   "method": "PUT",
   "route": "/accounts/{account_id}/warp_connector/{tunnel_id}/configurations",
   "response": "envelope",
@@ -14501,30 +14614,62 @@
  {
   "id": "realtime.sfu.apps.create",
   "method": "POST",
-  "route": "/accounts/{account_id}/calls/apps",
+  "route": "/accounts/{account_id}/realtime/sfu_apps",
   "response": "envelope",
   "body": "json"
  },
  {
   "id": "realtime.sfu.apps.delete",
   "method": "DELETE",
-  "route": "/accounts/{account_id}/calls/apps/{app_id}",
+  "route": "/accounts/{account_id}/realtime/sfu_apps/{app_id}",
   "response": "envelope"
  },
  {
   "id": "realtime.sfu.apps.get",
   "method": "GET",
-  "route": "/accounts/{account_id}/calls/apps/{app_id}",
+  "route": "/accounts/{account_id}/realtime/sfu_apps/{app_id}",
   "response": "envelope"
  },
  {
   "id": "realtime.sfu.apps.list",
   "method": "GET",
-  "route": "/accounts/{account_id}/calls/apps",
+  "route": "/accounts/{account_id}/realtime/sfu_apps",
   "response": "envelope"
  },
  {
   "id": "realtime.sfu.apps.update",
+  "method": "PUT",
+  "route": "/accounts/{account_id}/realtime/sfu_apps/{app_id}",
+  "response": "envelope",
+  "body": "json"
+ },
+ {
+  "id": "realtime.sfu.apps.legacy.create",
+  "method": "POST",
+  "route": "/accounts/{account_id}/calls/apps",
+  "response": "envelope",
+  "body": "json"
+ },
+ {
+  "id": "realtime.sfu.apps.legacy.delete",
+  "method": "DELETE",
+  "route": "/accounts/{account_id}/calls/apps/{app_id}",
+  "response": "envelope"
+ },
+ {
+  "id": "realtime.sfu.apps.legacy.get",
+  "method": "GET",
+  "route": "/accounts/{account_id}/calls/apps/{app_id}",
+  "response": "envelope"
+ },
+ {
+  "id": "realtime.sfu.apps.legacy.list",
+  "method": "GET",
+  "route": "/accounts/{account_id}/calls/apps",
+  "response": "envelope"
+ },
+ {
+  "id": "realtime.sfu.apps.legacy.update",
   "method": "PUT",
   "route": "/accounts/{account_id}/calls/apps/{app_id}",
   "response": "envelope",
@@ -14533,30 +14678,62 @@
  {
   "id": "realtime.turn.keys.create",
   "method": "POST",
-  "route": "/accounts/{account_id}/calls/turn_keys",
+  "route": "/accounts/{account_id}/realtime/turn_keys",
   "response": "envelope",
   "body": "json"
  },
  {
   "id": "realtime.turn.keys.delete",
   "method": "DELETE",
-  "route": "/accounts/{account_id}/calls/turn_keys/{key_id}",
+  "route": "/accounts/{account_id}/realtime/turn_keys/{key_id}",
   "response": "envelope"
  },
  {
   "id": "realtime.turn.keys.get",
   "method": "GET",
-  "route": "/accounts/{account_id}/calls/turn_keys/{key_id}",
+  "route": "/accounts/{account_id}/realtime/turn_keys/{key_id}",
   "response": "envelope"
  },
  {
   "id": "realtime.turn.keys.list",
   "method": "GET",
-  "route": "/accounts/{account_id}/calls/turn_keys",
+  "route": "/accounts/{account_id}/realtime/turn_keys",
   "response": "envelope"
  },
  {
   "id": "realtime.turn.keys.update",
+  "method": "PUT",
+  "route": "/accounts/{account_id}/realtime/turn_keys/{key_id}",
+  "response": "envelope",
+  "body": "json"
+ },
+ {
+  "id": "realtime.turn.keys.legacy.create",
+  "method": "POST",
+  "route": "/accounts/{account_id}/calls/turn_keys",
+  "response": "envelope",
+  "body": "json"
+ },
+ {
+  "id": "realtime.turn.keys.legacy.delete",
+  "method": "DELETE",
+  "route": "/accounts/{account_id}/calls/turn_keys/{key_id}",
+  "response": "envelope"
+ },
+ {
+  "id": "realtime.turn.keys.legacy.get",
+  "method": "GET",
+  "route": "/accounts/{account_id}/calls/turn_keys/{key_id}",
+  "response": "envelope"
+ },
+ {
+  "id": "realtime.turn.keys.legacy.list",
+  "method": "GET",
+  "route": "/accounts/{account_id}/calls/turn_keys",
+  "response": "envelope"
+ },
+ {
+  "id": "realtime.turn.keys.legacy.update",
   "method": "PUT",
   "route": "/accounts/{account_id}/calls/turn_keys/{key_id}",
   "response": "envelope",
@@ -16617,15 +16794,6 @@
   }
  },
  {
-  "id": "tunnel.list",
-  "method": "GET",
-  "route": "/accounts/{account_id}/cfd_tunnel",
-  "response": "envelope",
-  "page": {
-   "kind": "page"
-  }
- },
- {
   "id": "tunnels.create",
   "method": "POST",
   "route": "/accounts/{account_id}/cfd_tunnel",
@@ -16653,6 +16821,15 @@
  },
  {
   "id": "tunnels.list",
+  "method": "GET",
+  "route": "/accounts/{account_id}/cfd_tunnel",
+  "response": "envelope",
+  "page": {
+   "kind": "page"
+  }
+ },
+ {
+  "id": "tunnels.listAll",
   "method": "GET",
   "route": "/accounts/{account_id}/tunnels",
   "response": "envelope",
@@ -17449,6 +17626,13 @@
   "method": "GET",
   "route": "/zones/{zone_id}/waiting_rooms/{waiting_room_id}/status",
   "response": "envelope"
+ },
+ {
+  "id": "wallets.activation.create",
+  "method": "POST",
+  "route": "/accounts/{account_id}/wallets/activation",
+  "response": "envelope",
+  "body": "json"
  },
  {
   "id": "web-assets.discovery.get",
@@ -18963,11 +19147,11 @@
  {
   "id": "zero-trust.access.infrastructure.ssh-ca.delete",
   "method": "DELETE",
-  "route": "/accounts/{account_id}/access/gateway_ca/{certificate_id}",
+  "route": "/accounts/{account_id}/access/gateway_ca",
   "response": "envelope"
  },
  {
-  "id": "zero-trust.access.infrastructure.ssh-ca.list",
+  "id": "zero-trust.access.infrastructure.ssh-ca.get",
   "method": "GET",
   "route": "/accounts/{account_id}/access/gateway_ca",
   "response": "envelope"

@@ -5,7 +5,7 @@ export type CreateRequest = {
 	account_id: string;
 	/** Unique identifier of the AI Gateway within the account. */
 	gateway_id: string;
-	body?: {
+	body: {
 		enable: boolean;
 		filters: ({
 			key: "created_at" | "request_content_type" | "response_content_type" | "success" | "cached" | "provider" | "model" | "cost" | "tokens" | "tokens_in" | "tokens_out" | "duration" | "feedback";
@@ -153,7 +153,7 @@ export type UpdateRequest = {
 	/** Unique identifier of the AI Gateway within the account. */
 	gateway_id: string;
 	id: string;
-	body?: {
+	body: {
 		enable: boolean;
 		filters: ({
 			key: "created_at" | "request_content_type" | "response_content_type" | "success" | "cached" | "provider" | "model" | "cost" | "tokens" | "tokens_in" | "tokens_out" | "duration" | "feedback";

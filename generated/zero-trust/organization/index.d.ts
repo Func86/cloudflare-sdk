@@ -29,7 +29,7 @@ export type CreateRequest = AccountOrZone & {
 		mfa_required_for_all_apps?: $access.MfaRequiredForAllApps;
 		/** The name of your Zero Trust organization. When omitted on creation, defaults to the provided auth_domain; when both are omitted, defaults to the auto-generated subdomain slug (e.g. frosty-moon-7a3b). */
 		name?: $access.Name;
-		/** Configures automatic enforcement for inactive service tokens. A service token is inactive if no policy references it, and it has not successfully authenticated with an Access application during the selected inactivity period. This setting applies to every service token in your Zero Trust account. */
+		/** Configures automatic enforcement for inactive service tokens. A service token is inactive if it has not successfully authenticated with an Access application during the selected inactivity period. This setting applies to every service token in your Zero Trust account. Service tokens referenced by a policy or application are not deleted. */
 		service_token_inactivity?: $access.ServiceTokenInactivity;
 		/** The amount of time that tokens issued for applications will be valid. Must be in the format `300ms` or `2h45m`. Valid time units are: ns, us (or µs), ms, s, m, h. */
 		session_duration?: $access.SessionDuration;
@@ -83,7 +83,7 @@ export type EditRequest = AccountOrZone & {
 		mfa_required_for_all_apps?: $access.MfaRequiredForAllApps;
 		/** The name of your Zero Trust organization. When omitted on creation, defaults to the provided auth_domain; when both are omitted, defaults to the auto-generated subdomain slug (e.g. frosty-moon-7a3b). */
 		name?: $access.Name;
-		/** Configures automatic enforcement for inactive service tokens. A service token is inactive if no policy references it, and it has not successfully authenticated with an Access application during the selected inactivity period. This setting applies to every service token in your Zero Trust account. */
+		/** Configures automatic enforcement for inactive service tokens. A service token is inactive if it has not successfully authenticated with an Access application during the selected inactivity period. This setting applies to every service token in your Zero Trust account. Service tokens referenced by a policy or application are not deleted. */
 		service_token_inactivity?: $access.ServiceTokenInactivity;
 		/** The amount of time that tokens issued for applications will be valid. Must be in the format `300ms` or `2h45m`. Valid time units are: ns, us (or µs), ms, s, m, h. */
 		session_duration?: $access.SessionDuration;
@@ -153,7 +153,7 @@ export type UpdateRequest = AccountOrZone & {
 		mfa_required_for_all_apps?: $access.MfaRequiredForAllApps;
 		/** The name of your Zero Trust organization. When omitted on creation, defaults to the provided auth_domain; when both are omitted, defaults to the auto-generated subdomain slug (e.g. frosty-moon-7a3b). */
 		name?: $access.Name;
-		/** Configures automatic enforcement for inactive service tokens. A service token is inactive if no policy references it, and it has not successfully authenticated with an Access application during the selected inactivity period. This setting applies to every service token in your Zero Trust account. */
+		/** Configures automatic enforcement for inactive service tokens. A service token is inactive if it has not successfully authenticated with an Access application during the selected inactivity period. This setting applies to every service token in your Zero Trust account. Service tokens referenced by a policy or application are not deleted. */
 		service_token_inactivity?: $access.ServiceTokenInactivity;
 		/** The amount of time that tokens issued for applications will be valid. Must be in the format `300ms` or `2h45m`. Valid time units are: ns, us (or µs), ms, s, m, h. */
 		session_duration?: $access.SessionDuration;

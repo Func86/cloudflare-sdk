@@ -19,6 +19,8 @@ export type CreateRequest = {
 		key: string;
 		/** Key-value metadata associated with the flag. `null` or an empty object clears existing metadata; omission semantics depend on the endpoint (PUT clears it, PATCH preserves it). */
 		metadata?: { [key: string]: boolean | string | number } | null;
+		/** When true, anyone who knows the account, app, and flag key can evaluate this flag without credentials, including from a browser, on the `/public/evaluate` and `/public/ofrep` routes. The regular `/evaluate` routes still require auth. Only the evaluation result and flag metadata are exposed; rules stay private. Defaults to false; omission semantics depend on the endpoint (PUT makes the flag private, PATCH preserves it). */
+		public?: boolean;
 		/** Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`. */
 		rules: $flagship.Rule[];
 		/**
@@ -34,7 +36,7 @@ export type CreateResult = $flagship.Flag;
 /**
  * Create flag
  *
- * Creates a flag. Returns 409 if the key already exists. `type` is always inferred from variation values; legacy request-side values are ignored. Optional `metadata` can be attached at creation.
+ * Creates a flag. Returns 409 if the key already exists. `type` is always inferred from variation values; legacy request-side values are ignored. Optional `metadata` can be attached at creation, and `public: true` lets anyone evaluate the flag without credentials, on the `/public/evaluate` and `/public/ofrep` routes only.
  *
  * `POST /accounts/{account_id}/flagship/apps/{app_id}/flags`
  *
@@ -156,13 +158,15 @@ export type PatchRequest = {
 		enabled?: boolean;
 		/** Key-value metadata associated with the flag. `null` or an empty object clears existing metadata; omission semantics depend on the endpoint (PUT clears it, PATCH preserves it). */
 		metadata?: { [key: string]: boolean | string | number } | null;
+		/** When true, anyone who knows the account, app, and flag key can evaluate this flag without credentials, including from a browser, on the `/public/evaluate` and `/public/ofrep` routes. The regular `/evaluate` routes still require auth. Only the evaluation result and flag metadata are exposed; rules stay private. Defaults to false; omission semantics depend on the endpoint (PUT makes the flag private, PATCH preserves it). */
+		public?: boolean;
 	};
 };
 export type PatchResult = $flagship.Flag;
 /**
  * Partially update flag
  *
- * Applies a partial update to lightweight flag fields: `enabled`, `description`, `metadata`, and `default_variation`. Only fields present in the request body are modified; omitted fields are preserved. `metadata: null` or an empty object clears metadata. `default_variation` must exist in the current `variations`. Structural changes to `variations` and `rules` use PUT. A changelog entry is appended when the flag content actually changes.
+ * Applies a partial update to lightweight flag fields: `enabled`, `public`, `description`, `metadata`, and `default_variation`. Only fields present in the request body are modified; omitted fields are preserved. `metadata: null` or an empty object clears metadata. `default_variation` must exist in the current `variations`. Structural changes to `variations` and `rules` use PUT. A changelog entry is appended when the flag content actually changes.
  *
  * `PATCH /accounts/{account_id}/flagship/apps/{app_id}/flags/{flag_key}`
  *
@@ -190,6 +194,8 @@ export type UpdateRequest = {
 		key: string;
 		/** Key-value metadata associated with the flag. `null` or an empty object clears existing metadata; omission semantics depend on the endpoint (PUT clears it, PATCH preserves it). */
 		metadata?: { [key: string]: boolean | string | number } | null;
+		/** When true, anyone who knows the account, app, and flag key can evaluate this flag without credentials, including from a browser, on the `/public/evaluate` and `/public/ofrep` routes. The regular `/evaluate` routes still require auth. Only the evaluation result and flag metadata are exposed; rules stay private. Defaults to false; omission semantics depend on the endpoint (PUT makes the flag private, PATCH preserves it). */
+		public?: boolean;
 		/** Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`. */
 		rules: $flagship.Rule[];
 		/**

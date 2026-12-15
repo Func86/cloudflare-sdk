@@ -219,7 +219,7 @@ export type SyncRequest = {
 	/** AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. */
 	id: string;
 	item_id: string;
-	body?: {
+	body: {
 		next_action: "INDEX";
 		/** Wait for indexing before responding. After processing, vector-indexed instances use any time remaining in a 25s wait budget to confirm Vectorize ingestion. Processing itself continues uninterrupted and can exceed that budget. If confirmation times out, the response returns the current item state and background indexing continues. Defaults to false. */
 		wait_for_completion?: boolean;
@@ -261,7 +261,7 @@ export type UploadRequest = {
 	namespace: string;
 	/** AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. */
 	id: string;
-	body?: FormData | {
+	body: FormData | {
 		/** The file to upload. Filename must not exceed 128 characters. */
 		file: Blob | string;
 		/** JSON string of custom metadata key-value pairs. */
@@ -314,7 +314,7 @@ export type UpsertRequest = {
 	namespace: string;
 	/** AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. */
 	id: string;
-	body?: {
+	body: {
 		/** Item key / filename. Must not exceed 128 characters. */
 		key: string;
 		next_action: "INDEX";

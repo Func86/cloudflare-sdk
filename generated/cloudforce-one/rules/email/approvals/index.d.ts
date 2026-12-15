@@ -9,7 +9,7 @@ export type ReplaceRequest = {
 	id: string;
 	/** Structured rule module. */
 	module?: "eml";
-	body?: {
+	body: {
 		/** Nested condition groups support up to 10 levels of depth. */
 		condition: $cloudforce_one.EmailRuleConditionGroup;
 		description?: string;
@@ -44,7 +44,7 @@ export type ResubmitRequest = {
 	id: string;
 	/** Structured rule module. */
 	module?: "eml";
-	body?: {
+	body: {
 		/** Nested condition groups support up to 10 levels of depth. */
 		condition: $cloudforce_one.EmailRuleConditionGroup;
 		description?: string;

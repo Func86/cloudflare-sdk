@@ -3,7 +3,7 @@ import type { Operation } from "#runtime";
 
 export type CreateRequest = {
 	account_id: string;
-	body?: {
+	body: {
 		body: string;
 		category: string;
 		description?: string;

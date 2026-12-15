@@ -105,7 +105,7 @@ export declare const get: Operation<GetRequest, GetResult>;
 export type UpdateRequest = {
 	/** Account ID. */
 	account_id: string;
-	body?: {
+	body: {
 		/** The dataset UUIDs to use when a request omits `datasetId`: 1 to 50 datasets you can read, either all analytics datasets or all intelligence datasets. Duplicates are ignored. */
 		datasetIds: string[];
 		/** `user` sets your own default datasets. `account` sets the default datasets for everyone in the account who has not set their own, and requires permission to edit the account's Cloudforce One settings. */

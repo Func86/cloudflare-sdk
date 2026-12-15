@@ -421,6 +421,17 @@ export type TenantNodeBody = {
 	parent?: string;
 };
 
+export type TenantNodeUpdateBody = {
+	/** Full replacement display name. */
+	name?: string;
+	/** Cloud-native identifier. Must match the existing immutable value. */
+	native_id: string;
+	/** Position in the tree. Must match the existing immutable value. */
+	node_kind: string;
+	/** Full replacement parent native ID; omit for the root. */
+	parent?: string;
+};
+
 export type TenantStructure = {
 	/** Platform this structure models. Immutable after creation; determines valid node kinds and identifier formats. */
 	application: "aws" | "cloudflare";

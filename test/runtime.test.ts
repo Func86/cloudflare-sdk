@@ -383,6 +383,17 @@ test('a failure in the envelope is a failure, whatever format the operation answ
 	assert.deepEqual(await mock(() => new Response(file, typed('application/json'))).client.send(bytes), new TextEncoder().encode(file));
 });
 
+test("a success: false in data outside the envelope is the data's own, and only the status says the call failed", async () => {
+	const bare: Operation<object, unknown> = { method: 'GET', route: '/a', envelope: false };
+	const data: Operation<object, unknown> = { ...bare, data: true };
+	const page = { success: false, reason: 'out of stock' };
+	for (const own of [page, { ...page, errors: [{ code: 1, message: 'nope' }] }]) {
+		assert.deepEqual(await mock(() => json(own)).client.send(data), own);
+		await assert.rejects(mock(() => json(own)).client.send(bare), { name: 'ApiError', status: 200 });
+	}
+	await assert.rejects(mock(() => json(page, 400)).client.send(data), { name: 'ApiError', status: 400 });
+});
+
 test('a failure carries the status and the errors of the envelope', async () => {
 	const operation: Operation = { method: 'GET', route: '/a/{id}' };
 	const { client } = mock(() => json({ success: false, errors: [{ code: 10000, message: 'nope' }], messages: [] }, 403));

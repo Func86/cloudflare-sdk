@@ -4,7 +4,7 @@ export * as costs from "./costs/index.js";
 
 export type CreateRequest = {
 	account_id: string;
-	body?: {
+	body: {
 		base_url: string;
 		beta?: boolean;
 		curl_example?: string;

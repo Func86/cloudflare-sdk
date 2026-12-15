@@ -15,7 +15,7 @@ export type DeleteResult = {
 /**
  * Delete Zero Trust organization trust settings
  *
- * Resets the trust settings for your Zero Trust organization.
+ * Resets the trust settings for your Zero Trust organization. Requires the `tenant.unit.update` permission.
  *
  * `DELETE /accounts/{account_id}/access/organizations/trust_settings`
  *
@@ -37,7 +37,7 @@ export type GetResult = {
 /**
  * Get Zero Trust organization trust settings
  *
- * Returns the trust settings for your Zero Trust organization.
+ * Returns the trust settings for your Zero Trust organization. Requires the `tenant.unit.update` permission.
  *
  * `GET /accounts/{account_id}/access/organizations/trust_settings`
  *
@@ -64,7 +64,7 @@ export type ReplaceResult = {
 /**
  * Replace Zero Trust organization trust settings
  *
- * Replaces the trust settings for your Zero Trust organization.
+ * Replaces the trust settings for your Zero Trust organization. Requires the `tenant.unit.update` permission.
  *
  * `PUT /accounts/{account_id}/access/organizations/trust_settings`
  *
@@ -91,7 +91,7 @@ export type UpdateResult = {
 /**
  * Update Zero Trust organization trust settings
  *
- * Updates the trust settings for your Zero Trust organization.
+ * Updates the trust settings for your Zero Trust organization. Requires the `tenant.unit.update` permission.
  *
  * `PATCH /accounts/{account_id}/access/organizations/trust_settings`
  *

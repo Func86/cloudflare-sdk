@@ -56,7 +56,7 @@ export declare const get: Operation<GetRequest, GetResult>;
 export type UpdateRequest = {
 	/** Zone identifier. */
 	zone_id: string;
-	body?: {
+	body: {
 		etag?: string;
 		flows: ({
 			enabled: boolean;

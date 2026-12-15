@@ -5,7 +5,7 @@ export type CreateRequest = {
 	account_id: string;
 	/** Unique identifier of the AI Gateway within the account. */
 	gateway_id: string;
-	body?: {
+	body: {
 		dataset_ids: string[];
 		evaluation_type_ids: string[];
 		name: string;

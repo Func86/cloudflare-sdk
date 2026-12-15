@@ -77,8 +77,10 @@ export type ListItem = RootItem<ListResult>;
  * List tenant accounts
  *
  * Lists all Cloudflare accounts across this tenant's hierarchy using the legacy Account
- * response shape. Use `GET /organizations/{organization_id}/accounts` to list only accounts
- * immediately attached to a specific Organization using the modern Account response shape.
+ * response shape. Use `GET /organizations/{organization_id}/accounts` to list accounts
+ * immediately attached to a specific Organization (or, with `include_descendants=true`,
+ * attached anywhere in its subtree) using the modern Account response shape.
+ * `include_descendants` does not apply to this endpoint.
  * Use `page_token` and `page_size` for cursor pagination.
  *
  * `GET /tenants/{tenant_id}/accounts`

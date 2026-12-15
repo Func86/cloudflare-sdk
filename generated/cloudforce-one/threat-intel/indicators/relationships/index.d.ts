@@ -9,7 +9,7 @@ export type CreateRequest = {
 	dataset_id: string;
 	/** Indicator UUID. */
 	indicator_id: string;
-	body?: {
+	body: {
 		/** Confidence score 0–100. */
 		confidence?: number;
 		/** Arbitrary JSON metadata. */

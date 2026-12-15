@@ -61,6 +61,8 @@ export type SetupFlowStep = {
 	is_used_in_create: boolean;
 	/** Whether this step is shown when fixing an existing integration's credentials (e.g. a re-authorize/delete-and-recreate instruction, or a step holding a patchable field). */
 	is_used_in_update: boolean;
+	/** Whether this step is shown when the use cases of an existing integration change (e.g. a manual action the user must take outside the product). */
+	is_used_in_use_case_update: boolean;
 	/** Component parameters (for component type). */
 	parameters?: { [key: string]: string } | null;
 	/** Step title (for instruction/form_input/oauth_redirect). */
@@ -429,7 +431,7 @@ export type SetupFlow = {
 	id: string;
 	/** Human-readable flow name. */
 	name: string;
-	/** Ordered list of setup steps. Each step/field is flagged `is_used_in_create`/`is_used_in_update` for whether it belongs to the one-time create flow, the credential-update (PATCH) flow for an existing integration, or both. */
+	/** Ordered list of setup steps. Each step is flagged `is_used_in_create`/`is_used_in_update`/`is_used_in_use_case_update` for whether it belongs to the one-time create flow, the credential-update (PATCH) flow, the use-case change flow of an existing integration, or a combination. Fields carry only the first two flags. */
 	steps: SetupFlowStep[];
 	/** Environments this auth method supports (standard, fedramp). */
 	supported_environments: string[];

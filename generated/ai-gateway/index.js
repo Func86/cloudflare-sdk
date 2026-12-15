@@ -11,3 +11,4 @@ export * as loggingState from "./logging-state/index.js";
 export * as logs from "./logs/index.js";
 export * as modelAliases from "./model-aliases/index.js";
 export * as policies from "./policies/index.js";
+export * as policyDrafts from "./policy-drafts/index.js";

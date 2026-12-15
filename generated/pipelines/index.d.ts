@@ -7,7 +7,7 @@ export * as streams from "./streams/index.js";
 export type CreateRequest = {
 	/** Specifies the public ID of the account. */
 	account_id: string;
-	body?: {
+	body: {
 		/** Specifies the name of the Pipeline. */
 		name: string;
 		/** Specifies SQL for the Pipeline processing flow. */
@@ -75,7 +75,7 @@ export declare const get: Operation<GetRequest, GetResult>;
 export type LegacyCreateRequest = {
 	/** Specifies the public ID of the account. */
 	account_id: string;
-	body?: {
+	body: {
 		destination: {
 			batch: {
 				/** Specifies rough maximum size of files. */
@@ -214,7 +214,7 @@ export type LegacyUpdateRequest = {
 	account_id: string;
 	/** Defines the name of the pipeline. */
 	pipeline_name: string;
-	body?: {
+	body: {
 		destination: {
 			batch: {
 				/** Specifies rough maximum size of files. */
@@ -323,7 +323,7 @@ export declare const updateTables: Operation<UpdateTablesRequest, UpdateTablesRe
 export type ValidateSqlRequest = {
 	/** Specifies the public ID of the account. */
 	account_id: string;
-	body?: {
+	body: {
 		/** Specifies SQL to validate. */
 		sql: string;
 	};

@@ -59,6 +59,8 @@ export type PirTopic = {
 	profile_context: ("technologies" | "key_suppliers")[];
 	/** English question; only `{targets}` and `{regions}` are substituted. */
 	question_template: string;
+	/** The `definition.event_source` to pre-select when setting up a PIR on this topic, such as `analytics` for a topic built on telemetry. A hint only: a definition without `event_source` is still `operational`. */
+	recommended_event_source: "operational" | "analytics";
 	recommended_sectors: ("aerospace" | "agriculture" | "automotive" | "chemical" | "commercial" | "communications" | "construction" | "defense" | "education" | "energy" | "entertainment" | "financial-services" | "government-local" | "government-national" | "government-public-services" | "government-regional" | "healthcare" | "hospitality-leisure" | "infrastructure" | "insurance" | "manufacturing" | "mining" | "non-profit" | "pharmaceuticals" | "professional-services" | "retail" | "technology" | "telecommunications" | "transportation" | "utilities")[];
 	relevance_criteria: ({
 		band: "highly" | "somewhat" | "not";

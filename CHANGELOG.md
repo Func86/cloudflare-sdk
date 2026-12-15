@@ -7,6 +7,87 @@ change something few callers rely on; its entry says how to update a call.
 
 ## [Unreleased]
 
+### Added
+
+- 19 operations: `ai-gateway.policies.simulate`, in beta, which shows what a gateway's policies would decide for a test
+  request, and `ai-gateway.policy-drafts.commit`, `create`, `delete`, `deleteAll`, `get`, `list` and `update`, in beta,
+  for changes to its policies that apply once committed; `api-versioning.list`, for the versions the `api-version`
+  header takes; `artifacts.namespaces.repos.refs.list`, `artifacts.namespaces.repos.trees.list` and
+  `artifacts.namespaces.repos.shallowFork`, in beta; `browser.watermarks.create`, `delete`, `get`, `list` and `replace`,
+  in beta, for Browser Isolation's watermarks, where `replace` needs the `etag` as `If-Match`;
+  `browser-run.crawl.records.get`, for one format of a crawled page, which `browser-run.crawl.get` gives as `null` when
+  it's too large to inline; and `wallets.activation.create`, in beta. `ai-gateway.policy-drafts.list`,
+  `artifacts.namespaces.repos.refs.list` and `artifacts.namespaces.repos.trees.list` are paginated.
+- `queues.list` takes `name`, a list of exact names, `organizations.accounts.list` takes `include_descendants`, for the
+  accounts of every organization below, and `zero-trust.gateway.certificates.list` takes `key_type` and `key_type_ne`.
+  `ai-gateway.gateways.providers.create` takes an `aws_role` for `aws-bedrock` in place of a key,
+  `ai-gateway.gateways.create` takes `secret_name_format`, and AI Search instances take `search_for_agents`. An Access
+  policy's `connection_rules.ssh` takes `capabilities`, the SSH actions it allows, and an update that leaves them out
+  resets them. A `block` rule's `response` and a `serve_error` rule take `headers`, each with a `value` or an
+  `expression`. Flagship flags take `public`, for evaluation without credentials, which `flagship.apps.flags.update`
+  turns off when left out, and `flagship.apps.definitions.get` and `flagship.apps.ofrep.evaluateAll` take
+  `flagConfigEtag` and a `Flagship-Event-Stream` header. A Mesh node's configuration takes `nat_mode`, an antivirus
+  posture rule `system_extensions`, for macOS, and the `FilterBy` of `billing.usage.query` `Dimensions`.
+  `cloudforce-one.threat-intel.events.create` and `bulkCreate` take `datasetAttributes`, and `create`, `edit` and
+  `replace` in `cloudforce-one.threat-intel.events.queries` take `display_json`.
+- Results have new fields, beside those above: `last_termination` on a container instance; `id` on a record of
+  `browser-run.crawl.get`; `daily_limit` in `brand-protection.matches.get`; `allowed_types` in
+  `abuse-reports.appeals.eligibility`; `parent_organization_id` on an account of `organizations.accounts.list`;
+  `trigger` on an instance of `workflows.instances.list`, and `trigger.event` there and in `get`; `cache` in the
+  `step.runner()` options of `workflows.versions.graph`; `size` on an entry of `artifacts.namespaces.repos.trees.get`;
+  `links` on a telemetry event, whose `eventType` can also be `connect`, `custom` or `hibernate`; `key_type` on a
+  Gateway certificate; `metadata.version` and `eventStreams` in Flagship's definitions and bulk evaluation;
+  `secret_name_prefix` on an AI gateway and `secret_name` on its providers; `recommended_event_source` on a topic of
+  `cloudforce-one.priority-intelligence.topics.list`; and `is_used_in_use_case_update` on a step of
+  `zero-trust.casb.applications.setup-flows.list`.
+
+### Changed
+
+- **`tunnels.list` lists cloudflared tunnels only,** at `/cfd_tunnel`, as the spec gives it the name of `tunnel.list`,
+  which is gone with its `tunnel` module. Listing every kind of tunnel, WARP connectors too, is `tunnels.listAll`. A
+  call to `tunnels.list` without `tun_types` still compiles and leaves the others out, so change it to `listAll`, and
+  its `ListRequest`, `ListResult` and `ListItem` to `ListAllRequest`, `ListAllResult` and `ListAllItem`. Import `list`
+  from `tunnels` where it came from `tunnel`.
+- **The operations in `realtime.sfu.apps` and `realtime.turn.keys` call new routes,** `/realtime/sfu_apps` and
+  `/realtime/turn_keys`, with the same requests and results. The `/calls/apps` and `/calls/turn_keys` routes they called
+  are deprecated, as `realtime.sfu.apps.legacy` and `realtime.turn.keys.legacy`. They read the same apps and keys. The
+  spec gives no token permissions for the new routes, so if a token is refused there, import from
+  `realtime/sfu/apps/legacy` or `realtime/turn/keys/legacy`.
+- **`zero-trust.access.infrastructure.ssh-ca.list` is `get`,** as an account has one SSH CA at most. It returns the CA
+  rather than a list, and throws an `ApiError` with status 404 and code 12112 where the list was empty. `delete` no
+  longer takes a `certificate_id`: it deletes the account's CA, whichever it is, and succeeds when there's none. A call
+  that passes a variable with an old `certificate_id` still compiles and deletes the current CA, after which the SSH
+  targets that trust it refuse connections, so check any cleanup by ID.
+- `mesh.nodes.configurations.update` is `replace`, with the same request, and its types are `ReplaceRequest` and
+  `ReplaceResult`.
+- `accounts.applications.tags.update`, `dns.domainconnect.getProviderConfiguration` and `dns.domainconnect.postVerify`
+  are gone, as the spec no longer has their routes, and so are `types/domain-connect` and, in `types/alexandria`,
+  `ApplicationTags` and `SetApplicationTagsRequest`. To keep calling one while the API serves it, write its `Operation`
+  and types by hand, such as `{ method: 'GET', route: '/dns/domainconnect/v2/provconf/{provider}/{service}/{account}',
+  envelope: false }`.
+- `types/waf-product-api-bundle` is `types/wad-public`, with the same types: change the import path.
+- The `observability` of Workers, their scripts, script settings and previews no longer has `agents`, and
+  `bot-management.update` and `get` no longer have `ai_bots_migration_opt_out`, nor `types/bot-management` its
+  `AiBotsMigrationOptOut`, as the spec dropped both. A request that sets one no longer compiles: leave it out.
+- The `granularity` of `o11y.telemetry.query` and `o11y.shared-queries.create` is the size of a time bucket in
+  milliseconds, at least 1000, by the spec's new description, where it was the number of buckets. Check a call that sets
+  it.
+- The `body` of 131 operations, such as `queues.create`, `ai.run` and `url-scanner.scans.create`, is required, as its
+  schema requires a field. A call without one no longer compiles, so give it the body: the API refused each call tried
+  without it.
+- The `type` of `accounts.create` is no longer deprecated.
+- Doc comments of `zones.get`, `zones.holds.get`, `page-rules.get`, `ssl.keyless-certificates.get` and
+  `custom-nameservers.get` on a zone list `Hostname Bindings Write` and `Hostname Bindings Read` among their token
+  permissions. Others follow the spec's new descriptions, such as that a change to an AI gateway's policies applies
+  within 15 minutes, and that a Browser Run script's `code` is a function expression, not a function body.
+
+### Fixed
+
+- `ai-gateway.logs.getRequest` and `getResponse`, `browser-run.recording.network.get`,
+  `dns.domainconnect.getDomainSettings` and `getProviderTemplate`, `logs.rayid.get` and `logs.received.get` return data
+  with a `success: false` of its own, where they threw an `ApiError`. They still throw one for a status outside 2xx. A
+  hand-written `Operation` with `envelope: false` does the same with `data: true`.
+
 ## [0.5.0] - 2026-12-09
 
 This release breaks calls: each breaking change below says how to update one.

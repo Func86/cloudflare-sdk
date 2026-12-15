@@ -3,7 +3,7 @@ import type { Operation, PagedOperation, RootItem } from "#runtime";
 
 export type CreateRequest = {
 	account_id: string;
-	body?: {
+	body: {
 		/** ID of the custom provider that the pricing rule applies to. */
 		account_provider_id: string;
 		cost_in?: number;

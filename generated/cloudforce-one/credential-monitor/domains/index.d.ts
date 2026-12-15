@@ -4,7 +4,7 @@ import type { Operation, PagedOperation, RootItem } from "#runtime";
 export type CreateRequest = {
 	/** Account ID */
 	account_id: string;
-	body?: {
+	body: {
 		/** Domain to monitor (e.g. my-company.com) */
 		domain: string;
 	};

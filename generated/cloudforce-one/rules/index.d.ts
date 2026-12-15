@@ -11,7 +11,7 @@ export * as tree from "./tree/index.js";
 export type CreateRequest = {
 	/** Cloudflare account ID. */
 	account_id: string;
-	body?: $cloudforce_one.CreateRule;
+	body: $cloudforce_one.CreateRule;
 };
 export type CreateResult = $cloudforce_one.Rule | $cloudforce_one.ApprovalPendingResponse;
 /**
@@ -161,7 +161,7 @@ export declare const update: Operation<UpdateRequest, UpdateResult>;
 export type ValidateRequest = {
 	/** Cloudflare account ID. */
 	account_id: string;
-	body?: {
+	body: {
 		content: string;
 		excludeRuleId?: string;
 		name: string;

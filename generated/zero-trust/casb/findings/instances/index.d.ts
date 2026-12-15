@@ -10,7 +10,7 @@ export type ArchiveRequest = {
 	 * It is a base64-encoded identifier.
 	 */
 	finding_id: string;
-	body?: $posture_api.FindingInstanceBulkActionRequest;
+	body: $posture_api.FindingInstanceBulkActionRequest;
 };
 export type ArchiveResult = $posture_api.FindingInstance;
 /**
@@ -135,7 +135,7 @@ export type UnarchiveRequest = {
 	 * It is a base64-encoded identifier.
 	 */
 	finding_id: string;
-	body?: $posture_api.FindingInstanceBulkActionRequest;
+	body: $posture_api.FindingInstanceBulkActionRequest;
 };
 export type UnarchiveResult = $posture_api.FindingInstance;
 /**

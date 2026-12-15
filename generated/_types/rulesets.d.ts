@@ -328,6 +328,23 @@ export type SetCacheSettingsCustomCacheKeyHost = {
 	resolved?: boolean;
 };
 
+/** Response Header */
+export type ResponseHeader = ({
+	/** The name of the response header. */
+	name: string;
+	/** The literal value of the response header. */
+	value: string;
+} & {
+	expression?: never;
+}) | ({
+	/** The name of the response header. */
+	name: string;
+	/** An expression that returns a string to use as the response header value. */
+	expression: string;
+} & {
+	value?: never;
+});
+
 /** Rule */
 export type Rule = {
 	/** The action to perform when the rule matches. */
@@ -606,6 +623,8 @@ export type BlockRule = Rule & {
 			content: string;
 			/** The type of the content to return. */
 			content_type: string;
+			/** Response headers to add in order. Standard response header restrictions apply. Content-Type, Cache-Control, Expires, Referrer-Policy, X-Frame-Options, Content-Encoding, and Retry-After are reserved. Set Content-Type using the content_type field. */
+			headers?: ResponseHeader[];
 			/** The status code to return. */
 			status_code: number;
 		};
@@ -622,6 +641,8 @@ export type BlockRuleInput = RuleInput & {
 			content: string;
 			/** The type of the content to return. */
 			content_type: string;
+			/** Response headers to add in order. Standard response header restrictions apply. Content-Type, Cache-Control, Expires, Referrer-Policy, X-Frame-Options, Content-Encoding, and Retry-After are reserved. Set Content-Type using the content_type field. */
+			headers?: ResponseHeader[];
 			/** The status code to return. */
 			status_code: number;
 		};
@@ -920,6 +941,8 @@ export type ServeErrorRule = Rule & ({
 	action_parameters?: {
 		/** The content type header to set with the error response. */
 		content_type: ServeErrorContentType;
+		/** Response headers to add in order. Standard response header restrictions apply. Content-Type, Cache-Control, Expires, Referrer-Policy, X-Frame-Options, and Content-Encoding are reserved. Set Content-Type using the content_type field. */
+		headers?: ResponseHeader[];
 		/** The status code to use for the error. */
 		status_code?: ServeErrorStatusCode;
 	} & ({
@@ -937,6 +960,8 @@ export type ServeErrorRuleInput = RuleInput & ({
 	action_parameters?: {
 		/** The content type header to set with the error response. */
 		content_type: ServeErrorContentType;
+		/** Response headers to add in order. Standard response header restrictions apply. Content-Type, Cache-Control, Expires, Referrer-Policy, X-Frame-Options, and Content-Encoding are reserved. Set Content-Type using the content_type field. */
+		headers?: ResponseHeader[];
 		/** The status code to use for the error. */
 		status_code?: ServeErrorStatusCode;
 	} & ({

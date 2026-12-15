@@ -7,7 +7,7 @@ export type CreateRequest = {
 	account_id: string;
 	/** The gateway ID. */
 	gateway_id: string;
-	body?: {
+	body: {
 		/** What the policy does to matching requests. */
 		action: {
 			/** Allow matching requests with no limit. */
@@ -103,7 +103,7 @@ export type CreateResult = {
 /**
  * Create a policy
  *
- * Creates a policy on a gateway. It applies to requests as soon as it's created. A gateway can have up to 100 policies.
+ * Creates a policy on a gateway. It applies to requests within 15 minutes. A gateway can have up to 100 policies.
  *
  * `POST /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policies`
  *
@@ -128,7 +128,7 @@ export type DeleteResult = {
 /**
  * Delete a policy
  *
- * Deletes a policy from a gateway.
+ * Deletes a policy from a gateway. It also discards the policy's draft, if any.
  *
  * `DELETE /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policies/{id}`
  *
@@ -242,7 +242,7 @@ export type EditResult = {
 /**
  * Edit a policy
  *
- * Changes the fields you send. Each one replaces the stored field whole, and fields you leave out keep their values.
+ * Changes the fields you send. Each one replaces the stored field whole, and fields you leave out keep their values. The change applies to requests within 15 minutes. It also discards the policy's draft, if any.
  *
  * `PATCH /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policies/{id}`
  *
@@ -394,3 +394,76 @@ export type ListItem = RootItem<ListResult>;
  * @beta
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
+
+export type SimulateRequest = {
+	/** The account ID. */
+	account_id: string;
+	/** The gateway ID. */
+	gateway_id: string;
+	body: {
+		/** Drafts to apply over the live policies, as committing them would. Leave out to test only the live policies. */
+		draft_ids?: string[];
+		/** Who sends the test request. Leave out what a real request would not carry. */
+		identity: {
+			/** Identity that Cloudflare sets, read as `cf`. */
+			cf?: {
+				/** The common name of an Access service token, read as `cf.common_name`. */
+				common_name?: string;
+				/** The two-letter country code of the request, read as `cf.country`. */
+				country?: string;
+				/** Custom claims of the Access JWT, read as `cf.custom`. Values are strings, numbers, booleans or lists of strings. */
+				custom?: { [key: string]: string | number | boolean | string[] };
+				/** The Worker that called the AI binding, read as `cf.script_name`. Set only for requests from a Worker. */
+				script_name?: string;
+				/** The Cloudflare Access user, read as `cf.user`. */
+				user?: {
+					/** The user's email. Empty for a service token, and by default. */
+					email?: string;
+					/** The user's identity provider groups. The gateway lists both each group's name and its ID, so pass the ones your policies name. */
+					groups?: string[];
+					/** The Access user ID, the `sub` claim of the Access JWT. */
+					id: string;
+				};
+			};
+			/** The `cf-aig-metadata` header of the request, read as `metadata`. Values are strings, numbers or booleans. As at the gateway, keys that start with `cf.` are ignored, and only the first 10 keys count. */
+			metadata?: { [key: string]: string | number | boolean };
+		};
+		/** The model the test request asks for, as its full ID with the provider, such as `openai/gpt-5.5`. Policies match this ID. The gateway works it out from each request, but simulate takes it as given, so don't pass a short name such as `gpt-5.5`. */
+		model: string;
+		/** The provider the test request goes to, such as `openai`. */
+		provider: string;
+		/** Spend so far in USD, keyed by policy name, for each spend cap's budget. Budgets left out have spent nothing. Give policies unique names to set their spend apart. */
+		spent?: { [key: string]: number };
+	};
+};
+export type SimulateResult = {
+	/** Whether the gateway would let the request through. */
+	allowed: boolean;
+	/** Each budget the request draws on. The request must be under the cap in all of them. */
+	budgets: {
+		/** Who the spend belongs to: each field of the actor with its value, such as `metadata.team:"eng"`. */
+		actor: string;
+		/** Whether this budget refuses the request. */
+		exceeded: boolean;
+		/** The spend cap, in USD. */
+		limit: number;
+		/** The policy whose spend cap the budget uses. */
+		policy_name: string;
+		/** The spend this test assumes, in USD. */
+		spent: number;
+	}[];
+	/** Why the request would be refused, when it would be. `blocked` is a block policy that matches, a block policy whose condition needs identity the request lacks, or no policy matching the request. */
+	reason?: "blocked" | "limit_exceeded";
+};
+/**
+ * Simulate a request
+ *
+ * Shows what the gateway's policies would decide for a test request, without sending it or recording spend. Pass `draft_ids` to apply drafts over the live policies first: the result is what committing those drafts would decide.
+ *
+ * `POST /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policies/simulate`
+ *
+ * Token permissions (any one): AI Search Index Engine, Auto Rag Write Run Engine, AI Gateway Write.
+ *
+ * @beta
+ */
+export declare const simulate: Operation<SimulateRequest, SimulateResult>;

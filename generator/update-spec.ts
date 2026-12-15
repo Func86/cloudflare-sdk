@@ -447,6 +447,7 @@ const COUNTS: readonly { at: string; count: (state: State) => number | undefined
 		at: '# are hidden copies',
 		count: (state) => countOperations(state.raw, (operation) => nameOf(operation) === undefined) - Object.keys(state.generator.UNNAMED_OPERATIONS).length,
 	},
+	{ at: 'Requires the body (# operations)', count: (state) => state.prepared?.result.requiredBodies },
 	{ at: 'Restates it in a branch that declares the property (# names)', count: (state) => state.prepared?.result.restatedRequired },
 	{ at: "with the flag and the schema's description (# properties)", count: (state) => state.prepared?.result.flags.readOnly },
 	{ at: 'or marks the property (# properties)', count: (state) => state.prepared?.result.flags.deprecated },

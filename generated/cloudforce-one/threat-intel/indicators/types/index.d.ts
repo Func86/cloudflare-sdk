@@ -7,7 +7,7 @@ export type CreateRequest = {
 	account_id: string;
 	/** Dataset ID. */
 	dataset_id: string;
-	body?: {
+	body: {
 		/** Optional description for the indicator type */
 		description?: string;
 		/** The indicator type to create (e.g., 'DOMAIN', 'IP', 'URL', 'HASH', 'EMAIL') */

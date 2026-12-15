@@ -3,3 +3,4 @@ export const create = {"method":"POST","route":"/accounts/{account_id}/browser-r
 const delete_ = {"method":"DELETE","route":"/accounts/{account_id}/browser-rendering/crawl/{job_id}"};
 export { delete_ as delete };
 export const get = {"method":"GET","route":"/accounts/{account_id}/browser-rendering/crawl/{job_id}","query":["cacheTTL","status","cursor","limit"]};
+export * as records from "./records/index.js";

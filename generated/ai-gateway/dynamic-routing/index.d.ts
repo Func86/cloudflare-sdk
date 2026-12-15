@@ -6,7 +6,7 @@ export * as versions from "./versions/index.js";
 export type CreateRequest = {
 	account_id: string;
 	gateway_id: string;
-	body?: {
+	body: {
 		elements: ({
 			id: string;
 			outputs: {
@@ -504,7 +504,7 @@ export type UpdateRequest = {
 	account_id: string;
 	gateway_id: string;
 	id: string;
-	body?: {
+	body: {
 		name: string;
 	};
 };

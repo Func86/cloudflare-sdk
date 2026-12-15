@@ -4,7 +4,7 @@ import type { Operation, PagedOperation, RootItem } from "#runtime";
 export type CreateRequest = {
 	/** Account ID */
 	account_id: string;
-	body?: FormData | {
+	body: FormData | {
 		columns: ({
 			/** Default value for the column (type depends on column type) */
 			default?: { [key: string]: unknown } | null;

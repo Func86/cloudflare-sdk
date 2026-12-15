@@ -3,7 +3,7 @@ import type { Operation } from "#runtime";
 
 export type CreateRequest = {
 	account_id: string;
-	body?: {
+	body: {
 		/** Base64 encoded image data. Can include data URI prefix (e.g., 'data:image/png;base64,...') or just the base64 string. Supported formats: PNG, JPEG, GIF, WebP, BMP, and SVG. ICO is also accepted when the data includes a `data:image/x-icon;base64,` prefix. */
 		image_data: string;
 		/** If true, also search previously scanned images for matches above the similarity threshold. Defaults to `true`. */

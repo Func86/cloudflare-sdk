@@ -418,6 +418,24 @@ test('a screenshot comes back byte for byte', async () => {
 	assert.deepEqual(accepts, ['*/*']);
 });
 
+test('a crawl record is parsed as JSON or read as text, by its content type', async () => {
+	assert.deepEqual(byId.get('browser-run.crawl.records.get')?.alternatives, ['text']);
+	const { get } = (await import('../generated/browser-run/crawl/records/index.js')) as unknown as {
+		get: Operation<Record<string, unknown>, unknown>;
+	};
+	const request = { account_id: 'a', job_id: 'j', record_id: 1 };
+	// A key named as the envelope's is still the page's own data.
+	for (const page of [{ result: ['x'] }, { success: false, reason: 'Not a shop.' }]) {
+		const json = client(() => Response.json(page));
+		assert.deepEqual(await json.cf.send(get, { ...request, format: 'json' }), page);
+	}
+	const html = client(() => new Response('<p>x</p>', { headers: { 'content-type': 'text/html' } }));
+	assert.equal(await html.cf.send(get, { ...request, format: 'html' }), '<p>x</p>');
+	// An extraction that gives no object or array comes as text, even where it reads as JSON.
+	const bare = client(() => new Response('1', { headers: { 'content-type': 'text/plain; charset=utf-8' } }));
+	assert.equal(await bare.cf.send(get, { ...request, format: 'json' }), '1');
+});
+
 test('a result beside other data is part of a bare response, and a lone result is still an envelope', async () => {
 	assert.equal(byId.get('url-scanner.scans.create')?.response, 'json');
 	assert.equal(byId.get('abuse-reports.create')?.response, 'json');

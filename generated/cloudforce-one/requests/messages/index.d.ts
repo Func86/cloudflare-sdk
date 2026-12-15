@@ -7,7 +7,7 @@ export type CreateRequest = {
 	request_id: string;
 	/** Client command key. Required when publishing a message for a workflow-enabled project; trimmed and limited to 255 characters. */
 	"Idempotency-Key"?: string | null;
-	body?: {
+	body: {
 		attachment_asset_ids?: string[];
 		author_id?: string;
 		author_name?: string;
@@ -137,7 +137,7 @@ export type UpdateRequest = {
 	message_id: string;
 	/** Client command key. Required when publishing a message for a workflow-enabled project; trimmed and limited to 255 characters. */
 	"Idempotency-Key"?: string | null;
-	body?: {
+	body: {
 		attachment_asset_ids?: string[];
 		content: string;
 		publish: boolean;

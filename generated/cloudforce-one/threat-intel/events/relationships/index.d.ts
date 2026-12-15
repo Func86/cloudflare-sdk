@@ -4,7 +4,7 @@ import type { Operation } from "#runtime";
 export type CreateRequest = {
 	/** Account ID. */
 	account_id: string;
-	body?: {
+	body: {
 		/** Array of UUIDs for child events. Single child = 1:1 relationship, multiple = 1:many relationships */
 		childIds: string[];
 		/** Dataset identifier where the events are stored */

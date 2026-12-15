@@ -178,6 +178,8 @@ export type V2UsageQuery = {
 export type V2FilterBy = {
 	/** Restrict results to rows whose `x_BillableMetricId` matches one of these billable metric ids (e.g. `workers_standard_requests`). Values must be unique. Cost billed under an archived billable metric carries that metric's catalog public id as `x_BillableMetricId` and is never matched by this filter; omit the filter to include it. */
 	BillableMetricIds?: string[];
+	/** Restrict results by usage dimensions (e.g. `region`). Filters for different keys are combined with AND, while values within one filter are combined with OR. Keys must be unique and are case-sensitive. Not supported with `Metric` `cost`. */
+	Dimensions?: V2DimensionFilter[];
 	/** Restrict results to billable metrics belonging to these product families. Values must be unique UUIDs. */
 	ProductFamilyIds?: string[];
 	/** Restrict results by resource tags. Filters for different keys are combined with AND, while values within one filter are combined with OR. Keys must be unique and are case-sensitive. */
@@ -189,6 +191,14 @@ export type V2TagFilter = {
 	/** Case-sensitive resource-tag key. */
 	Key: string;
 	/** Tag values to match. Values are combined with OR and must be unique. An empty string matches a key-only tag. */
+	Values: string[];
+};
+
+/** Values accepted for one usage dimension key. */
+export type V2DimensionFilter = {
+	/** Case-sensitive usage dimension key. `account_id` and `zone_id` are not supported, nor are keys starting with `tag#`; use `Tags` to filter by resource tags. */
+	Key: string;
+	/** Dimension values to match. Values are combined with OR and must be unique. */
 	Values: string[];
 };
 

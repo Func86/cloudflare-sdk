@@ -5,7 +5,7 @@ import type * as $cloudforce_one_port_scan_api from "../../../_types/cloudforce-
 export type CreateRequest = {
 	/** Defines the Account ID. */
 	account_id: string;
-	body?: {
+	body: {
 		/** Defines the number of days between each scan (0 = One-off scan). */
 		frequency?: $cloudforce_one_port_scan_api.Frequency;
 		/** Defines a list of IP addresses or CIDR blocks to scan. The maximum number of total IP addresses allowed is 5000. */

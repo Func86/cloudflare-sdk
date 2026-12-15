@@ -148,7 +148,14 @@ export type IpProfileDescription = string | null;
 
 /** Antivirus */
 export type AntivirusInputRequest = {
-	/** Number of days that the antivirus should be updated within. */
+	/** System extensions that count as antivirus software. The check passes if any listed system extension is activated and enabled. macOS only, and required when the rule matches the `mac` platform. */
+	system_extensions?: {
+		/** The bundle identifier of the system extension. */
+		bundle_id: string;
+		/** The Apple Developer Team ID that signed the system extension. */
+		team_id: string;
+	}[];
+	/** Number of days that the antivirus should be updated within. Windows only. */
 	update_window_days?: number;
 };
 

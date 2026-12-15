@@ -5,7 +5,7 @@ export type CreateRequest = {
 	account_id: string;
 	finetune_id: string;
 	/** Finetune asset file upload. */
-	body?: FormData | {
+	body: FormData | {
 		/** File to upload. */
 		file: Blob | string;
 		/** Name of the file (adapter_config.json or adapter_model.safetensors). */

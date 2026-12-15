@@ -10,7 +10,12 @@ import { create as createWatermark } from '@libreflare/cloudflare-sdk/stream/wat
 import { replace as replaceWebhook } from '@libreflare/cloudflare-sdk/stream/webhooks';
 import type { CreateResult as ScriptResult, ExecuteResult as SessionScriptResult } from '@libreflare/cloudflare-sdk/browser-run/script';
 import { get as getRawFile } from '@libreflare/cloudflare-sdk/artifacts/namespaces/repos/raw';
+import { replace as replaceBrowserWatermark } from '@libreflare/cloudflare-sdk/browser/watermarks';
+import { get as getCrawlRecord } from '@libreflare/cloudflare-sdk/browser-run/crawl/records';
+import { create as createQueue } from '@libreflare/cloudflare-sdk/queues';
+import type { CreateRequest as ProviderRequest } from '@libreflare/cloudflare-sdk/ai-gateway/gateways/providers';
 import { screenshot } from '@libreflare/cloudflare-sdk/browser-run/quick-action';
+import type { CrawlJsonValue } from '@libreflare/cloudflare-sdk/types/brapi';
 import { recommendations } from '@libreflare/cloudflare-sdk/d1/insights';
 import type { InsightsRecommendation } from '@libreflare/cloudflare-sdk/types/d1';
 import { create as createImage, list as listImages } from '@libreflare/cloudflare-sdk/images';
@@ -68,7 +73,7 @@ import * as logpushJobs from '@libreflare/cloudflare-sdk/logpush/jobs';
 import { get as getLatestBuilds } from '@libreflare/cloudflare-sdk/builds/latest';
 import { get as getBuilds } from '@libreflare/cloudflare-sdk/builds/versions';
 import type { LogpushJob } from '@libreflare/cloudflare-sdk/types/logpush';
-import type { RequestRule, RequestRuleInput, ResponseRule } from '@libreflare/cloudflare-sdk/types/rulesets';
+import type { RequestRule, RequestRuleInput, ResponseHeader, ResponseRule } from '@libreflare/cloudflare-sdk/types/rulesets';
 import * as rules from '@libreflare/cloudflare-sdk/rulesets/rules';
 
 type Equal<A, B> = (<T>() => T extends A ? 1 : 2) extends <T>() => T extends B ? 1 : 2 ? true : false;
@@ -179,6 +184,9 @@ export async function checks(): Promise<void> {
 	if (shot instanceof Uint8Array) {
 		void shot.byteLength;
 	}
+	// A spec patch gives a crawl record's JSON the types it's parsed to, beside its text formats.
+	const record = await cf.send(getCrawlRecord, { account_id: 'a', job_id: 'j', record_id: 1, format: 'json' });
+	assertType<Equal<typeof record, { [key: string]: CrawlJsonValue } | CrawlJsonValue[] | string>>();
 	const raw = await cf.send(getRawFile, { account_id: 'a', namespace: 'n', name: 'r', ref: 'main', path: 'dir/file' });
 	assertType<Equal<typeof raw, Uint8Array>>();
 	// Its items are still those of its JSON, although it can also answer in CSV.
@@ -251,6 +259,17 @@ export const batchDelete: DnsRecordBatchDelete = {};
 export async function rulesetCreate(): Promise<void> {
 	// @ts-expect-error `name`, `kind` and `phase` are required.
 	await cf.send(createRuleset, { zone_id: 'z', body: {} });
+}
+
+// A body with a required field is required, though the spec doesn't say so.
+export async function requiredBodies(): Promise<void> {
+	await cf.send(createQueue, { account_id: 'a', body: { queue_name: 'q' } });
+	// @ts-expect-error A queue needs its name.
+	await cf.send(createQueue, { account_id: 'a' });
+	const watermark = { account_id: 'a', watermarkId: 'w', body: { metadata: { name: 'n', opacity: 10, rotation: 0 } } };
+	await cf.send(replaceBrowserWatermark, { ...watermark, 'If-Match': 'etag' });
+	// @ts-expect-error A spec patch requires the header the API asks for.
+	await cf.send(replaceBrowserWatermark, watermark);
 }
 
 // A `nullable` in one `allOf` branch: a Pages project with no deployment has none.
@@ -406,6 +425,22 @@ export async function dryRun(flag: boolean): Promise<void> {
 	// @ts-expect-error A whole rule needs its action, in a dry run too.
 	await cf.send(rules.update, { zone_id: 'z', ruleset_id: 'r', rule_id: 'x', dry_run: true, body: { enabled: false, position: { index: 1 } } });
 }
+
+// A header of a block's response has a value or an expression, and the API refuses neither or both.
+export const headerValue: ResponseHeader = { name: 'X-Error-Id', value: 'blocked' };
+export const headerExpression: ResponseHeader = { name: 'X-Error-Id', expression: 'cf.ray_id' };
+// @ts-expect-error Neither.
+export const headerWithoutSource: ResponseHeader = { name: 'X-Error-Id' };
+// @ts-expect-error Both.
+export const headerWithBoth: ResponseHeader = { name: 'X-Error-Id', value: 'blocked', expression: 'cf.ray_id' };
+
+// An AI Gateway provider has an IAM role or a key, and the API refuses both.
+const bedrock = { alias: 'a', default_config: false, provider_slug: 'aws-bedrock' as const };
+const aws_role = { role_arn: 'arn:aws:iam::123456789012:role/r', sts_region: 'us-east-1' };
+export const providerByRole: ProviderRequest['body'] = { ...bedrock, aws_role };
+export const providerByKey: ProviderRequest['body'] = { ...bedrock, secret: 'k' };
+// @ts-expect-error Both.
+export const providerByBoth: ProviderRequest['body'] = { ...bedrock, aws_role, secret: 'k' };
 
 // Temporary R2 credentials take a permission or a list of actions, and the API refuses neither or both.
 const credentials = { bucket: 'b', parentAccessKeyId: 'k', ttlSeconds: 60 };

@@ -570,7 +570,7 @@ export type MfaPivKeyRequirements = {
 	touch_policy?: "never" | "always" | "cached";
 };
 
-/** Configures automatic enforcement for inactive service tokens. A service token is inactive if no policy references it, and it has not successfully authenticated with an Access application during the selected inactivity period. This setting applies to every service token in your Zero Trust account. */
+/** Configures automatic enforcement for inactive service tokens. A service token is inactive if it has not successfully authenticated with an Access application during the selected inactivity period. This setting applies to every service token in your Zero Trust account. Service tokens referenced by a policy or application are not deleted. */
 export type ServiceTokenInactivity = {
 	/** The action applied to an inactive service token. */
 	action: "disable" | "delete";
@@ -1577,6 +1577,18 @@ export type SelfHostedProps = {
 	use_clientless_isolation_app_launcher_url?: UseClientlessIsolationAppLauncherUrl;
 };
 
+/** Sets the SSH actions the policy allows. Omit this field to allow shell, exec and SFTP. Actions you leave out of the object default to false. Set at least one to true. An update that omits this field resets the policy to shell, exec and SFTP. */
+export type SshCapabilities = {
+	/** Allows remote command execution, including rsync and legacy scp. */
+	exec?: boolean;
+	/** Allows local and dynamic port forwarding (`ssh -L` and `ssh -D`). The target opens the forwarded connections, subject to its sshd settings. */
+	local_port_forwarding?: boolean;
+	/** Allows SFTP. On OpenSSH 9.0 and later, scp uses SFTP unless you pass `-O`. */
+	sftp?: boolean;
+	/** Allows an interactive shell. */
+	shell?: boolean;
+} | null;
+
 /** Sets the SameSite cookie setting, which provides increased security against CSRF attacks. */
 export type SameSiteCookieAttribute = string;
 
@@ -1622,6 +1634,8 @@ export type ConnectionRulesRdp = {
 export type ConnectionRulesSsh = {
 	/** Enables using Identity Provider email alias as SSH username. */
 	allow_email_alias?: AllowEmailAlias;
+	/** Sets the SSH actions the policy allows. Omit this field to allow shell, exec and SFTP. Actions you leave out of the object default to false. Set at least one to true. An update that omits this field resets the policy to shell, exec and SFTP. */
+	capabilities?: SshCapabilities;
 	/** Contains the Unix usernames that may be used when connecting over SSH. */
 	usernames: Usernames;
 };
@@ -2690,7 +2704,7 @@ export type Organizations = {
 	mfa_required_for_all_apps?: MfaRequiredForAllApps;
 	/** The name of your Zero Trust organization. When omitted on creation, defaults to the provided auth_domain; when both are omitted, defaults to the auto-generated subdomain slug (e.g. frosty-moon-7a3b). */
 	name?: Name;
-	/** Configures automatic enforcement for inactive service tokens. A service token is inactive if no policy references it, and it has not successfully authenticated with an Access application during the selected inactivity period. This setting applies to every service token in your Zero Trust account. */
+	/** Configures automatic enforcement for inactive service tokens. A service token is inactive if it has not successfully authenticated with an Access application during the selected inactivity period. This setting applies to every service token in your Zero Trust account. Service tokens referenced by a policy or application are not deleted. */
 	service_token_inactivity?: ServiceTokenInactivity;
 	/** The amount of time that tokens issued for applications will be valid. Must be in the format `300ms` or `2h45m`. Valid time units are: ns, us (or µs), ms, s, m, h. */
 	session_duration?: SessionDuration;

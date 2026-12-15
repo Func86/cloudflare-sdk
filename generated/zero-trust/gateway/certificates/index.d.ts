@@ -95,6 +95,10 @@ export declare const get: Operation<GetRequest, GetResult>;
 export type ListRequest = {
 	/** Specify the Cloudflare account identifier. */
 	account_id: string;
+	/** Return only certificates whose `key_type` matches this value. Certificates without a key type never match. */
+	key_type?: $zero_trust_gateway.KeyType;
+	/** Return only certificates whose `key_type` does not match this value. Certificates without a key type are included. */
+	key_type_ne?: $zero_trust_gateway.KeyType;
 };
 export type ListResult = $zero_trust_gateway.Certificates[];
 /**

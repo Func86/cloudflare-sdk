@@ -90,7 +90,7 @@ export type AccessibilityTreeRequest = {
 			timeout?: number;
 			visible?: true;
 		};
-		/** Waits for a specified timeout before continuing. */
+		/** Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset. */
 		waitForTimeout?: number;
 	}) & ({
 		html?: string;
@@ -200,7 +200,7 @@ export type ContentRequest = {
 			timeout?: number;
 			visible?: true;
 		};
-		/** Waits for a specified timeout before continuing. */
+		/** Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset. */
 		waitForTimeout?: number;
 	}) & ({
 		html?: string;
@@ -321,7 +321,7 @@ export type JsonRequest = {
 			timeout?: number;
 			visible?: true;
 		};
-		/** Waits for a specified timeout before continuing. */
+		/** Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset. */
 		waitForTimeout?: number;
 	}) & ({
 		html?: string;
@@ -431,7 +431,7 @@ export type LinksRequest = {
 			timeout?: number;
 			visible?: true;
 		};
-		/** Waits for a specified timeout before continuing. */
+		/** Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset. */
 		waitForTimeout?: number;
 	}) & ({
 		html?: string;
@@ -539,7 +539,7 @@ export type MarkdownRequest = {
 			timeout?: number;
 			visible?: true;
 		};
-		/** Waits for a specified timeout before continuing. */
+		/** Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset. */
 		waitForTimeout?: number;
 	}) & ({
 		html?: string;
@@ -687,7 +687,7 @@ export type PdfRequest = {
 			timeout?: number;
 			visible?: true;
 		};
-		/** Waits for a specified timeout before continuing. */
+		/** Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset. */
 		waitForTimeout?: number;
 	}) & ({
 		html?: string;
@@ -798,7 +798,7 @@ export type ScrapeRequest = {
 			timeout?: number;
 			visible?: true;
 		};
-		/** Waits for a specified timeout before continuing. */
+		/** Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset. */
 		waitForTimeout?: number;
 	}) & ({
 		html?: string;
@@ -949,7 +949,7 @@ export type ScreenshotRequest = {
 			timeout?: number;
 			visible?: true;
 		};
-		/** Waits for a specified timeout before continuing. */
+		/** Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset. */
 		waitForTimeout?: number;
 	}) & ({
 		html?: string;
@@ -1145,7 +1145,7 @@ export type SnapshotRequest = {
 			timeout?: number;
 			visible?: true;
 		};
-		/** Waits for a specified timeout before continuing. */
+		/** Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset. */
 		waitForTimeout?: number;
 	}) & ({
 		html?: string;

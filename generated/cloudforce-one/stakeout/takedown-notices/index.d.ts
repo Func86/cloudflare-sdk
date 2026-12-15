@@ -3,7 +3,7 @@ import type { Operation } from "#runtime";
 
 export type CreateRequest = {
 	account_id: string;
-	body?: {
+	body: {
 		domain: string;
 		matchId?: number;
 		matchType?: "logo" | "domain";
@@ -105,7 +105,7 @@ export declare const list: Operation<ListRequest, ListResult>;
 
 export type LookupRequest = {
 	account_id: string;
-	body?: {
+	body: {
 		domains: string[];
 		queryId?: number;
 		queryIds?: number[];

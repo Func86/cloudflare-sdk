@@ -7,7 +7,7 @@ export * as schema from "./schema/index.js";
 export type CreateRequest = {
 	/** Cloudflare account ID. */
 	account_id: string;
-	body?: {
+	body: {
 		/** Nested condition groups support up to 10 levels of depth. */
 		condition: $cloudforce_one.EmailRuleConditionGroup;
 		description?: string;
@@ -98,7 +98,7 @@ export type TestRequest = {
 	account_id: string;
 	/** The unique identifier for the rule. */
 	id: string;
-	body?: {
+	body: {
 		sample_json: string;
 	};
 };
@@ -154,7 +154,7 @@ export declare const update: Operation<UpdateRequest, UpdateResult>;
 export type ValidateRequest = {
 	/** Cloudflare account ID. */
 	account_id: string;
-	body?: {
+	body: {
 		/** Nested condition groups support up to 10 levels of depth. */
 		condition: $cloudforce_one.EmailRuleConditionGroup;
 		description?: string;

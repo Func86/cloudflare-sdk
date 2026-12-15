@@ -24,6 +24,8 @@ export interface Prepared {
 	skipped: Record<string, number>;
 	/** How many properties `normalizeFlags` changed, by flag. */
 	flags: ReturnType<typeof normalizeFlags>;
+	/** How many operations `requireBodies` made require their body. */
+	requiredBodies: number;
 	/** How many `required` names `restateRequired` moved to where Forge reads them. */
 	restatedRequired: number;
 }
@@ -659,6 +661,55 @@ export function normalizeFlags(doc: OpenApiDocument): { readOnly: number; writeO
 }
 
 /**
+ * Requires an operation's body where the spec doesn't say whether it's required, which makes it
+ * optional, though a schema for each of its formats requires a field, so no request without a body
+ * has what the schema asks for. A field that is `readOnly` isn't sent, so it doesn't count. Run it
+ * after `selectOperations`, and before `normalizeFlags` stops requiring `writeOnly` fields.
+ * Returns how many operations it changed.
+ */
+export function requireBodies(doc: OpenApiDocument): number {
+	const spec = new Spec(doc);
+	// `inherited` holds the properties of the schemas a branch is in, as a branch can require what only they declare.
+	const requires = (schema: Schema | undefined, inherited: Readonly<Record<string, Schema>> = {}, depth = 0): boolean => {
+		const target = spec.deref(schema);
+		if (depth > 16 || target['nullable'] === true) {
+			return false;
+		}
+		const properties = { ...inherited, ...spec.flatProperties(target) };
+		const sent = (name: string): boolean => {
+			const property = Object.hasOwn(properties, name) ? properties[name] : undefined;
+			return property?.['readOnly'] !== true && spec.deref(property)['readOnly'] !== true;
+		};
+		const branch = (member: Schema): boolean => requires(member, properties, depth + 1);
+		const alternatives = [target['oneOf'], target['anyOf']].filter((members): members is Schema[] => Array.isArray(members));
+		return (
+			((target['required'] ?? []) as string[]).some(sent) ||
+			((target['allOf'] ?? []) as Schema[]).some(branch) ||
+			alternatives.some((members) => members.length > 0 && members.every(branch))
+		);
+	};
+	let count = 0;
+	// Operations can share a body by reference, and each counts.
+	const required = new Set<Schema>();
+	for (const pathItem of Object.values<Schema>(doc.paths)) {
+		for (const verb of HTTP_METHODS) {
+			const operation: Schema | undefined = pathItem[verb];
+			if (operation?.['requestBody'] === undefined || operation['x-fern-ignore'] === true) {
+				continue;
+			}
+			const body = spec.deref(operation['requestBody'] as Schema);
+			const contents = Object.values<Schema>(body['content'] ?? {});
+			if (body['required'] === undefined && contents.length > 0 && contents.every((content) => requires(content['schema'] as Schema | undefined))) {
+				body['required'] = true;
+				required.add(body);
+			}
+			count += required.has(body) ? 1 : 0;
+		}
+	}
+	return count;
+}
+
+/**
  * Restates `required` where Forge doesn't read it. Forge applies a `required` to the
  * properties beside it, and one beside an `allOf` to the properties its branches
  * declare, so `allOf: [{ $ref }, { required: [a] }]` leaves `a` optional, as does a
@@ -889,6 +940,7 @@ export function prepare(doc: OpenApiDocument): Prepared {
 	joinCommaLists(doc);
 	markLiteralSlashes(doc);
 	giveAliasesExtensions(doc);
+	const requiredBodies = requireBodies(doc);
 	const flags = normalizeFlags(doc);
-	return { skipped, flags, restatedRequired: restateRequired(doc) };
+	return { skipped, flags, requiredBodies, restatedRequired: restateRequired(doc) };
 }

@@ -7,14 +7,18 @@ export type GetRequest = {
 	account_id: string;
 	/** Flagship app ID returned when the app was created. */
 	app_id: string;
+	/** Configuration version from a `refetchEvaluation` SSE event; forces a fresh 200 response even if `If-None-Match` matches. */
+	flagConfigEtag?: string;
 	/** Previously returned ETag, or `*`. */
 	"If-None-Match"?: string;
+	/** Set to `sse` to request a single-use ticketed configuration stream in `eventStreams`. */
+	"Flagship-Event-Stream"?: "sse";
 };
 export type GetResult = $flagship.FlagDefinitions;
 /**
  * Get flag definitions
  *
- * Returns an app's evaluation-only flag definitions for SDKs that evaluate locally. Send the returned `ETag` in `If-None-Match` to avoid downloading unchanged definitions.
+ * Returns an app's evaluation-only flag definitions for SDKs that evaluate locally. Send the returned `ETag` in `If-None-Match` to avoid downloading unchanged definitions. After a stream notification, pass its version as `flagConfigEtag` to refetch even if `If-None-Match` matches.
  *
  * `GET /accounts/{account_id}/flagship/apps/{app_id}/definitions`
  *

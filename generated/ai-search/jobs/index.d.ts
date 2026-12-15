@@ -8,7 +8,7 @@ export type CancelRequest = {
 	/** AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. */
 	id: string;
 	job_id: string;
-	body?: {
+	body: {
 		action: "cancel";
 	};
 };

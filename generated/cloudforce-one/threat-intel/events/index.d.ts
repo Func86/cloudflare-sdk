@@ -57,12 +57,14 @@ export declare const aggregate: Operation<AggregateRequest, AggregateResult>;
 export type BulkCreateRequest = {
 	/** Account ID. */
 	account_id: string;
-	body?: {
+	body: {
 		data: ({
 			accountId?: number;
 			attacker?: string | null;
 			attackerCountry?: string;
 			category: string;
+			/** Dataset-specific attributes as a JSON object, at most 16 KiB when serialized. Accepted only for datasets that support event attributes. */
+			datasetAttributes?: { [key: string]: unknown };
 			datasetId?: string;
 			date: string;
 			event: string;
@@ -153,7 +155,7 @@ export declare const bulkDelete: Operation<BulkDeleteRequest, BulkDeleteResult>;
 export type BulkEditRequest = {
 	/** Account ID. */
 	account_id: string;
-	body?: {
+	body: {
 		/** Dataset ID containing the events to update. Required to prevent cross-account modifications. */
 		datasetId: string;
 		/** List of event UUIDs to update (1-100) */
@@ -206,7 +208,7 @@ export type CopyRequest = {
 	dataset_id: string;
 	/** If true, copies raw data to the destination dataset. Default is false (raw data is stripped/not copied). */
 	keepRawData?: boolean;
-	body?: {
+	body: {
 		destDatasetId: string;
 		eventIds: string[];
 	};
@@ -240,11 +242,13 @@ export declare const copy: Operation<CopyRequest, CopyResult>;
 export type CreateRequest = {
 	/** Account ID. */
 	account_id: string;
-	body?: {
+	body: {
 		accountId?: number;
 		attacker?: string | null;
 		attackerCountry?: string;
 		category: string;
+		/** Dataset-specific attributes as a JSON object, at most 16 KiB when serialized. Accepted only for datasets that support event attributes. */
+		datasetAttributes?: { [key: string]: unknown };
 		datasetId?: string;
 		date: string;
 		event: string;
@@ -324,7 +328,7 @@ export type EditRequest = {
 	account_id: string;
 	/** Event UUID. */
 	event_id: string;
-	body?: {
+	body: {
 		attacker?: string | null;
 		attackerCountry?: string;
 		category?: string;
@@ -492,7 +496,7 @@ export type ListRequest = {
 		op: "in" | "notIn";
 		value: (boolean | "true" | "false" | 1 | 0 | "1" | "0")[];
 	})[];
-	/** JSON-encoded. OR branches of structured search filters. Filters within a branch are AND'd, branches are OR'd, and the result is AND'd with `search`: `AND(search) AND OR(AND(branch 1), ...)`. Max 8 branches of 1-10 conditions each. Not supported for analytics datasets, and `indicator` filters are not yet supported inside branches. Cursor pages carry the original branches, so do not resend them with `cursor`. */
+	/** JSON-encoded. OR branches of structured search filters. Filters within a branch are AND'd, branches are OR'd, and the result is AND'd with `search`: `AND(search) AND OR(AND(branch 1), ...)`. Max 8 branches of 1-10 conditions each. On analytics datasets, branches can't filter on `tags`, and on other datasets `indicator` filters are not yet supported inside branches. Cursor pages carry the original branches, so do not resend them with `cursor`. */
 	searchBranches?: (({
 		field: "attacker" | "attackerCountry" | "category" | "createdAt" | "date" | "event" | "indicator" | "indicatorType" | "mitreAttack" | "mitreCapec" | "tags" | "targetCountry" | "targetIndustry" | "tlp" | "uuid";
 		op: "equals" | "not" | "gt" | "gte" | "lt" | "lte" | "like" | "contains" | "startsWith" | "endsWith" | "find" | "notContains";
@@ -584,7 +588,7 @@ export type MoveRequest = {
 	dataset_id: string;
 	/** If true, copies raw data to the destination dataset. Default is false (raw data is stripped/not copied). Raw data is always deleted from the source. */
 	keepRawData?: boolean;
-	body?: {
+	body: {
 		destDatasetId: string;
 		eventIds: string[];
 	};
@@ -627,7 +631,7 @@ export type ReplaceRequest = {
 	account_id: string;
 	/** Event UUID. */
 	event_id: string;
-	body?: {
+	body: {
 		attacker?: string | null;
 		attackerCountry?: string;
 		category?: string;
@@ -738,7 +742,7 @@ export type SearchRequest = {
 			op: "in" | "notIn";
 			value: (boolean | "true" | "false" | 1 | 0 | "1" | "0")[];
 		})[];
-		/** OR branches of structured search filters. Filters within a branch are AND'd, branches are OR'd, and the result is AND'd with `search`: `AND(search) AND OR(AND(branch 1), ...)`. Max 8 branches of 1-10 conditions each. Not supported for analytics datasets, and `indicator` filters are not yet supported inside branches. Cursor pages carry the original branches, so do not resend them with `cursor`. */
+		/** OR branches of structured search filters. Filters within a branch are AND'd, branches are OR'd, and the result is AND'd with `search`: `AND(search) AND OR(AND(branch 1), ...)`. Max 8 branches of 1-10 conditions each. On analytics datasets, branches can't filter on `tags`, and on other datasets `indicator` filters are not yet supported inside branches. Cursor pages carry the original branches, so do not resend them with `cursor`. */
 		searchBranches?: (({
 			field: "attacker" | "attackerCountry" | "category" | "createdAt" | "date" | "event" | "indicator" | "indicatorType" | "mitreAttack" | "mitreCapec" | "tags" | "targetCountry" | "targetIndustry" | "tlp" | "uuid";
 			op: "equals" | "not" | "gt" | "gte" | "lt" | "lte" | "like" | "contains" | "startsWith" | "endsWith" | "find" | "notContains";

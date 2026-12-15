@@ -3,7 +3,7 @@ import type { Operation } from "#runtime";
 
 export type CreateRequest = {
 	account_id: string;
-	body?: {
+	body: {
 		/** Not currently used. Accepted and ignored. */
 		max_time?: string;
 		/** Not currently used. Accepted and ignored. */
@@ -63,7 +63,7 @@ export type UpdateRequest = {
 	account_id: string;
 	/** ID of the domain query. */
 	query_id: string;
-	body?: {
+	body: {
 		/** Not currently used. Accepted and ignored. */
 		max_time?: string;
 		/** Not currently used. Accepted and ignored. */

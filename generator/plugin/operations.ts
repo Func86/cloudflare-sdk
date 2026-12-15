@@ -67,6 +67,8 @@ export interface ResolvedResponse {
 	noContent: boolean;
 	/** The JSON media types it declares, such as `application/scim+json`. */
 	jsonTypes: string[];
+	/** Whether its JSON, outside the envelope, is data that can have any key, so a `success` in it is the data's own. */
+	data: boolean;
 }
 
 export interface ResolvedOperation {
@@ -449,6 +451,15 @@ function readEnvelope(type: Type): { results: Type[]; info: Map<string, Field> }
 	return results.length > 0 ? { results: [...results, ...bare], info } : undefined;
 }
 
+/** Whether a type names none of the keys a value can have, as a map does, or a union with one. */
+function takesAnyKey(type: Type, depth = 0): boolean {
+	const resolved = strip(type);
+	if (resolved.kind === 'union') {
+		return depth <= 16 && resolved.members.some((member) => takesAnyKey(member, depth + 1));
+	}
+	return resolved.kind === 'object' && resolved.fields.length === 0;
+}
+
 /** How a body in a media type other than JSON is read, by the rule the runtime reads responses with. */
 function formatOf(mediaType: string): 'text' | 'bytes' | 'stream' {
 	const format = formatOfMediaType(mediaType);
@@ -477,13 +488,14 @@ function resolveResponse(method: Method): ResolvedResponse {
 					resultInfo.set(name, field);
 				}
 			}
-			return { kind: 'envelope', types: envelopes.flatMap((envelope) => envelope.results), resultInfo, ...shape };
+			return { kind: 'envelope', types: envelopes.flatMap((envelope) => envelope.results), resultInfo, ...shape, data: false };
 		}
-		return { kind: 'json', types: json, resultInfo: none, ...shape };
+		const data = json.some((type) => takesAnyKey(type)) && !json.some((type) => fieldNames(type).has('success'));
+		return { kind: 'json', types: json, resultInfo: none, ...shape, data };
 	}
 	// Several formats, such as a feed's XML and text, are read by the one the response is in.
 	const [kind = 'none', ...alternatives] = new Set(contents.map((content) => formatOf(content.mediaType)));
-	return { kind, types: [], resultInfo: none, alternatives, noContent: false, jsonTypes: [] };
+	return { kind, types: [], resultInfo: none, alternatives, noContent: false, jsonTypes: [], data: false };
 }
 
 /** Decides where a page keeps its items, or says why it can't. */

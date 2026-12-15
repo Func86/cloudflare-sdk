@@ -26,7 +26,7 @@ export declare const list: Operation<ListRequest, ListResult>;
 export type UpsertRequest = {
 	/** Your Cloudflare account ID. */
 	account_id: string;
-	body?: {
+	body: {
 		requester: {
 			requesterId: string;
 			requesterType: "workers";

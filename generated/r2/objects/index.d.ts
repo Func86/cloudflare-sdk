@@ -54,8 +54,11 @@ export type DeleteRequest = {
 	bucket_name: string;
 	/**
 	 * The key (name) of the object to delete. May contain slashes for path-like keys.
-	 * Slashes (`/`) within the key MUST be sent literally and MUST NOT be percent-encoded
-	 * (i.e. `%2F`); other reserved characters should be percent-encoded as usual.
+	 * A slash (`/`) can be sent literally or percent-encoded as `%2F`; both address the
+	 * same key. A key with `.` or `..` segments (such as `a/../b`) must have its slashes
+	 * encoded, because URL parsing resolves those segments, and a key that is exactly `.`
+	 * or `..` can't be used on this route. Percent-encode other reserved characters,
+	 * including `?` (`%3F`), `#` (`%23`) and `%` (`%25`). A `+` is a literal plus sign.
 	 */
 	object_key: string;
 	/** Jurisdiction where objects in this bucket are guaranteed to be stored. */
@@ -83,8 +86,11 @@ export type GetRequest = {
 	bucket_name: string;
 	/**
 	 * The key (name) of the object to retrieve. May contain slashes for path-like keys.
-	 * Slashes (`/`) within the key MUST be sent literally and MUST NOT be percent-encoded
-	 * (i.e. `%2F`); other reserved characters should be percent-encoded as usual.
+	 * A slash (`/`) can be sent literally or percent-encoded as `%2F`; both address the
+	 * same key. A key with `.` or `..` segments (such as `a/../b`) must have its slashes
+	 * encoded, because URL parsing resolves those segments, and a key that is exactly `.`
+	 * or `..` can't be used on this route. Percent-encode other reserved characters,
+	 * including `?` (`%3F`), `#` (`%23`) and `%` (`%25`). A `+` is a literal plus sign.
 	 */
 	object_key: string;
 	/** Jurisdiction where objects in this bucket are guaranteed to be stored. */
@@ -153,8 +159,11 @@ export type PutRequest = {
 	bucket_name: string;
 	/**
 	 * The key (name) to assign to the object. May contain slashes for path-like keys.
-	 * Slashes (`/`) within the key MUST be sent literally and MUST NOT be percent-encoded
-	 * (i.e. `%2F`); other reserved characters should be percent-encoded as usual.
+	 * A slash (`/`) can be sent literally or percent-encoded as `%2F`; both address the
+	 * same key. A key with `.` or `..` segments (such as `a/../b`) must have its slashes
+	 * encoded, because URL parsing resolves those segments, and a key that is exactly `.`
+	 * or `..` can't be used on this route. Percent-encode other reserved characters,
+	 * including `?` (`%3F`), `#` (`%23`) and `%` (`%25`). A `+` is a literal plus sign.
 	 */
 	object_key: string;
 	/** Jurisdiction where objects in this bucket are guaranteed to be stored. */

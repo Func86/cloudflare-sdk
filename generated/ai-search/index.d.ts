@@ -11,7 +11,7 @@ export type ChatCompletionsRequest = {
 	namespace: string;
 	/** AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. */
 	id: string;
-	body?: {
+	body: {
 		ai_search_options?: {
 			cache?: {
 				cache_threshold?: "super_strict_match" | "close_enough" | "flexible_friend" | "anything_goes";
@@ -149,7 +149,7 @@ export type CreateRequest = {
 	account_id: string;
 	/** Namespace name. */
 	namespace: string;
-	body?: {
+	body: {
 		ai_gateway_id?: string | null;
 		/** A Workers AI model ID or an AI Gateway model ID compatible with the OpenAI Chat Completions API. An empty string uses the configured or default model. */
 		ai_search_model?: string | null;
@@ -242,6 +242,15 @@ export type CreateRequest = {
 		rewrite_query?: boolean;
 		/** Minimum similarity score a chunk must reach to be returned. Defaults to 0.4. */
 		score_threshold?: number;
+		/** Search for Agents configuration: the zone and hostname whose agent traffic this instance answers. A new or changed value needs a non-empty zone_id and hostname without colons, a non-empty zone_name, and a canonical DNS hostname (lowercase, no trailing dot) not used by another namespace of the account. Set to null to remove it; omitting it keeps the current value. A null returns error 7133 while the server's current view does not yet show a valid stored link: retry the unlink once the link is visible on read; on unrelated updates, omit search_for_agents. On update, changing it cannot include paused (even unchanged) or a tokenizer change that requires a keyword index reset (error 7134), nor be combined with a public endpoint change that restricts access or cannot be classified safely, or with any submitted custom_domains (error 7110): send those in a separate update. A concurrent update can return error 7133; retry after the Retry-After delay. A value that conflicts with another Search for Agents change in the same request returns error 7132. */
+		search_for_agents?: {
+			/** Canonical DNS hostname served by Search for Agents. */
+			hostname: string;
+			/** Zone ID of the hostname. */
+			zone_id: string;
+			/** Name of the zone that owns the hostname. */
+			zone_name: string;
+		} | null;
 		/** The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation. */
 		source?: string | null;
 		source_params?: {
@@ -404,6 +413,16 @@ export type CreateResult = {
 	rewrite_query?: boolean;
 	/** Minimum similarity score a chunk must reach to be returned. Defaults to 0.4. */
 	score_threshold?: number;
+	/** Search for Agents configuration: the zone and hostname whose agent traffic this instance answers. A new or changed value needs a non-empty zone_id and hostname without colons, a non-empty zone_name, and a canonical DNS hostname (lowercase, no trailing dot) not used by another namespace of the account. Set to null to remove it; omitting it keeps the current value. A null returns error 7133 while the server's current view does not yet show a valid stored link: retry the unlink once the link is visible on read; on unrelated updates, omit search_for_agents. On update, changing it cannot include paused (even unchanged) or a tokenizer change that requires a keyword index reset (error 7134), nor be combined with a public endpoint change that restricts access or cannot be classified safely, or with any submitted custom_domains (error 7110): send those in a separate update. A concurrent update can return error 7133; retry after the Retry-After delay. A value that conflicts with another Search for Agents change in the same request returns error 7132. */
+	search_for_agents: {
+		/** Hostname served by Search for Agents. */
+		hostname: string;
+		/** Zone ID of the hostname. */
+		zone_id: string;
+		/** Name of the zone that owns the hostname. */
+		zone_name: string;
+		[key: string]: unknown;
+	} | null;
 	/** The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation. */
 	source?: string | null;
 	source_params?: {
@@ -585,6 +604,16 @@ export type DeleteResult = {
 	rewrite_query?: boolean;
 	/** Minimum similarity score a chunk must reach to be returned. Defaults to 0.4. */
 	score_threshold?: number;
+	/** Search for Agents configuration: the zone and hostname whose agent traffic this instance answers. A new or changed value needs a non-empty zone_id and hostname without colons, a non-empty zone_name, and a canonical DNS hostname (lowercase, no trailing dot) not used by another namespace of the account. Set to null to remove it; omitting it keeps the current value. A null returns error 7133 while the server's current view does not yet show a valid stored link: retry the unlink once the link is visible on read; on unrelated updates, omit search_for_agents. On update, changing it cannot include paused (even unchanged) or a tokenizer change that requires a keyword index reset (error 7134), nor be combined with a public endpoint change that restricts access or cannot be classified safely, or with any submitted custom_domains (error 7110): send those in a separate update. A concurrent update can return error 7133; retry after the Retry-After delay. A value that conflicts with another Search for Agents change in the same request returns error 7132. */
+	search_for_agents: {
+		/** Hostname served by Search for Agents. */
+		hostname: string;
+		/** Zone ID of the hostname. */
+		zone_id: string;
+		/** Name of the zone that owns the hostname. */
+		zone_name: string;
+		[key: string]: unknown;
+	} | null;
 	/** The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation. */
 	source?: string | null;
 	source_params?: {
@@ -767,6 +796,16 @@ export type GetResult = {
 	rewrite_query?: boolean;
 	/** Minimum similarity score a chunk must reach to be returned. Defaults to 0.4. */
 	score_threshold?: number;
+	/** Search for Agents configuration: the zone and hostname whose agent traffic this instance answers. A new or changed value needs a non-empty zone_id and hostname without colons, a non-empty zone_name, and a canonical DNS hostname (lowercase, no trailing dot) not used by another namespace of the account. Set to null to remove it; omitting it keeps the current value. A null returns error 7133 while the server's current view does not yet show a valid stored link: retry the unlink once the link is visible on read; on unrelated updates, omit search_for_agents. On update, changing it cannot include paused (even unchanged) or a tokenizer change that requires a keyword index reset (error 7134), nor be combined with a public endpoint change that restricts access or cannot be classified safely, or with any submitted custom_domains (error 7110): send those in a separate update. A concurrent update can return error 7133; retry after the Retry-After delay. A value that conflicts with another Search for Agents change in the same request returns error 7132. */
+	search_for_agents: {
+		/** Hostname served by Search for Agents. */
+		hostname: string;
+		/** Zone ID of the hostname. */
+		zone_id: string;
+		/** Name of the zone that owns the hostname. */
+		zone_name: string;
+		[key: string]: unknown;
+	} | null;
 	/** The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation. */
 	source?: string | null;
 	source_params?: {
@@ -948,6 +987,16 @@ export type ListResult = ({
 	rewrite_model: string | null;
 	rewrite_query: boolean;
 	score_threshold: number | null;
+	/** Search for Agents configuration: the zone and hostname whose agent traffic this instance answers, or null when it has none. */
+	search_for_agents: {
+		/** Hostname served by Search for Agents. */
+		hostname: string;
+		/** Zone ID of the hostname. */
+		zone_id: string;
+		/** Name of the zone that owns the hostname. */
+		zone_name: string;
+		[key: string]: unknown;
+	} | null;
 	source: string | null;
 	source_params: {
 		/** D1 source configuration of a d1 instance. */
@@ -1033,7 +1082,7 @@ export type MoveRequest = {
 	namespace: string;
 	/** Instance id. */
 	id: string;
-	body?: {
+	body: {
 		/** Target namespace to move the instance into. */
 		new_namespace: string;
 	};
@@ -1054,7 +1103,7 @@ export type MultiChatCompletionsRequest = {
 	account_id: string;
 	/** Namespace name. */
 	name: string;
-	body?: {
+	body: {
 		ai_search_options: {
 			cache?: {
 				cache_threshold?: "super_strict_match" | "close_enough" | "flexible_friend" | "anything_goes";
@@ -1198,7 +1247,7 @@ export type MultiSearchRequest = {
 	account_id: string;
 	/** Namespace name. */
 	name: string;
-	body?: {
+	body: {
 		ai_search_options: {
 			cache?: {
 				cache_threshold?: "super_strict_match" | "close_enough" | "flexible_friend" | "anything_goes";
@@ -1588,6 +1637,15 @@ export type UpdateRequest = {
 		rewrite_query?: boolean;
 		/** Minimum similarity score a chunk must reach to be returned. Defaults to 0.4. */
 		score_threshold?: number;
+		/** Search for Agents configuration: the zone and hostname whose agent traffic this instance answers. A new or changed value needs a non-empty zone_id and hostname without colons, a non-empty zone_name, and a canonical DNS hostname (lowercase, no trailing dot) not used by another namespace of the account. Set to null to remove it; omitting it keeps the current value. A null returns error 7133 while the server's current view does not yet show a valid stored link: retry the unlink once the link is visible on read; on unrelated updates, omit search_for_agents. On update, changing it cannot include paused (even unchanged) or a tokenizer change that requires a keyword index reset (error 7134), nor be combined with a public endpoint change that restricts access or cannot be classified safely, or with any submitted custom_domains (error 7110): send those in a separate update. A concurrent update can return error 7133; retry after the Retry-After delay. A value that conflicts with another Search for Agents change in the same request returns error 7132. */
+		search_for_agents?: {
+			/** Canonical DNS hostname served by Search for Agents. */
+			hostname: string;
+			/** Zone ID of the hostname. */
+			zone_id: string;
+			/** Name of the zone that owns the hostname. */
+			zone_name: string;
+		} | null;
 		/** The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation. */
 		source?: string | null;
 		source_params?: {
@@ -1765,6 +1823,16 @@ export type UpdateResult = {
 	rewrite_query?: boolean;
 	/** Minimum similarity score a chunk must reach to be returned. Defaults to 0.4. */
 	score_threshold?: number;
+	/** Search for Agents configuration: the zone and hostname whose agent traffic this instance answers. A new or changed value needs a non-empty zone_id and hostname without colons, a non-empty zone_name, and a canonical DNS hostname (lowercase, no trailing dot) not used by another namespace of the account. Set to null to remove it; omitting it keeps the current value. A null returns error 7133 while the server's current view does not yet show a valid stored link: retry the unlink once the link is visible on read; on unrelated updates, omit search_for_agents. On update, changing it cannot include paused (even unchanged) or a tokenizer change that requires a keyword index reset (error 7134), nor be combined with a public endpoint change that restricts access or cannot be classified safely, or with any submitted custom_domains (error 7110): send those in a separate update. A concurrent update can return error 7133; retry after the Retry-After delay. A value that conflicts with another Search for Agents change in the same request returns error 7132. */
+	search_for_agents: {
+		/** Hostname served by Search for Agents. */
+		hostname: string;
+		/** Zone ID of the hostname. */
+		zone_id: string;
+		/** Name of the zone that owns the hostname. */
+		zone_name: string;
+		[key: string]: unknown;
+	} | null;
 	/** The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation. */
 	source?: string | null;
 	source_params?: {

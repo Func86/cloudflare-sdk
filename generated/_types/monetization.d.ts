@@ -83,3 +83,8 @@ export type MonetizationRulesetInput = {
 	/** Full desired Payment Required ruleset. An empty array clears all payment rules. The ruleset may contain at most 40 unique wallet addresses; address comparison is case-insensitive. Every address must pass wallet screening before deployment. */
 	rules: MonetizationRuleInput[];
 };
+
+export type WalletsActivationInput = {
+	/** Confirms acceptance of the wallets terms of service. */
+	accepted_terms_of_service: true;
+};

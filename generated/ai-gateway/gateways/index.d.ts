@@ -4,7 +4,7 @@ export * as providers from "./providers/index.js";
 
 export type CreateRequest = {
 	account_id: string;
-	body?: {
+	body: {
 		/** Require authentication for gateway access. New gateways must have authentication enabled. Once enabled, authentication cannot be disabled. */
 		authentication?: boolean;
 		/** Requires customer-provided provider credentials and prevents fallback to Unified Billing. */
@@ -72,6 +72,7 @@ export type CreateRequest = {
 		/** Lets requests to a model use every provider that serves it. When off, a model uses only the providers it launched with, so a provider added later receives none of its traffic. A request that names providers (the cf-aig-allowed-providers header or routing.allowedProviders) can still use any of them. Model aliases (custom/) are not restricted. */
 		multiprovider_enabled?: boolean;
 		otel?: ({
+			/** Names the Secrets Store secret that holds the collector's Authorization header value: `<id>_otel_<authorization>` on a gateway whose `secret_name_format` is `id`, `cf-aig-<internal_id>-otel-<authorization>` on `internal_id`. Saving a gateway checks that the secret exists, except when creating one on `internal_id`: its secret can only be created once the gateway has its internal ID. Until the secret exists, the gateway sends nothing to this destination. */
 			authorization?: string;
 			content_type?: "json" | "protobuf";
 			headers: { [key: string]: string };
@@ -86,6 +87,8 @@ export type CreateRequest = {
 		retry_delay?: number | null;
 		/** Maximum number of retry attempts for failed requests (1-5) */
 		retry_max_attempts?: number | null;
+		/** The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. Set on create only. Without it, a new gateway gets the account's default. `internal_id` is not available to every account yet. */
+		secret_name_format?: "id" | "internal_id";
 		spend_limits?: {
 			enabled?: boolean;
 			rules?: ({
@@ -201,6 +204,7 @@ export type CreateResult = {
 	/** Lets requests to a model use every provider that serves it. When off, a model uses only the providers it launched with, so a provider added later receives none of its traffic. A request that names providers (the cf-aig-allowed-providers header or routing.allowedProviders) can still use any of them. Model aliases (custom/) are not restricted. */
 	multiprovider_enabled?: boolean;
 	otel?: ({
+		/** Names the Secrets Store secret that holds the collector's Authorization header value: `<id>_otel_<authorization>` on a gateway whose `secret_name_format` is `id`, `cf-aig-<internal_id>-otel-<authorization>` on `internal_id`. Saving a gateway checks that the secret exists, except when creating one on `internal_id`: its secret can only be created once the gateway has its internal ID. Until the secret exists, the gateway sends nothing to this destination. */
 		authorization?: string;
 		content_type?: "json" | "protobuf";
 		headers: { [key: string]: string };
@@ -215,6 +219,10 @@ export type CreateResult = {
 	retry_delay?: number | null;
 	/** Maximum number of retry attempts for failed requests (1-5) */
 	retry_max_attempts?: number | null;
+	/** The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. Set on create only. Without it, a new gateway gets the account's default. `internal_id` is not available to every account yet. */
+	secret_name_format: "id" | "internal_id";
+	/** What every Secrets Store secret name this gateway reads starts with: `<id>_` on `secret_name_format` `id`, `cf-aig-<internal_id>-` on `internal_id`. The rest of a name also depends on `secret_name_format`. */
+	secret_name_prefix?: string;
 	spend_limits?: {
 		enabled?: boolean;
 		rules?: ({
@@ -345,6 +353,7 @@ export type DeleteResult = {
 	/** Lets requests to a model use every provider that serves it. When off, a model uses only the providers it launched with, so a provider added later receives none of its traffic. A request that names providers (the cf-aig-allowed-providers header or routing.allowedProviders) can still use any of them. Model aliases (custom/) are not restricted. */
 	multiprovider_enabled?: boolean;
 	otel?: ({
+		/** Names the Secrets Store secret that holds the collector's Authorization header value: `<id>_otel_<authorization>` on a gateway whose `secret_name_format` is `id`, `cf-aig-<internal_id>-otel-<authorization>` on `internal_id`. Saving a gateway checks that the secret exists, except when creating one on `internal_id`: its secret can only be created once the gateway has its internal ID. Until the secret exists, the gateway sends nothing to this destination. */
 		authorization?: string;
 		content_type?: "json" | "protobuf";
 		headers: { [key: string]: string };
@@ -359,6 +368,10 @@ export type DeleteResult = {
 	retry_delay?: number | null;
 	/** Maximum number of retry attempts for failed requests (1-5) */
 	retry_max_attempts?: number | null;
+	/** The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. Set on create only. Without it, a new gateway gets the account's default. `internal_id` is not available to every account yet. */
+	secret_name_format: "id" | "internal_id";
+	/** What every Secrets Store secret name this gateway reads starts with: `<id>_` on `secret_name_format` `id`, `cf-aig-<internal_id>-` on `internal_id`. The rest of a name also depends on `secret_name_format`. */
+	secret_name_prefix?: string;
 	spend_limits?: {
 		enabled?: boolean;
 		rules?: ({
@@ -490,6 +503,7 @@ export type GetResult = {
 	/** Lets requests to a model use every provider that serves it. When off, a model uses only the providers it launched with, so a provider added later receives none of its traffic. A request that names providers (the cf-aig-allowed-providers header or routing.allowedProviders) can still use any of them. Model aliases (custom/) are not restricted. */
 	multiprovider_enabled?: boolean;
 	otel?: ({
+		/** Names the Secrets Store secret that holds the collector's Authorization header value: `<id>_otel_<authorization>` on a gateway whose `secret_name_format` is `id`, `cf-aig-<internal_id>-otel-<authorization>` on `internal_id`. Saving a gateway checks that the secret exists, except when creating one on `internal_id`: its secret can only be created once the gateway has its internal ID. Until the secret exists, the gateway sends nothing to this destination. */
 		authorization?: string;
 		content_type?: "json" | "protobuf";
 		headers: { [key: string]: string };
@@ -504,6 +518,10 @@ export type GetResult = {
 	retry_delay?: number | null;
 	/** Maximum number of retry attempts for failed requests (1-5) */
 	retry_max_attempts?: number | null;
+	/** The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. Set on create only. Without it, a new gateway gets the account's default. `internal_id` is not available to every account yet. */
+	secret_name_format: "id" | "internal_id";
+	/** What every Secrets Store secret name this gateway reads starts with: `<id>_` on `secret_name_format` `id`, `cf-aig-<internal_id>-` on `internal_id`. The rest of a name also depends on `secret_name_format`. */
+	secret_name_prefix?: string;
 	spend_limits?: {
 		enabled?: boolean;
 		rules?: ({
@@ -656,6 +674,7 @@ export type ListResult = ({
 	/** Lets requests to a model use every provider that serves it. When off, a model uses only the providers it launched with, so a provider added later receives none of its traffic. A request that names providers (the cf-aig-allowed-providers header or routing.allowedProviders) can still use any of them. Model aliases (custom/) are not restricted. */
 	multiprovider_enabled?: boolean;
 	otel?: ({
+		/** Names the Secrets Store secret that holds the collector's Authorization header value: `<id>_otel_<authorization>` on a gateway whose `secret_name_format` is `id`, `cf-aig-<internal_id>-otel-<authorization>` on `internal_id`. Saving a gateway checks that the secret exists, except when creating one on `internal_id`: its secret can only be created once the gateway has its internal ID. Until the secret exists, the gateway sends nothing to this destination. */
 		authorization?: string;
 		content_type?: "json" | "protobuf";
 		headers: { [key: string]: string };
@@ -670,6 +689,10 @@ export type ListResult = ({
 	retry_delay?: number | null;
 	/** Maximum number of retry attempts for failed requests (1-5) */
 	retry_max_attempts?: number | null;
+	/** The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. Set on create only. Without it, a new gateway gets the account's default. `internal_id` is not available to every account yet. */
+	secret_name_format: "id" | "internal_id";
+	/** What every Secrets Store secret name this gateway reads starts with: `<id>_` on `secret_name_format` `id`, `cf-aig-<internal_id>-` on `internal_id`. The rest of a name also depends on `secret_name_format`. */
+	secret_name_prefix?: string;
 	spend_limits?: {
 		enabled?: boolean;
 		rules?: ({
@@ -723,7 +746,7 @@ export type UpdateRequest = {
 	account_id: string;
 	/** Unique identifier of the AI Gateway within the account. */
 	id: string;
-	body?: {
+	body: {
 		/** Require authentication for gateway access. New gateways must have authentication enabled. Once enabled, authentication cannot be disabled. */
 		authentication?: boolean;
 		/** Requires customer-provided provider credentials and prevents fallback to Unified Billing. */
@@ -789,6 +812,7 @@ export type UpdateRequest = {
 		/** Lets requests to a model use every provider that serves it. When off, a model uses only the providers it launched with, so a provider added later receives none of its traffic. A request that names providers (the cf-aig-allowed-providers header or routing.allowedProviders) can still use any of them. Model aliases (custom/) are not restricted. */
 		multiprovider_enabled?: boolean;
 		otel?: ({
+			/** Names the Secrets Store secret that holds the collector's Authorization header value: `<id>_otel_<authorization>` on a gateway whose `secret_name_format` is `id`, `cf-aig-<internal_id>-otel-<authorization>` on `internal_id`. Saving a gateway checks that the secret exists, except when creating one on `internal_id`: its secret can only be created once the gateway has its internal ID. Until the secret exists, the gateway sends nothing to this destination. */
 			authorization?: string;
 			content_type?: "json" | "protobuf";
 			headers: { [key: string]: string };
@@ -918,6 +942,7 @@ export type UpdateResult = {
 	/** Lets requests to a model use every provider that serves it. When off, a model uses only the providers it launched with, so a provider added later receives none of its traffic. A request that names providers (the cf-aig-allowed-providers header or routing.allowedProviders) can still use any of them. Model aliases (custom/) are not restricted. */
 	multiprovider_enabled?: boolean;
 	otel?: ({
+		/** Names the Secrets Store secret that holds the collector's Authorization header value: `<id>_otel_<authorization>` on a gateway whose `secret_name_format` is `id`, `cf-aig-<internal_id>-otel-<authorization>` on `internal_id`. Saving a gateway checks that the secret exists, except when creating one on `internal_id`: its secret can only be created once the gateway has its internal ID. Until the secret exists, the gateway sends nothing to this destination. */
 		authorization?: string;
 		content_type?: "json" | "protobuf";
 		headers: { [key: string]: string };
@@ -932,6 +957,10 @@ export type UpdateResult = {
 	retry_delay?: number | null;
 	/** Maximum number of retry attempts for failed requests (1-5) */
 	retry_max_attempts?: number | null;
+	/** The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. Set on create only. Without it, a new gateway gets the account's default. `internal_id` is not available to every account yet. */
+	secret_name_format: "id" | "internal_id";
+	/** What every Secrets Store secret name this gateway reads starts with: `<id>_` on `secret_name_format` `id`, `cf-aig-<internal_id>-` on `internal_id`. The rest of a name also depends on `secret_name_format`. */
+	secret_name_prefix?: string;
 	spend_limits?: {
 		enabled?: boolean;
 		rules?: ({

@@ -5,7 +5,7 @@ export * as public from "./public/index.js";
 
 export type CreateRequest = {
 	account_id: string;
-	body?: {
+	body: {
 		description?: string;
 		model: string;
 		name: string;

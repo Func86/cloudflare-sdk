@@ -4,7 +4,7 @@ import type { Operation } from "#runtime";
 export type CreateRequest = {
 	/** Account ID. */
 	account_id: string;
-	body?: {
+	body: {
 		/** Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy. */
 		alert_enabled?: boolean;
 		/**
@@ -12,6 +12,8 @@ export type CreateRequest = {
 		 * @deprecated
 		 */
 		alert_rollup_enabled?: boolean;
+		/** Opaque JSON object string owned by the dashboard, holding display settings for the saved view such as added charts. It is not part of the query and does not affect alerts. Example: {"version":1,"charts":["top:ATTACKER","time:ATTACKER:APT%2028"]}. At most 16 KB (16,384 bytes). */
+		display_json?: string | null;
 		/** Unique name for the saved query */
 		name: string;
 		/** JSON string containing the query parameters */
@@ -45,6 +47,8 @@ export type CreateResult = {
 	 * @deprecated
 	 */
 	custom_threat_feed_id?: number | null;
+	/** Opaque JSON object string owned by the dashboard, holding display settings for the saved view such as added charts. It is not part of the query and does not affect alerts. Example: {"version":1,"charts":["top:ATTACKER","time:ATTACKER:APT%2028"]}. At most 16 KB (16,384 bytes). Null when unset. */
+	display_json?: string | null;
 	/** Unique identifier for the saved query */
 	id: number;
 	/** Name of the saved query */
@@ -114,6 +118,8 @@ export type EditRequest = {
 		 * @deprecated
 		 */
 		alert_rollup_enabled?: boolean;
+		/** Opaque JSON object string owned by the dashboard, holding display settings for the saved view such as added charts. It is not part of the query and does not affect alerts. Example: {"version":1,"charts":["top:ATTACKER","time:ATTACKER:APT%2028"]}. At most 16 KB (16,384 bytes). Omit to leave unchanged; null clears it. */
+		display_json?: string | null;
 		/** Unique name for the saved query */
 		name?: string;
 		/** JSON string containing the query parameters */
@@ -147,6 +153,8 @@ export type EditResult = {
 	 * @deprecated
 	 */
 	custom_threat_feed_id?: number | null;
+	/** Opaque JSON object string owned by the dashboard, holding display settings for the saved view such as added charts. It is not part of the query and does not affect alerts. Example: {"version":1,"charts":["top:ATTACKER","time:ATTACKER:APT%2028"]}. At most 16 KB (16,384 bytes). Null when unset. */
+	display_json?: string | null;
 	/** Unique identifier for the saved query */
 	id: number;
 	/** Name of the saved query */
@@ -207,6 +215,8 @@ export type GetResult = {
 	 * @deprecated
 	 */
 	custom_threat_feed_id?: number | null;
+	/** Opaque JSON object string owned by the dashboard, holding display settings for the saved view such as added charts. It is not part of the query and does not affect alerts. Example: {"version":1,"charts":["top:ATTACKER","time:ATTACKER:APT%2028"]}. At most 16 KB (16,384 bytes). Null when unset. */
+	display_json?: string | null;
 	/** Unique identifier for the saved query */
 	id: number;
 	/** Name of the saved query */
@@ -265,6 +275,8 @@ export type ListResult = ({
 	 * @deprecated
 	 */
 	custom_threat_feed_id?: number | null;
+	/** Opaque JSON object string owned by the dashboard, holding display settings for the saved view such as added charts. It is not part of the query and does not affect alerts. Example: {"version":1,"charts":["top:ATTACKER","time:ATTACKER:APT%2028"]}. At most 16 KB (16,384 bytes). Null when unset. */
+	display_json?: string | null;
 	/** Unique identifier for the saved query */
 	id: number;
 	/** Name of the saved query */
@@ -315,6 +327,8 @@ export type ReplaceRequest = {
 		 * @deprecated
 		 */
 		alert_rollup_enabled?: boolean;
+		/** Opaque JSON object string owned by the dashboard, holding display settings for the saved view such as added charts. It is not part of the query and does not affect alerts. Example: {"version":1,"charts":["top:ATTACKER","time:ATTACKER:APT%2028"]}. At most 16 KB (16,384 bytes). Omit to leave unchanged; null clears it. */
+		display_json?: string | null;
 		/** Unique name for the saved query */
 		name?: string;
 		/** JSON string containing the query parameters */
@@ -348,6 +362,8 @@ export type ReplaceResult = {
 	 * @deprecated
 	 */
 	custom_threat_feed_id?: number | null;
+	/** Opaque JSON object string owned by the dashboard, holding display settings for the saved view such as added charts. It is not part of the query and does not affect alerts. Example: {"version":1,"charts":["top:ATTACKER","time:ATTACKER:APT%2028"]}. At most 16 KB (16,384 bytes). Null when unset. */
+	display_json?: string | null;
 	/** Unique identifier for the saved query */
 	id: number;
 	/** Name of the saved query */

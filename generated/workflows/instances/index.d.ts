@@ -153,6 +153,13 @@ export type GetResult = {
 	})[];
 	success: boolean | null;
 	trigger: {
+		/** Describes the event that created the instance, for an event trigger. */
+		event?: {
+			/** Lists the fields of the event source that trigger filters match on, named as in trigger filters. */
+			source: { [key: string]: string | number | boolean };
+			/** Specifies the type of the event that created the instance. */
+			type: string;
+		};
 		source: "unknown" | "api" | "binding" | "event" | "cron";
 	};
 	versionId: string;
@@ -195,6 +202,16 @@ export type ListResult = ({
 	modified_on: string;
 	started_on: string | null;
 	status: "queued" | "running" | "paused" | "errored" | "terminated" | "complete" | "waitingForPause" | "waiting" | "rollingBack";
+	trigger?: {
+		/** Describes the event that created the instance, for an event trigger. */
+		event?: {
+			/** Lists the fields of the event source that trigger filters match on, named as in trigger filters. */
+			source: { [key: string]: string | number | boolean };
+			/** Specifies the type of the event that created the instance. */
+			type: string;
+		};
+		source: "unknown" | "api" | "binding" | "event" | "cron";
+	};
 	trigger_source?: "unknown" | "api" | "binding" | "event" | "cron";
 	version_id: string;
 	workflow_id: string;

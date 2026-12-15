@@ -7,7 +7,7 @@ export type CreateRequest = {
 	account_id: string;
 	/** A Resource identifier. */
 	queue_id: string;
-	body?: $mq.ConsumerRequest;
+	body: $mq.ConsumerRequest;
 };
 export type CreateResult = $mq.ConsumerResponse;
 /**

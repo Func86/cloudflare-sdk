@@ -81,7 +81,7 @@ export type AppealReason = "removed" | "misclassified";
 /** Status visible to the account that submitted the report. */
 export type SubmittedAbuseReportStatus = "submitted" | "accepted" | "denied";
 
-/** Submit an appeal for a report. Provide either a list of mitigations to appeal, or an appeal type with its supporting details, but not both. When type is "counter_notice", the counter-notice details are required. "content_removed" and "misclassified" take an optional explanation instead. On DMCA and Trademark reports, "content_removed" is accepted only while the report is in its Notice and Takedown notice period (`has_pending_notice` on the eligibility response). Reports that allow a single appeal (`max_appeals` of 1) never have a notice period and accept it whenever `appealable` is true. Other report types accept "content_removed" whenever `appealable` is true. "misclassified" is not accepted on a report that is or was a DMCA report, or on a Trademark report with no recorded original type, and "counter_notice" is accepted only on DMCA and Trademark reports. */
+/** Submit an appeal for a report. Provide either a list of mitigations to appeal, or an appeal type with its supporting details, but not both. When type is "counter_notice", the counter-notice details are required. "content_removed" and "misclassified" take an optional explanation instead. On DMCA and Trademark reports, "content_removed" is accepted only while the report is in its Notice and Takedown notice period (`has_pending_notice` on the eligibility response). Reports that allow a single appeal (`max_appeals` of 1) never have a notice period and accept it whenever `appealable` is true. Other report types accept "content_removed" whenever `appealable` is true. "misclassified" is not accepted on DMCA and Trademark reports, or on a report that was a DMCA report, and "counter_notice" is accepted only on DMCA and Trademark reports. `allowed_types` on the eligibility response lists the types the report accepts. */
 export type MitigationAppealRequest = {
 	/** List of mitigations to appeal. */
 	appeals?: MitigationAppeal[];
@@ -145,6 +145,8 @@ export type AbuseReport = {
 };
 
 export type AppealEligibility = {
+	/** Appeal types the report accepts right now, given its report type and notice period. Listed even when `appealable` is false, and empty when the report accepts no type. */
+	allowed_types: AppealType[];
 	/** Number of appeals submitted against the report so far. */
 	appeal_count: number;
 	/** Whether the report can currently be appealed under the policy applied to it. */

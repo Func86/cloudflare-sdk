@@ -13,7 +13,7 @@ export type CreateRequest = {
 	/** Rendering backend for this script. Set to `kitesurf` to run it on Kitesurf (beta), which supports CDP only and rejects `keep_alive`, `lab` and `recording`. */
 	browser?: "kitesurf";
 	body: {
-		/** Function body executed against the selected library's runner. */
+		/** A sync or async function expression, not a function body. Its return value is the result, and a returned promise is awaited first. Puppeteer passes { page, browser, request }, Playwright passes { page, context, browser, request }, and CDP passes { send, on, off, sessionId, targetId, request }. */
 		code: string;
 		/** Library the script runs with. Defaults to raw CDP when omitted. */
 		library?: "playwright" | "puppeteer";
@@ -39,7 +39,7 @@ export type ExecuteRequest = {
 	/** Browser session ID */
 	session_id: string;
 	body: {
-		/** Function body executed against the selected library's runner. */
+		/** A sync or async function expression, not a function body. Its return value is the result, and a returned promise is awaited first. Puppeteer passes { page, browser, request }, Playwright passes { page, context, browser, request }, and CDP passes { send, on, off, sessionId, targetId, request }. */
 		code: string;
 		/** Library the script runs with. Defaults to raw CDP when omitted. */
 		library?: "playwright" | "puppeteer";

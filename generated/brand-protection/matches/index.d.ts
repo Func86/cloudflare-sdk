@@ -3,7 +3,7 @@ import type { Operation } from "#runtime";
 
 export type BulkDismissRequest = {
 	account_id: string;
-	body?: {
+	body: {
 		/** `dismiss` to dismiss the matches, or `undismiss` to restore them. */
 		action: "dismiss" | "undismiss";
 		/** Legacy format; prefer `matches`. Match IDs to update. Each ID changes the match for every query that shares it, not just one query. 1 to 100 items; duplicate IDs are rejected. */
@@ -66,6 +66,19 @@ export type GetRequest = {
 	order?: "asc" | "desc";
 };
 export type GetResult = {
+	/** The account's daily new-match limit. `null` when no limit applies or it couldn't be read. Updates to matches already stored are never limited. */
+	daily_limit: {
+		/** New matches this account can store per UTC day. */
+		limit: number;
+		/** True once today's limit is reached; new matches are not stored until `resets_at`. */
+		reached: boolean;
+		/** New matches the account can still store today. */
+		remaining: number;
+		/** Next 00:00 UTC, when the daily count resets. */
+		resets_at: string;
+		/** New matches stored so far today (UTC). */
+		used: number;
+	} | null;
 	matches: ({
 		ai_verdict: "confirmed" | "rejected" | "unavailable" | "not_sent" | null;
 		/** Whether the match is dismissed. Only present for single-query requests. For multi-query requests, use the dismissed field in each match_details entry. */

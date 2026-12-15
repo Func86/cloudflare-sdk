@@ -10,7 +10,7 @@ export type CreateResult = $access.Certificates2;
 /**
  * Add a new SSH Certificate Authority (CA)
  *
- * Adds a new SSH Certificate Authority (CA).
+ * Adds a new SSH Certificate Authority (CA). An account has at most one. Returns 409 with error code 12114 if the account already has one.
  *
  * `POST /accounts/{account_id}/access/gateway_ca`
  *
@@ -21,37 +21,35 @@ export declare const create: Operation<CreateRequest, CreateResult>;
 export type DeleteRequest = {
 	/** Identifier. */
 	account_id: string;
-	/** UUID. */
-	certificate_id: string;
 };
 export type DeleteResult = {
 	/** UUID. */
 	id?: $access.Uuid;
 };
 /**
- * Delete an SSH Certificate Authority (CA)
+ * Delete the SSH Certificate Authority (CA)
  *
- * Deletes an SSH Certificate Authority.
+ * Deletes the account's SSH Certificate Authority (CA). Succeeds, with an empty `id`, if the account has none.
  *
- * `DELETE /accounts/{account_id}/access/gateway_ca/{certificate_id}`
+ * `DELETE /accounts/{account_id}/access/gateway_ca`
  *
  * Token permissions (any one): Access: SSH Auditing Write, Zero Trust Write.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
 
-export type ListRequest = {
+export type GetRequest = {
 	/** Identifier. */
 	account_id: string;
 };
-export type ListResult = $access.Certificates2[];
+export type GetResult = $access.Certificates2;
 /**
- * List SSH Certificate Authorities (CA)
+ * Get the SSH Certificate Authority (CA)
  *
- * Lists SSH Certificate Authorities (CA).
+ * Gets the account's SSH Certificate Authority (CA). An account has at most one. Returns 404 with error code 12112 if the account has none.
  *
  * `GET /accounts/{account_id}/access/gateway_ca`
  *
  * Token permissions (any one): Access: SSH Auditing Write, Access: SSH Auditing Read, Zero Trust Read, Zero Trust Write.
  */
-export declare const list: Operation<ListRequest, ListResult>;
+export declare const get: Operation<GetRequest, GetResult>;

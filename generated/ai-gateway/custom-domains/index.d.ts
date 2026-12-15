@@ -5,7 +5,7 @@ export type CreateRequest = {
 	account_id: string;
 	/** Unique identifier of the AI Gateway within the account. */
 	gateway_id: string;
-	body?: {
+	body: {
 		/** Custom hostname that you own, such as `ai.example.com`. */
 		domain: string;
 		minTLS?: "1.0" | "1.1" | "1.2" | "1.3";

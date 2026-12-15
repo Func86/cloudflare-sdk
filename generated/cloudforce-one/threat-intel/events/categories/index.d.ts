@@ -6,7 +6,7 @@ export * as legacy from "./legacy/index.js";
 export type CreateRequest = {
 	/** Account ID. */
 	account_id: string;
-	body?: {
+	body: {
 		killChain: number;
 		mitreAttack?: string[];
 		mitreCapec?: string[];

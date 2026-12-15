@@ -6,7 +6,7 @@ export * as regions from "./regions/index.js";
 export type CreateRequest = {
 	/** Identifier. */
 	zone_id: string;
-	body?: {
+	body: {
 		/** DNS hostname to be regionalized, must be a subdomain of the zone. Wildcards are supported for one level, e.g `*.example.com` */
 		hostname: $dls.Hostname;
 		/** Identifying key for the region */
@@ -51,7 +51,7 @@ export type EditRequest = {
 	zone_id: string;
 	/** DNS hostname to be regionalized, must be a subdomain of the zone. Wildcards are supported for one level, e.g `*.example.com` */
 	hostname: string;
-	body?: {
+	body: {
 		/** Identifying key for the region */
 		region_key: $dls.RegionKey;
 	};

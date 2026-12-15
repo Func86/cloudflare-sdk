@@ -25,7 +25,7 @@ export type UpdateRequest = {
 	account_id: string;
 	/** Must be default-tagging-skill; configures the managed default tagging skill */
 	skill_id: "default-tagging-skill";
-	body?: {
+	body: {
 		/** Up to 100 unique tag category UUIDs that the managed default tagging skill may select tags from. */
 		category_uuids: string[];
 	};

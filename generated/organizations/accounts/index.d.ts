@@ -65,6 +65,17 @@ export type ListRequest = {
 	 */
 	include_total?: boolean;
 	/**
+	 * When true, returns the accounts attached to the organization and to every
+	 * sub-organization below it, at any depth. Use `parent_organization_id` on each
+	 * account to see where it is attached. Only active sub-organizations contribute
+	 * accounts: the accounts attached directly to a deleted sub-organization are omitted,
+	 * even with `status=deleted`, but active sub-organizations below it are still
+	 * included. Page tokens from a subtree listing (`true`) cannot be used in a direct
+	 * listing (`false` or omitted), or the reverse. Does not apply to
+	 * `GET /tenants/{tenant_id}/accounts`. Defaults to false.
+	 */
+	include_descendants?: boolean;
+	/**
 	 * An opaque token returned from the last list response that when
 	 * provided will retrieve the next page.
 	 *
@@ -82,8 +93,11 @@ export type ListItem = RootItem<ListResult>;
 /**
  * List organization accounts
  *
- * Retrieve the accounts immediately attached to a specific organization. Accounts
- * attached to sub-organizations are not included. Use `page_token` and `page_size` for cursor
+ * Retrieve the accounts attached to a specific organization. By default only accounts
+ * immediately attached to the organization are returned and accounts attached to
+ * sub-organizations are not included. Set `include_descendants=true` to also return the
+ * accounts attached to every sub-organization below it, at any depth. Each account
+ * carries `parent_organization_id`. Use `page_token` and `page_size` for cursor
  * pagination. The default response uses Account fields;
  * `Accept: application/json; legacy=true` requests the LegacyAccount representation.
  *

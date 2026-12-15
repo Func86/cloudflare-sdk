@@ -5,19 +5,53 @@ export type CreateRequest = {
 	account_id: string;
 	/** Unique identifier of the AI Gateway within the account. */
 	gateway_id: string;
-	body?: {
+	body: ({
+		alias: string;
+		/** An IAM role in your AWS account for AI Gateway to assume, in place of a key. */
+		aws_role: {
+			/** ARN of the IAM role in your AWS account that AI Gateway assumes for requests. The role's trust policy must allow AI Gateway as the returned OIDC fields describe. */
+			role_arn: string;
+			/** AWS region whose STS endpoint AI Gateway calls to assume the role. STS must be active for this region in your account. It does not set the Bedrock region. */
+			sts_region: string;
+		};
+		default_config: boolean;
+		provider_slug: "aws-bedrock";
+		rate_limit?: number;
+		rate_limit_period?: number;
+	} & {
+		secret?: never;
+		secret_id?: never;
+	}) | ({
 		alias: string;
 		default_config: boolean;
+		/** The provider the key is for, such as `openai`. On a gateway whose `secret_name_format` is `internal_id`, a custom provider's keys are stored under its `id`, not `custom-<slug>`. */
 		provider_slug: string;
 		rate_limit?: number;
 		rate_limit_period?: number;
-		/** Provider API key to store in the Secrets Store configured on the gateway. */
+		/** Provider API key to store in the Secrets Store configured on the gateway, under the name the response's `secret_name` gives. Omit it to use a secret already stored under that name. */
 		secret?: string;
 		secret_id?: string;
-	};
+	} & {
+		aws_role?: never;
+	});
 };
 export type CreateResult = {
 	alias: string;
+	/** The IAM role AI Gateway assumes for aws-bedrock requests, for a config that holds a role instead of a key. */
+	aws_role?: {
+		/** Audience of the IAM OpenID Connect provider. The trust policy requires it as `aud`. */
+		oidc_audience: string;
+		/** Issuer URL of the IAM OpenID Connect provider to create in your AWS account. The role trusts this provider. */
+		oidc_issuer: string;
+		/** AI Gateway's identity at the issuer. The trust policy requires it as `sub`. */
+		oidc_subject: string;
+		/** ARN of the IAM role in your AWS account that AI Gateway assumes for requests. The role's trust policy must allow AI Gateway as the returned OIDC fields describe. */
+		role_arn: string;
+		/** Session name that AI Gateway uses for this account. The trust policy requires it as `sts:RoleSessionName`, so that only requests for this account can assume the role. */
+		role_session_name: string;
+		/** AWS region whose STS endpoint AI Gateway calls to assume the role. STS must be active for this region in your account. It does not set the Bedrock region. */
+		sts_region: string;
+	};
 	default_config: boolean;
 	/** Unique identifier of the AI Gateway within the account. */
 	gateway_id: string;
@@ -25,16 +59,19 @@ export type CreateResult = {
 	/** UTC date (YYYY-MM-DD) the gateway last selected this key to authenticate a request to the provider, whether or not the request succeeded. Updated at most once a day. Null if the gateway has not used the key since this field was introduced. */
 	last_used_at?: string | null;
 	modified_at: string;
+	/** The provider the key is for, such as `openai`. On a gateway whose `secret_name_format` is `internal_id`, a custom provider's keys are stored under its `id`, not `custom-<slug>`. */
 	provider_slug: string;
 	rate_limit?: number;
 	rate_limit_period?: number;
 	secret_id: string;
+	/** The name of the Secrets Store secret the gateway reads this config's key from, for example `my-gateway_openai_default` on a gateway whose `secret_name_format` is `id`, or `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default` on `internal_id`. A Google Vertex key also has two parts, named with `_part_1` and `_part_2` added on `id`, or `-part-1` and `-part-2` on `internal_id`. Absent for a config that holds no key. */
+	secret_name?: string;
 	secret_preview: string;
 };
 /**
  * Store a provider key
  *
- * Stores an upstream AI provider API key for an AI Gateway in the Secrets Store configured on the gateway, with an optional rate limit. Pass `secret` to store a new key, or omit it to use an existing Secrets Store secret.
+ * Stores an upstream AI provider API key for an AI Gateway in the Secrets Store configured on the gateway, with an optional rate limit. Pass `secret` to store a new key, or omit it to use an existing Secrets Store secret. For aws-bedrock, pass `aws_role` instead to have AI Gateway assume an IAM role in your AWS account.
  *
  * `POST /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/provider_configs`
  *
@@ -50,6 +87,21 @@ export type DeleteRequest = {
 };
 export type DeleteResult = {
 	alias: string;
+	/** The IAM role AI Gateway assumes for aws-bedrock requests, for a config that holds a role instead of a key. */
+	aws_role?: {
+		/** Audience of the IAM OpenID Connect provider. The trust policy requires it as `aud`. */
+		oidc_audience: string;
+		/** Issuer URL of the IAM OpenID Connect provider to create in your AWS account. The role trusts this provider. */
+		oidc_issuer: string;
+		/** AI Gateway's identity at the issuer. The trust policy requires it as `sub`. */
+		oidc_subject: string;
+		/** ARN of the IAM role in your AWS account that AI Gateway assumes for requests. The role's trust policy must allow AI Gateway as the returned OIDC fields describe. */
+		role_arn: string;
+		/** Session name that AI Gateway uses for this account. The trust policy requires it as `sts:RoleSessionName`, so that only requests for this account can assume the role. */
+		role_session_name: string;
+		/** AWS region whose STS endpoint AI Gateway calls to assume the role. STS must be active for this region in your account. It does not set the Bedrock region. */
+		sts_region: string;
+	};
 	default_config: boolean;
 	/** Unique identifier of the AI Gateway within the account. */
 	gateway_id: string;
@@ -57,10 +109,13 @@ export type DeleteResult = {
 	/** UTC date (YYYY-MM-DD) the gateway last selected this key to authenticate a request to the provider, whether or not the request succeeded. Updated at most once a day. Null if the gateway has not used the key since this field was introduced. */
 	last_used_at?: string | null;
 	modified_at: string;
+	/** The provider the key is for, such as `openai`. On a gateway whose `secret_name_format` is `internal_id`, a custom provider's keys are stored under its `id`, not `custom-<slug>`. */
 	provider_slug: string;
 	rate_limit?: number;
 	rate_limit_period?: number;
 	secret_id: string;
+	/** The name of the Secrets Store secret the gateway reads this config's key from, for example `my-gateway_openai_default` on a gateway whose `secret_name_format` is `id`, or `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default` on `internal_id`. A Google Vertex key also has two parts, named with `_part_1` and `_part_2` added on `id`, or `-part-1` and `-part-2` on `internal_id`. Absent for a config that holds no key. */
+	secret_name?: string;
 	secret_preview: string;
 };
 /**
@@ -83,6 +138,21 @@ export type GetRequest = {
 };
 export type GetResult = {
 	alias: string;
+	/** The IAM role AI Gateway assumes for aws-bedrock requests, for a config that holds a role instead of a key. */
+	aws_role?: {
+		/** Audience of the IAM OpenID Connect provider. The trust policy requires it as `aud`. */
+		oidc_audience: string;
+		/** Issuer URL of the IAM OpenID Connect provider to create in your AWS account. The role trusts this provider. */
+		oidc_issuer: string;
+		/** AI Gateway's identity at the issuer. The trust policy requires it as `sub`. */
+		oidc_subject: string;
+		/** ARN of the IAM role in your AWS account that AI Gateway assumes for requests. The role's trust policy must allow AI Gateway as the returned OIDC fields describe. */
+		role_arn: string;
+		/** Session name that AI Gateway uses for this account. The trust policy requires it as `sts:RoleSessionName`, so that only requests for this account can assume the role. */
+		role_session_name: string;
+		/** AWS region whose STS endpoint AI Gateway calls to assume the role. STS must be active for this region in your account. It does not set the Bedrock region. */
+		sts_region: string;
+	};
 	default_config: boolean;
 	/** Unique identifier of the AI Gateway within the account. */
 	gateway_id: string;
@@ -90,10 +160,13 @@ export type GetResult = {
 	/** UTC date (YYYY-MM-DD) the gateway last selected this key to authenticate a request to the provider, whether or not the request succeeded. Updated at most once a day. Null if the gateway has not used the key since this field was introduced. */
 	last_used_at?: string | null;
 	modified_at: string;
+	/** The provider the key is for, such as `openai`. On a gateway whose `secret_name_format` is `internal_id`, a custom provider's keys are stored under its `id`, not `custom-<slug>`. */
 	provider_slug: string;
 	rate_limit?: number;
 	rate_limit_period?: number;
 	secret_id: string;
+	/** The name of the Secrets Store secret the gateway reads this config's key from, for example `my-gateway_openai_default` on a gateway whose `secret_name_format` is `id`, or `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default` on `internal_id`. A Google Vertex key also has two parts, named with `_part_1` and `_part_2` added on `id`, or `-part-1` and `-part-2` on `internal_id`. Absent for a config that holds no key. */
+	secret_name?: string;
 	secret_preview: string;
 };
 /**
@@ -116,6 +189,21 @@ export type ListRequest = {
 };
 export type ListResult = ({
 	alias: string;
+	/** The IAM role AI Gateway assumes for aws-bedrock requests, for a config that holds a role instead of a key. */
+	aws_role?: {
+		/** Audience of the IAM OpenID Connect provider. The trust policy requires it as `aud`. */
+		oidc_audience: string;
+		/** Issuer URL of the IAM OpenID Connect provider to create in your AWS account. The role trusts this provider. */
+		oidc_issuer: string;
+		/** AI Gateway's identity at the issuer. The trust policy requires it as `sub`. */
+		oidc_subject: string;
+		/** ARN of the IAM role in your AWS account that AI Gateway assumes for requests. The role's trust policy must allow AI Gateway as the returned OIDC fields describe. */
+		role_arn: string;
+		/** Session name that AI Gateway uses for this account. The trust policy requires it as `sts:RoleSessionName`, so that only requests for this account can assume the role. */
+		role_session_name: string;
+		/** AWS region whose STS endpoint AI Gateway calls to assume the role. STS must be active for this region in your account. It does not set the Bedrock region. */
+		sts_region: string;
+	};
 	default_config: boolean;
 	/** Unique identifier of the AI Gateway within the account. */
 	gateway_id: string;
@@ -123,10 +211,13 @@ export type ListResult = ({
 	/** UTC date (YYYY-MM-DD) the gateway last selected this key to authenticate a request to the provider, whether or not the request succeeded. Updated at most once a day. Null if the gateway has not used the key since this field was introduced. */
 	last_used_at?: string | null;
 	modified_at: string;
+	/** The provider the key is for, such as `openai`. On a gateway whose `secret_name_format` is `internal_id`, a custom provider's keys are stored under its `id`, not `custom-<slug>`. */
 	provider_slug: string;
 	rate_limit?: number;
 	rate_limit_period?: number;
 	secret_id: string;
+	/** The name of the Secrets Store secret the gateway reads this config's key from, for example `my-gateway_openai_default` on a gateway whose `secret_name_format` is `id`, or `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default` on `internal_id`. A Google Vertex key also has two parts, named with `_part_1` and `_part_2` added on `id`, or `-part-1` and `-part-2` on `internal_id`. Absent for a config that holds no key. */
+	secret_name?: string;
 	secret_preview: string;
 })[];
 export type ListItem = RootItem<ListResult>;
@@ -170,13 +261,28 @@ export type UpdateRequest = {
 	/** Unique identifier of the AI Gateway within the account. */
 	gateway_id: string;
 	id: string;
-	body?: {
+	body: {
 		/** Provider API key to store in the Secrets Store configured on the gateway. */
 		secret: string;
 	};
 };
 export type UpdateResult = {
 	alias: string;
+	/** The IAM role AI Gateway assumes for aws-bedrock requests, for a config that holds a role instead of a key. */
+	aws_role?: {
+		/** Audience of the IAM OpenID Connect provider. The trust policy requires it as `aud`. */
+		oidc_audience: string;
+		/** Issuer URL of the IAM OpenID Connect provider to create in your AWS account. The role trusts this provider. */
+		oidc_issuer: string;
+		/** AI Gateway's identity at the issuer. The trust policy requires it as `sub`. */
+		oidc_subject: string;
+		/** ARN of the IAM role in your AWS account that AI Gateway assumes for requests. The role's trust policy must allow AI Gateway as the returned OIDC fields describe. */
+		role_arn: string;
+		/** Session name that AI Gateway uses for this account. The trust policy requires it as `sts:RoleSessionName`, so that only requests for this account can assume the role. */
+		role_session_name: string;
+		/** AWS region whose STS endpoint AI Gateway calls to assume the role. STS must be active for this region in your account. It does not set the Bedrock region. */
+		sts_region: string;
+	};
 	default_config: boolean;
 	/** Unique identifier of the AI Gateway within the account. */
 	gateway_id: string;
@@ -184,10 +290,13 @@ export type UpdateResult = {
 	/** UTC date (YYYY-MM-DD) the gateway last selected this key to authenticate a request to the provider, whether or not the request succeeded. Updated at most once a day. Null if the gateway has not used the key since this field was introduced. */
 	last_used_at?: string | null;
 	modified_at: string;
+	/** The provider the key is for, such as `openai`. On a gateway whose `secret_name_format` is `internal_id`, a custom provider's keys are stored under its `id`, not `custom-<slug>`. */
 	provider_slug: string;
 	rate_limit?: number;
 	rate_limit_period?: number;
 	secret_id: string;
+	/** The name of the Secrets Store secret the gateway reads this config's key from, for example `my-gateway_openai_default` on a gateway whose `secret_name_format` is `id`, or `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default` on `internal_id`. A Google Vertex key also has two parts, named with `_part_1` and `_part_2` added on `id`, or `-part-1` and `-part-2` on `internal_id`. Absent for a config that holds no key. */
+	secret_name?: string;
 	secret_preview: string;
 };
 /**

@@ -23,7 +23,7 @@ export declare const beginVerification: Operation<BeginVerificationRequest, Begi
 export type CreateRequest = {
 	/** Account identifier tag. */
 	account_id: string;
-	body?: {
+	body: {
 		/** Begin the verification process after creation */
 		begin_verification?: boolean;
 		/** Email domain of the new SSO connector */

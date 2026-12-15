@@ -6,7 +6,7 @@ export * as preferences from "./preferences/index.js";
 export type CreateRequest = {
 	/** Account ID. */
 	account_id: string;
-	body?: {
+	body: {
 		/** If true, then anyone can search the dataset. If false, then its limited to the account. */
 		isPublic: boolean;
 		/** Used to describe the dataset within the account context. */
@@ -57,7 +57,7 @@ export type EditRequest = {
 	account_id: string;
 	/** Dataset ID. */
 	dataset_id: string;
-	body?: {
+	body: {
 		/** If true, then anyone can search the dataset. If false, then its limited to the account. */
 		isPublic: boolean;
 		/** Used to describe the dataset within the account context. */
@@ -281,7 +281,7 @@ export type ReplaceRequest = {
 	account_id: string;
 	/** Dataset ID. */
 	dataset_id: string;
-	body?: {
+	body: {
 		/** If true, then anyone can search the dataset. If false, then its limited to the account. */
 		isPublic: boolean;
 		/** Used to describe the dataset within the account context. */

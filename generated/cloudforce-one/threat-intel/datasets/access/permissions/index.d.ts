@@ -6,7 +6,7 @@ export type CreateRequest = {
 	account_id: string;
 	/** Dataset UUID. */
 	dataset_id: string;
-	body?: {
+	body: {
 		role: "read" | "write";
 		subjectId: string;
 		subjectType: "account" | "group";
@@ -91,7 +91,7 @@ export type UpdateRequest = {
 	/** Dataset UUID. */
 	dataset_id: string;
 	grant_id: string;
-	body?: {
+	body: {
 		role: "read" | "write";
 	};
 };

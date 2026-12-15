@@ -5,7 +5,7 @@ export type CreateRequest = {
 	account_id: string;
 	gateway_id: string;
 	id: string;
-	body?: {
+	body: {
 		elements: ({
 			id: string;
 			outputs: {

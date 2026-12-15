@@ -3,7 +3,7 @@ import type { Operation, PagedOperation, RootItem } from "#runtime";
 
 export type CreateRequest = {
 	account_id: string;
-	body?: {
+	body: {
 		cf_api_id: string;
 		cf_api_key?: string;
 		legacy?: boolean;
@@ -118,7 +118,7 @@ export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
 export type UpdateRequest = {
 	account_id: string;
 	id: string;
-	body?: {
+	body: {
 		cf_api_id: string;
 		cf_api_key?: string;
 		legacy?: boolean;

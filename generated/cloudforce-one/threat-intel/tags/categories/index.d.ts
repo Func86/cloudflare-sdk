@@ -6,7 +6,7 @@ export * as legacy from "./legacy/index.js";
 export type CreateRequest = {
 	/** Account ID. */
 	account_id: string;
-	body?: {
+	body: {
 		description?: string;
 		name: string;
 		/** Optional array of FieldDefinition objects defining custom fields for tags in this category. Persisted as JSON; returned as a parsed array. */

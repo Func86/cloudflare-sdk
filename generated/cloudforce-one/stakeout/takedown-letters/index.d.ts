@@ -4,7 +4,7 @@ import type { Operation } from "#runtime";
 export type CreateRequest = {
 	account_id: string;
 	notice_id: number | string;
-	body?: {
+	body: {
 		fields: {
 			discoveryDate?: string;
 			domain?: string;
@@ -67,7 +67,7 @@ export { delete_ as delete };
 
 export type GenerateRequest = {
 	account_id: string;
-	body?: {
+	body: {
 		createNotice?: boolean;
 		fields: {
 			discoveryDate?: string;

@@ -56,7 +56,7 @@ export declare const listMarkdownSupportedFormats: Operation<ListMarkdownSupport
 export type RunRequest = {
 	/** Cloudflare account ID used for this AI model request. */
 	account_id: string;
-	body?: {
+	body: {
 		/** JSON object containing the selected model's input fields, such as prompt or messages. Do not include model or options inside this object. */
 		input: { [key: string]: unknown };
 		/** The AI model to execute (e.g., @cf/google/gemma-4-26b-a4b-it, openai/gpt-5.5, anthropic/claude-opus-4.7) */
@@ -450,7 +450,7 @@ export declare const runModel: Operation<RunModelRequest, RunModelResult>;
 export type ToMarkdownRequest = {
 	/** Cloudflare account ID used for this AI model request. */
 	account_id: string;
-	body?: FormData | {
+	body: FormData | {
 		/** Files to convert, supplied as multipart file uploads. */
 		files: (Blob | string)[];
 	};
@@ -475,7 +475,7 @@ export declare const toMarkdown: Operation<ToMarkdownRequest, ToMarkdownResult>;
 
 export type WebsearchRequest = {
 	account_id: string;
-	body?: {
+	body: {
 		byokAlias?: string;
 		limit?: number;
 		options: {

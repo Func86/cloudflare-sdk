@@ -5,7 +5,7 @@ import type * as $cloudflare_pipelines from "../../_types/cloudflare-pipelines.j
 export type CreateRequest = {
 	/** Specifies the public ID of the account. */
 	account_id: string;
-	body?: {
+	body: {
 		/** Defines the configuration of the R2 Sink. */
 		config?: $cloudflare_pipelines.R2Table | $cloudflare_pipelines.R2DataCatalogTable;
 		/** Defines the output data format of a sink. */

@@ -10,7 +10,7 @@ export * as subscriptions from "./subscriptions/index.js";
 export type CreateRequest = {
 	/** A Resource identifier. */
 	account_id: string;
-	body?: {
+	body: {
 		jurisdiction?: $mq.Jurisdiction;
 		queue_name: $mq.QueueName;
 		/** Optional delivery and message retention settings for the new queue. */
@@ -96,6 +96,8 @@ export type ListRequest = {
 	page?: number;
 	/** Number of queues per page. Takes precedence over the legacy perPage query parameter. */
 	per_page?: number;
+	/** Filter queues by exact name. Repeat this parameter to match any of the supplied names. */
+	name?: string[];
 };
 export type ListResult = $mq.Queue[];
 export type ListItem = RootItem<ListResult>;

@@ -4,7 +4,7 @@ import type { Operation, PagedOperation, RootItem } from "#runtime";
 export type CreateRequest = {
 	/** Cloudflare account ID. */
 	account_id: string;
-	body?: {
+	body: {
 		/** The email address to suppress. */
 		email: string;
 		/** Expiration timestamp for the suppression. Omit or set to null for a permanent suppression that never expires. */
@@ -177,7 +177,7 @@ export declare const get: Operation<GetRequest, GetResult>;
 export type ImportRequest = {
 	/** Cloudflare account ID. */
 	account_id: string;
-	body?: {
+	body: {
 		/** Suppressions to import. Items with the same email address and scope are deduplicated before processing. */
 		items: ({
 			/** The email address to suppress. */

@@ -89,6 +89,8 @@ export type Flag = {
 	key: string;
 	/** Key-value metadata associated with the flag. Returned only when the flag has metadata. */
 	metadata?: { [key: string]: boolean | string | number };
+	/** Whether the flag can be evaluated without credentials. */
+	public: boolean;
 	/** Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`. */
 	rules: Rule[];
 	/** Server-inferred value type shared by all of the flag's variations. */
@@ -100,6 +102,13 @@ export type Flag = {
 };
 
 export type FlagDefinitions = {
+	/** Stream advertised when `Flagship-Event-Stream: sse` is requested and a ticket is available. */
+	eventStreams?: {
+		inactivityDelaySec: number;
+		type: "sse";
+		/** Single-use, ticket-authenticated SSE URL. */
+		url: string;
+	}[];
 	flags: { [key: string]: {
 		/** Variation the API serves when the flag is off, or when it's on but no rule matches the context. Must be a key in `variations`. */
 		default_variation: string;
@@ -109,10 +118,16 @@ export type FlagDefinitions = {
 		key: string;
 		/** Key-value metadata associated with the flag. Returned only when the flag has metadata. */
 		metadata?: { [key: string]: boolean | string | number };
+		/** Present only on flags that can be evaluated without credentials. */
+		public?: true;
 		rules: EvaluationRule[];
 		/** Map of variation name to value. All values share the same type (boolean, string, number, or JSON object/array), and each serialized value stays within 10KB. */
 		variations: { [key: string]: JsonValue };
 	} };
+	metadata: {
+		/** Hash of the configuration used for this response. */
+		version: string;
+	};
 };
 
 export type FlagsPage = Flag[];
@@ -145,8 +160,19 @@ export type LogicalCondition4 = {
 };
 
 export type OfrepBulkEvaluationResponse = {
+	/** Stream advertised when `Flagship-Event-Stream: sse` is requested and a ticket is available. */
+	eventStreams?: {
+		inactivityDelaySec: number;
+		type: "sse";
+		/** Single-use, ticket-authenticated SSE URL. */
+		url: string;
+	}[];
 	/** One entry per flag in the app. A flag with an invalid config is reported as a failure entry. */
 	flags: (OfrepEvaluationSuccess | OfrepEvaluationFailure)[];
+	metadata: {
+		/** Hash of the configuration used for this response. */
+		version: string;
+	};
 };
 
 export type OfrepEvaluationFailure = {

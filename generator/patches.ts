@@ -21,22 +21,6 @@ export interface SpecPatch {
 const AOZ = '/{account_or_zone}/{account_or_zone_id}';
 const ARTIFACTS_RAW = operationPointer('/accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}/raw/{ref}/{path}', 'get');
 
-/** Domain Connect's routes as the spec writes them, and where the API serves them. */
-const DOMAIN_CONNECT_ROUTES: Readonly<Record<string, string>> = {
-	'/v2/{domain}/settings': '/dns/domainconnect/v2/{domain}/settings',
-	'/v2/provconf/{provider}/{service}/{account}': '/dns/domainconnect/v2/provconf/{provider}/{service}/{account}',
-	'/v2/domainTemplates/providers/{provider}/services/{service}':
-		'/dns/domainconnect/v2/domainTemplates/providers/{provider}/services/{service}',
-	'/v1/verify': '/dns/domainconnect/v2/verify',
-};
-
-/** Whether a path item, or an operation in it, declares servers of its own. */
-function declaresServers(pathItem: Schema): boolean {
-	return [pathItem, ...Object.values<unknown>(pathItem)].some(
-		(node) => typeof node === 'object' && node !== null && !Array.isArray(node) && (node as Schema)['servers'] !== undefined,
-	);
-}
-
 /** What a Logpush job has that its model leaves out. */
 const LOGPUSH_JOB_FIELDS: readonly [string, Schema][] = [
 	['filter', { $ref: '#/components/schemas/logpush_filter' }],
@@ -59,6 +43,9 @@ const R2_ONE_SELECTOR =
 const SPLIT_TUNNEL_ONE_TARGET =
 	'Split Tunnel entries with neither `address` nor `host`, or with both, got 400, 2049, "host and Address both cannot be empty" or "cannot be present", in the exclude and include lists of a probe device profile and in its own `exclude`, on the playground account, 2026-12-03. Either alone was stored, and an unknown key was dropped. The descriptions say only one.';
 
+const RESPONSE_HEADER_ONE_SOURCE =
+	'Dry runs of a block rule whose response had a header with neither `value` nor `expression`, or with both, got 400, 20322, "exactly one of value or expression must be set", on the playground zone, 2026-12-15. Either alone got past that, to the plan refusing a custom response. The spec says so in a `oneOf` beside the properties.';
+
 const PROFILE_IDS =
 	'Profiling a probe Worker\'s latest version with actor_id alone, and with namespace_id alone, got 400, 10004, on the playground account, 2026-11-25. Both, made up, got past that to 404, 10066, and neither to 404, 10393. The descriptions say they go together. A preview deployment\'s profile shares the body.';
 
@@ -79,6 +66,24 @@ const WORKER_TRANSFORMATIONS_SET =
 
 const RULESET_WITHOUT_RULES =
 	'An empty zone ruleset came back without rules from every read and write tried on the playground zone, 2026-11-08, including deleting its last rule. So did a managed ruleset read by a tag no rule has. All had version and last_updated.';
+
+/**
+ * Makes an object that takes exactly one of `fields` a `oneOf` of a member for each, which
+ * requires it. A member has only its own fields, so none says whether it takes other keys.
+ */
+function splitByField(node: Schema, fields: readonly string[]): void {
+	const properties = node['properties'] as Record<string, Schema>;
+	const shared = Object.fromEntries(Object.entries(properties).filter(([name]) => !fields.includes(name)));
+	const required = (node['required'] as string[] | undefined) ?? [];
+	node['oneOf'] = fields.map((name) => ({
+		type: 'object',
+		properties: { ...structuredClone(shared), [name]: properties[name] },
+		required: [...required, name],
+	}));
+	for (const key of ['type', 'properties', 'required', 'additionalProperties']) {
+		delete node[key];
+	}
+}
 
 /** The result of a ruleset response, which requires `rules` that an empty ruleset leaves out. */
 function rulesetRulesOptional(id: string, pointer: string): SpecPatch {
@@ -277,6 +282,26 @@ export const SPEC_PATCHES: readonly SpecPatch[] = [
 		},
 	},
 	{
+		id: 'ai-gateway-provider-role-or-key',
+		evidence:
+			'An aws-bedrock provider with an `aws_role` beside a `secret`, or beside a `secret_id`, got 400, 7001, "Unrecognized key(s) in object", on the playground account, 2026-12-15. The two members of the spec\'s `anyOf` take no key but their own, so a body is one of them only.',
+		pointer: operationPointer('/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/provider_configs', 'post'),
+		applies: (node) => {
+			const members = node['requestBody']?.['content']?.['application/json']?.['schema']?.['anyOf'] as Schema[] | undefined;
+			return (
+				node[EXCLUSIVE_BODY] === undefined &&
+				members?.every((member) => member['additionalProperties'] === false) === true &&
+				members.some((member) => member['properties']?.['aws_role'] !== undefined)
+			);
+		},
+		apply: (node) => {
+			const schema = node['requestBody']['content']['application/json']['schema'] as Schema;
+			schema['oneOf'] = schema['anyOf'];
+			delete schema['anyOf'];
+			node[EXCLUSIVE_BODY] = true;
+		},
+	},
+	{
 		id: 'artifacts-raw-path-slashes',
 		evidence:
 			'Its description says "File path. May contain slashes.", so it needs the allowReserved that R2 object keys declare. Not called: the test account gets a 403 from Artifacts, 2026-11-07.',
@@ -315,6 +340,43 @@ export const SPEC_PATCHES: readonly SpecPatch[] = [
 	scriptEventStream('browser-run-script-create-event-stream', '/accounts/{account_id}/browser-rendering/script'),
 	scriptEventStream('browser-run-script-execute-event-stream', '/accounts/{account_id}/browser-rendering/script/{session_id}'),
 	{
+		id: 'browser-run-crawl-record-json',
+		evidence:
+			'Crawl records read as json on the playground account, 2026-12-15, came back as application/json where the extraction gave an object or an array, and as text/plain where it gave a number or a string. The spec declares the JSON body a string too.',
+		pointer: `${operationPointer('/accounts/{account_id}/browser-rendering/crawl/{job_id}/records/{record_id}/{format}', 'get')}/responses/200/content/application~1json/schema`,
+		applies: (node, doc) => node['type'] === 'string' && doc.components['schemas']?.['brapi_CrawlJsonValue'] !== undefined,
+		apply: (node) => {
+			const value = { $ref: '#/components/schemas/brapi_CrawlJsonValue' };
+			delete node['type'];
+			node['anyOf'] = [
+				{ type: 'object', additionalProperties: value },
+				{ type: 'array', items: value },
+			];
+		},
+	},
+	{
+		id: 'browser-watermark-replace-if-match',
+		evidence:
+			'A PUT of a probe watermark without If-Match got 428, 1105, "If-Match header is required for updates", on the playground account, 2026-12-15. With the watermark\'s `etag` it was stored, and with another it got 412, 1104. The spec declares no such header.',
+		pointer: operationPointer('/accounts/{account_id}/browser-isolation/watermarks/{watermarkId}', 'put'),
+		applies: (node, doc) => {
+			const spec = new Spec(doc);
+			return (
+				Array.isArray(node['parameters']) &&
+				!(node['parameters'] as Schema[]).some((parameter) => String(spec.deref(parameter)['name']).toLowerCase() === 'if-match')
+			);
+		},
+		apply: (node) => {
+			(node['parameters'] as Schema[]).push({
+				name: 'If-Match',
+				in: 'header',
+				required: true,
+				description: "The watermark's `etag`, as it was last read or written. The API refuses another with a 412.",
+				schema: { type: 'string' },
+			});
+		},
+	},
+	{
 		id: 'builds-by-version-key',
 		evidence:
 			"GET /accounts/{id}/builds/builds with 10 version IDs returned { builds } with a build under each ID asked for, and none of the builds had a worker_version_id, 2026-11-08. The spec doesn't say what the key is.",
@@ -322,23 +384,6 @@ export const SPEC_PATCHES: readonly SpecPatch[] = [
 		applies: (node) => node['description'] === undefined && node['additionalProperties'] !== undefined,
 		apply: (node) => {
 			node['description'] = "Each build under the ID of the Worker version it was asked for, as a build doesn't name its version.";
-		},
-	},
-	{
-		id: 'dns-domainconnect-routes',
-		evidence:
-			'Under /dns/domainconnect, which the API gives as its urlAPI, GET v2/setuna.top/settings returned its settings and made-up providers and templates got "unknown provider" and "unknown template", 2026-11-12. The spec\'s routes got 404, "No route for that URI", and so did v1/verify under the prefix. v2/verify reads v1\'s body: made-up domain, hash and sig got 403, "unknown public key domain", and the same without sig got 400, "POST data is incomplete".',
-		pointer: '/paths',
-		// Not once a route declares servers, which would be a fix too, and would leave the moved operations out.
-		applies: (node) =>
-			Object.entries(DOMAIN_CONNECT_ROUTES).every(
-				([from, to]) => node[from] !== undefined && node[to] === undefined && !declaresServers(node[from] as Schema),
-			),
-		apply: (node) => {
-			for (const [from, to] of Object.entries(DOMAIN_CONNECT_ROUTES)) {
-				node[to] = node[from];
-				delete node[from];
-			}
 		},
 	},
 	{
@@ -382,19 +427,7 @@ export const SPEC_PATCHES: readonly SpecPatch[] = [
 			node['properties']?.['permission'] !== undefined &&
 			node['properties']?.['actions'] !== undefined &&
 			!['permission', 'actions'].some((name) => node['required']?.includes(name)),
-		apply: (node) => {
-			const { permission, actions, ...shared } = node['properties'] as Record<string, Schema>;
-			const required = node['required'] as string[];
-			const member = (name: string, field: Schema): Schema => ({
-				type: 'object',
-				properties: { ...structuredClone(shared), [name]: field },
-				required: [...required, name],
-			});
-			node['oneOf'] = [member('permission', permission!), member('actions', actions!)];
-			delete node['type'];
-			delete node['properties'];
-			delete node['required'];
-		},
+		apply: (node) => splitByField(node, ['permission', 'actions']),
 	},
 	...(['teams-devices_split_tunnel_request', 'teams-devices_split_tunnel_include_request'] as const).map(
 		(name): SpecPatch => ({
@@ -407,20 +440,7 @@ export const SPEC_PATCHES: readonly SpecPatch[] = [
 				node['properties']?.['host'] !== undefined &&
 				!['address', 'host'].some((field) => node['required']?.includes(field)),
 			// An unknown key is dropped, so neither member takes one.
-			apply: (node) => {
-				const { address, host, ...shared } = node['properties'] as Record<string, Schema>;
-				const required = (node['required'] as string[] | undefined) ?? [];
-				const member = (field: string, schema: Schema): Schema => ({
-					type: 'object',
-					properties: { ...structuredClone(shared), [field]: schema },
-					required: [...required, field],
-				});
-				node['oneOf'] = [member('address', address!), member('host', host!)];
-				delete node['type'];
-				delete node['properties'];
-				delete node['required'];
-				delete node['additionalProperties'];
-			},
+			apply: (node) => splitByField(node, ['address', 'host']),
 		}),
 	),
 	...(['delete', 'get'] as const).flatMap((verb) => [tagAccessApplication(verb), tagZoneTypes(verb)]),
@@ -443,6 +463,15 @@ export const SPEC_PATCHES: readonly SpecPatch[] = [
 			delete node['$ref'];
 			node['oneOf'] = [{ $ref: `${TAGGING}set_tags_request_account_level` }, { $ref: `${TAGGING}set_tags_request_zone_level` }];
 		},
+	},
+	{
+		id: 'rulesets-response-header-one-source',
+		evidence: RESPONSE_HEADER_ONE_SOURCE,
+		pointer: '/components/schemas/rulesets_ResponseHeader',
+		applies: (node) =>
+			Array.isArray(node['oneOf']) &&
+			['value', 'expression'].every((name) => node['properties']?.[name] !== undefined && node['required']?.includes(name) !== true),
+		apply: (node) => splitByField(node, ['value', 'expression']),
 	},
 	{
 		id: 'rulesets-rule-action-required',
@@ -652,8 +681,9 @@ export const COMMA_LISTS: Readonly<Record<string, readonly string[]>> = {
  * stops generation.
  */
 export const EXCLUSIVE_MODELS: Readonly<Record<string, string>> = {
-	// A patch makes it a oneOf.
+	// A patch makes each of these a oneOf, apart from the last.
 	r2_temp_access_creds_request: R2_ONE_SELECTOR,
+	rulesets_ResponseHeader: RESPONSE_HEADER_ONE_SOURCE,
 	'teams-devices_split_tunnel_request': SPLIT_TUNNEL_ONE_TARGET,
 	'teams-devices_split_tunnel_include_request': SPLIT_TUNNEL_ONE_TARGET,
 	rulesets_RequestRule: `${RULE_ACTION_PARAMETERS} A managed_challenge rule saved with action_parameters {} on the playground zone, 2026-11-08, came back without the field, in the write's response and when read. So a rule whose action takes no parameters has none, sent or read, which action_parameters?: never says.`,

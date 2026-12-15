@@ -7,7 +7,7 @@ export type CreateRequest = {
 	account_id: string;
 	/** Identifier of an IP Prefix. */
 	prefix_id: string;
-	body?: $addressing.CreateBindingRequest;
+	body: $addressing.CreateBindingRequest;
 };
 export type CreateResult = $addressing.ServiceBinding;
 /**

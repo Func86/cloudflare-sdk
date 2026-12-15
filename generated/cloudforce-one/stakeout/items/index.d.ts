@@ -4,7 +4,7 @@ import type { Operation } from "#runtime";
 export type CreateRequest = {
 	account_id: string;
 	collection_id: string;
-	body?: {
+	body: {
 		/** Single item data matching collection schema */
 		data: { [key: string]: unknown };
 	} | {
@@ -161,7 +161,7 @@ export type UpdateRequest = {
 	account_id: string;
 	collection_id: string;
 	item_id: string;
-	body?: {
+	body: {
 		data: { [key: string]: unknown };
 	};
 };

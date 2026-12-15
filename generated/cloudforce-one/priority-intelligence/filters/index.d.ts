@@ -3,7 +3,7 @@ import type { Operation } from "#runtime";
 
 export type GenerateRequest = {
 	account_id: string;
-	body?: {
+	body: {
 		/** Natural-language Priority Intelligence Requirement. */
 		requirement: string;
 	};

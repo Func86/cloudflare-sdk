@@ -87,6 +87,11 @@ export type Account = {
 	enterprise_provisioning_status?: "pending" | "completed" | "rejected" | "cancelled";
 	id: string;
 	name: string | null;
+	/**
+	 * ID of the organization the account is directly attached to. Not included in the
+	 * LegacyAccount representation.
+	 */
+	parent_organization_id?: string;
 	provisioning_mode?: "assisted";
 	settings: {
 		abuse_contact_email: string | null;
@@ -208,7 +213,7 @@ export type Member = {
 	/** Organization Member ID */
 	id: MemberID;
 	meta: { [key: string]: { [key: string]: unknown } };
-	/** Direct policies of the membership. Present only for DSR members enrolled in Organization Roles. */
+	/** Direct policies of the membership. Omitted when Organization Roles are unavailable for this member. */
 	policies?: MemberPolicy[];
 	status: "active" | "pending" | "rejected" | "canceled";
 	update_time: string;

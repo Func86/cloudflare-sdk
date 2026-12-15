@@ -69,6 +69,7 @@ function operationLiteral(operation: ResolvedOperation): Record<string, unknown>
 		...(body ? { body: body.kind } : {}),
 		...(body?.contentType ? { contentType: body.contentType } : {}),
 		...(response.kind === 'json' ? { envelope: false } : {}),
+		...(response.data ? { data: true } : {}),
 		...(responseMode ? { response: responseMode } : {}),
 		...(accept ? { accept } : {}),
 		...(operation.dryRun ? { dryRun: true } : {}),

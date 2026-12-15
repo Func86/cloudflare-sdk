@@ -5,7 +5,7 @@ import type * as $posture_api from "../../../_types/posture-api.js";
 export type ExportRequest = {
 	/** Cloudflare account ID for the user making the request. */
 	account_id: string;
-	body?: $posture_api.ContentExportRequest;
+	body: $posture_api.ContentExportRequest;
 };
 export type ExportResult = $posture_api.ExportJob;
 /**

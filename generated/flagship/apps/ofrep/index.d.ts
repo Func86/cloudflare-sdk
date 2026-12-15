@@ -30,15 +30,19 @@ export type EvaluateAllRequest = {
 	account_id: string;
 	/** Flagship app ID returned when the app was created. */
 	app_id: string;
+	/** Configuration version from a `refetchEvaluation` SSE event; forces a fresh 200 response even if `If-None-Match` matches. */
+	flagConfigEtag?: string;
 	/** Previously returned ETag, or `*`. */
 	"If-None-Match"?: string;
+	/** Set to `sse` to request a single-use ticketed configuration stream in `eventStreams`. */
+	"Flagship-Event-Stream"?: "sse";
 	body: $flagship.OfrepEvaluationRequest;
 };
 export type EvaluateAllResult = $flagship.OfrepBulkEvaluationResponse;
 /**
  * Evaluate all flags (OFREP)
  *
- * Evaluates every flag in the app following the [OpenFeature Remote Evaluation Protocol](https://github.com/open-feature/protocol) (OFREP) bulk contract. A flag with an invalid config appears as a failure entry rather than failing the request. Send the returned `ETag` in `If-None-Match` to receive `304` when the evaluated results are unchanged; a rollout whose targeting attribute is missing re-buckets randomly on each request, so it does not stay cached. Request-level failures omit `key` from the OFREP error body.
+ * Evaluates every flag in the app following the [OpenFeature Remote Evaluation Protocol](https://github.com/open-feature/protocol) (OFREP) bulk contract. A flag with an invalid config appears as a failure entry rather than failing the request. Send the returned `ETag` in `If-None-Match` to receive `304` when the evaluated results and `metadata.version` are unchanged; pass an SSE event version as `flagConfigEtag` to refetch with `200` even if the HTTP validator matches. A rollout whose targeting attribute is missing re-buckets randomly on each request, so it does not stay cached. Request-level failures omit `key` from the OFREP error body.
  *
  * `POST /accounts/{account_id}/flagship/apps/{app_id}/ofrep/v1/evaluate/flags`
  *

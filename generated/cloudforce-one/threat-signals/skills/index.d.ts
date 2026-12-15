@@ -4,7 +4,7 @@ export * as tagCategories from "./tag-categories/index.js";
 
 export type CreateRequest = {
 	account_id: string;
-	body?: {
+	body: {
 		/** Custom Skill name (1–100 characters). */
 		name: string;
 		/** JSON Schema serialized as a string (max 4096 characters). */

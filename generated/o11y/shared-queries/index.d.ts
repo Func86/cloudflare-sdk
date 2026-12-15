@@ -17,7 +17,7 @@ export type CreateRequest = {
 		distributionScale?: "log" | "linear";
 		/** When true, executes the query without persisting the results. Useful for validation or previewing. */
 		dry?: boolean;
-		/** Number of time-series buckets. Only used when view is 'calculations'. Omit to let the system auto-detect an appropriate granularity. */
+		/** Time-series bucket size in milliseconds (minimum 1000ms, clamped to at most 2000 buckets for the requested timeframe). Omit to auto-detect (~60 buckets). */
 		granularity?: number;
 		/** When true, omits time-series data from the response and returns only aggregated values. Reduces response size when series are not needed. */
 		ignoreSeries?: boolean;

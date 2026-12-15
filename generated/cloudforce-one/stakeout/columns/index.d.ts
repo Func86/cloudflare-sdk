@@ -6,7 +6,7 @@ export type CreateRequest = {
 	account_id: string;
 	/** Collection UUID */
 	collection_id: string;
-	body?: {
+	body: {
 		default?: { [key: string]: unknown } | null;
 		name: string;
 		required?: boolean;

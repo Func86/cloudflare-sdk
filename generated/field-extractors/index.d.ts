@@ -45,7 +45,7 @@ export type UpdateRequest = {
 	/** Extractor type. */
 	extractor: string;
 	/** Desired-state replacement of all rules for this extractor type. */
-	body?: {
+	body: {
 		rules: {
 			description?: string;
 			fields: {

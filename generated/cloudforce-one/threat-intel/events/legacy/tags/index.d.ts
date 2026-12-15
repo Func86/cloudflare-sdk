@@ -6,7 +6,7 @@ export type CreateRequest = {
 	account_id: string;
 	/** Event UUID. */
 	event_id: string;
-	body?: {
+	body: {
 		tags: string[];
 	};
 };
@@ -29,7 +29,7 @@ export type DeleteRequest = {
 	account_id: string;
 	/** Event UUID. */
 	event_id: string;
-	body?: {
+	body: {
 		tags: string[];
 	};
 };

@@ -3,7 +3,7 @@ import type { Operation, PagedOperation, RootItem } from "#runtime";
 
 export type CreateRequest = {
 	account_id: string;
-	body?: {
+	body: {
 		/** Optional description for the namespace. Max 256 characters. */
 		description?: string | null;
 		name: string;

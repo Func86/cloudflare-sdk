@@ -13,7 +13,7 @@ export type SubmitRequest = {
 	showHistoric?: string;
 	/** If true, include base64-encoded image data in the response */
 	download?: string;
-	body?: {
+	body: {
 		/** Base64 encoded image data. Can include data URI prefix (e.g., 'data:image/png;base64,...') or just the base64 string. */
 		image_data: string;
 		/** Minimum similarity score threshold for matches (0-1, default: 0) */

@@ -131,7 +131,7 @@ export type UpdateRequest = {
 	structure_id: string;
 	/** ID of the node to update */
 	node_id: string;
-	body: $cws.TenantNodeBody;
+	body: $cws.TenantNodeUpdateBody;
 };
 export type UpdateResult = $cws.TenantStructureNode;
 /**

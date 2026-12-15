@@ -447,6 +447,8 @@ export type MeshConfigurationRequestBody = {
 	config?: MeshAwsConfig | MeshLocalConfig | { [key: string]: unknown } | null;
 	/** High-availability mode for the Mesh node. `none` means HA is enabled but no provider is configured yet (newly created nodes default to this). `disabled` means HA is explicitly turned off. `aws` uses AWS ENI move for failover. `local` uses virtual IPs (VIPs) on the local interface. */
 	ha_mode: MeshHaMode;
+	/** Whether source NAT is enabled. If omitted, the existing value is left unchanged. */
+	nat_mode?: boolean;
 };
 
 export type MeshConfigurationResponse = {
@@ -458,6 +460,8 @@ export type MeshConfigurationResponse = {
 	created_at: CreatedAt;
 	/** High-availability mode for the Mesh node. `none` means HA is enabled but no provider is configured yet (newly created nodes default to this). `disabled` means HA is explicitly turned off. `aws` uses AWS ENI move for failover. `local` uses virtual IPs (VIPs) on the local interface. */
 	ha_mode: MeshHaMode;
+	/** Whether source NAT is enabled. */
+	nat_mode: boolean;
 	/** UUID of the tunnel. */
 	tunnel_id: TunnelId2;
 	/** Timestamp of the last update. Null if never updated. */

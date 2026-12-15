@@ -7,7 +7,7 @@ export type CreateRequest = {
 	account_id: string;
 	/** Tag UUID. */
 	tag_uuid: string;
-	body?: {
+	body: {
 		/** Confidence score 0–100. */
 		confidence?: number;
 		/** Dataset UUID where the relationship row will be stored (locates the Indicators DO). */

@@ -5,4 +5,4 @@ export const deactivate = {"method":"POST","route":"/accounts/{account_id}/gatew
 const delete_ = {"method":"DELETE","route":"/accounts/{account_id}/gateway/certificates/{certificate_id}"};
 export { delete_ as delete };
 export const get = {"method":"GET","route":"/accounts/{account_id}/gateway/certificates/{certificate_id}"};
-export const list = {"method":"GET","route":"/accounts/{account_id}/gateway/certificates"};
+export const list = {"method":"GET","route":"/accounts/{account_id}/gateway/certificates","query":["key_type","key_type_ne"]};

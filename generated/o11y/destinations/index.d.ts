@@ -4,7 +4,7 @@ import type { Operation, PagedOperation, RootItem } from "#runtime";
 export type CreateRequest = {
 	/** Your Cloudflare account ID. */
 	account_id: string;
-	body?: {
+	body: {
 		configuration: {
 			headers: { [key: string]: string };
 			logpushDataset: "opentelemetry-traces" | "opentelemetry-logs" | "opentelemetry-metrics";
@@ -153,7 +153,7 @@ export type UpdateRequest = {
 	/** Your Cloudflare account ID. */
 	account_id: string;
 	slug: string;
-	body?: {
+	body: {
 		configuration?: {
 			headers: { [key: string]: string | null };
 			replaceHeaders?: boolean;
