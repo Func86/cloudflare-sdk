@@ -380,7 +380,7 @@ function countNodes(node: unknown, test: (node: Schema) => boolean): number {
 	if (typeof node !== 'object' || node === null) {
 		return 0;
 	}
-	return Object.values(node).reduce((sum: number, value) => sum + countNodes(value, test), test(node as Schema) ? 1 : 0);
+	return Object.values(node).reduce((sum: number, value) => sum + countNodes(value, test), test(node) ? 1 : 0);
 }
 
 const skipped = (state: State, reason: string): number | undefined => (state.prepared ? (state.prepared.result.skipped[reason] ?? 0) : undefined);
