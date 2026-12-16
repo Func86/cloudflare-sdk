@@ -19,5 +19,7 @@ export type ListResult = {
  * `GET /accounts/{account_id}/access/users/{user_id}/failed_logins`
  *
  * Token permissions (any one): Access: Users Write, Access: Users Read, Access: Audit Logs Read, Zero Trust Read, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write.
+ *
+ * OAuth scopes (any one): `access-users.read`, `access-audit-log.read`, `access-users.write`, `access-acct.write`, `teams.read`, `teams.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;

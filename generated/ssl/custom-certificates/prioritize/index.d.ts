@@ -24,5 +24,7 @@ export type UpdateResult = $tls_certificates_and_hostnames.CustomCertificate[];
  * `PUT /zones/{zone_id}/custom_certificates/prioritize`
  *
  * Token permissions (any one): Access: Mutual TLS Certificates Write, SSL and Certificates Write.
+ *
+ * OAuth scopes (any one): `access-certificate.write`, `ssl-and-certificates.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

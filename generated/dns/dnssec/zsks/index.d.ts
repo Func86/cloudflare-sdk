@@ -15,5 +15,7 @@ export type ListResult = $dnssec.DnssecZsk[];
  * `GET /zones/{zone_id}/dnssec/zsk`
  *
  * Token permissions (any one): DNS Read, DNS Write.
+ *
+ * OAuth scopes (any one): `dns.read`, `dns.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;

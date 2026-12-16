@@ -17,6 +17,8 @@ export type CreateResult = $vectorize.CreateMetadataIndexResponse;
  * `POST /accounts/{account_id}/vectorize/v2/indexes/{index_name}/metadata_index/create`
  *
  * Token permissions (any one): Auto Rag Write Run Engine, Vectorize Write.
+ *
+ * OAuth scopes (any one): `vectorize.write`, `rag.run`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -35,6 +37,8 @@ export type DeleteResult = $vectorize.DeleteMetadataIndexResponse;
  * `POST /accounts/{account_id}/vectorize/v2/indexes/{index_name}/metadata_index/delete`
  *
  * Token permissions (any one): Auto Rag Write Run Engine, Vectorize Write.
+ *
+ * OAuth scopes (any one): `vectorize.write`, `rag.run`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -53,5 +57,7 @@ export type ListResult = $vectorize.ListMetadataIndexResponse;
  * `GET /accounts/{account_id}/vectorize/v2/indexes/{index_name}/metadata_index/list`
  *
  * Token permissions (any one): Auto Rag Write Run Engine, Vectorize Write, Vectorize Read.
+ *
+ * OAuth scopes (any one): `vectorize.read`, `vectorize.write`, `rag.run`.
  */
 export declare const list: Operation<ListRequest, ListResult>;

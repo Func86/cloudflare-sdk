@@ -33,6 +33,8 @@ export type CreateResult = $tunnel.Subnet;
  * `POST /accounts/{account_id}/zerotrust/subnets/warp`
  *
  * Token permissions (any one): Cloudflare One Networks Write.
+ *
+ * OAuth scopes (any one): `teams-networks.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -70,6 +72,8 @@ export type DeleteResult = {
  * `DELETE /accounts/{account_id}/zerotrust/subnets/warp/{subnet_id}`
  *
  * Token permissions (any one): Cloudflare One Networks Write.
+ *
+ * OAuth scopes (any one): `teams-networks.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -101,6 +105,8 @@ export type EditResult = $tunnel.Subnet;
  * `PATCH /accounts/{account_id}/zerotrust/subnets/warp/{subnet_id}`
  *
  * Token permissions (any one): Cloudflare One Networks Write.
+ *
+ * OAuth scopes (any one): `teams-networks.write`.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 
@@ -119,5 +125,7 @@ export type GetResult = $tunnel.Subnet;
  * `GET /accounts/{account_id}/zerotrust/subnets/warp/{subnet_id}`
  *
  * Token permissions (any one): Cloudflare One Networks Write, Cloudflare One Networks Read.
+ *
+ * OAuth scopes (any one): `teams-networks.read`, `teams-networks.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;

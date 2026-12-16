@@ -162,6 +162,8 @@ export type CreateResult = {
  *
  * Token permissions (any one): AI Search Index Engine, Auto Rag Write Run Engine, AI Gateway Write.
  *
+ * OAuth scopes (any one): `aig.write`, `ai-search.index`, `rag.run`.
+ *
  * @beta
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
@@ -261,6 +263,8 @@ export type GetResult = {
  *
  * Token permissions (any one): AI Gateway Metadata Read, AI Search Index Engine, Auto Rag Write Run Engine, AI Gateway Write, AI Gateway Read.
  *
+ * OAuth scopes (any one): `aig.metadata_read`, `aig.read`, `aig.write`, `ai-search.index`, `rag.run`.
+ *
  * @beta
  */
 export declare const get: Operation<GetRequest, GetResult>;
@@ -298,6 +302,8 @@ export type ListResult = {
  * `GET /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/routes/{id}/versions`
  *
  * Token permissions (any one): AI Gateway Metadata Read, AI Search Index Engine, Auto Rag Write Run Engine, AI Gateway Write, AI Gateway Read.
+ *
+ * OAuth scopes (any one): `aig.metadata_read`, `aig.read`, `aig.write`, `ai-search.index`, `rag.run`.
  *
  * @beta
  */

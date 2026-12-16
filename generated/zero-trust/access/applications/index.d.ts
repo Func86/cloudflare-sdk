@@ -19,6 +19,10 @@ export type CreateResult = $access.AppResponse;
  * `POST /accounts/{account_id}/access/apps` or `POST /zones/{zone_id}/access/apps`
  *
  * Token permissions (any one): Access: Apps Write, Zero Trust Write, Access: Apps and Policies Write.
+ *
+ * OAuth scopes on an account (any one): `access-app.write`, `access.write`, `teams.write`.
+ *
+ * OAuth scopes on a zone (any one): `zone-access.write`, `access-app.write`, `access.write`, `teams.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -37,6 +41,10 @@ export type DeleteResult = {
  * `DELETE /accounts/{account_id}/access/apps/{app_id}` or `DELETE /zones/{zone_id}/access/apps/{app_id}`
  *
  * Token permissions (any one): Access: Apps Write, Zero Trust Write, Access: Apps and Policies Write.
+ *
+ * OAuth scopes on an account (any one): `access-app.write`, `access.write`, `teams.write`.
+ *
+ * OAuth scopes on a zone (any one): `zone-access.write`, `access-app.write`, `access.write`, `teams.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -53,6 +61,10 @@ export type GetResult = $access.AppResponse;
  * `GET /accounts/{account_id}/access/apps/{app_id}` or `GET /zones/{zone_id}/access/apps/{app_id}`
  *
  * Token permissions (any one): Access: Apps Write, Access: Apps Read, Zero Trust Read, Zero Trust Write, Access: Apps and Policies Write, Access: Apps and Policies Read.
+ *
+ * OAuth scopes on an account (any one): `access-app.read`, `access.read`, `access-app.write`, `access.write`, `teams.read`, `teams.write`.
+ *
+ * OAuth scopes on a zone (any one): `access-app.read`, `zone-access.read`, `zone-access.write`, `access.read`, `access-app.write`, `access.write`, `teams.read`, `teams.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -84,6 +96,10 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/access/apps` or `GET /zones/{zone_id}/access/apps`
  *
  * Token permissions (any one): Access: Apps Write, Access: Apps Revoke, Access: Apps Read, Access: Apps and Policies Revoke, Zero Trust Read, Zero Trust Write, Access: Apps and Policies Write, Access: Apps and Policies Read.
+ *
+ * OAuth scopes on an account (any one): `access-app.read`, `access-app.revoke`, `access.revoke`, `access.read`, `access-app.write`, `access.write`, `teams.read`, `teams.write`.
+ *
+ * OAuth scopes on a zone (any one): `zone-access.revoke`, `access-app.read`, `zone-access.read`, `access-app.revoke`, `access.revoke`, `zone-access.write`, `access.read`, `access-app.write`, `access.write`, `teams.read`, `teams.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
 
@@ -99,6 +115,10 @@ export type RevokeTokensResult = { [key: string]: unknown } | null;
  * `POST /accounts/{account_id}/access/apps/{app_id}/revoke_tokens` or `POST /zones/{zone_id}/access/apps/{app_id}/revoke_tokens`
  *
  * Token permissions (any one): Access: Apps Write, Access: Apps Revoke, Access: Apps and Policies Revoke, Zero Trust Write, Access: Apps and Policies Write.
+ *
+ * OAuth scopes on an account (any one): `access-app.revoke`, `access.revoke`, `access-app.write`, `access.write`, `teams.write`.
+ *
+ * OAuth scopes on a zone (any one): `zone-access.revoke`, `access-app.revoke`, `access.revoke`, `zone-access.write`, `access-app.write`, `access.write`, `teams.write`.
  */
 export declare const revokeTokens: Operation<RevokeTokensRequest, RevokeTokensResult>;
 
@@ -115,5 +135,9 @@ export type UpdateResult = $access.AppResponse;
  * `PUT /accounts/{account_id}/access/apps/{app_id}` or `PUT /zones/{zone_id}/access/apps/{app_id}`
  *
  * Token permissions (any one): Access: Apps Write, Zero Trust Write, Access: Apps and Policies Write.
+ *
+ * OAuth scopes on an account (any one): `access-app.write`, `access.write`, `teams.write`.
+ *
+ * OAuth scopes on a zone (any one): `zone-access.write`, `access-app.write`, `access.write`, `teams.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

@@ -21,6 +21,8 @@ export type CreateResult = $iam.UserGroupMember[];
  * `POST /accounts/{account_id}/iam/user_groups/{user_group_id}/members`
  *
  * Token permissions (any one): SCIM Provisioning, Account Settings Write.
+ *
+ * OAuth scopes (any one): `scim-provisioning.write`, `account-settings.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -41,6 +43,8 @@ export type DeleteResult = $iam.UserGroupMember;
  * `DELETE /accounts/{account_id}/iam/user_groups/{user_group_id}/members/{member_id}`
  *
  * Token permissions (any one): SCIM Provisioning, Account Settings Write.
+ *
+ * OAuth scopes (any one): `scim-provisioning.write`, `account-settings.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -62,6 +66,8 @@ export type GetResult = $iam.UserGroupMemberDetailed;
  * `GET /accounts/{account_id}/iam/user_groups/{user_group_id}/members/{member_id}`
  *
  * Token permissions (any one): SCIM Provisioning, Account Settings Write, Account Settings Read.
+ *
+ * OAuth scopes (any one): `scim-provisioning.write`, `account-settings.read`, `account-settings.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -89,6 +95,8 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/iam/user_groups/{user_group_id}/members`
  *
  * Token permissions (any one): SCIM Provisioning, Account Settings Write, Account Settings Read.
+ *
+ * OAuth scopes (any one): `scim-provisioning.write`, `account-settings.read`, `account-settings.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
 
@@ -111,5 +119,7 @@ export type UpdateResult = $iam.UserGroupMember[];
  * `PUT /accounts/{account_id}/iam/user_groups/{user_group_id}/members`
  *
  * Token permissions (any one): SCIM Provisioning, Account Settings Write.
+ *
+ * OAuth scopes (any one): `scim-provisioning.write`, `account-settings.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

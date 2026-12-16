@@ -36,6 +36,8 @@ export type CreateResult = {
  * `POST /accounts/{account_id}/workflows/{workflow_name}/instances`
  *
  * Token permissions (any one): Workers Admin, Workers Scripts Write.
+ *
+ * OAuth scopes (any one): `workers-scripts.write`, `workers-scripts.admin`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -58,6 +60,8 @@ export type DeleteResult = {
  * `DELETE /accounts/{account_id}/workflows/{workflow_name}/instances/{instance_id}`
  *
  * Token permissions (any one): Workers Admin, Individual Workers Admin, Workers Scripts Write.
+ *
+ * OAuth scopes (any one): `workers-scripts.write`, `workers-scripts.admin`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -172,6 +176,8 @@ export type GetResult = {
  * `GET /accounts/{account_id}/workflows/{workflow_name}/instances/{instance_id}`
  *
  * Token permissions (any one): Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Individual Workers Metadata Read-Only, Individual Workers Editor, Individual Workers Content Read-Only, Individual Workers Admin, Workers Tail Read, Workers Scripts Write, Workers Scripts Read.
+ *
+ * OAuth scopes (any one): `workers-tail.read`, `workers-scripts.read`, `workers-scripts.write`, `workers-scripts.content_read`, `workers-scripts.metadata_read`, `workers-scripts.edit`, `workers-scripts.admin`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -225,6 +231,8 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/workflows/{workflow_name}/instances`
  *
  * Token permissions (any one): Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Individual Workers Metadata Read-Only, Individual Workers Editor, Individual Workers Content Read-Only, Individual Workers Admin, Workers Tail Read, Workers Scripts Write, Workers Scripts Read.
+ *
+ * OAuth scopes (any one): `workers-tail.read`, `workers-scripts.read`, `workers-scripts.write`, `workers-scripts.content_read`, `workers-scripts.metadata_read`, `workers-scripts.edit`, `workers-scripts.admin`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
 
@@ -264,6 +272,8 @@ export type PauseResult = {
  * `PATCH /accounts/{account_id}/workflows/{workflow_name}/instances/{instance_id}/status`
  *
  * Token permissions (any one): Workers Editor, Workers Admin, Individual Workers Editor, Individual Workers Admin, Workers Scripts Write.
+ *
+ * OAuth scopes (any one): `workers-scripts.write`, `workers-scripts.edit`, `workers-scripts.admin`.
  */
 export declare const pause: Operation<PauseRequest, PauseResult>;
 
@@ -303,6 +313,8 @@ export type RestartResult = {
  * `PATCH /accounts/{account_id}/workflows/{workflow_name}/instances/{instance_id}/status`
  *
  * Token permissions (any one): Workers Editor, Workers Admin, Individual Workers Editor, Individual Workers Admin, Workers Scripts Write.
+ *
+ * OAuth scopes (any one): `workers-scripts.write`, `workers-scripts.edit`, `workers-scripts.admin`.
  */
 export declare const restart: Operation<RestartRequest, RestartResult>;
 
@@ -342,6 +354,8 @@ export type ResumeResult = {
  * `PATCH /accounts/{account_id}/workflows/{workflow_name}/instances/{instance_id}/status`
  *
  * Token permissions (any one): Workers Editor, Workers Admin, Individual Workers Editor, Individual Workers Admin, Workers Scripts Write.
+ *
+ * OAuth scopes (any one): `workers-scripts.write`, `workers-scripts.edit`, `workers-scripts.admin`.
  */
 export declare const resume: Operation<ResumeRequest, ResumeResult>;
 
@@ -363,6 +377,8 @@ export type SubscribeTokenResult = {
  * `GET /accounts/{account_id}/workflows/{workflow_name}/instances/{instance_id}/subscribe/token`
  *
  * Token permissions (any one): Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Individual Workers Metadata Read-Only, Individual Workers Editor, Individual Workers Content Read-Only, Individual Workers Admin, Workers Tail Read, Workers Scripts Write, Workers Scripts Read.
+ *
+ * OAuth scopes (any one): `workers-tail.read`, `workers-scripts.read`, `workers-scripts.write`, `workers-scripts.content_read`, `workers-scripts.metadata_read`, `workers-scripts.edit`, `workers-scripts.admin`.
  */
 export declare const subscribeToken: Operation<SubscribeTokenRequest, SubscribeTokenResult>;
 
@@ -402,5 +418,7 @@ export type TerminateResult = {
  * `PATCH /accounts/{account_id}/workflows/{workflow_name}/instances/{instance_id}/status`
  *
  * Token permissions (any one): Workers Editor, Workers Admin, Individual Workers Editor, Individual Workers Admin, Workers Scripts Write.
+ *
+ * OAuth scopes (any one): `workers-scripts.write`, `workers-scripts.edit`, `workers-scripts.admin`.
  */
 export declare const terminate: Operation<TerminateRequest, TerminateResult>;

@@ -25,6 +25,8 @@ export type DeleteResult = $cc.DeletedSnapshot | $cc.SnapshotDeletionInProgress;
  * `DELETE /accounts/{account_id}/containers/snapshots/{snapshot_id}`
  *
  * Token permissions (any one): Workers Containers Write.
+ *
+ * OAuth scopes (any one): `containers.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -46,6 +48,8 @@ export type GetResult = $cc.Snapshot;
  * `GET /accounts/{account_id}/containers/snapshots/{snapshot_id}`
  *
  * Token permissions (any one): Workers Containers Write, Workers Containers Read.
+ *
+ * OAuth scopes (any one): `containers.read`, `containers.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 

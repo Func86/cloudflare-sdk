@@ -20,6 +20,8 @@ export type ListOperatorsItem = ItemOf<ListOperatorsResult, "operators">;
  * `GET /zones/{zone_id}/pay-per-use/operators`
  *
  * Token permissions (any one): Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Zone Settings Write, Zone Settings Read, Workers Routes Write, Workers Routes Read.
+ *
+ * OAuth scopes (any one): `workers-routes.read`, `zone-settings.read`, `workers-scripts.content_read`, `workers-scripts.metadata_read`, `workers-routes.write`, `workers-scripts.edit`, `workers-scripts.admin`, `zone-settings.write`.
  */
 export declare const listOperators: PagedOperation<ListOperatorsRequest, ListOperatorsResult, ListOperatorsItem>;
 
@@ -38,6 +40,8 @@ export type OptOutOperatorPriceResult = $pay_per_crawl.ApiNoResultResponse;
  * `DELETE /zones/{zone_id}/pay-per-use/operators/{operator_id}/price`
  *
  * Token permissions (any one): Zone Settings Write, Workers Routes Write.
+ *
+ * OAuth scopes (any one): `workers-routes.write`, `zone-settings.write`.
  */
 export declare const optOutOperatorPrice: Operation<OptOutOperatorPriceRequest, OptOutOperatorPriceResult>;
 
@@ -58,5 +62,7 @@ export type SetOperatorPriceResult = $pay_per_crawl.PPUPrice | null;
  * `POST /zones/{zone_id}/pay-per-use/operators/{operator_id}/price`
  *
  * Token permissions (any one): Zone Settings Write, Workers Routes Write.
+ *
+ * OAuth scopes (any one): `workers-routes.write`, `zone-settings.write`.
  */
 export declare const setOperatorPrice: Operation<SetOperatorPriceRequest, SetOperatorPriceResult>;

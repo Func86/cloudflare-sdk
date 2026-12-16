@@ -17,6 +17,8 @@ export type CreateResult = $access.UserPopulation;
  * `POST /accounts/{account_id}/access/user_populations`
  *
  * Token permissions (any one): Access: Organizations Write, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write.
+ *
+ * OAuth scopes (any one): `access-org.write`, `access-acct.write`, `teams.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -38,6 +40,8 @@ export type DeleteResult = {
  * `DELETE /accounts/{account_id}/access/user_populations/{user_population_id}`
  *
  * Token permissions (any one): Access: Organizations Write, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write.
+ *
+ * OAuth scopes (any one): `access-org.write`, `access-acct.write`, `teams.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -57,6 +61,8 @@ export type GetResult = $access.UserPopulation;
  * `GET /accounts/{account_id}/access/user_populations/{user_population_id}`
  *
  * Token permissions (any one): Access: Organizations Write, Access: Organizations Revoke, Access: Organizations Read, Access: Organizations, Identity Providers, and Groups Revoke, Zero Trust Read, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write, Access: Organizations, Identity Providers, and Groups Read.
+ *
+ * OAuth scopes (any one): `access-org.read`, `access-acct.revoke`, `access-org.revoke`, `access-org.write`, `access-acct.read`, `access-acct.write`, `teams.read`, `teams.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -78,6 +84,8 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/access/user_populations`
  *
  * Token permissions (any one): Access: Organizations Write, Access: Organizations Revoke, Access: Organizations Read, Access: Organizations, Identity Providers, and Groups Revoke, Zero Trust Read, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write, Access: Organizations, Identity Providers, and Groups Read.
+ *
+ * OAuth scopes (any one): `access-org.read`, `access-acct.revoke`, `access-org.revoke`, `access-org.write`, `access-acct.read`, `access-acct.write`, `teams.read`, `teams.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
 
@@ -97,5 +105,7 @@ export type UpdateResult = $access.UserPopulation;
  * `PUT /accounts/{account_id}/access/user_populations/{user_population_id}`
  *
  * Token permissions (any one): Access: Organizations Write, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write.
+ *
+ * OAuth scopes (any one): `access-org.write`, `access-acct.write`, `teams.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

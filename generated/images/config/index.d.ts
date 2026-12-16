@@ -16,6 +16,8 @@ export type EditResult = $images.ImagesConfig;
  * `PATCH /accounts/{account_id}/images/v1/config`
  *
  * Token permissions (any one): Images Write.
+ *
+ * OAuth scopes (any one): `images.write`.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 
@@ -32,5 +34,7 @@ export type GetResult = $images.ImagesConfig;
  * `GET /accounts/{account_id}/images/v1/config`
  *
  * Token permissions (any one): Images Metadata Read, Images Read, Images Write.
+ *
+ * OAuth scopes (any one): `images.metadata_read`, `images.read`, `images.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;

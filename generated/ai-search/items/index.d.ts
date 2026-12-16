@@ -38,6 +38,8 @@ export type ChunksItem = RootItem<ChunksResult>;
  *
  * Token permissions (any one): AI Search Write, AI Search Read.
  *
+ * OAuth scopes (any one): `ai-search.read`, `ai-search.write`.
+ *
  * @beta
  */
 export declare const chunks: PagedOperation<ChunksRequest, ChunksResult, ChunksItem>;
@@ -62,6 +64,8 @@ export type DeleteResult = {
  *
  * Token permissions (any one): AI Search Write.
  *
+ * OAuth scopes (any one): `ai-search.write`.
+ *
  * @beta
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
@@ -84,6 +88,8 @@ export type DownloadResult = Uint8Array;
  * `GET /accounts/{account_id}/ai-search/namespaces/{namespace}/instances/{id}/items/{item_id}/download`
  *
  * Token permissions (any one): AI Search Write, AI Search Read.
+ *
+ * OAuth scopes (any one): `ai-search.read`, `ai-search.write`.
  *
  * @beta
  */
@@ -122,6 +128,8 @@ export type GetResult = {
  * `GET /accounts/{account_id}/ai-search/namespaces/{namespace}/instances/{id}/items/{item_id}`
  *
  * Token permissions (any one): AI Search Write, AI Search Read.
+ *
+ * OAuth scopes (any one): `ai-search.read`, `ai-search.write`.
  *
  * @beta
  */
@@ -175,6 +183,8 @@ export type ListItem = RootItem<ListResult>;
  *
  * Token permissions (any one): AI Search Write, AI Search Read.
  *
+ * OAuth scopes (any one): `ai-search.read`, `ai-search.write`.
+ *
  * @beta
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
@@ -207,6 +217,8 @@ export type LogsItem = RootItem<LogsResult>;
  * `GET /accounts/{account_id}/ai-search/namespaces/{namespace}/instances/{id}/items/{item_id}/logs`
  *
  * Token permissions (any one): AI Search Write, AI Search Read.
+ *
+ * OAuth scopes (any one): `ai-search.read`, `ai-search.write`.
  *
  * @beta
  */
@@ -250,6 +262,8 @@ export type SyncResult = {
  * `PATCH /accounts/{account_id}/ai-search/namespaces/{namespace}/instances/{id}/items/{item_id}`
  *
  * Token permissions (any one): AI Search Write.
+ *
+ * OAuth scopes (any one): `ai-search.write`.
  *
  * @beta
  */
@@ -304,6 +318,8 @@ export type UploadResult = {
  *
  * Token permissions (any one): AI Search Write.
  *
+ * OAuth scopes (any one): `ai-search.write`.
+ *
  * @beta
  */
 export declare const upload: Operation<UploadRequest, UploadResult>;
@@ -347,6 +363,8 @@ export type UpsertResult = {
  * `PUT /accounts/{account_id}/ai-search/namespaces/{namespace}/instances/{id}/items`
  *
  * Token permissions (any one): AI Search Write.
+ *
+ * OAuth scopes (any one): `ai-search.write`.
  *
  * @beta
  */

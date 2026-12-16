@@ -14,6 +14,8 @@ export type GetResult = $teams_devices.GlobalWarpOverride;
  * `GET /accounts/{account_id}/devices/resilience/disconnect`
  *
  * Token permissions (any one): Zero Trust Resilience Read, Zero Trust Resilience Write, Zero Trust Read, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams-resilience.read`, `teams-resilience.write`, `teams.read`, `teams.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -30,5 +32,7 @@ export type SetResult = $teams_devices.GlobalWarpOverride;
  * `POST /accounts/{account_id}/devices/resilience/disconnect`
  *
  * Token permissions (any one): Zero Trust Resilience Write.
+ *
+ * OAuth scopes (any one): `teams-resilience.write`.
  */
 export declare const set: Operation<SetRequest, SetResult>;

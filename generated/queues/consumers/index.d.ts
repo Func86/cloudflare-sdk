@@ -18,6 +18,8 @@ export type CreateResult = $mq.ConsumerResponse;
  * `POST /accounts/{account_id}/queues/{queue_id}/consumers`
  *
  * Token permissions (any one): Workers Admin, Queues Write, Workers Scripts Write.
+ *
+ * OAuth scopes (any one): `queues.write`, `workers-scripts.write`, `workers-scripts.admin`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -38,6 +40,8 @@ export type DeleteResult = $mq.ApiV4Success;
  * `DELETE /accounts/{account_id}/queues/{queue_id}/consumers/{consumer_id}`
  *
  * Token permissions (any one): Workers Admin, Queues Write, Workers Scripts Write.
+ *
+ * OAuth scopes (any one): `queues.write`, `workers-scripts.write`, `workers-scripts.admin`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -59,6 +63,8 @@ export type GetResult = $mq.ConsumerResponse;
  * `GET /accounts/{account_id}/queues/{queue_id}/consumers/{consumer_id}`
  *
  * Token permissions (any one): Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Queues Metadata Read, Queues Write, Queues Read, Workers Scripts Write, Workers Scripts Read.
+ *
+ * OAuth scopes (any one): `queues.metadata_read`, `queues.read`, `queues.write`, `workers-scripts.read`, `workers-scripts.write`, `workers-scripts.content_read`, `workers-scripts.metadata_read`, `workers-scripts.edit`, `workers-scripts.admin`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -77,6 +83,8 @@ export type ListResult = $mq.ConsumerResponse[];
  * `GET /accounts/{account_id}/queues/{queue_id}/consumers`
  *
  * Token permissions (any one): Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Queues Metadata Read, Queues Write, Queues Read, Workers Scripts Write, Workers Scripts Read.
+ *
+ * OAuth scopes (any one): `queues.metadata_read`, `queues.read`, `queues.write`, `workers-scripts.read`, `workers-scripts.write`, `workers-scripts.content_read`, `workers-scripts.metadata_read`, `workers-scripts.edit`, `workers-scripts.admin`.
  */
 export declare const list: Operation<ListRequest, ListResult>;
 
@@ -98,5 +106,7 @@ export type ReplaceResult = $mq.ConsumerResponse;
  * `PUT /accounts/{account_id}/queues/{queue_id}/consumers/{consumer_id}`
  *
  * Token permissions (any one): Workers Admin, Queues Write, Workers Scripts Write.
+ *
+ * OAuth scopes (any one): `queues.write`, `workers-scripts.write`, `workers-scripts.admin`.
  */
 export declare const replace: Operation<ReplaceRequest, ReplaceResult>;

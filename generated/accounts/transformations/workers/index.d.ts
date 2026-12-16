@@ -18,6 +18,8 @@ export type DeleteResult = $speed.WorkerTransformationsDeleted;
  * `DELETE /accounts/{account_id}/settings/transformations/workers/{script_name}`
  *
  * Token permissions (any one): Workers Editor, Workers Admin, Individual Workers Editor, Individual Workers Admin, Workers Scripts Write.
+ *
+ * OAuth scopes (any one): `workers-scripts.write`, `workers-scripts.edit`, `workers-scripts.admin`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -39,6 +41,8 @@ export type GetResult = $speed.WorkerTransformationsResult | null;
  * `GET /accounts/{account_id}/settings/transformations/workers/{script_name}`
  *
  * Token permissions (any one): Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Individual Workers Metadata Read-Only, Individual Workers Editor, Individual Workers Content Read-Only, Individual Workers Admin, Workers Tail Read, Workers Scripts Write, Workers Scripts Read.
+ *
+ * OAuth scopes (any one): `workers-tail.read`, `workers-scripts.read`, `workers-scripts.write`, `workers-scripts.content_read`, `workers-scripts.metadata_read`, `workers-scripts.edit`, `workers-scripts.admin`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -60,5 +64,7 @@ export type UpdateResult = $speed.WorkerTransformationsResult;
  * `PUT /accounts/{account_id}/settings/transformations/workers/{script_name}`
  *
  * Token permissions (any one): Workers Editor, Workers Admin, Individual Workers Editor, Individual Workers Admin, Workers Scripts Write.
+ *
+ * OAuth scopes (any one): `workers-scripts.write`, `workers-scripts.edit`, `workers-scripts.admin`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

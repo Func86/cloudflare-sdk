@@ -26,6 +26,8 @@ export type GetResult = $usage_analytics.StreamUsageDataPoint[];
  *
  * Token permissions (any one): Stream Read.
  *
+ * OAuth scopes (any one): `stream.metadata_read`, `stream.read`, `stream.write`.
+ *
  * @deprecated
  */
 export declare const get: Operation<GetRequest, GetResult>;

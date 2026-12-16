@@ -24,6 +24,8 @@ export type CreateResult = $images.Image;
  * `POST /accounts/{account_id}/images/v1`
  *
  * Token permissions (any one): Images Write.
+ *
+ * OAuth scopes (any one): `images.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -42,6 +44,8 @@ export type DeleteResult = { [key: string]: unknown };
  * `DELETE /accounts/{account_id}/images/v1/{image_id}`
  *
  * Token permissions (any one): Images Write.
+ *
+ * OAuth scopes (any one): `images.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -65,6 +69,8 @@ export type DirectUploadResult = {
  * `POST /accounts/{account_id}/images/v2/direct_upload`
  *
  * Token permissions (any one): Images Write.
+ *
+ * OAuth scopes (any one): `images.write`.
  */
 export declare const directUpload: Operation<DirectUploadRequest, DirectUploadResult>;
 
@@ -84,6 +90,8 @@ export type EditResult = $images.Image;
  * `PATCH /accounts/{account_id}/images/v1/{image_id}`
  *
  * Token permissions (any one): Images Write.
+ *
+ * OAuth scopes (any one): `images.write`.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 
@@ -102,6 +110,8 @@ export type GetResult = $images.Image;
  * `GET /accounts/{account_id}/images/v1/{image_id}`
  *
  * Token permissions (any one): Images Metadata Read, Images Read, Images Write.
+ *
+ * OAuth scopes (any one): `images.metadata_read`, `images.read`, `images.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -120,6 +130,8 @@ export type GetBlobResult = Uint8Array;
  * `GET /accounts/{account_id}/images/v1/{image_id}/blob`
  *
  * Token permissions (any one): Images Read.
+ *
+ * OAuth scopes (any one): `images.read`.
  */
 export declare const getBlob: Operation<GetBlobRequest, GetBlobResult>;
 
@@ -224,6 +236,8 @@ export type ListResult = {
  * `GET /accounts/{account_id}/images/v2`
  *
  * Token permissions (any one): Images Metadata Read, Images Read, Images Write.
+ *
+ * OAuth scopes (any one): `images.metadata_read`, `images.read`, `images.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;
 
@@ -240,5 +254,7 @@ export type StatsResult = $images.ImagesStats;
  * `GET /accounts/{account_id}/images/v1/stats`
  *
  * Token permissions (any one): Images Metadata Read, Images Read, Images Write.
+ *
+ * OAuth scopes (any one): `images.metadata_read`, `images.read`, `images.write`.
  */
 export declare const stats: Operation<StatsRequest, StatsResult>;

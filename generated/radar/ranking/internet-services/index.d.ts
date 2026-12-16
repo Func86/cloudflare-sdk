@@ -24,6 +24,8 @@ export type CategoriesResult = {
  * `GET /radar/ranking/internet_services/categories`
  *
  * Token permissions (any one): User Details Write, User Details Read.
+ *
+ * OAuth scopes (any one): `user-details.read`, `user-details.write`.
  */
 export declare const categories: Operation<CategoriesRequest, CategoriesResult>;
 
@@ -94,6 +96,8 @@ export type TimeseriesGroupsResult = {
  * `GET /radar/ranking/internet_services/timeseries_groups`
  *
  * Token permissions (any one): User Details Write, User Details Read.
+ *
+ * OAuth scopes (any one): `user-details.read`, `user-details.write`.
  */
 export declare const timeseriesGroups: Operation<TimeseriesGroupsRequest, TimeseriesGroupsResult>;
 
@@ -161,5 +165,7 @@ export type TopResult = {
  * `GET /radar/ranking/internet_services/top`
  *
  * Token permissions (any one): User Details Write, User Details Read.
+ *
+ * OAuth scopes (any one): `user-details.read`, `user-details.write`.
  */
 export declare const top: Operation<TopRequest, TopResult>;

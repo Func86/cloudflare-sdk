@@ -17,5 +17,7 @@ export type UpdateResult = $api_shield.FullManagedLabel;
  * `PUT /zones/{zone_id}/api_gateway/labels/managed/{name}/resources/operation`
  *
  * Token permissions (any one): Account API Gateway, Domain API Gateway.
+ *
+ * OAuth scopes (any one): `api-gateway.write`, `account-api-gateway.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

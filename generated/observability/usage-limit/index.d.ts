@@ -16,6 +16,8 @@ export type GetResult = $workers_observability.UsageLimit;
  *
  * Token permissions (any one): Observability Write, Observability Read, Workers Metadata Read-Only, Workers Observability Write, Workers Observability Read.
  *
+ * OAuth scopes (any one): `workers-observability.read`, `workers-observability.write`, `observability.read`, `observability.write`, `workers-scripts.metadata_read`.
+ *
  * @beta
  */
 export declare const get: Operation<GetRequest, GetResult>;

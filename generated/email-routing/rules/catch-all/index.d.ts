@@ -15,6 +15,8 @@ export type GetResult = $email.CatchAllRule;
  * `GET /zones/{zone_id}/email/routing/rules/catch_all`
  *
  * Token permissions (any one): Email Routing Rules Write, Email Routing Rules Read.
+ *
+ * OAuth scopes (any one): `email-routing-rule.read`, `email-routing-rule.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -32,5 +34,7 @@ export type UpdateResult = $email.CatchAllRule;
  * `PUT /zones/{zone_id}/email/routing/rules/catch_all`
  *
  * Token permissions (any one): Email Routing Rules Write.
+ *
+ * OAuth scopes (any one): `email-routing-rule.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

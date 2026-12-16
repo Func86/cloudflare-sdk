@@ -19,6 +19,8 @@ export type GetResult = Uint8Array;
  * `GET /accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}/scripts/{script_name}/content`
  *
  * Token permissions (any one): Workers Tail Read, Workers Scripts Write, Workers Scripts Read, Workers Admin, Workers Editor, Workers Content Read-Only, Workers Namespace Admin, Workers Namespace Editor, Workers Namespace Content Read-Only.
+ *
+ * OAuth scopes (any one): `workers-tail.read`, `workers-scripts.read`, `workers-scripts.write`, `workers-scripts.content_read`, `workers-scripts.edit`, `workers-scripts.admin`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -54,5 +56,7 @@ export type UpdateResult = $workers.ScriptResponse;
  * `PUT /accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}/scripts/{script_name}/content`
  *
  * Token permissions (any one): Workers Scripts Write, Workers Admin, Workers Editor, Workers Namespace Admin, Workers Namespace Editor.
+ *
+ * OAuth scopes (any one): `workers-scripts.write`, `workers-scripts.edit`, `workers-scripts.admin`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

@@ -16,6 +16,8 @@ export type CreateResult = $dns_settings.DnsViewResponse;
  * `POST /accounts/{account_id}/dns_settings/views`
  *
  * Token permissions (any one): DNS View Write.
+ *
+ * OAuth scopes (any one): `dns-view.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -37,6 +39,8 @@ export type DeleteResult = {
  * `DELETE /accounts/{account_id}/dns_settings/views/{view_id}`
  *
  * Token permissions (any one): DNS View Write.
+ *
+ * OAuth scopes (any one): `dns-view.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -57,6 +61,8 @@ export type EditResult = $dns_settings.DnsViewResponse;
  * `PATCH /accounts/{account_id}/dns_settings/views/{view_id}`
  *
  * Token permissions (any one): DNS View Write.
+ *
+ * OAuth scopes (any one): `dns-view.write`.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 
@@ -75,6 +81,8 @@ export type GetResult = $dns_settings.DnsViewResponse;
  * `GET /accounts/{account_id}/dns_settings/views/{view_id}`
  *
  * Token permissions (any one): DNS View Write, DNS View Read.
+ *
+ * OAuth scopes (any one): `dns-view.read`, `dns-view.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -116,5 +124,7 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/dns_settings/views`
  *
  * Token permissions (any one): DNS View Write, DNS View Read.
+ *
+ * OAuth scopes (any one): `dns-view.read`, `dns-view.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;

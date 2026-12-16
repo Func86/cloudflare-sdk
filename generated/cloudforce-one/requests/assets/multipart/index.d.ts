@@ -61,6 +61,8 @@ export type CompleteResult = {
  *
  * Token permissions (any one): Cloudforce One Write.
  *
+ * OAuth scopes (any one): `cloudforce-one.write`.
+ *
  * @beta
  */
 export declare const complete: Operation<CompleteRequest, CompleteResult>;
@@ -102,6 +104,8 @@ export type CreateResult = {
  *
  * Token permissions (any one): Cloudforce One Write.
  *
+ * OAuth scopes (any one): `cloudforce-one.write`.
+ *
  * @beta
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
@@ -132,6 +136,8 @@ export type DeleteResult = {
  * `POST /accounts/{account_id}/cloudforce-one/v2/requests/{project_type}/{request_id}/assets/multipart/abort`
  *
  * Token permissions (any one): Cloudforce One Write.
+ *
+ * OAuth scopes (any one): `cloudforce-one.write`.
  *
  * @beta
  */
@@ -167,6 +173,8 @@ export type UploadResult = {
  * `PUT /accounts/{account_id}/cloudforce-one/v2/requests/{project_type}/{request_id}/assets/multipart/parts/{part_number}`
  *
  * Token permissions (any one): Cloudforce One Write.
+ *
+ * OAuth scopes (any one): `cloudforce-one.write`.
  *
  * @beta
  */

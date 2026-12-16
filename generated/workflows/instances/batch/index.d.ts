@@ -33,6 +33,8 @@ export type CreateResult = ({
  * `POST /accounts/{account_id}/workflows/{workflow_name}/instances/batch`
  *
  * Token permissions (any one): Workers Admin, Workers Scripts Write.
+ *
+ * OAuth scopes (any one): `workers-scripts.write`, `workers-scripts.admin`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -61,6 +63,8 @@ export type DeleteResult = {
  * `POST /accounts/{account_id}/workflows/{workflow_name}/instances/batch/delete`
  *
  * Token permissions (any one): Workers Admin, Workers Scripts Write.
+ *
+ * OAuth scopes (any one): `workers-scripts.write`, `workers-scripts.admin`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -82,6 +86,8 @@ export type TerminateResult = {
  * `POST /accounts/{account_id}/workflows/{workflow_name}/instances/batch/terminate`
  *
  * Token permissions (any one): Workers Admin, Workers Scripts Write.
+ *
+ * OAuth scopes (any one): `workers-scripts.write`, `workers-scripts.admin`.
  */
 export declare const terminate: Operation<TerminateRequest, TerminateResult>;
 
@@ -100,5 +106,7 @@ export type TerminationStatusResult = {
  * `GET /accounts/{account_id}/workflows/{workflow_name}/instances/terminate`
  *
  * Token permissions (any one): Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Individual Workers Metadata Read-Only, Individual Workers Editor, Individual Workers Content Read-Only, Individual Workers Admin, Workers Tail Read, Workers Scripts Write, Workers Scripts Read.
+ *
+ * OAuth scopes (any one): `workers-tail.read`, `workers-scripts.read`, `workers-scripts.write`, `workers-scripts.content_read`, `workers-scripts.metadata_read`, `workers-scripts.edit`, `workers-scripts.admin`.
  */
 export declare const terminationStatus: Operation<TerminationStatusRequest, TerminationStatusResult>;

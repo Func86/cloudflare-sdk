@@ -21,6 +21,8 @@ export type CreateResult = $teams_devices.DeviceManagedNetworks;
  * `POST /accounts/{account_id}/devices/networks`
  *
  * Token permissions (any one): Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -38,6 +40,8 @@ export type DeleteResult = $teams_devices.DeviceManagedNetworks[];
  * `DELETE /accounts/{account_id}/devices/networks/{network_id}`
  *
  * Token permissions (any one): Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -91,5 +95,7 @@ export type UpdateResult = $teams_devices.DeviceManagedNetworks;
  * `PUT /accounts/{account_id}/devices/networks/{network_id}`
  *
  * Token permissions (any one): Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

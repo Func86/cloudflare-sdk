@@ -21,5 +21,7 @@ export type CreateResult = $magic_transit.TargetResult[];
  * `POST /accounts/{account_id}/diagnostics/traceroute`
  *
  * Token permissions (any one): Magic Transit Write.
+ *
+ * OAuth scopes (any one): `magic-transit.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;

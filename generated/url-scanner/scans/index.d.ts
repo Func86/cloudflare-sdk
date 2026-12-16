@@ -41,6 +41,8 @@ export type BulkCreateResult = ({
  * `POST /accounts/{account_id}/urlscanner/v2/bulk`
  *
  * Token permissions (any one): Cloudforce One Write, Cloudforce One Read, URL Scanner Write, URL Scanner Read.
+ *
+ * OAuth scopes (any one): `url-scanner.read`, `url-scanner.write`, `cloudforce-one.read`, `cloudforce-one.write`.
  */
 export declare const bulkCreate: Operation<BulkCreateRequest, BulkCreateResult>;
 
@@ -87,6 +89,8 @@ export type CreateResult = {
  * `POST /accounts/{account_id}/urlscanner/v2/scan`
  *
  * Token permissions (any one): Cloudforce One Write, Cloudforce One Read, URL Scanner Write, URL Scanner Read.
+ *
+ * OAuth scopes (any one): `url-scanner.read`, `url-scanner.write`, `cloudforce-one.read`, `cloudforce-one.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -105,6 +109,8 @@ export type DomResult = string;
  * `GET /accounts/{account_id}/urlscanner/v2/dom/{scan_id}`
  *
  * Token permissions (any one): Cloudforce One Write, Cloudforce One Read, URL Scanner Write, URL Scanner Read.
+ *
+ * OAuth scopes (any one): `url-scanner.read`, `url-scanner.write`, `cloudforce-one.read`, `cloudforce-one.write`.
  */
 export declare const dom: Operation<DomRequest, DomResult>;
 
@@ -1355,6 +1361,8 @@ export type GetResult = {
  * `GET /accounts/{account_id}/urlscanner/v2/result/{scan_id}`
  *
  * Token permissions (any one): Cloudforce One Write, Cloudforce One Read, URL Scanner Write, URL Scanner Read.
+ *
+ * OAuth scopes (any one): `url-scanner.read`, `url-scanner.write`, `cloudforce-one.read`, `cloudforce-one.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -1434,6 +1442,8 @@ export type HarResult = {
  * `GET /accounts/{account_id}/urlscanner/v2/har/{scan_id}`
  *
  * Token permissions (any one): Cloudforce One Write, Cloudforce One Read, URL Scanner Write, URL Scanner Read.
+ *
+ * OAuth scopes (any one): `url-scanner.read`, `url-scanner.write`, `cloudforce-one.read`, `cloudforce-one.write`.
  */
 export declare const har: Operation<HarRequest, HarResult>;
 
@@ -1480,6 +1490,8 @@ export type ListResult = {
  * `GET /accounts/{account_id}/urlscanner/v2/search`
  *
  * Token permissions (any one): Cloudforce One Write, Cloudforce One Read, URL Scanner Write, URL Scanner Read.
+ *
+ * OAuth scopes (any one): `url-scanner.read`, `url-scanner.write`, `cloudforce-one.read`, `cloudforce-one.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;
 
@@ -1500,5 +1512,7 @@ export type ScreenshotResult = Uint8Array;
  * `GET /accounts/{account_id}/urlscanner/v2/screenshots/{scan_id}.png`
  *
  * Token permissions (any one): Cloudforce One Write, Cloudforce One Read, URL Scanner Write, URL Scanner Read.
+ *
+ * OAuth scopes (any one): `url-scanner.read`, `url-scanner.write`, `cloudforce-one.read`, `cloudforce-one.write`.
  */
 export declare const screenshot: Operation<ScreenshotRequest, ScreenshotResult>;

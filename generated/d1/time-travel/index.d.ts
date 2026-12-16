@@ -23,6 +23,8 @@ export type GetBookmarkResult = {
  * `GET /accounts/{account_id}/d1/database/{database_id}/time_travel/bookmark`
  *
  * Token permissions (any one): AI Search Index Engine, D1 Read, D1 Write.
+ *
+ * OAuth scopes (any one): `d1.read`, `d1.write`, `ai-search.index`.
  */
 export declare const getBookmark: Operation<GetBookmarkRequest, GetBookmarkResult>;
 
@@ -45,5 +47,7 @@ export type RestoreResult = $d1.TimeTravelRestoreResponse;
  * `POST /accounts/{account_id}/d1/database/{database_id}/time_travel/restore`
  *
  * Token permissions (any one): D1 Write.
+ *
+ * OAuth scopes (any one): `d1.write`.
  */
 export declare const restore: Operation<RestoreRequest, RestoreResult>;

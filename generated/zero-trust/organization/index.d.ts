@@ -54,6 +54,8 @@ export type CreateResult = $access.Organizations;
  * `POST /accounts/{account_id}/access/organizations` or `POST /zones/{zone_id}/access/organizations`
  *
  * Token permissions (any one): Access: Organizations Write, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write.
+ *
+ * OAuth scopes (any one): `access-org.write`, `access-acct.write`, `teams.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -108,6 +110,8 @@ export type EditResult = $access.Organizations;
  * `PATCH /accounts/{account_id}/access/organizations` or `PATCH /zones/{zone_id}/access/organizations`
  *
  * Token permissions on an account (any one): Access: Organizations Write, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write.
+ *
+ * OAuth scopes on an account (any one): `access-org.write`, `access-acct.write`, `teams.write`.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 
@@ -124,6 +128,8 @@ export type GetResult = $access.Organizations & {
  * `GET /accounts/{account_id}/access/organizations` or `GET /zones/{zone_id}/access/organizations`
  *
  * Token permissions (any one): Access: Organizations Write, Access: Organizations Revoke, Access: Organizations Read, Access: Organizations, Identity Providers, and Groups Revoke, Zero Trust Read, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write, Access: Organizations, Identity Providers, and Groups Read.
+ *
+ * OAuth scopes (any one): `access-org.read`, `access-acct.revoke`, `access-org.revoke`, `access-org.write`, `access-acct.read`, `access-acct.write`, `teams.read`, `teams.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -178,5 +184,7 @@ export type UpdateResult = $access.Organizations;
  * `PUT /accounts/{account_id}/access/organizations` or `PUT /zones/{zone_id}/access/organizations`
  *
  * Token permissions (any one): Access: Organizations Write, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write.
+ *
+ * OAuth scopes (any one): `access-org.write`, `access-acct.write`, `teams.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

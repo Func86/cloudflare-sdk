@@ -34,6 +34,8 @@ export type CreateResult = $moq.TokensEnvelope;
  *
  * Token permissions (any one): MoQ Write.
  *
+ * OAuth scopes (any one): `moq.write`.
+ *
  * @beta
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
@@ -59,6 +61,8 @@ export type DeleteResult = $moq.ApiResponseCommon;
  *
  * Token permissions (any one): MoQ Write.
  *
+ * OAuth scopes (any one): `moq.write`.
+ *
  * @beta
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
@@ -82,6 +86,8 @@ export type ListResult = $moq.TokensEnvelope;
  * `GET /accounts/{account_id}/moq/relays/{relay_id}/tokens`
  *
  * Token permissions (any one): MoQ Write, MoQ Read.
+ *
+ * OAuth scopes (any one): `moq.read`, `moq.write`.
  *
  * @beta
  */

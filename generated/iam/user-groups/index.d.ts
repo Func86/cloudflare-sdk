@@ -17,6 +17,8 @@ export type CreateResult = $iam.UserGroup;
  * `POST /accounts/{account_id}/iam/user_groups`
  *
  * Token permissions (any one): SCIM Provisioning, Account Settings Write.
+ *
+ * OAuth scopes (any one): `scim-provisioning.write`, `account-settings.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -38,6 +40,8 @@ export type DeleteResult = {
  * `DELETE /accounts/{account_id}/iam/user_groups/{user_group_id}`
  *
  * Token permissions (any one): SCIM Provisioning, Account Settings Write.
+ *
+ * OAuth scopes (any one): `scim-provisioning.write`, `account-settings.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -57,6 +61,8 @@ export type GetResult = $iam.UserGroup;
  * `GET /accounts/{account_id}/iam/user_groups/{user_group_id}`
  *
  * Token permissions (any one): SCIM Provisioning, Account Settings Write, Account Settings Read.
+ *
+ * OAuth scopes (any one): `scim-provisioning.write`, `account-settings.read`, `account-settings.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -86,6 +92,8 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/iam/user_groups`
  *
  * Token permissions (any one): SCIM Provisioning, Account Settings Write, Account Settings Read.
+ *
+ * OAuth scopes (any one): `scim-provisioning.write`, `account-settings.read`, `account-settings.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
 
@@ -105,5 +113,7 @@ export type UpdateResult = $iam.UserGroup;
  * `PUT /accounts/{account_id}/iam/user_groups/{user_group_id}`
  *
  * Token permissions (any one): SCIM Provisioning, Account Settings Write.
+ *
+ * OAuth scopes (any one): `scim-provisioning.write`, `account-settings.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

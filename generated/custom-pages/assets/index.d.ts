@@ -23,6 +23,10 @@ export type CreateResult = $custom_pages.CustomAsset;
  * Token permissions on an account (any one): Account Custom Error Rules Write, Account Custom Asset Write, Account Custom Pages Write.
  *
  * Token permissions on a zone (any one): Zone Custom Asset Write, Custom Pages Write, Custom Errors Write.
+ *
+ * OAuth scopes on an account (any one): `account-custom-asset.write`, `account-custom-error-rules.write`, `account-custom-pages.write`.
+ *
+ * OAuth scopes on a zone (any one): `zone-custom-asset.write`, `custom-errors.write`, `custom-pages.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -41,6 +45,10 @@ export type DeleteResult = void;
  * Token permissions on an account (any one): Account Custom Error Rules Write, Account Custom Asset Write, Account Custom Pages Write.
  *
  * Token permissions on a zone (any one): Zone Custom Asset Write, Custom Pages Write, Custom Errors Write.
+ *
+ * OAuth scopes on an account (any one): `account-custom-asset.write`, `account-custom-error-rules.write`, `account-custom-pages.write`.
+ *
+ * OAuth scopes on a zone (any one): `zone-custom-asset.write`, `custom-errors.write`, `custom-pages.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -60,6 +68,10 @@ export type GetResult = $custom_pages.CustomAsset;
  * Token permissions on an account (any one): Account Custom Error Rules Write, Account Custom Error Rules Read, Account Custom Asset Write, Account Custom Asset Read, Account Custom Pages Write, Account Custom Pages Read.
  *
  * Token permissions on a zone (any one): Zone Custom Asset Write, Zone Custom Asset Read, Custom Pages Write, Custom Pages Read, Custom Errors Write, Custom Errors Read.
+ *
+ * OAuth scopes on an account (any one): `account-custom-asset.read`, `account-custom-asset.write`, `account-custom-error-rules.read`, `account-custom-pages.read`, `account-custom-error-rules.write`, `account-custom-pages.write`.
+ *
+ * OAuth scopes on a zone (any one): `zone-custom-asset.read`, `zone-custom-asset.write`, `custom-errors.read`, `custom-pages.read`, `custom-errors.write`, `custom-pages.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -81,6 +93,10 @@ export type ListItem = RootItem<ListResult>;
  * Token permissions on an account (any one): Account Custom Error Rules Write, Account Custom Error Rules Read, Account Custom Asset Write, Account Custom Asset Read, Account Custom Pages Write, Account Custom Pages Read.
  *
  * Token permissions on a zone (any one): Zone Custom Asset Write, Zone Custom Asset Read, Custom Pages Write, Custom Pages Read, Custom Errors Write, Custom Errors Read.
+ *
+ * OAuth scopes on an account (any one): `account-custom-asset.read`, `account-custom-asset.write`, `account-custom-error-rules.read`, `account-custom-pages.read`, `account-custom-error-rules.write`, `account-custom-pages.write`.
+ *
+ * OAuth scopes on a zone (any one): `zone-custom-asset.read`, `zone-custom-asset.write`, `custom-errors.read`, `custom-pages.read`, `custom-errors.write`, `custom-pages.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
 
@@ -105,5 +121,9 @@ export type UpdateResult = $custom_pages.CustomAsset;
  * Token permissions on an account (any one): Account Custom Error Rules Write, Account Custom Asset Write, Account Custom Pages Write.
  *
  * Token permissions on a zone (any one): Zone Custom Asset Write, Custom Pages Write, Custom Errors Write.
+ *
+ * OAuth scopes on an account (any one): `account-custom-asset.write`, `account-custom-error-rules.write`, `account-custom-pages.write`.
+ *
+ * OAuth scopes on a zone (any one): `zone-custom-asset.write`, `custom-errors.write`, `custom-pages.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

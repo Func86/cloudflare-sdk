@@ -41,6 +41,8 @@ export type GetResult = {
  *
  * Token permissions (any one): AI Gateway Metadata Read, AI Search Index Engine, Auto Rag Write Run Engine, AI Gateway Write, AI Gateway Read.
  *
+ * OAuth scopes (any one): `aig.metadata_read`, `aig.read`, `aig.write`, `ai-search.index`, `rag.run`.
+ *
  * @beta
  */
 export declare const get: Operation<GetRequest, GetResult>;

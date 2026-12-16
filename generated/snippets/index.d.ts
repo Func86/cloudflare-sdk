@@ -19,6 +19,8 @@ export type DeleteResult = null;
  * `DELETE /zones/{zone_id}/snippets/{snippet_name}`
  *
  * Token permissions (any one): Snippets Write.
+ *
+ * OAuth scopes (any one): `snippets.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -38,6 +40,8 @@ export type GetResult = $snippets.Snippet;
  * `GET /zones/{zone_id}/snippets/{snippet_name}`
  *
  * Token permissions (any one): Snippets Write, Snippets Read.
+ *
+ * OAuth scopes (any one): `snippets.read`, `snippets.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -59,6 +63,8 @@ export type ListItem = RootItem<ListResult>;
  * `GET /zones/{zone_id}/snippets`
  *
  * Token permissions (any one): Snippets Write, Snippets Read.
+ *
+ * OAuth scopes (any one): `snippets.read`, `snippets.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
 
@@ -85,5 +91,7 @@ export type UpdateResult = $snippets.Snippet;
  * `PUT /zones/{zone_id}/snippets/{snippet_name}`
  *
  * Token permissions (any one): Snippets Write.
+ *
+ * OAuth scopes (any one): `snippets.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

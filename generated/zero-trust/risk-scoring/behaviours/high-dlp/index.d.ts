@@ -16,6 +16,8 @@ export type GetResult = $risk_scoring.HighDlpBehavior;
  * `GET /accounts/{account_id}/zt_risk_scoring/behaviors/high_dlp`
  *
  * Token permissions (any one): Zero Trust Read, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.read`, `teams.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -34,5 +36,7 @@ export type UpdateResult = $risk_scoring.HighDlpBehavior;
  * `PUT /accounts/{account_id}/zt_risk_scoring/behaviors/high_dlp`
  *
  * Token permissions (any one): Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

@@ -84,6 +84,8 @@ export type CreateResult = {
  * `POST /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/provider_configs`
  *
  * Token permissions (any one): AI Gateway Write.
+ *
+ * OAuth scopes (any one): `aig.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -138,6 +140,8 @@ export type DeleteResult = {
  * `DELETE /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/provider_configs/{id}`
  *
  * Token permissions (any one): AI Gateway Write.
+ *
+ * OAuth scopes (any one): `aig.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -193,6 +197,8 @@ export type GetResult = {
  * `GET /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/provider_configs/{id}`
  *
  * Token permissions (any one): AI Gateway Write, AI Gateway Read.
+ *
+ * OAuth scopes (any one): `aig.read`, `aig.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -249,6 +255,8 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/provider_configs`
  *
  * Token permissions (any one): AI Gateway Write, AI Gateway Read.
+ *
+ * OAuth scopes (any one): `aig.read`, `aig.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
 
@@ -273,6 +281,8 @@ export type TestResult = {
  * `POST /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/provider_configs/{id}/test`
  *
  * Token permissions (any one): AI Gateway Write.
+ *
+ * OAuth scopes (any one): `aig.write`.
  */
 export declare const test: Operation<TestRequest, TestResult>;
 
@@ -343,5 +353,7 @@ export type UpdateResult = {
  * `PUT /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/provider_configs/{id}`
  *
  * Token permissions (any one): AI Gateway Write.
+ *
+ * OAuth scopes (any one): `aig.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

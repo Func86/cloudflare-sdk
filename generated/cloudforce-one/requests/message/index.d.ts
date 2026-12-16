@@ -18,6 +18,8 @@ export type CreateResult = $cloudforce_one_requests.RequestMessageItem;
  * `POST /accounts/{account_id}/cloudforce-one/requests/{request_id}/message/new`
  *
  * Token permissions (any one): Cloudforce One Write.
+ *
+ * OAuth scopes (any one): `cloudforce-one.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -37,6 +39,8 @@ export type DeleteResult = $cloudforce_one_requests.ApiResponseCommon;
  * `DELETE /accounts/{account_id}/cloudforce-one/requests/{request_id}/message/{message_id}`
  *
  * Token permissions (any one): Cloudforce One Write.
+ *
+ * OAuth scopes (any one): `cloudforce-one.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -57,6 +61,8 @@ export type GetResult = $cloudforce_one_requests.RequestMessageItem[];
  * `POST /accounts/{account_id}/cloudforce-one/requests/{request_id}/message`
  *
  * Token permissions (any one): Cloudforce One Write.
+ *
+ * OAuth scopes (any one): `cloudforce-one.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -77,5 +83,7 @@ export type UpdateResult = $cloudforce_one_requests.RequestMessageItem;
  * `PUT /accounts/{account_id}/cloudforce-one/requests/{request_id}/message/{message_id}`
  *
  * Token permissions (any one): Cloudforce One Write.
+ *
+ * OAuth scopes (any one): `cloudforce-one.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

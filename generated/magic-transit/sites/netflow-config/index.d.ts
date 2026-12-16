@@ -34,6 +34,8 @@ export type DeleteResult = $magic.NetflowConfig;
  * `DELETE /accounts/{account_id}/magic/sites/{site_id}/netflow_config`
  *
  * Token permissions (any one): Magic WAN Write, Magic Transit Write.
+ *
+ * OAuth scopes (any one): `magic-wan.write`, `magic-transit.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -54,6 +56,8 @@ export type EditResult = $magic.NetflowConfig;
  * `PATCH /accounts/{account_id}/magic/sites/{site_id}/netflow_config`
  *
  * Token permissions (any one): Magic WAN Write, Magic Transit Write.
+ *
+ * OAuth scopes (any one): `magic-wan.write`, `magic-transit.write`.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 
@@ -72,6 +76,8 @@ export type GetResult = $magic.NetflowConfig;
  * `GET /accounts/{account_id}/magic/sites/{site_id}/netflow_config`
  *
  * Token permissions (any one): Magic WAN Write, Magic WAN Read, Magic Transit Read, Magic Transit Write.
+ *
+ * OAuth scopes (any one): `magic-wan.read`, `magic-transit.read`, `magic-wan.write`, `magic-transit.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -91,5 +97,7 @@ export type UpdateResult = $magic.NetflowConfig;
  * `PUT /accounts/{account_id}/magic/sites/{site_id}/netflow_config`
  *
  * Token permissions (any one): Magic WAN Write, Magic Transit Write.
+ *
+ * OAuth scopes (any one): `magic-wan.write`, `magic-transit.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

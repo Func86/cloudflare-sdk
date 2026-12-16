@@ -16,6 +16,8 @@ export type EditResult = $tls_certificates_and_hostnames.Universal;
  * `PATCH /zones/{zone_id}/ssl/universal/settings`
  *
  * Token permissions (any one): SSL and Certificates Write.
+ *
+ * OAuth scopes (any one): `ssl-and-certificates.write`.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 
@@ -32,5 +34,7 @@ export type GetResult = $tls_certificates_and_hostnames.Universal;
  * `GET /zones/{zone_id}/ssl/universal/settings`
  *
  * Token permissions (any one): SSL and Certificates Write, SSL and Certificates Read.
+ *
+ * OAuth scopes (any one): `ssl-and-certificates.read`, `ssl-and-certificates.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;

@@ -57,6 +57,8 @@ export type DeleteResult = void;
  *
  * Token permissions (any one): Tag Write.
  *
+ * OAuth scopes (any one): `tag.write`.
+ *
  * @beta
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
@@ -110,6 +112,8 @@ export type GetResult = $resource_tagging.TaggedResourceObject;
  *
  * Token permissions (any one): Tag Write, Tag Read.
  *
+ * OAuth scopes (any one): `tag.read`, `tag.write`.
+ *
  * @beta
  */
 export declare const get: Operation<GetRequest, GetResult>;
@@ -153,6 +157,8 @@ export type ListItem = RootItem<ListResult>;
  *
  * Token permissions (any one): Tag Write, Tag Read.
  *
+ * OAuth scopes (any one): `tag.read`, `tag.write`.
+ *
  * @beta
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
@@ -185,6 +191,8 @@ export type UpdateResult = $resource_tagging.TaggedResourceObject;
  * `PUT /accounts/{account_id}/tags` or `PUT /zones/{zone_id}/tags`
  *
  * Token permissions (any one): Tag Write.
+ *
+ * OAuth scopes (any one): `tag.write`.
  *
  * @beta
  */

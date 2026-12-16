@@ -16,6 +16,8 @@ export type CreateResult = $magic_visibility_pcaps.PcapsOwnershipResponse;
  * `POST /accounts/{account_id}/pcaps/ownership`
  *
  * Token permissions (any one): Magic Firewall Packet Captures - Write PCAPs API.
+ *
+ * OAuth scopes (any one): `pcaps-api.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -34,6 +36,8 @@ export type DeleteResult = void;
  * `DELETE /accounts/{account_id}/pcaps/ownership/{ownership_id}`
  *
  * Token permissions (any one): Magic Firewall Packet Captures - Write PCAPs API.
+ *
+ * OAuth scopes (any one): `pcaps-api.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -51,6 +55,8 @@ export type GetResult = $magic_visibility_pcaps.PcapsOwnershipResponse[] | null;
  * `GET /accounts/{account_id}/pcaps/ownership`
  *
  * Token permissions (any one): Magic Firewall Packet Captures - Write PCAPs API, Magic Firewall Packet Captures - Read PCAPs API.
+ *
+ * OAuth scopes (any one): `pcaps-api.read`, `pcaps-api.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -68,5 +74,7 @@ export type ValidateResult = $magic_visibility_pcaps.PcapsOwnershipResponse;
  * `POST /accounts/{account_id}/pcaps/ownership/validate`
  *
  * Token permissions (any one): Magic Firewall Packet Captures - Write PCAPs API.
+ *
+ * OAuth scopes (any one): `pcaps-api.write`.
  */
 export declare const validate: Operation<ValidateRequest, ValidateResult>;

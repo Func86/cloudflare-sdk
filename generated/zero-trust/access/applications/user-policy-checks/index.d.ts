@@ -40,5 +40,9 @@ export type ListResult = {
  * `GET /accounts/{account_id}/access/apps/{app_id}/user_policy_checks` or `GET /zones/{zone_id}/access/apps/{app_id}/user_policy_checks`
  *
  * Token permissions (any one): Access: Apps Write, Access: Apps Read, Zero Trust Read, Zero Trust Write, Access: Apps and Policies Write, Access: Apps and Policies Read.
+ *
+ * OAuth scopes on an account (any one): `access-app.read`, `access.read`, `access-app.write`, `access.write`, `teams.read`, `teams.write`.
+ *
+ * OAuth scopes on a zone (any one): `access-app.read`, `zone-access.read`, `zone-access.write`, `access.read`, `access-app.write`, `access.write`, `teams.read`, `teams.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;

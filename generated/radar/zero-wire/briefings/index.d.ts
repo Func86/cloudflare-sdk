@@ -127,6 +127,8 @@ export type GetResult = {
  * `GET /radar/zero_wire/briefings/{slug}`
  *
  * Token permissions (any one): User Details Write, User Details Read.
+ *
+ * OAuth scopes (any one): `user-details.read`, `user-details.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -184,5 +186,7 @@ export type ListItem = ItemOf<ListResult, "briefings">;
  * `GET /radar/zero_wire/briefings`
  *
  * Token permissions (any one): User Details Write, User Details Read.
+ *
+ * OAuth scopes (any one): `user-details.read`, `user-details.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;

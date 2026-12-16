@@ -16,6 +16,8 @@ export type EditResult = $email.Settings;
  * `PATCH /zones/{zone_id}/email/routing`
  *
  * Token permissions (any one): Zone Settings Write.
+ *
+ * OAuth scopes (any one): `zone-settings.write`.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 
@@ -32,6 +34,8 @@ export type GetResult = $email.Settings;
  * `GET /zones/{zone_id}/email/routing`
  *
  * Token permissions (any one): Zone Settings Write, Zone Settings Read.
+ *
+ * OAuth scopes (any one): `zone-settings.read`, `zone-settings.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -49,5 +53,7 @@ export type ReplaceResult = $email.Settings;
  * `PUT /zones/{zone_id}/email/routing`
  *
  * Token permissions (any one): Zone Settings Write.
+ *
+ * OAuth scopes (any one): `zone-settings.write`.
  */
 export declare const replace: Operation<ReplaceRequest, ReplaceResult>;

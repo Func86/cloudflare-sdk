@@ -26,6 +26,8 @@ export type CreateResult = $moq.RelayCreateResponse;
  *
  * Token permissions (any one): MoQ Write.
  *
+ * OAuth scopes (any one): `moq.write`.
+ *
  * @beta
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
@@ -48,6 +50,8 @@ export type DeleteResult = { [key: string]: unknown } | null;
  *
  * Token permissions (any one): MoQ Write.
  *
+ * OAuth scopes (any one): `moq.write`.
+ *
  * @beta
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
@@ -69,6 +73,8 @@ export type GetResult = $moq.Relay;
  * `GET /accounts/{account_id}/moq/relays/{relay_id}`
  *
  * Token permissions (any one): MoQ Write, MoQ Read.
+ *
+ * OAuth scopes (any one): `moq.read`, `moq.write`.
  *
  * @beta
  */
@@ -116,6 +122,8 @@ export type ListResult = $moq.RelayListItem[];
  *
  * Token permissions (any one): MoQ Write, MoQ Read.
  *
+ * OAuth scopes (any one): `moq.read`, `moq.write`.
+ *
  * @beta
  */
 export declare const list: Operation<ListRequest, ListResult>;
@@ -144,6 +152,8 @@ export type UpdateResult = $moq.Relay;
  * `PUT /accounts/{account_id}/moq/relays/{relay_id}`
  *
  * Token permissions (any one): MoQ Write.
+ *
+ * OAuth scopes (any one): `moq.write`.
  *
  * @beta
  */

@@ -80,5 +80,7 @@ export type OriginResult = {
  * `GET /radar/attacks/layer7/top/ases/origin`
  *
  * Token permissions (any one): User Details Write, User Details Read.
+ *
+ * OAuth scopes (any one): `user-details.read`, `user-details.write`.
  */
 export declare const origin: Operation<OriginRequest, OriginResult>;

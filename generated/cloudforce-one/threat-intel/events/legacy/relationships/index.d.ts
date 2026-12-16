@@ -61,6 +61,8 @@ export type ListResult = {
  *
  * Token permissions (any one): Cloudforce One Write, Cloudforce One Read.
  *
+ * OAuth scopes (any one): `cloudforce-one.read`, `cloudforce-one.write`.
+ *
  * @deprecated Use GET /events/by-id/{event_id}/relationships before 2026-11-28.
  */
 export declare const list: Operation<ListRequest, ListResult>;

@@ -19,6 +19,8 @@ export type HeartbeatResult = { [key: string]: unknown };
  * `POST /accounts/{account_id}/workers/observability/telemetry/live-tail/heartbeat`
  *
  * Token permissions (any one): Observability Write, Observability Read, Workers Metadata Read-Only, Workers Observability Write, Workers Observability Read.
+ *
+ * OAuth scopes (any one): `workers-observability.read`, `workers-observability.write`, `observability.read`, `observability.write`, `workers-scripts.metadata_read`.
  */
 export declare const heartbeat: Operation<HeartbeatRequest, HeartbeatResult>;
 
@@ -53,5 +55,7 @@ export type LiveTailResult = {
  * `POST /accounts/{account_id}/workers/observability/telemetry/live-tail`
  *
  * Token permissions (any one): Observability Write, Observability Read, Workers Metadata Read-Only, Workers Observability Write, Workers Observability Read.
+ *
+ * OAuth scopes (any one): `workers-observability.read`, `workers-observability.write`, `observability.read`, `observability.write`, `workers-scripts.metadata_read`.
  */
 export declare const liveTail: Operation<LiveTailRequest, LiveTailResult>;

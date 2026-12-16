@@ -15,6 +15,8 @@ export type ListResult = $cloud_connector.Rules;
  * `GET /zones/{zone_id}/cloud_connector/rules`
  *
  * Token permissions (any one): Cloud Connector Read, Cloud Connector Write.
+ *
+ * OAuth scopes (any one): `cloud-connector.read`, `cloud-connector.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;
 
@@ -32,5 +34,7 @@ export type UpdateResult = $cloud_connector.Rules;
  * `PUT /zones/{zone_id}/cloud_connector/rules`
  *
  * Token permissions (any one): Cloud Connector Write.
+ *
+ * OAuth scopes (any one): `cloud-connector.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

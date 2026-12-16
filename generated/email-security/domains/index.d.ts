@@ -43,6 +43,8 @@ export type BulkApplyResult = {
  *
  * Token permissions (any one): Cloud Email Security: Write.
  *
+ * OAuth scopes (any one): `cloud-email-security.write`.
+ *
  * @beta
  */
 export declare const bulkApply: Operation<BulkApplyRequest, BulkApplyResult>;
@@ -61,6 +63,8 @@ export type CreateResult = $email_security.Domain;
  * `POST /accounts/{account_id}/email-security/settings/domains`
  *
  * Token permissions (any one): Cloud Email Security: Write.
+ *
+ * OAuth scopes (any one): `cloud-email-security.write`.
  *
  * @beta
  */
@@ -81,6 +85,8 @@ export type DeleteResult = $email_security.DeletedDomain;
  * `DELETE /accounts/{account_id}/email-security/settings/domains/{domain_id}`
  *
  * Token permissions (any one): Cloud Email Security: Write.
+ *
+ * OAuth scopes (any one): `cloud-email-security.write`.
  *
  * @beta
  */
@@ -104,6 +110,8 @@ export type EditResult = $email_security.Domain;
  *
  * Token permissions (any one): Cloud Email Security: Write.
  *
+ * OAuth scopes (any one): `cloud-email-security.write`.
+ *
  * @beta
  */
 export declare const edit: Operation<EditRequest, EditResult>;
@@ -123,6 +131,8 @@ export type GetResult = $email_security.Domain;
  * `GET /accounts/{account_id}/email-security/settings/domains/{domain_id}`
  *
  * Token permissions (any one): Cloud Email Security: Write, Cloud Email Security: Read.
+ *
+ * OAuth scopes (any one): `cloud-email-security.read`, `cloud-email-security.write`.
  *
  * @beta
  */
@@ -163,6 +173,8 @@ export type ListItem = RootItem<ListResult>;
  *
  * Token permissions (any one): Cloud Email Security: Write, Cloud Email Security: Read.
  *
+ * OAuth scopes (any one): `cloud-email-security.read`, `cloud-email-security.write`.
+ *
  * @beta
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
@@ -183,6 +195,8 @@ export type UpdateResult = $email_security.Domain;
  * `PUT /accounts/{account_id}/email-security/settings/domains/{domain_id}`
  *
  * Token permissions (any one): Cloud Email Security: Write.
+ *
+ * OAuth scopes (any one): `cloud-email-security.write`.
  *
  * @beta
  */

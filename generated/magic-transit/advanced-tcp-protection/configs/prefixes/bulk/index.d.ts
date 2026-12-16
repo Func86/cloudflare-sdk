@@ -17,5 +17,7 @@ export type CreateResult = $advanced_ddos_protection.Prefix[];
  * `POST /accounts/{account_id}/magic/advanced_tcp_protection/configs/prefixes/bulk`
  *
  * Token permissions (any one): DDoS Protection Write.
+ *
+ * OAuth scopes (any one): `ddos-protection.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;

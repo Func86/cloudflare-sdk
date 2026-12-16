@@ -16,6 +16,8 @@ export type CreateResult = $client_side_security.PolicyWithId;
  * `POST /zones/{zone_id}/page_shield/policies`
  *
  * Token permissions (any one): Page Shield, Domain Page Shield, Zone Settings Write.
+ *
+ * OAuth scopes (any one): `domain-page.shield`, `page.shield`, `zone-settings.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -34,6 +36,8 @@ export type DeleteResult = void;
  * `DELETE /zones/{zone_id}/page_shield/policies/{policy_id}`
  *
  * Token permissions (any one): Page Shield, Domain Page Shield, Zone Settings Write.
+ *
+ * OAuth scopes (any one): `domain-page.shield`, `page.shield`, `zone-settings.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -53,6 +57,8 @@ export type GetResult = $client_side_security.PolicyWithId;
  * `GET /zones/{zone_id}/page_shield/policies/{policy_id}`
  *
  * Token permissions (any one): Page Shield, Domain Page Shield Read, Domain Page Shield, Page Shield Read, Zone Settings Write, Zone Settings Read.
+ *
+ * OAuth scopes (any one): `domain-page-shield.read`, `page-shield.read`, `domain-page.shield`, `page.shield`, `zone-settings.read`, `zone-settings.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -69,6 +75,8 @@ export type ListResult = $client_side_security.PolicyWithId[];
  * `GET /zones/{zone_id}/page_shield/policies`
  *
  * Token permissions (any one): Page Shield, Domain Page Shield Read, Domain Page Shield, Page Shield Read, Zone Settings Write, Zone Settings Read.
+ *
+ * OAuth scopes (any one): `domain-page-shield.read`, `page-shield.read`, `domain-page.shield`, `page.shield`, `zone-settings.read`, `zone-settings.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;
 
@@ -99,5 +107,7 @@ export type UpdateResult = $client_side_security.PolicyWithId;
  * `PUT /zones/{zone_id}/page_shield/policies/{policy_id}`
  *
  * Token permissions (any one): Page Shield, Domain Page Shield, Zone Settings Write.
+ *
+ * OAuth scopes (any one): `domain-page.shield`, `page.shield`, `zone-settings.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

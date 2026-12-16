@@ -25,6 +25,8 @@ export type GetResult = $digital_experience_monitoring.Device;
  * `GET /accounts/{account_id}/dex/devices/{device_id}/fleet-status/live`
  *
  * Token permissions (any one): Cloudflare DEX Write, Cloudflare DEX Read, Zero Trust Report, Zero Trust Read.
+ *
+ * OAuth scopes (any one): `teams-dex.read`, `teams-dex.write`, `teams.report`, `teams.read`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -69,5 +71,7 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/dex/fleet-status/devices`
  *
  * Token permissions (any one): Cloudflare DEX Write, Cloudflare DEX Read, Zero Trust Report, Zero Trust Read.
+ *
+ * OAuth scopes (any one): `teams-dex.read`, `teams-dex.write`, `teams.report`, `teams.read`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;

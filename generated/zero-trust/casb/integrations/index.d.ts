@@ -16,6 +16,8 @@ export type CreateResult = $one.IntegrationV2Detail;
  * `POST /accounts/{account_id}/one/integrations`
  *
  * Token permissions (any one): CASB Write, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `casb.write`, `teams.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -34,6 +36,8 @@ export type DeleteResult = void;
  * `DELETE /accounts/{account_id}/one/integrations/{id}`
  *
  * Token permissions (any one): CASB Write, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `casb.write`, `teams.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -53,6 +57,8 @@ export type GetResult = $one.IntegrationV2Detail;
  * `GET /accounts/{account_id}/one/integrations/{id}`
  *
  * Token permissions (any one): CASB Write, CASB Read, Zero Trust Read, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `casb.read`, `casb.write`, `teams.read`, `teams.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -88,6 +94,8 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/one/integrations`
  *
  * Token permissions (any one): CASB Write, CASB Read, Zero Trust Read, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `casb.read`, `casb.write`, `teams.read`, `teams.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
 
@@ -106,6 +114,8 @@ export type PauseResult = $one.IntegrationV2Detail;
  * `POST /accounts/{account_id}/one/integrations/{id}/pause`
  *
  * Token permissions (any one): CASB Write, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `casb.write`, `teams.write`.
  */
 export declare const pause: Operation<PauseRequest, PauseResult>;
 
@@ -124,6 +134,8 @@ export type ResumeResult = $one.IntegrationV2Detail;
  * `POST /accounts/{account_id}/one/integrations/{id}/resume`
  *
  * Token permissions (any one): CASB Write, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `casb.write`, `teams.write`.
  */
 export declare const resume: Operation<ResumeRequest, ResumeResult>;
 
@@ -143,5 +155,7 @@ export type UpdateResult = $one.IntegrationV2Detail;
  * `PATCH /accounts/{account_id}/one/integrations/{id}`
  *
  * Token permissions (any one): CASB Write, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `casb.write`, `teams.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

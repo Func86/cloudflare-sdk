@@ -22,5 +22,7 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/workers/durable_objects/namespaces/{id}/objects`
  *
  * Token permissions (any one): Workers Scripts Write, Workers Scripts Read, Workers Admin, Workers Editor, Workers Content Read-Only, Workers Metadata Read-Only, Individual Workers Admin, Individual Workers Editor, Individual Workers Content Read-Only, Individual Workers Metadata Read-Only.
+ *
+ * OAuth scopes (any one): `workers-scripts.read`, `workers-scripts.write`, `workers-scripts.content_read`, `workers-scripts.metadata_read`, `workers-scripts.edit`, `workers-scripts.admin`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;

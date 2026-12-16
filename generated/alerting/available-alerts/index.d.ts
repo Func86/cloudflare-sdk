@@ -15,5 +15,7 @@ export type ListResult = { [key: string]: $aaa.AlertTypes[] };
  * `GET /accounts/{account_id}/alerting/v3/available_alerts`
  *
  * Token permissions (any one): Observability Write, Observability Read, Zero Trust: PII Read, Notifications Write, Notifications Read, Account Settings Write, Account Settings Read.
+ *
+ * OAuth scopes (any one): `notifications.read`, `notifications.write`, `teams-pii.read`, `observability.read`, `account-settings.read`, `observability.write`, `account-settings.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;

@@ -20,6 +20,8 @@ export type DeleteResult = string;
  * `DELETE /accounts/{account_id}/stream/{identifier}/captions/{language}`
  *
  * Token permissions (any one): Stream Write.
+ *
+ * OAuth scopes (any one): `stream.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -59,6 +61,8 @@ export type GetResult = $stream.Captions;
  * `GET /accounts/{account_id}/stream/{identifier}/captions/{language}`
  *
  * Token permissions (any one): Stream Metadata Read, AI Search Index Engine, Stream Write, Stream Read.
+ *
+ * OAuth scopes (any one): `stream.metadata_read`, `stream.read`, `stream.write`, `ai-search.index`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -80,5 +84,7 @@ export type UploadResult = $stream.Captions;
  * `PUT /accounts/{account_id}/stream/{identifier}/captions/{language}`
  *
  * Token permissions (any one): Stream Write.
+ *
+ * OAuth scopes (any one): `stream.write`.
  */
 export declare const upload: Operation<UploadRequest, UploadResult>;

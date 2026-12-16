@@ -16,6 +16,8 @@ export type CreateResult = $images.ImageVariantResponse;
  * `POST /accounts/{account_id}/images/v1/variants`
  *
  * Token permissions (any one): Images Write.
+ *
+ * OAuth scopes (any one): `images.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -33,6 +35,8 @@ export type DeleteResult = { [key: string]: unknown };
  * `DELETE /accounts/{account_id}/images/v1/variants/{variant_id}`
  *
  * Token permissions (any one): Images Write.
+ *
+ * OAuth scopes (any one): `images.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -52,6 +56,8 @@ export type EditResult = $images.ImageVariantResponse;
  * `PATCH /accounts/{account_id}/images/v1/variants/{variant_id}`
  *
  * Token permissions (any one): Images Write.
+ *
+ * OAuth scopes (any one): `images.write`.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 
@@ -69,6 +75,8 @@ export type GetResult = $images.ImageVariantResponse;
  * `GET /accounts/{account_id}/images/v1/variants/{variant_id}`
  *
  * Token permissions (any one): Images Metadata Read, Images Read, Images Write.
+ *
+ * OAuth scopes (any one): `images.metadata_read`, `images.read`, `images.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -85,5 +93,7 @@ export type ListResult = $images.ImageVariantsResponse;
  * `GET /accounts/{account_id}/images/v1/variants`
  *
  * Token permissions (any one): Images Metadata Read, Images Read, Images Write.
+ *
+ * OAuth scopes (any one): `images.metadata_read`, `images.read`, `images.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;

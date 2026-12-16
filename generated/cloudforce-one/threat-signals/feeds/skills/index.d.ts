@@ -33,6 +33,8 @@ export type GetResult = {
  * `GET /accounts/{account_id}/cloudforce-one/v2/threat-signals/feeds/{feed_id}/skills`
  *
  * Token permissions (any one): Cloudforce One Write, Cloudforce One Read.
+ *
+ * OAuth scopes (any one): `cloudforce-one.read`, `cloudforce-one.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -61,5 +63,7 @@ export type UpdateResult = {
  * `PUT /accounts/{account_id}/cloudforce-one/v2/threat-signals/feeds/{feed_id}/skills`
  *
  * Token permissions (any one): Cloudforce One Write.
+ *
+ * OAuth scopes (any one): `cloudforce-one.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

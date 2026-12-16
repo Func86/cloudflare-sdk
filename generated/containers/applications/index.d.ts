@@ -45,6 +45,8 @@ export type DeleteResult = $cc.ContainersDeleteApplicationResponseBody;
  * `DELETE /accounts/{account_id}/containers/applications/{application_id}`
  *
  * Token permissions (any one): Workers Containers Write.
+ *
+ * OAuth scopes (any one): `containers.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -70,6 +72,8 @@ export type EditResult = $cc.ContainersApplicationResponse;
  * `PATCH /accounts/{account_id}/containers/applications/{application_id}`
  *
  * Token permissions (any one): Workers Containers Write.
+ *
+ * OAuth scopes (any one): `containers.write`.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 
@@ -88,6 +92,8 @@ export type GetResult = $cc.ContainersApplicationResponse;
  * `GET /accounts/{account_id}/containers/applications/{application_id}`
  *
  * Token permissions (any one): Workers Containers Write, Workers Containers Read.
+ *
+ * OAuth scopes (any one): `containers.read`, `containers.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 

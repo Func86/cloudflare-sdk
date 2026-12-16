@@ -15,5 +15,7 @@ export type ListResult = $zero_trust_gateway.GatewayAccountEgressCidr[];
  * `GET /accounts/{account_id}/gateway/egress_cidr_pairs`
  *
  * Token permissions (any one): Zero Trust Read, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.read`, `teams.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;

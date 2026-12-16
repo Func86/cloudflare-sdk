@@ -21,5 +21,7 @@ export type GetResult = {
  * `GET /accounts/{account_id}/logpush/transformers/{transformer_id}/content`
  *
  * Token permissions (any one): Logs Write.
+ *
+ * OAuth scopes (any one): `account-logs.read`, `observability.read`, `account-logs.write`, `observability.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;

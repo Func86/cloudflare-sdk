@@ -18,6 +18,8 @@ export type CreateResult = $cws.BasicAuthCredential;
  *
  * Token permissions (any one): Cloud Workload Security Write.
  *
+ * OAuth scopes (any one): `cws.write`.
+ *
  * @beta
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
@@ -57,6 +59,8 @@ export type GetResult = $cws.BasicAuthCredential;
  *
  * Token permissions (any one): Cloud Workload Security Write, Cloud Workload Security Read.
  *
+ * OAuth scopes (any one): `cws.read`, `cws.write`.
+ *
  * @beta
  */
 export declare const get: Operation<GetRequest, GetResult>;
@@ -87,6 +91,8 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/cws/basic-auth-credentials`
  *
  * Token permissions (any one): Cloud Workload Security Write, Cloud Workload Security Read.
+ *
+ * OAuth scopes (any one): `cws.read`, `cws.write`.
  *
  * @beta
  */

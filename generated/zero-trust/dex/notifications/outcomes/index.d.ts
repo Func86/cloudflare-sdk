@@ -24,6 +24,8 @@ export type ListResult = $digital_experience_monitoring.GetNotificationOutcomesR
  *
  * Token permissions (any one): Cloudflare DEX Write, Cloudflare DEX Read, Zero Trust Report, Zero Trust Read.
  *
+ * OAuth scopes (any one): `teams-dex.read`, `teams-dex.write`, `teams.report`, `teams.read`.
+ *
  * @beta
  */
 export declare const list: Operation<ListRequest, ListResult>;

@@ -17,6 +17,8 @@ export type GetResult = $organizations.Profile;
  * `GET /accounts/{account_id}/profile`
  *
  * Token permissions (any one): Account Settings Read.
+ *
+ * OAuth scopes (any one): `workers-r2.metadata_read`, `account-firewall-access-rules.read`, `account-security-center-partner-integrations.read`, `dns-view.read`, `load-balancers-account.read`, `workers-r2.read`, `ddos-botnet-feed.read`, `account-security-center-partner-integrations.write`, `dns-firewall.read`, `fraud-detection-pii.read`, `account-firewall-access-rules.write`, `ddos-botnet-feed.write`, `dns-view.write`, `load-balancers-account.write`, `ddos-protection.read`, `workers-kv-storage.read`, `workers-r2.write`, `dns-firewall.write`, `teams-pii.read`, `account-security-center-insights.read`, `scim-provisioning.write`, `load-balancing-monitors-and-pools.read`, `trust-and-safety.read`, `workers-tail.read`, `workers-kv-storage.write`, `ddos-protection.write`, `account-security-center-insights.write`, `trust-and-safety.write`, `observability.read`, `account-settings.read`, `load-balancing-monitors-and-pools.write`, `workers-scripts.read`, `ai-search.index`, `rag.run`, `observability.write`, `account-settings.write`, `workers-scripts.write`, `workers-scripts.content_read`, `workers-scripts.metadata_read`, `workers-scripts.edit`, `workers-scripts.admin`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -38,5 +40,7 @@ export type UpdateResult = void;
  * `PUT /accounts/{account_id}/profile`
  *
  * Token permissions (any one): Account Settings Write.
+ *
+ * OAuth scopes (any one): `account-settings.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

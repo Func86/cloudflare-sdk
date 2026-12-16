@@ -20,5 +20,7 @@ export type GetResult = $custom_indicator_feeds.UploadStatus;
  * `GET /accounts/{account_id}/intel/indicator-feeds/{feed_id}/uploads/{upload_id}`
  *
  * Token permissions (any one): Intel Write, Intel Read.
+ *
+ * OAuth scopes (any one): `intel.read`, `intel.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;

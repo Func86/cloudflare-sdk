@@ -39,6 +39,8 @@ export type CreateResult = {
  *
  * Token permissions (any one): Artifacts Edit.
  *
+ * OAuth scopes (any one): `artifacts.write`.
+ *
  * @beta
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
@@ -62,6 +64,8 @@ export type DeleteResult = {
  * `DELETE /accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}`
  *
  * Token permissions (any one): Artifacts Edit.
+ *
+ * OAuth scopes (any one): `artifacts.write`.
  *
  * @beta
  */
@@ -100,6 +104,8 @@ export type ForkResult = {
  *
  * Token permissions (any one): Artifacts Edit.
  *
+ * OAuth scopes (any one): `artifacts.write`.
+ *
  * @beta
  */
 export declare const fork: Operation<ForkRequest, ForkResult>;
@@ -133,6 +139,8 @@ export type GetResult = {
  * `GET /accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}`
  *
  * Token permissions (any one): Artifacts Read.
+ *
+ * OAuth scopes (any one): `artifacts.read`, `artifacts.write`, `ai-search.index`.
  *
  * @beta
  */
@@ -169,6 +177,8 @@ export type ImportResult = {
  * `POST /accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}/import`
  *
  * Token permissions (any one): Artifacts Edit.
+ *
+ * OAuth scopes (any one): `artifacts.write`.
  *
  * @beta
  */
@@ -207,6 +217,8 @@ export type ListResult = ({
  * `GET /accounts/{account_id}/artifacts/namespaces/{namespace}/repos`
  *
  * Token permissions (any one): Artifacts Read.
+ *
+ * OAuth scopes (any one): `artifacts.read`, `artifacts.write`, `ai-search.index`.
  *
  * @beta
  */
@@ -251,6 +263,8 @@ export type ShallowForkResult = {
  * `POST /accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}/shallow-fork`
  *
  * Token permissions (any one): Artifacts Edit.
+ *
+ * OAuth scopes (any one): `artifacts.write`.
  *
  * @beta
  */

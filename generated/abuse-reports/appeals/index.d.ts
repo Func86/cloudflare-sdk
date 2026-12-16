@@ -18,5 +18,7 @@ export type EligibilityResult = $abuse_reports.AppealEligibility;
  * `GET /accounts/{account_id}/abuse-reports/{report_id}/appeals/eligibility`
  *
  * Token permissions (any one): Trust and Safety Write, Trust and Safety Read.
+ *
+ * OAuth scopes (any one): `trust-and-safety.read`, `trust-and-safety.write`.
  */
 export declare const eligibility: Operation<EligibilityRequest, EligibilityResult>;

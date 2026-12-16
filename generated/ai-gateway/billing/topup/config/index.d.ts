@@ -36,6 +36,8 @@ export type CreateResult = $aig_billing.SetTopupConfigResult;
  * `POST /accounts/{account_id}/ai-gateway/billing/topup/config`
  *
  * Token permissions (any one): Billing Write.
+ *
+ * OAuth scopes (any one): `aig.write`, `ai-search.index`, `rag.run`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -52,6 +54,8 @@ export type DeleteResult = $aig_billing.DeleteTopupConfigResult;
  * `DELETE /accounts/{account_id}/ai-gateway/billing/topup/config`
  *
  * Token permissions (any one): AI Search Index Engine, Auto Rag Write Run Engine, AI Gateway Write.
+ *
+ * OAuth scopes (any one): `aig.write`, `ai-search.index`, `rag.run`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };

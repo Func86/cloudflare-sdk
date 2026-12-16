@@ -16,5 +16,7 @@ export type EditResult = $magic_visibility_mnm.MnmRuleAdvertisableResponse;
  * `PATCH /accounts/{account_id}/mnm/rules/{rule_id}/advertisement`
  *
  * Token permissions (any one): Magic Network Monitoring Admin, Magic Network Monitoring Config Write.
+ *
+ * OAuth scopes (any one): `fbm.write`, `fbm.admin`.
  */
 export declare const edit: Operation<EditRequest, EditResult>;

@@ -18,6 +18,8 @@ export type CreateResult = $hyperdrive.HyperdriveConfigResponse;
  * `POST /accounts/{account_id}/hyperdrive/configs`
  *
  * Token permissions (any one): Hyperdrive Write.
+ *
+ * OAuth scopes (any one): `query-cache.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -36,6 +38,8 @@ export type DeleteResult = { [key: string]: unknown } | null;
  * `DELETE /accounts/{account_id}/hyperdrive/configs/{hyperdrive_id}`
  *
  * Token permissions (any one): Hyperdrive Write.
+ *
+ * OAuth scopes (any one): `query-cache.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -56,6 +60,8 @@ export type EditResult = $hyperdrive.HyperdriveConfigResponse;
  * `PATCH /accounts/{account_id}/hyperdrive/configs/{hyperdrive_id}`
  *
  * Token permissions (any one): Hyperdrive Write.
+ *
+ * OAuth scopes (any one): `query-cache.write`.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 
@@ -74,6 +80,8 @@ export type GetResult = $hyperdrive.HyperdriveConfigResponse;
  * `GET /accounts/{account_id}/hyperdrive/configs/{hyperdrive_id}`
  *
  * Token permissions (any one): Hyperdrive Write, Hyperdrive Read.
+ *
+ * OAuth scopes (any one): `query-cache.read`, `query-cache.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -95,6 +103,8 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/hyperdrive/configs`
  *
  * Token permissions (any one): Hyperdrive Write, Hyperdrive Read.
+ *
+ * OAuth scopes (any one): `query-cache.read`, `query-cache.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
 
@@ -114,6 +124,8 @@ export type ReplaceResult = $hyperdrive.HyperdriveConfigResponse;
  * `PUT /accounts/{account_id}/hyperdrive/configs/{hyperdrive_id}`
  *
  * Token permissions (any one): Hyperdrive Write.
+ *
+ * OAuth scopes (any one): `query-cache.write`.
  */
 export declare const replace: Operation<ReplaceRequest, ReplaceResult>;
 
@@ -132,5 +144,7 @@ export type RestartResult = $hyperdrive.HyperdriveConfigResponse;
  * `POST /accounts/{account_id}/hyperdrive/configs/{hyperdrive_id}/restart`
  *
  * Token permissions (any one): Hyperdrive Write.
+ *
+ * OAuth scopes (any one): `query-cache.write`.
  */
 export declare const restart: Operation<RestartRequest, RestartResult>;

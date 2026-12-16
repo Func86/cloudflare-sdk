@@ -64,5 +64,7 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/access/logs/scim/updates`
  *
  * Token permissions (any one): Access: SCIM Logs Read.
+ *
+ * OAuth scopes (any one): `access-scim-log.read`, `teams.read`, `teams.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;

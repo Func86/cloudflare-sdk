@@ -16,5 +16,7 @@ export type PurgeResult = { [key: string]: unknown } | null;
  * `POST /accounts/{account_id}/pages/projects/{project_name}/purge_build_cache`
  *
  * Token permissions (any one): Pages Write.
+ *
+ * OAuth scopes (any one): `page.write`.
  */
 export declare const purge: Operation<PurgeRequest, PurgeResult>;

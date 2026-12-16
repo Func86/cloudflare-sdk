@@ -32,5 +32,7 @@ export type ListItem = ItemOf<ListResult, "clusters">;
  * `GET /accounts/{account_id}/zt_risk_scoring/{user_id}/event_clusters`
  *
  * Token permissions (any one): Zero Trust: PII Read.
+ *
+ * OAuth scopes (any one): `teams-pii.read`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;

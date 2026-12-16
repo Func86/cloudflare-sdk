@@ -60,6 +60,8 @@ export type GetResult = {
  * `GET /radar/annotations/{id}`
  *
  * Token permissions (any one): User Details Write, User Details Read.
+ *
+ * OAuth scopes (any one): `user-details.read`, `user-details.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -163,5 +165,7 @@ export type ListItem = ItemOf<ListResult, "annotations">;
  * `GET /radar/annotations`
  *
  * Token permissions (any one): User Details Write, User Details Read.
+ *
+ * OAuth scopes (any one): `user-details.read`, `user-details.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;

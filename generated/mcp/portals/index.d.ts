@@ -33,6 +33,8 @@ export type AccountToolCallAnalyticsResult = {
  *
  * Token permissions (any one): MCP Portals Write, MCP Portals Read.
  *
+ * OAuth scopes (any one): `mcp-portals.read`, `mcp-portals.write`.
+ *
  * @beta
  */
 export declare const accountToolCallAnalytics: Operation<AccountToolCallAnalyticsRequest, AccountToolCallAnalyticsResult>;
@@ -215,6 +217,8 @@ export type CreateResult = {
  *
  * Token permissions (any one): MCP Portals Write.
  *
+ * OAuth scopes (any one): `mcp-portals.write`.
+ *
  * @beta
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
@@ -255,6 +259,8 @@ export type DeleteResult = {
  * `DELETE /accounts/{account_id}/access/ai-controls/mcp/portals/{id}`
  *
  * Token permissions (any one): MCP Portals Write.
+ *
+ * OAuth scopes (any one): `mcp-portals.write`.
  *
  * @beta
  */
@@ -394,6 +400,8 @@ export type ListItem = RootItem<ListResult>;
  *
  * Token permissions (any one): MCP Portals Write, MCP Portals Read.
  *
+ * OAuth scopes (any one): `mcp-portals.read`, `mcp-portals.write`.
+ *
  * @beta
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
@@ -528,6 +536,8 @@ export type ReadResult = {
  *
  * Token permissions (any one): MCP Portals Write, MCP Portals Read.
  *
+ * OAuth scopes (any one): `mcp-portals.read`, `mcp-portals.write`.
+ *
  * @beta
  */
 export declare const read: Operation<ReadRequest, ReadResult>;
@@ -551,6 +561,8 @@ export type ResolveOauthRedirectUriResult = {
  * `GET /accounts/{account_id}/access/ai-controls/mcp/portals/{portal_id}/servers/{server_id}/effective-redirect-uri`
  *
  * Token permissions (any one): MCP Portals Write, MCP Portals Read.
+ *
+ * OAuth scopes (any one): `mcp-portals.read`, `mcp-portals.write`.
  *
  * @beta
  */
@@ -588,6 +600,8 @@ export type ToolCallAnalyticsResult = {
  * `GET /accounts/{account_id}/access/ai-controls/mcp/analytics/portals/{portal_id}/tool-calls/timeseries`
  *
  * Token permissions (any one): MCP Portals Write, MCP Portals Read.
+ *
+ * OAuth scopes (any one): `mcp-portals.read`, `mcp-portals.write`.
  *
  * @beta
  */
@@ -770,6 +784,8 @@ export type UpdateResult = {
  * `PUT /accounts/{account_id}/access/ai-controls/mcp/portals/{id}`
  *
  * Token permissions (any one): MCP Portals Write.
+ *
+ * OAuth scopes (any one): `mcp-portals.write`.
  *
  * @beta
  */

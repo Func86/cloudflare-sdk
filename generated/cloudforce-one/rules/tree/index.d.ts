@@ -15,5 +15,7 @@ export type GetResult = $cloudforce_one.TreeResponse;
  * `GET /accounts/{account_id}/cloudforce-one/rules/tree`
  *
  * Token permissions (any one): Cloudforce One Write, Cloudforce One Read.
+ *
+ * OAuth scopes (any one): `cloudforce-one.read`, `cloudforce-one.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;

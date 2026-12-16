@@ -16,6 +16,8 @@ export type CreateResult = $healthchecks.Healthchecks;
  * `POST /zones/{zone_id}/healthchecks/preview`
  *
  * Token permissions (any one): Health Checks Write.
+ *
+ * OAuth scopes (any one): `healthcheck.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -37,6 +39,8 @@ export type DeleteResult = {
  * `DELETE /zones/{zone_id}/healthchecks/preview/{healthcheck_id}`
  *
  * Token permissions (any one): Health Checks Write.
+ *
+ * OAuth scopes (any one): `healthcheck.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -56,5 +60,7 @@ export type GetResult = $healthchecks.Healthchecks;
  * `GET /zones/{zone_id}/healthchecks/preview/{healthcheck_id}`
  *
  * Token permissions (any one): Health Checks Write, Health Checks Read.
+ *
+ * OAuth scopes (any one): `healthcheck.read`, `healthcheck.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;

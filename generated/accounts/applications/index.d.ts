@@ -16,6 +16,8 @@ export type CreateResult = $alexandria.Application;
  * `POST /accounts/{account_id}/resource-library/applications`
  *
  * Token permissions (any one): Zero Trust Write, Resource Library Write.
+ *
+ * OAuth scopes (any one): `resource-library.write`, `teams.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -34,6 +36,8 @@ export type DeleteResult = null;
  * `DELETE /accounts/{account_id}/resource-library/applications/{id}`
  *
  * Token permissions (any one): Zero Trust Write, Resource Library Write.
+ *
+ * OAuth scopes (any one): `resource-library.write`, `teams.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -53,6 +57,8 @@ export type GetResult = $alexandria.Application;
  * `GET /accounts/{account_id}/resource-library/applications/{id}`
  *
  * Token permissions (any one): Zero Trust Read, Zero Trust Write, Resource Library Read, Resource Library Write.
+ *
+ * OAuth scopes (any one): `resource-library.read`, `resource-library.write`, `teams.read`, `teams.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -153,6 +159,8 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/resource-library/applications`
  *
  * Token permissions (any one): Zero Trust Read, Zero Trust Write, Resource Library Read, Resource Library Write.
+ *
+ * OAuth scopes (any one): `resource-library.read`, `resource-library.write`, `teams.read`, `teams.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
 
@@ -196,6 +204,8 @@ export type LookupResult = $alexandria.Applications;
  *
  * Token permissions (any one): Zero Trust Read, Zero Trust Write, Resource Library Read, Resource Library Write.
  *
+ * OAuth scopes (any one): `resource-library.read`, `resource-library.write`, `teams.read`, `teams.write`.
+ *
  * @beta
  */
 export declare const lookup: Operation<LookupRequest, LookupResult>;
@@ -215,6 +225,8 @@ export type ReferencesResult = $alexandria.ApplicationReference[];
  * `GET /accounts/{account_id}/resource-library/applications/{id}/references`
  *
  * Token permissions (any one): Zero Trust Read, Zero Trust Write, Resource Library Read, Resource Library Write.
+ *
+ * OAuth scopes (any one): `resource-library.read`, `resource-library.write`, `teams.read`, `teams.write`.
  */
 export declare const references: Operation<ReferencesRequest, ReferencesResult>;
 
@@ -234,5 +246,7 @@ export type UpdateResult = $alexandria.Application;
  * `PATCH /accounts/{account_id}/resource-library/applications/{id}`
  *
  * Token permissions (any one): Zero Trust Write, Resource Library Write.
+ *
+ * OAuth scopes (any one): `resource-library.write`, `teams.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

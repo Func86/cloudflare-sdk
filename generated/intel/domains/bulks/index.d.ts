@@ -64,5 +64,7 @@ export type GetResult = {
  * `GET /accounts/{account_id}/intel/domain/bulk`
  *
  * Token permissions (any one): Intel Write, Intel Read.
+ *
+ * OAuth scopes (any one): `intel.read`, `intel.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;

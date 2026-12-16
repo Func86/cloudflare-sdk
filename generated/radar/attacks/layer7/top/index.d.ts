@@ -83,5 +83,7 @@ export type AttacksResult = {
  * `GET /radar/attacks/layer7/top/attacks`
  *
  * Token permissions (any one): User Details Write, User Details Read.
+ *
+ * OAuth scopes (any one): `user-details.read`, `user-details.write`.
  */
 export declare const attacks: Operation<AttacksRequest, AttacksResult>;

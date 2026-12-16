@@ -5,6 +5,7 @@
  * a call's `maxRetries` and `onResponse` do nothing, and its `headers` are only checked.
  */
 import {
+	ApiError,
 	brokenOff,
 	callSignal,
 	clientWith,
@@ -18,6 +19,7 @@ import {
 	type ResultInfo,
 	type Transport,
 } from './client.ts';
+import { scopesOfFailure } from './scopes.ts';
 
 /** A result with the `result_info` the API sends beside it, such as a page's. */
 export class ResultWithInfo<Res> {
@@ -52,7 +54,9 @@ export type MockAnswer<Res> = Res | ResultWithInfo<Res>;
 /**
  * Answers one request: a copy of the caller's fields, with the `page`, `offset` or cursor
  * `paginate` asks for next, where a page after the first is a number. What it throws, such
- * as an `ApiError`, the call throws as it is. A ruleset write's dry run answers `null`, and
+ * as an `ApiError`, the call throws as it is, though one with status 403 gets the operation's
+ * OAuth scopes, unless the test gave it some. So make a new one for each call where two run at
+ * once, as one error has the scopes of the last. A ruleset write's dry run answers `null`, and
  * only a dry run does.
  */
 export type MockHandler<Req, Res> = (request: Req) => MockAnswer<Res> | PromiseLike<MockAnswer<Res>>;
@@ -81,7 +85,15 @@ export function createMockClient(): MockClient {
 		}
 		// As sent, though the caller can change its request while the handler runs.
 		const dryRun = fields['dry_run'] === true;
-		const value = await settle(operation, route, call, () => handler({ ...fields }));
+		const value = await settle(operation, route, call, async () => {
+			// Here, as a call can also be ended by an error another call threw, given as its abort reason.
+			try {
+				return await handler({ ...fields });
+			} catch (error) {
+				giveScopes(error, operation, route);
+				throw error;
+			}
+		});
 		return bodyOf(operation, route, dryRun, value);
 	};
 	// A handler is stored for any operation, which the generic `on` can't be typed as.
@@ -91,6 +103,17 @@ export function createMockClient(): MockClient {
 	};
 	const client: MockClient = { ...clientWith(transport), on: on as MockClient['on'] };
 	return client;
+}
+
+/** The errors `giveScopes` gave scopes, as a test can throw one for several operations. */
+const given = new WeakSet<ApiError>();
+
+/** Gives an error from a handler the OAuth scopes the client's would have, unless the test gave it some. */
+function giveScopes(error: unknown, operation: Operation, route: string): void {
+	if (error instanceof ApiError && error.status === 403 && (error.oauthScopes === undefined || given.has(error))) {
+		given.add(error);
+		Object.assign(error, { oauthScopes: scopesOfFailure(operation, route, error.status) });
+	}
 }
 
 /**

@@ -17,6 +17,8 @@ export type GetResult = $mconn_telemetry.Snapshot;
  * `GET /accounts/{account_id}/magic/connectors/{connector_id}/telemetry/snapshots/{snapshot_t}`
  *
  * Token permissions (any one): Magic WAN Write, Magic WAN Read.
+ *
+ * OAuth scopes (any one): `magic-wan.read`, `magic-wan.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -38,5 +40,7 @@ export type ListResult = $mconn_telemetry.CustomerSnapshotsListResult;
  * `GET /accounts/{account_id}/magic/connectors/{connector_id}/telemetry/snapshots`
  *
  * Token permissions (any one): Magic WAN Write, Magic WAN Read.
+ *
+ * OAuth scopes (any one): `magic-wan.read`, `magic-wan.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;

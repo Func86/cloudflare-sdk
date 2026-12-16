@@ -36,6 +36,8 @@ export type DeleteResult = $magic.Cf1SiteRamp;
  * `DELETE /accounts/{account_id}/magic/cf1_sites/{cf1_site_id}/ramps/{ramp_id}`
  *
  * Token permissions (any one): Magic WAN Write, Magic Transit Write.
+ *
+ * OAuth scopes (any one): `magic-wan.write`, `magic-transit.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -57,6 +59,8 @@ export type GetResult = $magic.Cf1SiteRamp;
  * `GET /accounts/{account_id}/magic/cf1_sites/{cf1_site_id}/ramps/{ramp_id}`
  *
  * Token permissions (any one): Magic WAN Write, Magic WAN Read, Magic Transit Read, Magic Transit Write.
+ *
+ * OAuth scopes (any one): `magic-wan.read`, `magic-transit.read`, `magic-wan.write`, `magic-transit.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -75,5 +79,7 @@ export type ListResult = $magic.Cf1SiteRamp[];
  * `GET /accounts/{account_id}/magic/cf1_sites/{cf1_site_id}/ramps`
  *
  * Token permissions (any one): Magic WAN Write, Magic WAN Read, Magic Transit Read, Magic Transit Write.
+ *
+ * OAuth scopes (any one): `magic-wan.read`, `magic-transit.read`, `magic-wan.write`, `magic-transit.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;

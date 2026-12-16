@@ -72,6 +72,8 @@ export type DeleteResult = {
  * `DELETE /zones/{zone_id}`
  *
  * Token permissions (any one): Zone Write.
+ *
+ * OAuth scopes (any one): `zone.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -119,6 +121,8 @@ export type EditResult = $zones.Zone;
  * `PATCH /zones/{zone_id}`
  *
  * Token permissions (any one): Zone Write.
+ *
+ * OAuth scopes (any one): `zone.write`.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 
@@ -137,6 +141,8 @@ export type GetResult = $zones.Zone;
  * `GET /zones/{zone_id}`
  *
  * Token permissions (any one): Hostname Bindings Write, Hostname Bindings Read, Observability Write, Observability Read, Zone Security Insights Partner Assets Read, Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Registrar Sandbox Domains Read, Registrar Sandbox Domains Admin, Precursor Write, Precursor Read, Account Abuse Protection PII Read, Registrar Domains Admin, Zone Security Center Insights Write, Zone Security Center Insights Read, Access: Policies Write, Access: Policies Read, Access: Apps Write, Access: Apps Revoke, Access: Apps Read, Registrar Domains Read, Trust and Safety Write, Trust and Safety Read, Zero Trust: PII Read, Zaraz Edit, Zaraz Read, Zaraz Admin, Access: Apps and Policies Revoke, Access: Apps and Policies Write, Access: Apps and Policies Read, Access: Mutual TLS Certificates Write, Access: Organizations, Identity Providers, and Groups Write, Zone Settings Write, Zone Settings Read, Zone Read, DNS Read, Workers Scripts Write, Workers Scripts Read, Zone Write, Workers Routes Write, Workers Routes Read, Stream Write, Stream Read, SSL and Certificates Write, SSL and Certificates Read, Logs Write, Logs Read, Cache Purge, Page Rules Write, Page Rules Read, Load Balancers Write, Load Balancers Read, Firewall Services Write, Firewall Services Read, DNS Write, Apps Write, Analytics Read.
+ *
+ * OAuth scopes (any one): `precursor.read`, `zaraz.read`, `apps.write`, `hostname-bindings.read`, `load-balancers.read`, `page-rules.read`, `zone-security-center-partner-assets.read`, `precursor.write`, `zaraz.edit`, `zone-access.revoke`, `registrar-sandbox-domains.read`, `zaraz.write`, `access-app.read`, `fraud-detection-pii.read`, `zone-access.read`, `zone.read`, `access-app.revoke`, `access.revoke`, `cache.purge`, `registrar-domains.read`, `hostname-bindings.write`, `load-balancers.write`, `page-rules.write`, `access-policy.read`, `analytics.read`, `logs.read`, `teams-pii.read`, `dns.read`, `registrar-sandbox-domains.admin`, `zone-access.write`, `access.read`, `trust-and-safety.read`, `zone-security-center-insights.read`, `access-app.write`, `access-certificate.write`, `stream.read`, `registrar-domains.admin`, `access-policy.write`, `trust-and-safety.write`, `zone.write`, `observability.read`, `logs.write`, `dns.write`, `zone-security-center-insights.write`, `firewall-services.read`, `access-acct.write`, `workers-scripts.read`, `ssl-and-certificates.read`, `stream.write`, `access.write`, `observability.write`, `workers-routes.read`, `firewall-services.write`, `zone-settings.read`, `ssl-and-certificates.write`, `workers-scripts.write`, `workers-scripts.content_read`, `workers-scripts.metadata_read`, `workers-routes.write`, `workers-scripts.edit`, `workers-scripts.admin`, `zone-settings.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 

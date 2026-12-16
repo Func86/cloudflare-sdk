@@ -17,6 +17,8 @@ export type GetResult = $access.SamlCertificateSet2;
  * `GET /accounts/{account_id}/access/saml_certificates/{saml_cert_set_id}`
  *
  * Token permissions (any one): Access: SAML Certificates Write, Access: SAML Certificates Read.
+ *
+ * OAuth scopes (any one): `access-saml-certificate.read`, `access-saml-certificate.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -35,6 +37,8 @@ export type GetPemResult = Uint8Array;
  * `GET /accounts/{account_id}/access/saml_certificates/{saml_cert_set_id}/pem`
  *
  * Token permissions (any one): Access: SAML Certificates Write, Access: SAML Certificates Read.
+ *
+ * OAuth scopes (any one): `access-saml-certificate.read`, `access-saml-certificate.write`.
  */
 export declare const getPem: Operation<GetPemRequest, GetPemResult>;
 
@@ -59,6 +63,8 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/access/saml_certificates`
  *
  * Token permissions (any one): Access: SAML Certificates Write, Access: SAML Certificates Read.
+ *
+ * OAuth scopes (any one): `access-saml-certificate.read`, `access-saml-certificate.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
 
@@ -83,5 +89,7 @@ export type RotateResult = $access.SamlCertificateSet2;
  * `POST /accounts/{account_id}/access/saml_certificates/{saml_cert_set_id}/rotate`
  *
  * Token permissions (any one): Access: SAML Certificates Write.
+ *
+ * OAuth scopes (any one): `access-saml-certificate.write`.
  */
 export declare const rotate: Operation<RotateRequest, RotateResult>;

@@ -15,6 +15,10 @@ export type DeleteResult = $firewall.PayloadLoggingKey;
  *
  * Token permissions on a zone (any one): Firewall Services Write.
  *
+ * OAuth scopes on an account (any one): `account-waf.write`.
+ *
+ * OAuth scopes on a zone (any one): `firewall-services.write`.
+ *
  * @beta
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
@@ -32,6 +36,10 @@ export type GetResult = $firewall.PayloadLoggingKey;
  * Token permissions on an account (any one): Account WAF Write, Account WAF Read.
  *
  * Token permissions on a zone (any one): Firewall Services Write, Firewall Services Read.
+ *
+ * OAuth scopes on an account (any one): `account-waf.read`, `account-waf.write`.
+ *
+ * OAuth scopes on a zone (any one): `firewall-services.read`, `firewall-services.write`.
  *
  * @beta
  */
@@ -51,6 +59,10 @@ export type ReplaceResult = $firewall.PayloadLoggingKey;
  * Token permissions on an account (any one): Account WAF Write.
  *
  * Token permissions on a zone (any one): Firewall Services Write.
+ *
+ * OAuth scopes on an account (any one): `account-waf.write`.
+ *
+ * OAuth scopes on a zone (any one): `firewall-services.write`.
  *
  * @beta
  */

@@ -19,6 +19,8 @@ export type EditResult = $cache_settings.ResultObject & $cache_settings.OriginMa
  * `PATCH /zones/{zone_id}/settings/origin_max_http_version`
  *
  * Token permissions (any one): Zone Settings Write, Zone Write.
+ *
+ * OAuth scopes (any one): `zone.write`, `zone-settings.write`.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 
@@ -35,5 +37,7 @@ export type GetResult = $cache_settings.ResultObject & $cache_settings.OriginMax
  * `GET /zones/{zone_id}/settings/origin_max_http_version`
  *
  * Token permissions (any one): Zone Settings Write, Zone Settings Read, Zone Read, Zone Write.
+ *
+ * OAuth scopes (any one): `zone.read`, `zone.write`, `zone-settings.read`, `zone-settings.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;

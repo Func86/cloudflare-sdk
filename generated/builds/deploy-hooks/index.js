@@ -2,7 +2,7 @@
 export const create = {"method":"POST","route":"/accounts/{account_id}/builds/workers/{script_name}/deploy_hooks","body":"json"};
 const delete_ = {"method":"DELETE","route":"/accounts/{account_id}/builds/workers/{script_name}/deploy_hooks/{deploy_hook_uuid}"};
 export { delete_ as delete };
-export const get = {"method":"GET","route":"/accounts/{account_id}/builds/workers/{script_name}/deploy_hooks/{deploy_hook_uuid}"};
-export const list = {"method":"GET","route":"/accounts/{account_id}/builds/workers/{script_name}/deploy_hooks"};
+export const get = {"method":"GET","route":"/accounts/{account_id}/builds/workers/{script_name}/deploy_hooks/{deploy_hook_uuid}","oauthScopes":["workers-ci.write"]};
+export const list = {"method":"GET","route":"/accounts/{account_id}/builds/workers/{script_name}/deploy_hooks","oauthScopes":["workers-ci.write"]};
 export const replace = {"method":"PUT","route":"/accounts/{account_id}/builds/workers/{script_name}/deploy_hooks/{deploy_hook_uuid}","body":"json"};
 export const trigger = {"method":"POST","route":"/workers/builds/deploy_hooks/{deploy_hook_uuid}"};

@@ -67,6 +67,8 @@ export type CreateResult = $workers_observability.Query;
  * `POST /accounts/{account_id}/workers/observability/queries`
  *
  * Token permissions (any one): Observability Write, Workers Observability Write.
+ *
+ * OAuth scopes (any one): `workers-observability.write`, `observability.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -84,6 +86,8 @@ export type DeleteResult = $workers_observability.Query;
  * `DELETE /accounts/{account_id}/workers/observability/queries/{queryId}`
  *
  * Token permissions (any one): Observability Write, Workers Observability Write.
+ *
+ * OAuth scopes (any one): `workers-observability.write`, `observability.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -154,6 +158,8 @@ export type EditResult = $workers_observability.Query;
  * `PATCH /accounts/{account_id}/workers/observability/queries/{queryId}`
  *
  * Token permissions (any one): Observability Write, Workers Observability Write.
+ *
+ * OAuth scopes (any one): `workers-observability.write`, `observability.write`.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 
@@ -171,6 +177,8 @@ export type GetResult = $workers_observability.Query;
  * `GET /accounts/{account_id}/workers/observability/queries/{queryId}`
  *
  * Token permissions (any one): Observability Write, Observability Read, Workers Metadata Read-Only, Workers Observability Write, Workers Observability Read.
+ *
+ * OAuth scopes (any one): `workers-observability.read`, `workers-observability.write`, `observability.read`, `observability.write`, `workers-scripts.metadata_read`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -192,5 +200,7 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/workers/observability/queries`
  *
  * Token permissions (any one): Observability Write, Observability Read, Workers Metadata Read-Only, Workers Observability Write, Workers Observability Read.
+ *
+ * OAuth scopes (any one): `workers-observability.read`, `workers-observability.write`, `observability.read`, `observability.write`, `workers-scripts.metadata_read`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;

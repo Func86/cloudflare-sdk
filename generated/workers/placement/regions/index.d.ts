@@ -15,5 +15,7 @@ export type ListResult = $workers.PlacementRegionsResponse;
  * `GET /accounts/{account_id}/workers/placement/regions`
  *
  * Token permissions (any one): Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Individual Workers Metadata Read-Only, Individual Workers Editor, Individual Workers Content Read-Only, Individual Workers Admin, Workers Tail Read, Workers Scripts Write, Workers Scripts Read.
+ *
+ * OAuth scopes (any one): `workers-tail.read`, `workers-scripts.read`, `workers-scripts.write`, `workers-scripts.content_read`, `workers-scripts.metadata_read`, `workers-scripts.edit`, `workers-scripts.admin`.
  */
 export declare const list: Operation<ListRequest, ListResult>;

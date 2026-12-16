@@ -26,6 +26,8 @@ export type EditResult = {
  * `PATCH /accounts/{account_id}/cloudforce-one/events/{event_id}/raw/{raw_id}`
  *
  * Token permissions (any one): Cloudforce One Write.
+ *
+ * OAuth scopes (any one): `cloudforce-one.write`.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 
@@ -53,6 +55,8 @@ export type GetResult = {
  * `GET /accounts/{account_id}/cloudforce-one/events/{event_id}/raw/{raw_id}`
  *
  * Token permissions (any one): Cloudforce One Write, Cloudforce One Read.
+ *
+ * OAuth scopes (any one): `cloudforce-one.read`, `cloudforce-one.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -80,6 +84,8 @@ export type GetByPathResult = {
  * `GET /accounts/{account_id}/cloudforce-one/events/raw/{dataset_id}/{event_id}`
  *
  * Token permissions (any one): Cloudforce One Write, Cloudforce One Read.
+ *
+ * OAuth scopes (any one): `cloudforce-one.read`, `cloudforce-one.write`.
  *
  * @deprecated Use GET /events/datasets/{dataset_id}/events/{event_id}/raw before 2026-11-28.
  */
@@ -110,5 +116,7 @@ export type ReplaceResult = {
  * `POST /accounts/{account_id}/cloudforce-one/events/{event_id}/raw/{raw_id}`
  *
  * Token permissions (any one): Cloudforce One Write, Cloudforce One Read.
+ *
+ * OAuth scopes (any one): `cloudforce-one.read`, `cloudforce-one.write`.
  */
 export declare const replace: Operation<ReplaceRequest, ReplaceResult>;

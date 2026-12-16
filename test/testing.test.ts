@@ -182,6 +182,39 @@ test('what a handler throws, the call throws as it is, in any format and with an
 	await assert.rejects(createMockClient().on(get, () => Promise.reject(failures[0]!)).send(get, { account_id: 'a', id: 'x' }), (error) => error === failures[0]);
 });
 
+test("a 403 a handler throws gets the OAuth scopes the client's has, and stays the same error", async () => {
+	const jobs: Operation = {
+		method: 'GET',
+		route: '/{account_or_zone}/{account_or_zone_id}/jobs',
+		accountOrZone: true,
+		oauthScopes: { account: ['account-logs.write'], zone: ['logs.write'] },
+	};
+	const read: Operation = { method: 'GET', route: '/dns', oauthScopes: ['dns.read'] };
+	const unlisted: Operation = { method: 'GET', route: '/user' };
+	const thrownBy = async (error: ApiError, operation: Operation, fields: object = {}): Promise<readonly string[] | undefined> => {
+		const client = createMockClient().on(operation, () => Promise.reject(error));
+		await assert.rejects(client.send(operation, fields), (thrown) => thrown === error);
+		return error.oauthScopes;
+	};
+	// One error for several calls has the scopes of each.
+	const denied = new ApiError({ status: 403 }, undefined);
+	assert.deepEqual(await thrownBy(denied, jobs, { zone_id: 'z' }), ['logs.write']);
+	assert.deepEqual(await thrownBy(denied, jobs, { account_id: 'a' }), ['account-logs.write']);
+	assert.deepEqual(await thrownBy(denied, read), ['dns.read']);
+	assert.equal(await thrownBy(denied, unlisted), undefined);
+	// One that cancels another call, which then rejects with it, keeps its own.
+	const controller = new AbortController();
+	const pending = createMockClient().on(jobs, () => new Promise<never>(() => undefined));
+	const cancelled = pending.send(jobs, { zone_id: 'z' }, { signal: controller.signal });
+	assert.deepEqual(await thrownBy(denied, read), ['dns.read']);
+	controller.abort(denied);
+	await assert.rejects(cancelled, (thrown) => thrown === denied);
+	assert.deepEqual(denied.oauthScopes, ['dns.read']);
+	// Those a test gives stay, and another failure has none.
+	assert.deepEqual(await thrownBy(new ApiError({ status: 403 }, undefined, undefined, undefined, undefined, ['x.read']), read), ['x.read']);
+	assert.equal(await thrownBy(new ApiError({ status: 404 }, undefined), read), undefined);
+});
+
 test('a call ends when its signal or timeout ends it, while its handler is pending', async () => {
 	const pending = createMockClient()
 		.on(get, () => new Promise<never>(() => undefined))

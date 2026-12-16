@@ -19,6 +19,8 @@ export type CreateResult = $tls_certificates_and_hostnames.CustomTrustStore;
  * `POST /zones/{zone_id}/acm/custom_trust_store`
  *
  * Token permissions (any one): SSL and Certificates Write.
+ *
+ * OAuth scopes (any one): `ssl-and-certificates.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -40,6 +42,8 @@ export type DeleteResult = {
  * `DELETE /zones/{zone_id}/acm/custom_trust_store/{custom_origin_trust_store_id}`
  *
  * Token permissions (any one): SSL and Certificates Write.
+ *
+ * OAuth scopes (any one): `ssl-and-certificates.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -59,6 +63,8 @@ export type GetResult = $tls_certificates_and_hostnames.CustomTrustStore;
  * `GET /zones/{zone_id}/acm/custom_trust_store/{custom_origin_trust_store_id}`
  *
  * Token permissions (any one): SSL and Certificates Write, SSL and Certificates Read.
+ *
+ * OAuth scopes (any one): `ssl-and-certificates.read`, `ssl-and-certificates.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -84,5 +90,7 @@ export type ListItem = RootItem<ListResult>;
  * `GET /zones/{zone_id}/acm/custom_trust_store`
  *
  * Token permissions (any one): SSL and Certificates Write, SSL and Certificates Read.
+ *
+ * OAuth scopes (any one): `ssl-and-certificates.read`, `ssl-and-certificates.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;

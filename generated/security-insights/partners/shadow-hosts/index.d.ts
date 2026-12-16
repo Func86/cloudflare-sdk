@@ -34,6 +34,8 @@ export type ListItem = ItemOf<ListResult, "items">;
  *
  * Token permissions (any one): Zone Settings Write, Zone Settings Read.
  *
+ * OAuth scopes (any one): `zone-settings.read`, `zone-settings.write`.
+ *
  * @beta
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;

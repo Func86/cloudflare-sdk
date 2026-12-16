@@ -18,6 +18,8 @@ export type GetResult = $access.ServiceTokens & {
  * `GET /accounts/{account_id}/access/organizations/doh`
  *
  * Token permissions (any one): Access: Organizations Write, Access: Organizations Revoke, Access: Organizations Read, Access: Organizations, Identity Providers, and Groups Revoke, Zero Trust Read, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write, Access: Organizations, Identity Providers, and Groups Read.
+ *
+ * OAuth scopes (any one): `access-org.read`, `access-acct.revoke`, `access-org.revoke`, `access-org.write`, `access-acct.read`, `access-acct.write`, `teams.read`, `teams.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -43,5 +45,7 @@ export type UpdateResult = $access.ServiceTokens & {
  * `PUT /accounts/{account_id}/access/organizations/doh`
  *
  * Token permissions (any one): Access: Organizations Write, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write.
+ *
+ * OAuth scopes (any one): `access-org.write`, `access-acct.write`, `teams.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

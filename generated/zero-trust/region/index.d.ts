@@ -15,6 +15,8 @@ export type DeleteResult = $tunnel.ActiveAccountRegion;
  * `DELETE /accounts/{account_id}/zerotrust/region`
  *
  * Token permissions (any one): Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -32,6 +34,8 @@ export type GetResult = $tunnel.ActiveAccountRegion;
  * `GET /accounts/{account_id}/zerotrust/region`
  *
  * Token permissions (any one): Zero Trust Read, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.read`, `teams.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -49,5 +53,7 @@ export type UpdateResult = $tunnel.ActiveAccountRegion;
  * `PUT /accounts/{account_id}/zerotrust/region`
  *
  * Token permissions (any one): Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

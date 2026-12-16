@@ -17,6 +17,8 @@ export type GetResult = $iam.ScimResourceType;
  * `GET /accounts/{account_id}/scim/v2/ResourceTypes/{resource_type_id}`
  *
  * Token permissions (any one): SCIM Provisioning, Account Settings Write, Account Settings Read.
+ *
+ * OAuth scopes (any one): `scim-provisioning.write`, `account-settings.read`, `account-settings.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -33,5 +35,7 @@ export type ListResult = $iam.ScimResourceTypeListResponse;
  * `GET /accounts/{account_id}/scim/v2/ResourceTypes`
  *
  * Token permissions (any one): SCIM Provisioning, Account Settings Write, Account Settings Read.
+ *
+ * OAuth scopes (any one): `scim-provisioning.write`, `account-settings.read`, `account-settings.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;

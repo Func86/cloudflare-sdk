@@ -18,6 +18,8 @@ export type CreateResult = $builds.TriggerResponse;
  * `POST /accounts/{account_id}/builds/triggers`
  *
  * Token permissions (any one): Workers CI Write.
+ *
+ * OAuth scopes (any one): `workers-ci.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -37,6 +39,8 @@ export type CreateBuildResult = $builds.BuildResponse;
  * `POST /accounts/{account_id}/builds/triggers/{trigger_uuid}/builds`
  *
  * Token permissions (any one): Workers CI Write.
+ *
+ * OAuth scopes (any one): `workers-ci.write`.
  */
 export declare const createBuild: Operation<CreateBuildRequest, CreateBuildResult>;
 
@@ -55,6 +59,8 @@ export type DeleteResult = { [key: string]: unknown } | { [key: string]: unknown
  * `DELETE /accounts/{account_id}/builds/triggers/{trigger_uuid}`
  *
  * Token permissions (any one): Workers CI Write.
+ *
+ * OAuth scopes (any one): `workers-ci.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -75,6 +81,8 @@ export type EditResult = $builds.TriggerResponse;
  * `PATCH /accounts/{account_id}/builds/triggers/{trigger_uuid}`
  *
  * Token permissions (any one): Workers CI Write.
+ *
+ * OAuth scopes (any one): `workers-ci.write`.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 
@@ -93,5 +101,7 @@ export type ListResult = $builds.TriggerResponse[];
  * `GET /accounts/{account_id}/builds/workers/{external_script_id}/triggers`
  *
  * Token permissions (any one): Workers Metadata Read-Only, Workers CI Write, Workers CI Read.
+ *
+ * OAuth scopes (any one): `workers-ci.read`, `workers-ci.write`, `workers-scripts.metadata_read`.
  */
 export declare const list: Operation<ListRequest, ListResult>;

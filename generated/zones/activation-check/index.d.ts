@@ -20,5 +20,7 @@ export type ActivateResult = {
  * `PUT /zones/{zone_id}/activation_check`
  *
  * Token permissions (any one): Zone Write.
+ *
+ * OAuth scopes (any one): `zone.write`.
  */
 export declare const activate: Operation<ActivateRequest, ActivateResult>;

@@ -17,6 +17,8 @@ export type GetResult = $iam.ScimSchema;
  * `GET /accounts/{account_id}/scim/v2/Schemas/{schema_id}`
  *
  * Token permissions (any one): SCIM Provisioning, Account Settings Write, Account Settings Read.
+ *
+ * OAuth scopes (any one): `scim-provisioning.write`, `account-settings.read`, `account-settings.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -33,5 +35,7 @@ export type ListResult = $iam.ScimSchemaListResponse;
  * `GET /accounts/{account_id}/scim/v2/Schemas`
  *
  * Token permissions (any one): SCIM Provisioning, Account Settings Write, Account Settings Read.
+ *
+ * OAuth scopes (any one): `scim-provisioning.write`, `account-settings.read`, `account-settings.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;

@@ -17,6 +17,8 @@ export type CreateResult = $networkquality.TokenResult;
  *
  * Token permissions (any one): Network Quality Write.
  *
+ * OAuth scopes (any one): `cfspeed.write`.
+ *
  * @beta
  */
 export declare const create: Operation<CreateRequest, CreateResult>;

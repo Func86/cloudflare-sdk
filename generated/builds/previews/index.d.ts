@@ -20,6 +20,8 @@ export type CreateBuildResult = $builds.BuildResponse;
  * `POST /accounts/{account_id}/builds/workers/{script_tag}/previews/{preview_id}/builds`
  *
  * Token permissions (any one): Workers CI Write.
+ *
+ * OAuth scopes (any one): `workers-ci.write`.
  */
 export declare const createBuild: Operation<CreateBuildRequest, CreateBuildResult>;
 
@@ -41,6 +43,8 @@ export type EditResult = $builds.PreviewResponse;
  * `PATCH /accounts/{account_id}/builds/workers/{script_tag}/previews/{preview_id}`
  *
  * Token permissions (any one): Workers CI Write.
+ *
+ * OAuth scopes (any one): `workers-ci.write`.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 
@@ -61,6 +65,8 @@ export type GetResult = $builds.PreviewResponse;
  * `GET /accounts/{account_id}/builds/workers/{script_tag}/previews/{preview_id}`
  *
  * Token permissions (any one): Workers CI Write, Workers CI Read.
+ *
+ * OAuth scopes (any one): `workers-ci.read`, `workers-ci.write`, `workers-scripts.metadata_read`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -84,6 +90,8 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/builds/workers/{script_tag}/previews`
  *
  * Token permissions (any one): Workers CI Write, Workers CI Read.
+ *
+ * OAuth scopes (any one): `workers-ci.read`, `workers-ci.write`, `workers-scripts.metadata_read`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
 
@@ -109,5 +117,7 @@ export type ListBuildsItem = RootItem<ListBuildsResult>;
  * `GET /accounts/{account_id}/builds/workers/{script_tag}/previews/{preview_id}/builds`
  *
  * Token permissions (any one): Workers CI Write, Workers CI Read.
+ *
+ * OAuth scopes (any one): `workers-ci.read`, `workers-ci.write`, `workers-scripts.metadata_read`.
  */
 export declare const listBuilds: PagedOperation<ListBuildsRequest, ListBuildsResult, ListBuildsItem>;

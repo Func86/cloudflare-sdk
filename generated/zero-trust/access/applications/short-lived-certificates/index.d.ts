@@ -15,6 +15,10 @@ export type CreateResult = $access.Ca;
  * `POST /accounts/{account_id}/access/apps/{app_id}/ca` or `POST /zones/{zone_id}/access/apps/{app_id}/ca`
  *
  * Token permissions (any one): Access: Apps Write, Zero Trust Write, Access: Apps and Policies Write.
+ *
+ * OAuth scopes on an account (any one): `access-app.write`, `access.write`, `teams.write`.
+ *
+ * OAuth scopes on a zone (any one): `zone-access.write`, `access-app.write`, `access.write`, `teams.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -34,6 +38,10 @@ export type DeleteResult = {
  * `DELETE /accounts/{account_id}/access/apps/{app_id}/ca` or `DELETE /zones/{zone_id}/access/apps/{app_id}/ca`
  *
  * Token permissions (any one): Access: Apps Write, Zero Trust Write, Access: Apps and Policies Write.
+ *
+ * OAuth scopes on an account (any one): `access-app.write`, `access.write`, `teams.write`.
+ *
+ * OAuth scopes on a zone (any one): `zone-access.write`, `access-app.write`, `access.write`, `teams.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -51,6 +59,10 @@ export type GetResult = $access.Ca;
  * `GET /accounts/{account_id}/access/apps/{app_id}/ca` or `GET /zones/{zone_id}/access/apps/{app_id}/ca`
  *
  * Token permissions (any one): Access: Apps Write, Access: Apps Read, Zero Trust Read, Zero Trust Write, Access: Apps and Policies Write, Access: Apps and Policies Read.
+ *
+ * OAuth scopes on an account (any one): `access-app.read`, `access.read`, `access-app.write`, `access.write`, `teams.read`, `teams.write`.
+ *
+ * OAuth scopes on a zone (any one): `access-app.read`, `zone-access.read`, `zone-access.write`, `access.read`, `access-app.write`, `access.write`, `teams.read`, `teams.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -70,5 +82,9 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/access/apps/ca` or `GET /zones/{zone_id}/access/apps/ca`
  *
  * Token permissions (any one): Access: Apps Write, Access: Apps Read, Zero Trust Read, Zero Trust Write, Access: Apps and Policies Write, Access: Apps and Policies Read.
+ *
+ * OAuth scopes on an account (any one): `access-app.read`, `access.read`, `access-app.write`, `access.write`, `teams.read`, `teams.write`.
+ *
+ * OAuth scopes on a zone (any one): `access-app.read`, `zone-access.read`, `zone-access.write`, `access.read`, `access-app.write`, `access.write`, `teams.read`, `teams.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;

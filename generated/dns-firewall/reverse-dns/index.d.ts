@@ -18,6 +18,8 @@ export type EditResult = $dns_firewall.DnsFirewallReverseDnsResponseWithPtr;
  * `PATCH /accounts/{account_id}/dns_firewall/{dns_firewall_id}/reverse_dns`
  *
  * Token permissions (any one): DNS Firewall Write.
+ *
+ * OAuth scopes (any one): `dns-firewall.write`.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 
@@ -36,5 +38,7 @@ export type GetResult = $dns_firewall.DnsFirewallReverseDnsResponseWithPtr;
  * `GET /accounts/{account_id}/dns_firewall/{dns_firewall_id}/reverse_dns`
  *
  * Token permissions (any one): DNS Firewall Write, DNS Firewall Read.
+ *
+ * OAuth scopes (any one): `dns-firewall.read`, `dns-firewall.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;

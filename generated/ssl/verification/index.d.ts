@@ -26,6 +26,8 @@ export type EditResult = {
  * `PATCH /zones/{zone_id}/ssl/verification/{certificate_pack_id}`
  *
  * Token permissions (any one): Access: Mutual TLS Certificates Write, Access: Mutual TLS Certificates Read, SSL and Certificates Write, SSL and Certificates Read.
+ *
+ * OAuth scopes (any one): `access-certificate.read`, `access-certificate.write`, `ssl-and-certificates.read`, `ssl-and-certificates.write`.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 
@@ -44,5 +46,7 @@ export type GetResult = $tls_certificates_and_hostnames.Verification[];
  * `GET /zones/{zone_id}/ssl/verification`
  *
  * Token permissions (any one): Access: Mutual TLS Certificates Write, Access: Mutual TLS Certificates Read, SSL and Certificates Write, SSL and Certificates Read.
+ *
+ * OAuth scopes (any one): `access-certificate.read`, `access-certificate.write`, `ssl-and-certificates.read`, `ssl-and-certificates.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;

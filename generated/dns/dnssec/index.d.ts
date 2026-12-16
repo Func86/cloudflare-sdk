@@ -16,6 +16,8 @@ export type DeleteResult = string;
  * `DELETE /zones/{zone_id}/dnssec`
  *
  * Token permissions (any one): DNS Write.
+ *
+ * OAuth scopes (any one): `dns.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -65,6 +67,8 @@ export type EditResult = $dnssec.Dnssec;
  * `PATCH /zones/{zone_id}/dnssec`
  *
  * Token permissions (any one): DNS Write.
+ *
+ * OAuth scopes (any one): `dns.write`.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 
@@ -81,5 +85,7 @@ export type GetResult = $dnssec.Dnssec;
  * `GET /zones/{zone_id}/dnssec`
  *
  * Token permissions (any one): DNS Read, DNS Write.
+ *
+ * OAuth scopes (any one): `dns.read`, `dns.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;

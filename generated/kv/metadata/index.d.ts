@@ -19,5 +19,7 @@ export type GetResult = $workers_kv.ListMetadata;
  * `GET /accounts/{account_id}/storage/kv/namespaces/{namespace_id}/metadata/{key_name}`
  *
  * Token permissions (any one): Workers KV Storage Write, Workers KV Storage Read.
+ *
+ * OAuth scopes (any one): `workers-kv-storage.read`, `workers-kv-storage.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;

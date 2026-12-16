@@ -22,6 +22,8 @@ export type CreateResult = $cloudforce_one.Rule | $cloudforce_one.ApprovalPendin
  * `POST /accounts/{account_id}/cloudforce-one/rules`
  *
  * Token permissions (any one): Cloudforce One Write.
+ *
+ * OAuth scopes (any one): `cloudforce-one.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -41,6 +43,8 @@ export type DeleteResult = $cloudforce_one.SuccessResponse | $cloudforce_one.App
  * `DELETE /accounts/{account_id}/cloudforce-one/rules/{id}`
  *
  * Token permissions (any one): Cloudforce One Write.
+ *
+ * OAuth scopes (any one): `cloudforce-one.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -58,6 +62,8 @@ export type DeleteAllResult = $cloudforce_one.DeleteAllResponse;
  * `DELETE /accounts/{account_id}/cloudforce-one/rules`
  *
  * Token permissions (any one): Cloudforce One Write.
+ *
+ * OAuth scopes (any one): `cloudforce-one.write`.
  */
 export declare const deleteAll: Operation<DeleteAllRequest, DeleteAllResult>;
 
@@ -76,6 +82,8 @@ export type GetResult = $cloudforce_one.RulePreview;
  * `GET /accounts/{account_id}/cloudforce-one/rules/{id}`
  *
  * Token permissions (any one): Cloudforce One Write, Cloudforce One Read.
+ *
+ * OAuth scopes (any one): `cloudforce-one.read`, `cloudforce-one.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -103,6 +111,8 @@ export type ListResult = $cloudforce_one.RulesPreviewListResponse;
  * `GET /accounts/{account_id}/cloudforce-one/rules`
  *
  * Token permissions (any one): Cloudforce One Write, Cloudforce One Read.
+ *
+ * OAuth scopes (any one): `cloudforce-one.read`, `cloudforce-one.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;
 
@@ -136,6 +146,8 @@ export type SearchResult = $cloudforce_one.RulesSearchResponse;
  * `GET /accounts/{account_id}/cloudforce-one/rules/search`
  *
  * Token permissions (any one): Cloudforce One Write, Cloudforce One Read.
+ *
+ * OAuth scopes (any one): `cloudforce-one.read`, `cloudforce-one.write`.
  */
 export declare const search: Operation<SearchRequest, SearchResult>;
 
@@ -155,6 +167,8 @@ export type UpdateResult = $cloudforce_one.RulePreview | $cloudforce_one.Approva
  * `PUT /accounts/{account_id}/cloudforce-one/rules/{id}`
  *
  * Token permissions (any one): Cloudforce One Write.
+ *
+ * OAuth scopes (any one): `cloudforce-one.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;
 
@@ -178,5 +192,7 @@ export type ValidateResult = $cloudforce_one.ValidationResponse;
  * `POST /accounts/{account_id}/cloudforce-one/rules/validate`
  *
  * Token permissions (any one): Cloudforce One Write, Cloudforce One Read.
+ *
+ * OAuth scopes (any one): `cloudforce-one.read`, `cloudforce-one.write`.
  */
 export declare const validate: Operation<ValidateRequest, ValidateResult>;

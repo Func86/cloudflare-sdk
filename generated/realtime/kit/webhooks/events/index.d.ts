@@ -18,6 +18,8 @@ export type ListResult = $realtimekit.WebhookEventsSuccessResponse;
  *
  * Token permissions (any one): Realtime Read, Realtime Admin, Realtime.
  *
+ * OAuth scopes (any one): `realtime.read`, `realtime.write`, `realtime.admin`.
+ *
  * @beta
  */
 export declare const list: Operation<ListRequest, ListResult>;

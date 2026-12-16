@@ -21,6 +21,8 @@ export type GetResult = $one.ApplicationDetail;
  * `GET /accounts/{account_id}/one/applications/{application_id}`
  *
  * Token permissions (any one): CASB Write, CASB Read, Zero Trust Read, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `casb.read`, `casb.write`, `teams.read`, `teams.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -44,5 +46,7 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/one/applications`
  *
  * Token permissions (any one): CASB Write, CASB Read, Zero Trust Read, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `casb.read`, `casb.write`, `teams.read`, `teams.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;

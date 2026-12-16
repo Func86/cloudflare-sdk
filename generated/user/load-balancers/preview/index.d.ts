@@ -14,5 +14,7 @@ export type GetResult = $load_balancing.PreviewResult;
  * `GET /user/load_balancers/preview/{preview_id}`
  *
  * Token permissions (any one): Load Balancing: Monitors and Pools Write, Load Balancing: Monitors and Pools Read.
+ *
+ * OAuth scopes (any one): `load-balancing-monitors-and-pools.read`, `load-balancing-monitors-and-pools.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;

@@ -37,5 +37,7 @@ export type TimeseriesResult = {
  * `GET /radar/bgp/routes/upstreams/{asn}/timeseries`
  *
  * Token permissions (any one): User Details Write, User Details Read.
+ *
+ * OAuth scopes (any one): `user-details.read`, `user-details.write`.
  */
 export declare const timeseries: Operation<TimeseriesRequest, TimeseriesResult>;

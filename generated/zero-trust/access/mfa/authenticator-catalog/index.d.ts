@@ -15,5 +15,7 @@ export type ListResult = $access.AuthenticatorDeviceAaguid[];
  * `GET /accounts/{account_id}/access/authenticator_device_aaguids`
  *
  * Token permissions (any one): Access: Organizations Write, Access: Organizations Revoke, Access: Organizations Read, Access: Organizations, Identity Providers, and Groups Revoke, Zero Trust Read, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write, Access: Organizations, Identity Providers, and Groups Read.
+ *
+ * OAuth scopes (any one): `access-org.read`, `access-acct.revoke`, `access-org.revoke`, `access-org.write`, `access-acct.read`, `access-acct.write`, `teams.read`, `teams.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;

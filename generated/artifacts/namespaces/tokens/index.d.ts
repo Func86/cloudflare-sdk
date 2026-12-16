@@ -27,6 +27,8 @@ export type CreateResult = {
  *
  * Token permissions (any one): Artifacts Edit.
  *
+ * OAuth scopes (any one): `artifacts.write`.
+ *
  * @beta
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
@@ -50,6 +52,8 @@ export type RevokeResult = {
  * `DELETE /accounts/{account_id}/artifacts/namespaces/{namespace}/tokens/{id}`
  *
  * Token permissions (any one): Artifacts Edit.
+ *
+ * OAuth scopes (any one): `artifacts.write`.
  *
  * @beta
  */

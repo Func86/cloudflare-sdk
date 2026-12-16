@@ -18,6 +18,8 @@ export type GetResult = Uint8Array;
  *
  * Token permissions (any one): Workers Tail Read, Workers Scripts Write, Workers Scripts Read, Workers Admin, Workers Editor, Workers Content Read-Only, Individual Workers Admin, Individual Workers Editor, Individual Workers Content Read-Only.
  *
+ * OAuth scopes (any one): `workers-tail.read`, `workers-scripts.read`, `workers-scripts.write`, `workers-scripts.content_read`, `workers-scripts.edit`, `workers-scripts.admin`.
+ *
  * @deprecated
  */
 export declare const get: Operation<GetRequest, GetResult>;
@@ -52,6 +54,8 @@ export type UpdateResult = $workers.ScriptResponse;
  * `PUT /accounts/{account_id}/workers/scripts/{script_name}/content`
  *
  * Token permissions (any one): Workers Scripts Write, Workers Admin, Workers Editor, Individual Workers Admin, Individual Workers Editor.
+ *
+ * OAuth scopes (any one): `workers-scripts.write`, `workers-scripts.edit`, `workers-scripts.admin`.
  *
  * @deprecated
  */

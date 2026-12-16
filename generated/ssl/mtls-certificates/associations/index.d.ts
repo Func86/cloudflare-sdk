@@ -17,5 +17,7 @@ export type ListResult = $tls_certificates_and_hostnames.AssociationObject[];
  * `GET /accounts/{account_id}/mtls_certificates/{mtls_certificate_id}/associations`
  *
  * Token permissions (any one): Account: SSL and Certificates Read, Account: SSL and Certificates Write.
+ *
+ * OAuth scopes (any one): `account-ssl-and-certificates.read`, `account-ssl-and-certificates.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;

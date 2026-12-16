@@ -18,6 +18,8 @@ export type ConnectResult = $pages.Project;
  * `POST /accounts/{account_id}/pages/projects/{project_name}/source`
  *
  * Token permissions (any one): Pages Write.
+ *
+ * OAuth scopes (any one): `page.write`.
  */
 export declare const connect: Operation<ConnectRequest, ConnectResult>;
 
@@ -36,5 +38,7 @@ export type DisconnectResult = $pages.Project;
  * `DELETE /accounts/{account_id}/pages/projects/{project_name}/source`
  *
  * Token permissions (any one): Pages Write.
+ *
+ * OAuth scopes (any one): `page.write`.
  */
 export declare const disconnect: Operation<DisconnectRequest, DisconnectResult>;

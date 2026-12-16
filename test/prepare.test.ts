@@ -14,7 +14,7 @@ import {
 	selectOperations,
 } from '../generator/prepare.ts';
 import { byKey, SPEC_PATCHES } from '../generator/patches.ts';
-import { LITERAL_SLASHES, type OpenApiDocument, SCOPED_PERMISSIONS, type Schema } from '../generator/spec.ts';
+import { LITERAL_SLASHES, type OpenApiDocument, SCOPED_OAUTH_SCOPES, SCOPED_PERMISSIONS, type Schema } from '../generator/spec.ts';
 
 function document(paths: Record<string, Record<string, Schema>>): OpenApiDocument {
 	return { paths, components: { schemas: {} } };
@@ -85,7 +85,7 @@ test('a hidden copy, on one account or one zone, of an operation that takes eith
 	assert.equal(foreign.paths['/accounts/{account_id}/things']?.['get']?.['x-fern-ignore'], undefined);
 });
 
-test("an operation that takes either lists its copies' token permissions, for an account and a zone apart where they differ", () => {
+test("an operation that takes either lists its copies' token permissions and OAuth scopes, for an account and a zone apart where they differ", () => {
 	const groups = (...names: string[]): Schema => ({ 'x-api-token-group': names });
 	const doc = document({
 		'/{account_or_zone}/{account_or_zone_id}/apart': { get: op() },
@@ -122,6 +122,22 @@ test("an operation that takes either lists its copies' token permissions, for an
 	assert.deepEqual(listed('usage'), { own: ['Stream Read'], scoped: undefined });
 	assert.deepEqual(listed('deprecated'), { own: undefined, scoped: { account: ['Account Read'], zone: ['Zone Read'] } });
 	assert.deepEqual(listed('hosted'), { own: undefined, scoped: { account: ['Account Read'] } });
+	// Their OAuth scopes the same way, on their own.
+	const scopes = (...names: string[]): Schema => ({ 'x-forge-oauth-scopes': names });
+	const granted = document({
+		'/{account_or_zone}/{account_or_zone_id}/jobs': { get: op() },
+		'/accounts/{account_id}/jobs': { get: hidden({ ...groups('Logs Write'), ...scopes('account-logs.write') }) },
+		'/zones/{zone_id}/jobs': { get: hidden({ ...groups('Logs Write'), ...scopes('logs.write') }) },
+		'/{account_or_zone}/{account_or_zone_id}/tags': { get: op() },
+		'/accounts/{account_id}/tags': { get: hidden(scopes('tag.read', 'tag.write')) },
+		'/zones/{zone_id}/tags': { get: hidden(scopes('tag.write', 'tag.read')) },
+	});
+	select(granted);
+	const jobs = granted.paths['/{account_or_zone}/{account_or_zone_id}/jobs']?.['get'];
+	assert.deepEqual(jobs?.['x-api-token-group'], ['Logs Write']);
+	assert.equal(jobs?.['x-forge-oauth-scopes'], undefined);
+	assert.deepEqual(jobs?.[SCOPED_OAUTH_SCOPES], { account: ['account-logs.write'], zone: ['logs.write'] });
+	assert.deepEqual(granted.paths['/{account_or_zone}/{account_or_zone_id}/tags']?.['get']?.['x-forge-oauth-scopes'], ['tag.read', 'tag.write']);
 	// And stop generation where they name what no copy does, as it isn't clear which scope that's for.
 	const unlisted = document({
 		'/{account_or_zone}/{account_or_zone_id}/both': { get: op(groups('Account Read', 'Both Read')) },

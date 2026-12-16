@@ -55,6 +55,8 @@ export type GetResult = $resource_sharing.ShareExcludedRecipientObject;
  * `GET /accounts/{account_id}/shares/{share_id}/excluded-recipients/{excluded_recipient_id}`
  *
  * Token permissions (any one): Resource Sharing Read.
+ *
+ * OAuth scopes (any one): `resource-sharing.read`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -78,6 +80,8 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/shares/{share_id}/excluded-recipients`
  *
  * Token permissions (any one): Resource Sharing Read.
+ *
+ * OAuth scopes (any one): `resource-sharing.read`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
 

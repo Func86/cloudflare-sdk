@@ -16,6 +16,8 @@ export type CreateResult = $dlp.SensitivityGroup;
  * `POST /accounts/{account_id}/dlp/sensitivity_groups`
  *
  * Token permissions (any one): Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -32,6 +34,8 @@ export type DeleteResult = $dlp.Empty;
  * `DELETE /accounts/{account_id}/dlp/sensitivity_groups/{sensitivity_group_id}`
  *
  * Token permissions (any one): Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -49,6 +53,8 @@ export type GetResult = $dlp.SensitivityGroup;
  * `GET /accounts/{account_id}/dlp/sensitivity_groups/{sensitivity_group_id}`
  *
  * Token permissions (any one): Zero Trust Read, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.read`, `teams.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -65,6 +71,8 @@ export type GetLevelOrderResult = $dlp.SensitivityLevelOrder;
  * `GET /accounts/{account_id}/dlp/sensitivity_groups/{sensitivity_group_id}/level_order`
  *
  * Token permissions (any one): Zero Trust Read, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.read`, `teams.write`.
  */
 export declare const getLevelOrder: Operation<GetLevelOrderRequest, GetLevelOrderResult>;
 
@@ -80,6 +88,8 @@ export type ListResult = $dlp.SensitivityGroupArray;
  * `GET /accounts/{account_id}/dlp/sensitivity_groups`
  *
  * Token permissions (any one): Zero Trust Read, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.read`, `teams.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;
 
@@ -98,6 +108,8 @@ export type UpdateResult = $dlp.SensitivityGroup;
  * `PUT /accounts/{account_id}/dlp/sensitivity_groups/{sensitivity_group_id}`
  *
  * Token permissions (any one): Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;
 
@@ -116,5 +128,7 @@ export type UpdateLevelOrderResult = $dlp.SensitivityLevelOrder;
  * `PUT /accounts/{account_id}/dlp/sensitivity_groups/{sensitivity_group_id}/level_order`
  *
  * Token permissions (any one): Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.write`.
  */
 export declare const updateLevelOrder: Operation<UpdateLevelOrderRequest, UpdateLevelOrderResult>;

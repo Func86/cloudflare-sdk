@@ -23,6 +23,8 @@ export type CreateResult = $magic_visibility_mnm.MnmConfig;
  * `POST /accounts/{account_id}/mnm/config`
  *
  * Token permissions (any one): Magic Network Monitoring Admin.
+ *
+ * OAuth scopes (any one): `fbm.admin`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -38,6 +40,8 @@ export type DeleteResult = $magic_visibility_mnm.MnmConfig;
  * `DELETE /accounts/{account_id}/mnm/config`
  *
  * Token permissions (any one): Magic Network Monitoring Admin.
+ *
+ * OAuth scopes (any one): `fbm.admin`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -62,6 +66,8 @@ export type EditResult = $magic_visibility_mnm.MnmConfig;
  * `PATCH /accounts/{account_id}/mnm/config`
  *
  * Token permissions (any one): Magic Network Monitoring Admin, Magic Network Monitoring Config Write.
+ *
+ * OAuth scopes (any one): `fbm.write`, `fbm.admin`.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 
@@ -77,6 +83,8 @@ export type GetResult = $magic_visibility_mnm.MnmConfig;
  * `GET /accounts/{account_id}/mnm/config`
  *
  * Token permissions (any one): Magic Network Monitoring Admin, Magic Network Monitoring Config Write, Magic Network Monitoring Config Read.
+ *
+ * OAuth scopes (any one): `fbm.read`, `fbm.write`, `fbm.admin`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -100,5 +108,7 @@ export type UpdateResult = $magic_visibility_mnm.MnmConfig;
  * `PUT /accounts/{account_id}/mnm/config`
  *
  * Token permissions (any one): Magic Network Monitoring Admin, Magic Network Monitoring Config Write.
+ *
+ * OAuth scopes (any one): `fbm.write`, `fbm.admin`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

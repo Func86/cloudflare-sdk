@@ -63,6 +63,8 @@ export type DeleteResult = $r2.RemoveCustomDomainResponse;
  * `DELETE /accounts/{account_id}/r2/buckets/{bucket_name}/domains/custom/{domain}`
  *
  * Token permissions (any one): Auto Rag Write Run Engine, Workers R2 Storage Write.
+ *
+ * OAuth scopes (any one): `workers-r2.write`, `rag.run`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -88,6 +90,8 @@ export type DeleteLegacyResult = $r2.CustomDomainLegacyResponse;
  * `DELETE /accounts/{account_id}/r2/buckets/{bucket_name}/custom_domains/{domain}`
  *
  * Token permissions (any one): Auto Rag Write Run Engine, Workers R2 Storage Write.
+ *
+ * OAuth scopes (any one): `workers-r2.write`, `rag.run`.
  *
  * @deprecated
  */
@@ -133,6 +137,8 @@ export type GetResult = $r2.GetCustomDomainResponse;
  * `GET /accounts/{account_id}/r2/buckets/{bucket_name}/domains/custom/{domain}`
  *
  * Token permissions (any one): Workers R2 Storage Metadata Read, AI Search Index Engine, Auto Rag Write Run Engine, Workers R2 Storage Write, Workers R2 Storage Read.
+ *
+ * OAuth scopes (any one): `workers-r2.metadata_read`, `workers-r2.read`, `workers-r2.write`, `ai-search.index`, `rag.run`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 

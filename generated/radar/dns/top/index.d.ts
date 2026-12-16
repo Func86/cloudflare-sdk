@@ -98,6 +98,8 @@ export type AsesResult = {
  * `GET /radar/dns/top/ases`
  *
  * Token permissions (any one): User Details Write, User Details Read.
+ *
+ * OAuth scopes (any one): `user-details.read`, `user-details.write`.
  */
 export declare const ases: Operation<AsesRequest, AsesResult>;
 
@@ -200,5 +202,7 @@ export type LocationsResult = {
  * `GET /radar/dns/top/locations`
  *
  * Token permissions (any one): User Details Write, User Details Read.
+ *
+ * OAuth scopes (any one): `user-details.read`, `user-details.write`.
  */
 export declare const locations: Operation<LocationsRequest, LocationsResult>;

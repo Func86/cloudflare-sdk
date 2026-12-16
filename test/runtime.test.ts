@@ -420,7 +420,7 @@ test('an ApiError can be made from a status alone, as a test has no Response', (
 });
 
 test("the package's entry gives the runtime's public names alone", async () => {
-	assert.deepEqual(Object.keys(await import('../src/index.ts')).sort(), ['ApiConnectionError', 'ApiError', 'createClient']);
+	assert.deepEqual(Object.keys(await import('../src/index.ts')).sort(), ['ApiConnectionError', 'ApiError', 'createClient', 'missingScopes']);
 });
 
 test('a 200 whose envelope says success: false is a failure', async () => {

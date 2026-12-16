@@ -63,5 +63,7 @@ export type CreateResult = {
  * `POST /accounts/{account_id}/request-tracer/trace`
  *
  * Token permissions (any one): Allow Request Tracer Read.
+ *
+ * OAuth scopes (any one): `request-tracer.read`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;

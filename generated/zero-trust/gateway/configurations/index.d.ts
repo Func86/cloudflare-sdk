@@ -20,6 +20,8 @@ export type EditResult = $zero_trust_gateway.GatewayAccountSettings & {
  * `PATCH /accounts/{account_id}/gateway/configuration`
  *
  * Token permissions (any one): Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.write`.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 
@@ -39,6 +41,8 @@ export type GetResult = $zero_trust_gateway.GatewayAccountSettings & {
  * `GET /accounts/{account_id}/gateway/configuration`
  *
  * Token permissions (any one): Zero Trust Read, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.read`, `teams.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -59,5 +63,7 @@ export type UpdateResult = $zero_trust_gateway.GatewayAccountSettings & {
  * `PUT /accounts/{account_id}/gateway/configuration`
  *
  * Token permissions (any one): Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

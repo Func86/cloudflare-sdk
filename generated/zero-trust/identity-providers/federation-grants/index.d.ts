@@ -21,6 +21,8 @@ export type CreateResult = $access.IdpFederationGrant;
  * `POST /accounts/{account_id}/access/idp_federation_grants`
  *
  * Token permissions (any one): Access: Identity Providers Write, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write.
+ *
+ * OAuth scopes (any one): `access-idp.write`, `access-acct.write`, `teams.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -43,6 +45,8 @@ export type DeleteResult = {
  * `DELETE /accounts/{account_id}/access/idp_federation_grants/{grant_id}`
  *
  * Token permissions (any one): Access: Identity Providers Write, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write.
+ *
+ * OAuth scopes (any one): `access-idp.write`, `access-acct.write`, `teams.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -62,6 +66,8 @@ export type GetResult = $access.IdpFederationGrant;
  * `GET /accounts/{account_id}/access/idp_federation_grants/{grant_id}`
  *
  * Token permissions (any one): Access: Identity Providers Write, Access: Identity Providers Read, Zero Trust Read, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write, Access: Organizations, Identity Providers, and Groups Read.
+ *
+ * OAuth scopes (any one): `access-idp.read`, `access-idp.write`, `access-acct.read`, `access-acct.write`, `teams.read`, `teams.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -78,5 +84,7 @@ export type ListResult = $access.IdpFederationGrant[];
  * `GET /accounts/{account_id}/access/idp_federation_grants`
  *
  * Token permissions (any one): Access: Identity Providers Write, Access: Identity Providers Read, Zero Trust Read, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write, Access: Organizations, Identity Providers, and Groups Read.
+ *
+ * OAuth scopes (any one): `access-idp.read`, `access-idp.write`, `access-acct.read`, `access-acct.write`, `teams.read`, `teams.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;

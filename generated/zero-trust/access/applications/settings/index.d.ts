@@ -29,5 +29,9 @@ export type UpdateResult = $access.AppSettingsResponse;
  * `PUT /accounts/{account_id}/access/apps/{app_id}/settings` or `PUT /zones/{zone_id}/access/apps/{app_id}/settings`
  *
  * Token permissions (any one): Access: Apps Write, Zero Trust Write, Access: Apps and Policies Write.
+ *
+ * OAuth scopes on an account (any one): `access-app.write`, `access.write`, `teams.write`.
+ *
+ * OAuth scopes on a zone (any one): `zone-access.write`, `access-app.write`, `access.write`, `teams.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

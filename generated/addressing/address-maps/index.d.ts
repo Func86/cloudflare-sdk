@@ -32,6 +32,8 @@ export type CreateResult = $addressing.AddressMaps & {
  * `POST /accounts/{account_id}/addressing/address_maps`
  *
  * Token permissions (any one): Address Maps Write.
+ *
+ * OAuth scopes (any one): `address-maps.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -50,6 +52,8 @@ export type DeleteResult = $addressing.ApiResponseCollection;
  * `DELETE /accounts/{account_id}/addressing/address_maps/{address_map_id}`
  *
  * Token permissions (any one): Address Maps Write.
+ *
+ * OAuth scopes (any one): `address-maps.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -77,6 +81,8 @@ export type EditResult = $addressing.AddressMaps;
  * `PATCH /accounts/{account_id}/addressing/address_maps/{address_map_id}`
  *
  * Token permissions (any one): Address Maps Write.
+ *
+ * OAuth scopes (any one): `address-maps.write`.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 
@@ -100,6 +106,8 @@ export type GetResult = $addressing.AddressMaps & {
  * `GET /accounts/{account_id}/addressing/address_maps/{address_map_id}`
  *
  * Token permissions (any one): Address Maps Write, Address Maps Read.
+ *
+ * OAuth scopes (any one): `address-maps.read`, `address-maps.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -116,5 +124,7 @@ export type ListResult = $addressing.AddressMaps[];
  * `GET /accounts/{account_id}/addressing/address_maps`
  *
  * Token permissions (any one): Address Maps Write, Address Maps Read.
+ *
+ * OAuth scopes (any one): `address-maps.read`, `address-maps.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;

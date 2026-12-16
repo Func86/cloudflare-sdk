@@ -17,6 +17,8 @@ export type GetResult = $zero_trust_gateway.Operation;
  * `GET /accounts/{account_id}/gateway/operations/{operation_id}`
  *
  * Token permissions (any one): Zero Trust Read, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.read`, `teams.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -33,5 +35,7 @@ export type ListResult = $zero_trust_gateway.Operation[];
  * `GET /accounts/{account_id}/gateway/operations`
  *
  * Token permissions (any one): Zero Trust Read, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.read`, `teams.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;

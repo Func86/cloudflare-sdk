@@ -21,6 +21,8 @@ export type CreateResult = $magic.Site;
  * `POST /accounts/{account_id}/magic/sites`
  *
  * Token permissions (any one): Magic WAN Write, Magic Transit Write.
+ *
+ * OAuth scopes (any one): `magic-wan.write`, `magic-transit.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -39,6 +41,8 @@ export type DeleteResult = $magic.Site;
  * `DELETE /accounts/{account_id}/magic/sites/{site_id}`
  *
  * Token permissions (any one): Magic WAN Write, Magic Transit Write.
+ *
+ * OAuth scopes (any one): `magic-wan.write`, `magic-transit.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -59,6 +63,8 @@ export type EditResult = $magic.Site;
  * `PATCH /accounts/{account_id}/magic/sites/{site_id}`
  *
  * Token permissions (any one): Magic WAN Write, Magic Transit Write.
+ *
+ * OAuth scopes (any one): `magic-wan.write`, `magic-transit.write`.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 
@@ -79,6 +85,8 @@ export type GetResult = $magic.Site;
  * `GET /accounts/{account_id}/magic/sites/{site_id}`
  *
  * Token permissions (any one): Magic WAN Write, Magic WAN Read, Magic Transit Read, Magic Transit Write.
+ *
+ * OAuth scopes (any one): `magic-wan.read`, `magic-transit.read`, `magic-wan.write`, `magic-transit.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -97,6 +105,8 @@ export type ListResult = $magic.Site[];
  * `GET /accounts/{account_id}/magic/sites`
  *
  * Token permissions (any one): Magic WAN Write, Magic WAN Read, Magic Transit Read, Magic Transit Write.
+ *
+ * OAuth scopes (any one): `magic-wan.read`, `magic-transit.read`, `magic-wan.write`, `magic-transit.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;
 
@@ -116,5 +126,7 @@ export type UpdateResult = $magic.Site;
  * `PUT /accounts/{account_id}/magic/sites/{site_id}`
  *
  * Token permissions (any one): Magic WAN Write, Magic Transit Write.
+ *
+ * OAuth scopes (any one): `magic-wan.write`, `magic-transit.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

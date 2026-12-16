@@ -17,6 +17,8 @@ export type CreateResult = $logcontrol.RetentionFlag | null;
  *
  * Token permissions (any one): Observability Write, Logs Write.
  *
+ * OAuth scopes (any one): `logs.write`, `observability.write`.
+ *
  * @deprecated
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
@@ -34,6 +36,8 @@ export type GetResult = $logcontrol.RetentionFlag | null;
  * `GET /zones/{zone_id}/logs/control/retention/flag`
  *
  * Token permissions (any one): Observability Write, Observability Read, Logs Write, Logs Read.
+ *
+ * OAuth scopes (any one): `logs.read`, `observability.read`, `logs.write`, `observability.write`.
  *
  * @deprecated
  */

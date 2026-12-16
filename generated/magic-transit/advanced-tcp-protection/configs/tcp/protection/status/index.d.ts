@@ -15,6 +15,8 @@ export type GetResult = $advanced_ddos_protection.ProtectionStatus;
  * `GET /accounts/{account_id}/magic/advanced_tcp_protection/configs/tcp_protection_status`
  *
  * Token permissions (any one): DDoS Protection Write, DDoS Protection Read.
+ *
+ * OAuth scopes (any one): `ddos-protection.read`, `ddos-protection.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -33,5 +35,7 @@ export type UpdateResult = $advanced_ddos_protection.ProtectionStatus;
  * `PATCH /accounts/{account_id}/magic/advanced_tcp_protection/configs/tcp_protection_status`
  *
  * Token permissions (any one): DDoS Protection Write.
+ *
+ * OAuth scopes (any one): `ddos-protection.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

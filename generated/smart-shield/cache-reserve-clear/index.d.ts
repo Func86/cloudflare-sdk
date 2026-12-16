@@ -22,6 +22,8 @@ export type ClearResult = $smartshield.CacheReserveClear & {
  * `POST /zones/{zone_id}/smart_shield/cache_reserve_clear`
  *
  * Token permissions (any one): Zone Settings Write, Zone Write.
+ *
+ * OAuth scopes (any one): `zone.write`, `zone-settings.write`.
  */
 export declare const clear: Operation<ClearRequest, ClearResult>;
 
@@ -45,5 +47,7 @@ export type StatusResult = $smartshield.CacheReserveClear & {
  * `GET /zones/{zone_id}/smart_shield/cache_reserve_clear`
  *
  * Token permissions (any one): Zone Settings Write, Zone Settings Read, Zone Read, Zone Write.
+ *
+ * OAuth scopes (any one): `zone.read`, `zone.write`, `zone-settings.read`, `zone-settings.write`.
  */
 export declare const status: Operation<StatusRequest, StatusResult>;

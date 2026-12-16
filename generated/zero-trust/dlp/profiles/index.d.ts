@@ -18,6 +18,8 @@ export type GetResult = $dlp.Profile;
  * `GET /accounts/{account_id}/dlp/profiles/{profile_id}`
  *
  * Token permissions (any one): Zero Trust Read, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.read`, `teams.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -35,5 +37,7 @@ export type ListResult = $dlp.ProfileArray;
  * `GET /accounts/{account_id}/dlp/profiles`
  *
  * Token permissions (any one): Zero Trust Read, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.read`, `teams.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;

@@ -22,5 +22,7 @@ export type ListItem = RootItem<ListResult>;
  * `GET /zones/{zone_id}/origin_tls_client_auth/hostnames`
  *
  * Token permissions (any one): SSL and Certificates Write, SSL and Certificates Read.
+ *
+ * OAuth scopes (any one): `ssl-and-certificates.read`, `ssl-and-certificates.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;

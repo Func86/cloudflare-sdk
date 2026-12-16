@@ -15,5 +15,7 @@ export type ListResult = $bot_management.FeedbackReport[];
  * `GET /zones/{zone_id}/bot_management/feedback`
  *
  * Token permissions (any one): Bot Management Feedback Report Write, Bot Management Feedback Report Read, Bot Management Write, Bot Management Read.
+ *
+ * OAuth scopes (any one): `bot-management-feedback.read`, `bot-management-feedback.write`, `bot-management.read`, `bot-management.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;

@@ -30,5 +30,7 @@ export type ListResult = $mconn.ConnectorInterruptsResult[];
  * `GET /accounts/{account_id}/magic/connectors/{connector_id}/interrupts`
  *
  * Token permissions (any one): Magic WAN Write, Magic WAN Read.
+ *
+ * OAuth scopes (any one): `magic-wan.read`, `magic-wan.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;

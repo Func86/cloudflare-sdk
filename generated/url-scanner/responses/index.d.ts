@@ -16,5 +16,7 @@ export type GetResult = string;
  * `GET /accounts/{account_id}/urlscanner/v2/responses/{response_id}`
  *
  * Token permissions (any one): Cloudforce One Write, Cloudforce One Read, URL Scanner Write, URL Scanner Read.
+ *
+ * OAuth scopes (any one): `url-scanner.read`, `url-scanner.write`, `cloudforce-one.read`, `cloudforce-one.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;

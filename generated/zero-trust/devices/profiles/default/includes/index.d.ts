@@ -33,5 +33,7 @@ export type UpdateResult = $teams_devices.SplitTunnelInclude[] | null;
  * `PUT /accounts/{account_id}/devices/policy/include`
  *
  * Token permissions (any one): Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

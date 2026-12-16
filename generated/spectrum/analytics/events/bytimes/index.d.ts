@@ -77,5 +77,7 @@ export type GetResult = {
  * `GET /zones/{zone_id}/spectrum/analytics/events/bytime`
  *
  * Token permissions (any one): Observability Write, Observability Read, Analytics Read.
+ *
+ * OAuth scopes (any one): `analytics.read`, `observability.read`, `observability.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;

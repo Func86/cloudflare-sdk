@@ -42,6 +42,8 @@ export type CreateResult = $realtimekit.GenericSuccessResponse & ({
  *
  * Token permissions (any one): Realtime Admin, Realtime.
  *
+ * OAuth scopes (any one): `realtime.write`, `realtime.admin`.
+ *
  * @beta
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
@@ -76,6 +78,8 @@ export type DeleteResult = $realtimekit.GenericSuccessResponse & {
  * `DELETE /accounts/{account_id}/realtime/kit/{app_id}/meetings/{meeting_id}/participants/{participant_id}`
  *
  * Token permissions (any one): Realtime Admin, Realtime.
+ *
+ * OAuth scopes (any one): `realtime.write`, `realtime.admin`.
  *
  * @beta
  */
@@ -119,6 +123,8 @@ export type EditResult = $realtimekit.GenericSuccessResponse & ({
  *
  * Token permissions (any one): Realtime Admin, Realtime.
  *
+ * OAuth scopes (any one): `realtime.write`, `realtime.admin`.
+ *
  * @beta
  */
 export declare const edit: Operation<EditRequest, EditResult>;
@@ -145,6 +151,8 @@ export type GetResult = $realtimekit.GenericSuccessResponse & {
  * `GET /accounts/{account_id}/realtime/kit/{app_id}/meetings/{meeting_id}/participants/{participant_id}`
  *
  * Token permissions (any one): Realtime Read, Realtime Admin, Realtime.
+ *
+ * OAuth scopes (any one): `realtime.read`, `realtime.write`, `realtime.admin`.
  *
  * @beta
  */
@@ -173,6 +181,8 @@ export type ListResult = $realtimekit.PagingResponse & {
  * `GET /accounts/{account_id}/realtime/kit/{app_id}/meetings/{meeting_id}/participants`
  *
  * Token permissions (any one): Realtime Read, Realtime Admin, Realtime.
+ *
+ * OAuth scopes (any one): `realtime.read`, `realtime.write`, `realtime.admin`.
  *
  * @beta
  */
@@ -216,6 +226,8 @@ export type ReplaceResult = $realtimekit.GenericSuccessResponse & ({
  * `PUT /accounts/{account_id}/realtime/kit/{app_id}/meetings/{meeting_id}/participants/{participant_id}`
  *
  * Token permissions (any one): Realtime Admin, Realtime.
+ *
+ * OAuth scopes (any one): `realtime.write`, `realtime.admin`.
  *
  * @beta
  */

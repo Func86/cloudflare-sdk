@@ -15,6 +15,8 @@ export type GetResult = $dlp.Profile;
  * `GET /accounts/{account_id}/dlp/profiles/predefined/{profile_id}`
  *
  * Token permissions (any one): Zero Trust Read, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.read`, `teams.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -33,5 +35,7 @@ export type UpdateResult = $dlp.Profile;
  * `PUT /accounts/{account_id}/dlp/profiles/predefined/{profile_id}`
  *
  * Token permissions (any one): Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

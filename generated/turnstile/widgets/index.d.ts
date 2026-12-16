@@ -41,6 +41,8 @@ export type CreateResult = $turnstile.WidgetDetail;
  * `POST /accounts/{account_id}/challenges/widgets`
  *
  * Token permissions (any one): Turnstile Sites Write, Account Settings Write.
+ *
+ * OAuth scopes (any one): `challenge-widgets.write`, `account-settings.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -59,6 +61,8 @@ export type DeleteResult = $turnstile.WidgetDetail;
  * `DELETE /accounts/{account_id}/challenges/widgets/{sitekey}`
  *
  * Token permissions (any one): Turnstile Sites Write, Account Settings Write.
+ *
+ * OAuth scopes (any one): `challenge-widgets.write`, `account-settings.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -78,6 +82,8 @@ export type GetResult = $turnstile.WidgetDetail;
  * `GET /accounts/{account_id}/challenges/widgets/{sitekey}`
  *
  * Token permissions (any one): Turnstile Sites Write, Turnstile Sites Read, Account Settings Write, Account Settings Read.
+ *
+ * OAuth scopes (any one): `challenge-widgets.read`, `challenge-widgets.write`, `account-settings.read`, `account-settings.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -116,6 +122,8 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/challenges/widgets`
  *
  * Token permissions (any one): Turnstile Sites Write, Turnstile Sites Read, Account Settings Write, Account Settings Read.
+ *
+ * OAuth scopes (any one): `challenge-widgets.read`, `challenge-widgets.write`, `account-settings.read`, `account-settings.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
 
@@ -145,6 +153,8 @@ export type RotateSecretResult = $turnstile.WidgetDetail;
  * `POST /accounts/{account_id}/challenges/widgets/{sitekey}/rotate_secret`
  *
  * Token permissions (any one): Turnstile Sites Write, Account Settings Write.
+ *
+ * OAuth scopes (any one): `challenge-widgets.write`, `account-settings.write`.
  */
 export declare const rotateSecret: Operation<RotateSecretRequest, RotateSecretResult>;
 
@@ -187,5 +197,7 @@ export type UpdateResult = $turnstile.WidgetDetail;
  * `PUT /accounts/{account_id}/challenges/widgets/{sitekey}`
  *
  * Token permissions (any one): Turnstile Sites Write, Account Settings Write.
+ *
+ * OAuth scopes (any one): `challenge-widgets.write`, `account-settings.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

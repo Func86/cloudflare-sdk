@@ -12,6 +12,8 @@ export type GetResult = $cps.CommunicationPreferences;
  * `GET /user/communication_preferences`
  *
  * Token permissions (any one): User Details Read.
+ *
+ * OAuth scopes (any one): `user-details.read`, `user-details.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -27,5 +29,7 @@ export type UpdateResult = $cps.CommunicationPreferences;
  * `PUT /user/communication_preferences`
  *
  * Token permissions (any one): User Details Write.
+ *
+ * OAuth scopes (any one): `user-details.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

@@ -25,6 +25,8 @@ export type EditResult = { [key: string]: unknown };
  *
  * Token permissions (any one): Firewall Services Write.
  *
+ * OAuth scopes (any one): `firewall-services.write`.
+ *
  * @deprecated
  */
 export declare const edit: Operation<EditRequest, EditResult>;
@@ -48,6 +50,8 @@ export type GetResult = { [key: string]: unknown };
  * `GET /zones/{zone_id}/firewall/waf/packages/{package_id}/groups/{group_id}`
  *
  * Token permissions (any one): Firewall Services Write, Firewall Services Read.
+ *
+ * OAuth scopes (any one): `firewall-services.read`, `firewall-services.write`.
  *
  * @deprecated
  */
@@ -86,6 +90,8 @@ export type ListItem = RootItem<ListResult>;
  * `GET /zones/{zone_id}/firewall/waf/packages/{package_id}/groups`
  *
  * Token permissions (any one): Firewall Services Write, Firewall Services Read.
+ *
+ * OAuth scopes (any one): `firewall-services.read`, `firewall-services.write`.
  *
  * @deprecated
  */

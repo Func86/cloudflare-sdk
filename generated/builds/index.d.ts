@@ -26,6 +26,8 @@ export type CancelResult = $builds.CanceledBuildResponse;
  * `PUT /accounts/{account_id}/builds/builds/{build_uuid}/cancel`
  *
  * Token permissions (any one): Workers CI Write.
+ *
+ * OAuth scopes (any one): `workers-ci.write`.
  */
 export declare const cancel: Operation<CancelRequest, CancelResult>;
 
@@ -45,6 +47,8 @@ export type CreateResult = $builds.BuildResponse;
  * `POST /accounts/{account_id}/builds/workers/{external_script_id}/builds`
  *
  * Token permissions (any one): Workers CI Write.
+ *
+ * OAuth scopes (any one): `workers-ci.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -63,6 +67,8 @@ export type GetResult = $builds.BuildResponse;
  * `GET /accounts/{account_id}/builds/builds/{build_uuid}`
  *
  * Token permissions (any one): Workers Metadata Read-Only, Workers CI Write, Workers CI Read.
+ *
+ * OAuth scopes (any one): `workers-ci.read`, `workers-ci.write`, `workers-scripts.metadata_read`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -86,6 +92,8 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/builds/workers/{external_script_id}/builds`
  *
  * Token permissions (any one): Workers Metadata Read-Only, Workers CI Write, Workers CI Read.
+ *
+ * OAuth scopes (any one): `workers-ci.read`, `workers-ci.write`, `workers-scripts.metadata_read`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
 
@@ -106,6 +114,8 @@ export type LogsResult = $builds.BuildLogsResponse;
  * `GET /accounts/{account_id}/builds/builds/{build_uuid}/logs`
  *
  * Token permissions (any one): Workers Metadata Read-Only, Workers CI Write, Workers CI Read.
+ *
+ * OAuth scopes (any one): `workers-ci.read`, `workers-ci.write`, `workers-scripts.metadata_read`.
  */
 export declare const logs: Operation<LogsRequest, LogsResult>;
 
@@ -126,5 +136,7 @@ export type RetryResult = $builds.BuildResponse;
  * `POST /accounts/{account_id}/builds/workers/{script_tag}/builds/{build_uuid}/retry`
  *
  * Token permissions (any one): Workers CI Write.
+ *
+ * OAuth scopes (any one): `workers-ci.write`.
  */
 export declare const retry: Operation<RetryRequest, RetryResult>;

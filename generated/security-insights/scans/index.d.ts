@@ -14,6 +14,10 @@ export type ListResult = $security_center.ScansListResponse;
  * Token permissions on an account (any one): Account Security Center Insights Write, Account Security Center Insights Read.
  *
  * Token permissions on a zone (any one): Zone Settings Write, Zone Settings Read.
+ *
+ * OAuth scopes on an account (any one): `account-security-center-insights.read`, `account-security-center-insights.write`.
+ *
+ * OAuth scopes on a zone (any one): `zone-settings.read`, `zone-settings.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;
 
@@ -31,5 +35,9 @@ export type StartResult = $security_center.NewScanResponse;
  * Token permissions on an account (any one): Account Security Center Insights Write.
  *
  * Token permissions on a zone (any one): Zone Settings Write.
+ *
+ * OAuth scopes on an account (any one): `account-security-center-insights.write`.
+ *
+ * OAuth scopes on a zone (any one): `zone-settings.write`.
  */
 export declare const start: Operation<StartRequest, StartResult>;

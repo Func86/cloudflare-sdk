@@ -31,6 +31,8 @@ export type GetResult = {
  *
  * Token permissions (any one): Realtime Read, Realtime Admin, Realtime.
  *
+ * OAuth scopes (any one): `realtime.read`, `realtime.write`, `realtime.admin`.
+ *
  * @beta
  */
 export declare const get: Operation<GetRequest, GetResult>;
@@ -76,6 +78,8 @@ export type ListResult = {
  * `GET /accounts/{account_id}/realtime/kit/{app_id}/sessions`
  *
  * Token permissions (any one): Realtime Read, Realtime Admin, Realtime.
+ *
+ * OAuth scopes (any one): `realtime.read`, `realtime.write`, `realtime.admin`.
  *
  * @beta
  */

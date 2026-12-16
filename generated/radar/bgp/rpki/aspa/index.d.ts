@@ -59,6 +59,8 @@ export type ChangesResult = {
  * `GET /radar/bgp/rpki/aspa/changes`
  *
  * Token permissions (any one): User Details Write, User Details Read.
+ *
+ * OAuth scopes (any one): `user-details.read`, `user-details.write`.
  */
 export declare const changes: Operation<ChangesRequest, ChangesResult>;
 
@@ -107,6 +109,8 @@ export type SnapshotResult = {
  * `GET /radar/bgp/rpki/aspa/snapshot`
  *
  * Token permissions (any one): User Details Write, User Details Read.
+ *
+ * OAuth scopes (any one): `user-details.read`, `user-details.write`.
  */
 export declare const snapshot: Operation<SnapshotRequest, SnapshotResult>;
 
@@ -144,5 +148,7 @@ export type TimeseriesResult = {
  * `GET /radar/bgp/rpki/aspa/timeseries`
  *
  * Token permissions (any one): User Details Write, User Details Read.
+ *
+ * OAuth scopes (any one): `user-details.read`, `user-details.write`.
  */
 export declare const timeseries: Operation<TimeseriesRequest, TimeseriesResult>;

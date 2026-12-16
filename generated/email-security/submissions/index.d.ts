@@ -25,6 +25,8 @@ export type CreateResult = {
  *
  * Token permissions (any one): Cloud Email Security: Write.
  *
+ * OAuth scopes (any one): `cloud-email-security.write`.
+ *
  * @beta
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
@@ -71,6 +73,8 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/email-security/submissions`
  *
  * Token permissions (any one): Cloud Email Security: Write, Cloud Email Security: Read.
+ *
+ * OAuth scopes (any one): `cloud-email-security.read`, `cloud-email-security.write`.
  *
  * @beta
  */

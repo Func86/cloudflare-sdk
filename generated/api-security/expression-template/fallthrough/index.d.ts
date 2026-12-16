@@ -16,6 +16,8 @@ export type CreateResult = $api_shield.ResponseExpressionTemplatesFallthrough;
  *
  * Token permissions (any one): Account API Gateway, Domain API Gateway.
  *
+ * OAuth scopes (any one): `api-gateway.write`, `account-api-gateway.write`.
+ *
  * @deprecated Use the cf.api_gateway.fallthrough_detected field in custom rule for a more customized logic check.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;

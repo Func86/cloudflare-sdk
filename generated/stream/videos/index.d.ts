@@ -22,6 +22,8 @@ export type ClipResult = $stream.Videos;
  * `POST /accounts/{account_id}/stream/clip`
  *
  * Token permissions (any one): Stream Write.
+ *
+ * OAuth scopes (any one): `stream.write`.
  */
 export declare const clip: Operation<ClipRequest, ClipResult>;
 
@@ -41,6 +43,8 @@ export type CopyResult = $stream.Videos;
  * `POST /accounts/{account_id}/stream/copy`
  *
  * Token permissions (any one): Stream Write.
+ *
+ * OAuth scopes (any one): `stream.write`.
  */
 export declare const copy: Operation<CopyRequest, CopyResult>;
 
@@ -59,6 +63,8 @@ export type DeleteResult = void;
  * `DELETE /accounts/{account_id}/stream/{identifier}`
  *
  * Token permissions (any one): Stream Write.
+ *
+ * OAuth scopes (any one): `stream.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -96,6 +102,8 @@ export type EmbedResult = string;
  *
  * Token permissions (any one): Stream Metadata Read, AI Search Index Engine, Stream Write, Stream Read.
  *
+ * OAuth scopes (any one): `stream.metadata_read`, `stream.read`, `stream.write`, `ai-search.index`.
+ *
  * @deprecated
  */
 export declare const embed: Operation<EmbedRequest, EmbedResult>;
@@ -115,6 +123,8 @@ export type GetResult = $stream.Videos;
  * `GET /accounts/{account_id}/stream/{identifier}`
  *
  * Token permissions (any one): Stream Metadata Read, AI Search Index Engine, Stream Write, Stream Read.
+ *
+ * OAuth scopes (any one): `stream.metadata_read`, `stream.read`, `stream.write`, `ai-search.index`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -161,5 +171,7 @@ export type ListResult = $stream.Videos[];
  * `GET /accounts/{account_id}/stream`
  *
  * Token permissions (any one): Stream Metadata Read, AI Search Index Engine, Stream Write, Stream Read.
+ *
+ * OAuth scopes (any one): `stream.metadata_read`, `stream.read`, `stream.write`, `ai-search.index`.
  */
 export declare const list: Operation<ListRequest, ListResult>;

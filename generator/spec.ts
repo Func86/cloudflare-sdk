@@ -16,6 +16,16 @@ export const LITERAL_SLASHES = 'x-sdk-literal-slashes';
  * the token permissions for each, as `{ account?: string[]; zone?: string[] }`, any one of which it takes.
  */
 export const SCOPED_PERMISSIONS = 'x-sdk-scoped-permissions';
+/** The same for the OAuth scopes. */
+export const SCOPED_OAUTH_SCOPES = 'x-sdk-scoped-oauth-scopes';
+/**
+ * The extensions that list what a credential may have to call an operation, any one of which is
+ * enough, each with the one `prepare` adds where an account and a zone take different ones.
+ */
+export const ACCESS_LISTS = {
+	permissions: { listed: 'x-api-token-group', scoped: SCOPED_PERMISSIONS },
+	oauthScopes: { listed: 'x-forge-oauth-scopes', scoped: SCOPED_OAUTH_SCOPES },
+} as const;
 /**
  * The extension a spec patch adds for the plugin: the operation's body is one of its alternatives
  * only, as `oneOf` says, so a field one of them declares is absent from the others.
@@ -29,10 +39,12 @@ export const OPERATION_EXTENSIONS = [
 	EXCLUSIVE_BODY,
 	LITERAL_SLASHES,
 	SCOPED_PERMISSIONS,
+	SCOPED_OAUTH_SCOPES,
 	'x-api-token-group',
 	'x-cfDeprecation',
 	'x-fern-availability',
 	'x-fern-pagination',
+	'x-forge-oauth-scopes',
 	'x-forge-sunset',
 	'x-stainless-deprecation-message',
 ] as const;

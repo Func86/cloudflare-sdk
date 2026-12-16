@@ -35,5 +35,7 @@ export type SearchResult = {
  * `GET /accounts/{account_id}/cloudforce-one/v2/threat-signals/search`
  *
  * Token permissions (any one): Cloudforce One Write, Cloudforce One Read.
+ *
+ * OAuth scopes (any one): `cloudforce-one.read`, `cloudforce-one.write`.
  */
 export declare const search: Operation<SearchRequest, SearchResult>;

@@ -17,6 +17,8 @@ export type DeleteResult = $teams_devices.SplitTunnel[];
  * `DELETE /accounts/{account_id}/devices/policy/{policy_id}/exclude`
  *
  * Token permissions (any one): Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -54,5 +56,7 @@ export type UpdateResult = $teams_devices.SplitTunnel[] | null;
  * `PUT /accounts/{account_id}/devices/policy/{policy_id}/exclude`
  *
  * Token permissions (any one): Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

@@ -16,5 +16,7 @@ export type GetResult = { [key: string]: unknown };
  * `GET /zones/{zone_id}/analytics/latency`
  *
  * Token permissions (any one): Analytics Read.
+ *
+ * OAuth scopes (any one): `analytics.read`.
  */
 export declare const get: Operation<GetRequest, GetResult>;

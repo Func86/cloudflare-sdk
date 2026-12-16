@@ -24,6 +24,8 @@ export type CreateResult = $access.Users2;
  * `POST /accounts/{account_id}/access/users`
  *
  * Token permissions (any one): Access: Users Write, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write.
+ *
+ * OAuth scopes (any one): `access-users.write`, `access-acct.write`, `teams.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -42,6 +44,8 @@ export type DeleteResult = { [key: string]: unknown } | null;
  * `DELETE /accounts/{account_id}/access/users/{user_id}`
  *
  * Token permissions (any one): Access: Users Write, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write.
+ *
+ * OAuth scopes (any one): `access-users.write`, `access-acct.write`, `teams.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -61,6 +65,8 @@ export type GetResult = $access.Users2;
  * `GET /accounts/{account_id}/access/users/{user_id}`
  *
  * Token permissions (any one): Access: Users Write, Access: Users Read, Access: Audit Logs Read, Zero Trust Read, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write.
+ *
+ * OAuth scopes (any one): `access-users.read`, `access-audit-log.read`, `access-users.write`, `access-acct.write`, `teams.read`, `teams.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -88,6 +94,8 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/access/users`
  *
  * Token permissions (any one): Access: Users Write, Access: Users Read, Access: Audit Logs Read, Zero Trust Read, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write.
+ *
+ * OAuth scopes (any one): `access-users.read`, `access-audit-log.read`, `access-users.write`, `access-acct.write`, `teams.read`, `teams.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
 
@@ -112,6 +120,8 @@ export type RevokeResult = true | false;
  * `POST /accounts/{account_id}/access/organizations/revoke_user` or `POST /zones/{zone_id}/access/organizations/revoke_user`
  *
  * Token permissions (any one): Access: Organizations Write, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write.
+ *
+ * OAuth scopes (any one): `access-org.write`, `access-acct.write`, `teams.write`.
  */
 export declare const revoke: Operation<RevokeRequest, RevokeResult>;
 
@@ -136,5 +146,7 @@ export type UpdateResult = $access.Users2;
  * `PUT /accounts/{account_id}/access/users/{user_id}`
  *
  * Token permissions (any one): Access: Users Write, Zero Trust: Seats Write, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write.
+ *
+ * OAuth scopes (any one): `access-seats.write`, `access-users.write`, `access-acct.write`, `teams.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

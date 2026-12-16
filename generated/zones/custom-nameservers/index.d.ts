@@ -21,6 +21,8 @@ export type UpdateResult = string[];
  *
  * Token permissions (any one): Zone Write.
  *
+ * OAuth scopes (any one): `zone.write`.
+ *
  * @deprecated
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

@@ -23,5 +23,7 @@ export type ListResult = {
  * `GET /accounts/{account_id}/addressing/services`
  *
  * Token permissions (any one): IP Prefixes: Write, IP Prefixes: Read.
+ *
+ * OAuth scopes (any one): `ip-prefix.read`, `ip-prefix.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;

@@ -23,6 +23,8 @@ export type CreateResult = $addressing.IpamDelegations;
  * `POST /accounts/{account_id}/addressing/prefixes/{prefix_id}/delegations`
  *
  * Token permissions (any one): IP Prefixes: Write.
+ *
+ * OAuth scopes (any one): `ip-prefix.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -46,6 +48,8 @@ export type DeleteResult = {
  * `DELETE /accounts/{account_id}/addressing/prefixes/{prefix_id}/delegations/{delegation_id}`
  *
  * Token permissions (any one): IP Prefixes: Write.
+ *
+ * OAuth scopes (any one): `ip-prefix.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };

@@ -16,6 +16,8 @@ export type BulkDeleteResult = $advanced_ddos_protection.ApiResponseCommon;
  * `DELETE /accounts/{account_id}/magic/advanced_tcp_protection/configs/allowlist`
  *
  * Token permissions (any one): DDoS Protection Write.
+ *
+ * OAuth scopes (any one): `ddos-protection.write`.
  */
 export declare const bulkDelete: Operation<BulkDeleteRequest, BulkDeleteResult>;
 
@@ -34,6 +36,8 @@ export type CreateResult = $advanced_ddos_protection.InfraPrefix;
  * `POST /accounts/{account_id}/magic/advanced_tcp_protection/configs/allowlist`
  *
  * Token permissions (any one): DDoS Protection Write.
+ *
+ * OAuth scopes (any one): `ddos-protection.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -59,5 +63,7 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/magic/advanced_tcp_protection/configs/allowlist`
  *
  * Token permissions (any one): DDoS Protection Write, DDoS Protection Read.
+ *
+ * OAuth scopes (any one): `ddos-protection.read`, `ddos-protection.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;

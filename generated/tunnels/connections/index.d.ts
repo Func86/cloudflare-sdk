@@ -19,6 +19,8 @@ export type CleanupResult = null;
  * `DELETE /accounts/{account_id}/cfd_tunnel/{tunnel_id}/connections`
  *
  * Token permissions (any one): Cloudflare One Connectors Write, Cloudflare One Connector: cloudflared Write, Cloudflare Tunnel Write.
+ *
+ * OAuth scopes (any one): `teams-connector-cloudflared.write`, `teams-connectors.write`, `argotunnel.write`.
  */
 export declare const cleanup: Operation<CleanupRequest, CleanupResult>;
 
@@ -37,5 +39,7 @@ export type ListResult = $tunnel.TunnelClient[];
  * `GET /accounts/{account_id}/cfd_tunnel/{tunnel_id}/connections`
  *
  * Token permissions (any one): Connectivity Directory Read, Connectivity Directory Bind, Connectivity Directory Admin, Cloudflare One Connectors Write, Cloudflare One Connectors Read, Cloudflare One Connector: cloudflared Write, Cloudflare One Connector: cloudflared Read, Cloudflare Tunnel Write, Cloudflare Tunnel Read.
+ *
+ * OAuth scopes (any one): `teams-connector-cloudflared.read`, `teams-connectors.read`, `connectivity-directory.read`, `argotunnel.read`, `connectivity-directory.bind`, `teams-connector-cloudflared.write`, `connectivity-directory.admin`, `teams-connectors.write`, `argotunnel.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;

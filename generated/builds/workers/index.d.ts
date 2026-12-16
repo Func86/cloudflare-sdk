@@ -16,6 +16,8 @@ export type CreateResult = $builds.WorkerResponse;
  * `POST /accounts/{account_id}/builds/workers`
  *
  * Token permissions (any one): Workers CI Write.
+ *
+ * OAuth scopes (any one): `workers-ci.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -34,6 +36,8 @@ export type DeleteResult = string;
  * `DELETE /accounts/{account_id}/builds/workers/{script_tag}`
  *
  * Token permissions (any one): Workers CI Write.
+ *
+ * OAuth scopes (any one): `workers-ci.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -56,6 +60,8 @@ export type EditResult = $builds.WorkerResponse;
  * `PATCH /accounts/{account_id}/builds/workers/{script_tag}`
  *
  * Token permissions (any one): Workers CI Write.
+ *
+ * OAuth scopes (any one): `workers-ci.write`.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 
@@ -74,6 +80,8 @@ export type GetResult = $builds.WorkerResponse;
  * `GET /accounts/{account_id}/builds/workers/{script_tag}`
  *
  * Token permissions (any one): Workers CI Write, Workers CI Read.
+ *
+ * OAuth scopes (any one): `workers-ci.read`, `workers-ci.write`, `workers-scripts.metadata_read`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -93,6 +101,8 @@ export type MigrateToPreviewsResult = $builds.WorkerResponse;
  * `POST /accounts/{account_id}/builds/workers/{script_tag}/migrate_to_previews`
  *
  * Token permissions (any one): Workers CI Write.
+ *
+ * OAuth scopes (any one): `workers-ci.write`.
  */
 export declare const migrateToPreviews: Operation<MigrateToPreviewsRequest, MigrateToPreviewsResult>;
 
@@ -111,5 +121,7 @@ export type PurgeCacheResult = { [key: string]: unknown } | { [key: string]: unk
  * `POST /accounts/{account_id}/builds/workers/{script_tag}/purge_build_cache`
  *
  * Token permissions (any one): Workers CI Write.
+ *
+ * OAuth scopes (any one): `workers-ci.write`.
  */
 export declare const purgeCache: Operation<PurgeCacheRequest, PurgeCacheResult>;

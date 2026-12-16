@@ -47,6 +47,8 @@ export type ListItem = ItemOf<ListResult, "refs">;
  *
  * Token permissions (any one): Artifacts Read.
  *
+ * OAuth scopes (any one): `artifacts.read`, `artifacts.write`, `ai-search.index`.
+ *
  * @beta
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;

@@ -15,6 +15,8 @@ export type GetResult = $magic.BgpSettings;
  * `GET /accounts/{account_id}/magic/bgp/settings`
  *
  * Token permissions (any one): Magic WAN Write, Magic WAN Read, Magic Transit Read, Magic Transit Write.
+ *
+ * OAuth scopes (any one): `magic-wan.read`, `magic-transit.read`, `magic-wan.write`, `magic-transit.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -32,5 +34,7 @@ export type UpdateResult = $magic.BgpSettings;
  * `PUT /accounts/{account_id}/magic/bgp/settings`
  *
  * Token permissions (any one): Magic WAN Write, Magic Transit Write.
+ *
+ * OAuth scopes (any one): `magic-wan.write`, `magic-transit.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

@@ -18,6 +18,8 @@ export type CreateResult = $addressing.IpamBgpPrefixes;
  * `POST /accounts/{account_id}/addressing/prefixes/{prefix_id}/bgp/prefixes`
  *
  * Token permissions (any one): IP Prefixes: Write.
+ *
+ * OAuth scopes (any one): `ip-prefix.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -38,6 +40,8 @@ export type DeleteResult = $addressing.ApiResponseCommon;
  * `DELETE /accounts/{account_id}/addressing/prefixes/{prefix_id}/bgp/prefixes/{bgp_prefix_id}`
  *
  * Token permissions (any one): IP Prefixes: Write.
+ *
+ * OAuth scopes (any one): `ip-prefix.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -60,6 +64,8 @@ export type EditResult = $addressing.IpamBgpPrefixes;
  * `PATCH /accounts/{account_id}/addressing/prefixes/{prefix_id}/bgp/prefixes/{bgp_prefix_id}`
  *
  * Token permissions (any one): Magic Transit Write, IP Prefixes: Write, IP Prefixes: BGP On Demand Write.
+ *
+ * OAuth scopes (any one): `ip-prefix-bgp-on-demand.write`, `ip-prefix.write`, `magic-transit.write`.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 
@@ -80,6 +86,8 @@ export type GetResult = $addressing.IpamBgpPrefixes;
  * `GET /accounts/{account_id}/addressing/prefixes/{prefix_id}/bgp/prefixes/{bgp_prefix_id}`
  *
  * Token permissions (any one): Magic Transit Read, Magic Transit Write, IP Prefixes: Write, IP Prefixes: Read, IP Prefixes: BGP On Demand Write, IP Prefixes: BGP On Demand Read.
+ *
+ * OAuth scopes (any one): `ip-prefix-bgp-on-demand.read`, `ip-prefix-bgp-on-demand.write`, `ip-prefix.read`, `ip-prefix.write`, `magic-transit.read`, `magic-transit.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -98,5 +106,7 @@ export type ListResult = $addressing.IpamBgpPrefixes[];
  * `GET /accounts/{account_id}/addressing/prefixes/{prefix_id}/bgp/prefixes`
  *
  * Token permissions (any one): Magic Transit Read, Magic Transit Write, IP Prefixes: Write, IP Prefixes: Read, IP Prefixes: BGP On Demand Write, IP Prefixes: BGP On Demand Read.
+ *
+ * OAuth scopes (any one): `ip-prefix-bgp-on-demand.read`, `ip-prefix-bgp-on-demand.write`, `ip-prefix.read`, `ip-prefix.write`, `magic-transit.read`, `magic-transit.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;

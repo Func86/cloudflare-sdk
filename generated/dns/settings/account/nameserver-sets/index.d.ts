@@ -17,6 +17,8 @@ export type CreateResult = $dns_settings.NameserverSetResponse;
  *
  * Token permissions (any one): Account Settings Write.
  *
+ * OAuth scopes (any one): `account-settings.write`.
+ *
  * @beta
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
@@ -40,6 +42,8 @@ export type DeleteResult = {
  *
  * Token permissions (any one): Account Settings Write.
  *
+ * OAuth scopes (any one): `account-settings.write`.
+ *
  * @beta
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
@@ -62,6 +66,8 @@ export type EditResult = $dns_settings.NameserverSetResponse;
  *
  * Token permissions (any one): Account Settings Write.
  *
+ * OAuth scopes (any one): `account-settings.write`.
+ *
  * @beta
  */
 export declare const edit: Operation<EditRequest, EditResult>;
@@ -81,6 +87,8 @@ export type GetResult = $dns_settings.NameserverSetResponse;
  * `GET /accounts/{account_id}/dns_settings/nameserver_sets/{nameserver_set_id}`
  *
  * Token permissions (any one): Account Settings Write, Account Settings Read.
+ *
+ * OAuth scopes (any one): `account-settings.read`, `account-settings.write`.
  *
  * @beta
  */
@@ -104,6 +112,8 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/dns_settings/nameserver_sets`
  *
  * Token permissions (any one): Account Settings Write, Account Settings Read.
+ *
+ * OAuth scopes (any one): `account-settings.read`, `account-settings.write`.
  *
  * @beta
  */

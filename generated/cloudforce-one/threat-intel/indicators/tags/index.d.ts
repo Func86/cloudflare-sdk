@@ -16,5 +16,7 @@ export type ListResult = { [key: string]: unknown }[];
  * `GET /accounts/{account_id}/cloudforce-one/events/dataset/{dataset_id}/indicators/tags`
  *
  * Token permissions (any one): Cloudforce One Write, Cloudforce One Read.
+ *
+ * OAuth scopes (any one): `cloudforce-one.read`, `cloudforce-one.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;

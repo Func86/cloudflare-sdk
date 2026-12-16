@@ -20,6 +20,10 @@ export type DestinationResult = {
  * `POST /accounts/{account_id}/logpush/validate/destination` or `POST /zones/{zone_id}/logpush/validate/destination`
  *
  * Token permissions (any one): Logs Write.
+ *
+ * OAuth scopes on an account (any one): `account-logs.write`, `observability.write`.
+ *
+ * OAuth scopes on a zone (any one): `logs.write`, `observability.write`.
  */
 export declare const destination: Operation<DestinationRequest, DestinationResult>;
 
@@ -40,6 +44,10 @@ export type DestinationExistsResult = {
  * `POST /accounts/{account_id}/logpush/validate/destination/exists` or `POST /zones/{zone_id}/logpush/validate/destination/exists`
  *
  * Token permissions (any one): Logs Write.
+ *
+ * OAuth scopes on an account (any one): `account-logs.write`, `observability.write`.
+ *
+ * OAuth scopes on a zone (any one): `logs.write`, `observability.write`.
  */
 export declare const destinationExists: Operation<DestinationExistsRequest, DestinationExistsResult>;
 
@@ -64,5 +72,9 @@ export type OriginResult = {
  * `POST /accounts/{account_id}/logpush/validate/origin` or `POST /zones/{zone_id}/logpush/validate/origin`
  *
  * Token permissions (any one): Logs Write.
+ *
+ * OAuth scopes on an account (any one): `account-logs.write`, `observability.write`.
+ *
+ * OAuth scopes on a zone (any one): `logs.write`, `observability.write`.
  */
 export declare const origin: Operation<OriginRequest, OriginResult>;

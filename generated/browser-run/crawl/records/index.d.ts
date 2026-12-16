@@ -21,5 +21,7 @@ export type GetResult = { [key: string]: $brapi.CrawlJsonValue } | $brapi.CrawlJ
  * `GET /accounts/{account_id}/browser-rendering/crawl/{job_id}/records/{record_id}/{format}`
  *
  * Token permissions (any one): AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write, Browser Run Read.
+ *
+ * OAuth scopes (any one): `browser-rendering.read`, `browser-rendering.write`, `ai-search.index`, `rag.run`.
  */
 export declare const get: Operation<GetRequest, GetResult>;

@@ -16,6 +16,10 @@ export type CreateResult = $tls_certificates_and_hostnames.CustomCsr2;
  * Token permissions on an account (any one): Account: SSL and Certificates Write.
  *
  * Token permissions on a zone (any one): SSL and Certificates Write.
+ *
+ * OAuth scopes on an account (any one): `account-ssl-and-certificates.write`.
+ *
+ * OAuth scopes on a zone (any one): `ssl-and-certificates.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -37,6 +41,10 @@ export type DeleteResult = {
  * Token permissions on an account (any one): Account: SSL and Certificates Write.
  *
  * Token permissions on a zone (any one): SSL and Certificates Write.
+ *
+ * OAuth scopes on an account (any one): `account-ssl-and-certificates.write`.
+ *
+ * OAuth scopes on a zone (any one): `ssl-and-certificates.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -56,6 +64,10 @@ export type GetResult = $tls_certificates_and_hostnames.CustomCsr2;
  * Token permissions on an account (any one): Account: SSL and Certificates Read, Account: SSL and Certificates Write.
  *
  * Token permissions on a zone (any one): SSL and Certificates Write, SSL and Certificates Read.
+ *
+ * OAuth scopes on an account (any one): `account-ssl-and-certificates.read`, `account-ssl-and-certificates.write`.
+ *
+ * OAuth scopes on a zone (any one): `ssl-and-certificates.read`, `ssl-and-certificates.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -81,5 +93,9 @@ export type ListItem = RootItem<ListResult>;
  * Token permissions on an account (any one): Account: SSL and Certificates Read, Account: SSL and Certificates Write.
  *
  * Token permissions on a zone (any one): SSL and Certificates Write, SSL and Certificates Read.
+ *
+ * OAuth scopes on an account (any one): `account-ssl-and-certificates.read`, `account-ssl-and-certificates.write`.
+ *
+ * OAuth scopes on a zone (any one): `ssl-and-certificates.read`, `ssl-and-certificates.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;

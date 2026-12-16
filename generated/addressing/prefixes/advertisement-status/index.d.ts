@@ -36,6 +36,8 @@ export type EditResult = {
  *
  * Token permissions (any one): Magic Transit Write, IP Prefixes: Write, IP Prefixes: BGP On Demand Write.
  *
+ * OAuth scopes (any one): `ip-prefix-bgp-on-demand.write`, `ip-prefix.write`, `magic-transit.write`.
+ *
  * @deprecated
  */
 export declare const edit: Operation<EditRequest, EditResult>;
@@ -66,6 +68,8 @@ export type GetResult = {
  * `GET /accounts/{account_id}/addressing/prefixes/{prefix_id}/bgp/status`
  *
  * Token permissions (any one): Magic Transit Read, Magic Transit Write, IP Prefixes: Write, IP Prefixes: Read, IP Prefixes: BGP On Demand Write, IP Prefixes: BGP On Demand Read.
+ *
+ * OAuth scopes (any one): `ip-prefix-bgp-on-demand.read`, `ip-prefix-bgp-on-demand.write`, `ip-prefix.read`, `ip-prefix.write`, `magic-transit.read`, `magic-transit.write`.
  *
  * @deprecated
  */

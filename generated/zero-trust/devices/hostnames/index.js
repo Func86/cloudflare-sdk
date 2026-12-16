@@ -3,5 +3,5 @@ export const create = {"method":"POST","route":"/accounts/{account_id}/warp/{tun
 const delete_ = {"method":"DELETE","route":"/accounts/{account_id}/warp/{tunnel_id}/hostnames/{hostname_id}"};
 export { delete_ as delete };
 export const edit = {"method":"PATCH","route":"/accounts/{account_id}/warp/{tunnel_id}/hostnames/{hostname_id}","body":"json"};
-export const get = {"method":"GET","route":"/accounts/{account_id}/warp/{tunnel_id}/hostnames/{hostname_id}"};
-export const list = {"method":"GET","route":"/accounts/{account_id}/warp/{tunnel_id}/hostnames","query":["hostname","canonical","is_deleted","per_page","page"],"page":{"kind":"page"}};
+export const get = {"method":"GET","route":"/accounts/{account_id}/warp/{tunnel_id}/hostnames/{hostname_id}","oauthScopes":["teams.read","teams.write"]};
+export const list = {"method":"GET","route":"/accounts/{account_id}/warp/{tunnel_id}/hostnames","query":["hostname","canonical","is_deleted","per_page","page"],"page":{"kind":"page"},"oauthScopes":["teams.read","teams.write"]};

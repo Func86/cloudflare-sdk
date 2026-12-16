@@ -26,6 +26,8 @@ export type DeleteResult = $teams_devices.EmptyBody;
  * `DELETE /accounts/{account_id}/devices/physical-devices/{device_id}`
  *
  * Token permissions (any one): Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -87,6 +89,8 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/devices/physical-devices`
  *
  * Token permissions (any one): Zero Trust Read, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.read`, `teams.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
 

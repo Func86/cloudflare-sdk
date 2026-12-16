@@ -17,6 +17,8 @@ export type SummaryResult = $art.SummaryResult;
  *
  * Token permissions (any one): Zero Trust Read.
  *
+ * OAuth scopes (any one): `account-settings.write`.
+ *
  * @beta
  */
 export declare const summary: Operation<SummaryRequest, SummaryResult>;
@@ -35,6 +37,8 @@ export type TimeseriesResult = $art.DataSecurityFindingsTimeseriesResult;
  * `POST /accounts/{account_id}/analytics/query/data-security/findings/timeseries`
  *
  * Token permissions (any one): Zero Trust Read.
+ *
+ * OAuth scopes (any one): `account-settings.write`.
  *
  * @beta
  */

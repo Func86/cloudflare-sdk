@@ -19,6 +19,8 @@ export type BulkDeleteResult = { [key: string]: unknown } | null;
  *
  * Token permissions (any one): Secrets Store Write.
  *
+ * OAuth scopes (any one): `secrets-store.write`.
+ *
  * @beta
  */
 export declare const bulkDelete: Operation<BulkDeleteRequest, BulkDeleteResult>;
@@ -39,6 +41,8 @@ export type CreateResult = $secrets_store.SecretObject[];
  * `POST /accounts/{account_id}/secrets_store/stores/{store_id}/secrets`
  *
  * Token permissions (any one): Secrets Store Write.
+ *
+ * OAuth scopes (any one): `secrets-store.write`.
  *
  * @beta
  */
@@ -61,6 +65,8 @@ export type DeleteResult = { [key: string]: unknown } | null;
  * `DELETE /accounts/{account_id}/secrets_store/stores/{store_id}/secrets/{secret_id}`
  *
  * Token permissions (any one): Secrets Store Write.
+ *
+ * OAuth scopes (any one): `secrets-store.write`.
  *
  * @beta
  */
@@ -86,6 +92,8 @@ export type DuplicateResult = $secrets_store.SecretObject;
  *
  * Token permissions (any one): Secrets Store Write.
  *
+ * OAuth scopes (any one): `secrets-store.write`.
+ *
  * @beta
  */
 export declare const duplicate: Operation<DuplicateRequest, DuplicateResult>;
@@ -109,6 +117,8 @@ export type EditResult = $secrets_store.SecretObject;
  *
  * Token permissions (any one): Secrets Store Write.
  *
+ * OAuth scopes (any one): `secrets-store.write`.
+ *
  * @beta
  */
 export declare const edit: Operation<EditRequest, EditResult>;
@@ -130,6 +140,8 @@ export type GetResult = $secrets_store.SecretObject;
  * `GET /accounts/{account_id}/secrets_store/stores/{store_id}/secrets/{secret_id}`
  *
  * Token permissions (any one): Secrets Store Write, Secrets Store Read.
+ *
+ * OAuth scopes (any one): `secrets-store.read`, `secrets-store.write`.
  *
  * @beta
  */
@@ -163,6 +175,8 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/secrets_store/stores/{store_id}/secrets`
  *
  * Token permissions (any one): Secrets Store Write, Secrets Store Read.
+ *
+ * OAuth scopes (any one): `secrets-store.read`, `secrets-store.write`.
  *
  * @beta
  */

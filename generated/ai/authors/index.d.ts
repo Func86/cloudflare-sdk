@@ -13,5 +13,7 @@ export type ListResult = { [key: string]: unknown }[];
  * `GET /accounts/{account_id}/ai/authors/search`
  *
  * Token permissions (any one): Workers AI Metadata Read, AI Search Index Engine, Auto Rag Write Run Engine, Workers AI Write, Workers AI Read.
+ *
+ * OAuth scopes (any one): `workers_ai.metadata_read`, `ai.read`, `ai.write`, `ai-search.index`, `rag.run`.
  */
 export declare const list: Operation<ListRequest, ListResult>;

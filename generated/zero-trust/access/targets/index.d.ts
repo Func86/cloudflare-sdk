@@ -31,6 +31,8 @@ export type BulkCreateResult = $infra.TargetArray;
  * `PUT /accounts/{account_id}/infrastructure/targets/batch`
  *
  * Token permissions (any one): Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.write`.
  */
 export declare const bulkCreate: Operation<BulkCreateRequest, BulkCreateResult>;
 
@@ -80,6 +82,8 @@ export type CreateResult = $infra.Target;
  * `POST /accounts/{account_id}/infrastructure/targets`
  *
  * Token permissions (any one): Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -98,6 +102,8 @@ export type DeleteResult = void;
  * `DELETE /accounts/{account_id}/infrastructure/targets/{target_id}`
  *
  * Token permissions (any one): Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -117,6 +123,8 @@ export type GetResult = $infra.Target;
  * `GET /accounts/{account_id}/infrastructure/targets/{target_id}`
  *
  * Token permissions (any one): Zero Trust Read, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.read`, `teams.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -203,6 +211,8 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/infrastructure/targets`
  *
  * Token permissions (any one): Zero Trust Read, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.read`, `teams.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
 
@@ -237,5 +247,7 @@ export type UpdateResult = $infra.Target;
  * `PUT /accounts/{account_id}/infrastructure/targets/{target_id}`
  *
  * Token permissions (any one): Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

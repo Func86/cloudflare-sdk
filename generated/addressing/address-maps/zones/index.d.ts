@@ -39,6 +39,8 @@ export type BulkDeleteResult = $addressing.ApiResponseCollection;
  * `DELETE /accounts/{account_id}/addressing/address_maps/{address_map_id}/zones`
  *
  * Token permissions (any one): Address Maps Write.
+ *
+ * OAuth scopes (any one): `address-maps.write`.
  */
 export declare const bulkDelete: Operation<BulkDeleteRequest, BulkDeleteResult>;
 
@@ -77,6 +79,8 @@ export type DeleteResult = $addressing.ApiResponseCollection;
  * `DELETE /accounts/{account_id}/addressing/address_maps/{address_map_id}/zones/{member_zone_id}`
  *
  * Token permissions (any one): Address Maps Write.
+ *
+ * OAuth scopes (any one): `address-maps.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };

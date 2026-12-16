@@ -17,6 +17,8 @@ export type GetResult = $reports.GetReportResponse;
  * `GET /accounts/{account_id}/reporting/reports/{report_id}`
  *
  * Token permissions (any one): #reports:read.
+ *
+ * OAuth scopes (any one): `reports-application-security-report.read`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -65,5 +67,7 @@ export type ListResult = ({
  * `GET /accounts/{account_id}/reporting/reports`
  *
  * Token permissions (any one): #reports:read.
+ *
+ * OAuth scopes (any one): `reports-application-security-report.read`.
  */
 export declare const list: Operation<ListRequest, ListResult>;

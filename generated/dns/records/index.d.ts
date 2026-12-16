@@ -27,6 +27,8 @@ export type BulkApplyResult = $dns_records.DnsResponseBatchObject;
  * `POST /zones/{zone_id}/dns_records/batch`
  *
  * Token permissions (any one): DNS Write.
+ *
+ * OAuth scopes (any one): `dns.write`.
  */
 export declare const bulkApply: Operation<BulkApplyRequest, BulkApplyResult>;
 
@@ -52,6 +54,8 @@ export type CreateResult = $dns_records.DnsRecordResponse;
  * `POST /zones/{zone_id}/dns_records`
  *
  * Token permissions (any one): DNS Write.
+ *
+ * OAuth scopes (any one): `dns.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -73,6 +77,8 @@ export type DeleteResult = {
  * `DELETE /zones/{zone_id}/dns_records/{dns_record_id}`
  *
  * Token permissions (any one): DNS Write.
+ *
+ * OAuth scopes (any one): `dns.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -101,6 +107,8 @@ export type EditResult = $dns_records.DnsRecordResponse;
  * `PATCH /zones/{zone_id}/dns_records/{dns_record_id}`
  *
  * Token permissions (any one): DNS Write.
+ *
+ * OAuth scopes (any one): `dns.write`.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 
@@ -200,6 +208,8 @@ export type ExportResult = string;
  * `GET /zones/{zone_id}/dns_records/export`
  *
  * Token permissions (any one): DNS Read, DNS Write.
+ *
+ * OAuth scopes (any one): `dns.read`, `dns.write`.
  */
 declare const export_: Operation<ExportRequest, ExportResult>;
 export { export_ as export };
@@ -221,6 +231,8 @@ export type GetResult = $dns_records.DnsRecordResponse;
  * `GET /zones/{zone_id}/dns_records/{dns_record_id}`
  *
  * Token permissions (any one): DNS Read, DNS Write.
+ *
+ * OAuth scopes (any one): `dns.read`, `dns.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -260,6 +272,8 @@ export type ImportResult = {
  * `POST /zones/{zone_id}/dns_records/import`
  *
  * Token permissions (any one): DNS Write.
+ *
+ * OAuth scopes (any one): `dns.write`.
  */
 declare const import_: Operation<ImportRequest, ImportResult>;
 export { import_ as import };
@@ -372,6 +386,8 @@ export type ListItem = RootItem<ListResult>;
  * `GET /zones/{zone_id}/dns_records`
  *
  * Token permissions (any one): DNS Read, DNS Write.
+ *
+ * OAuth scopes (any one): `dns.read`, `dns.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
 
@@ -394,6 +410,8 @@ export type ScanResult = {
  *
  * Token permissions (any one): DNS Write.
  *
+ * OAuth scopes (any one): `dns.write`.
+ *
  * @deprecated This endpoint is deprecated in favor of a new asynchronous version. Please use the [/scan/trigger](https://developers.cloudflare.com/api/resources/dns/subresources/records/methods/scan/trigger) and [/scan/review](https://developers.cloudflare.com/api/resources/dns/subresources/records/methods/scan/review) endpoints instead.
  */
 export declare const scan: Operation<ScanRequest, ScanResult>;
@@ -411,6 +429,8 @@ export type ScanListResult = $dns_records.DnsRecordResponse[];
  * `GET /zones/{zone_id}/dns_records/scan/review`
  *
  * Token permissions (any one): DNS Read, DNS Write.
+ *
+ * OAuth scopes (any one): `dns.read`, `dns.write`.
  */
 export declare const scanList: Operation<ScanListRequest, ScanListResult>;
 
@@ -428,6 +448,8 @@ export type ScanReviewResult = $dns_records.DnsResponseReviewScanObject;
  * `POST /zones/{zone_id}/dns_records/scan/review`
  *
  * Token permissions (any one): DNS Write.
+ *
+ * OAuth scopes (any one): `dns.write`.
  */
 export declare const scanReview: Operation<ScanReviewRequest, ScanReviewResult>;
 
@@ -444,6 +466,8 @@ export type ScanTriggerResult = $dns_records.DnsResponseTriggerScan;
  * `POST /zones/{zone_id}/dns_records/scan/trigger`
  *
  * Token permissions (any one): DNS Write.
+ *
+ * OAuth scopes (any one): `dns.write`.
  */
 export declare const scanTrigger: Operation<ScanTriggerRequest, ScanTriggerResult>;
 
@@ -471,5 +495,7 @@ export type UpdateResult = $dns_records.DnsRecordResponse;
  * `PUT /zones/{zone_id}/dns_records/{dns_record_id}`
  *
  * Token permissions (any one): DNS Write.
+ *
+ * OAuth scopes (any one): `dns.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

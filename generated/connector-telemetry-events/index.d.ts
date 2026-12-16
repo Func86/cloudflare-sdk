@@ -18,6 +18,8 @@ export type GetResult = $mconn_telemetry.RecordedEvent;
  * `GET /accounts/{account_id}/magic/connectors/{connector_id}/telemetry/events/{event_t}.{event_n}`
  *
  * Token permissions (any one): Magic WAN Write, Magic WAN Read.
+ *
+ * OAuth scopes (any one): `magic-wan.read`, `magic-wan.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -41,5 +43,7 @@ export type ListResult = $mconn_telemetry.CustomerEventsListResult;
  * `GET /accounts/{account_id}/magic/connectors/{connector_id}/telemetry/events`
  *
  * Token permissions (any one): Magic WAN Write, Magic WAN Read.
+ *
+ * OAuth scopes (any one): `magic-wan.read`, `magic-wan.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;

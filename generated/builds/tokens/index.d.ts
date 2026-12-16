@@ -16,6 +16,8 @@ export type CreateResult = $builds.CreateBuildTokenResponse;
  * `POST /accounts/{account_id}/builds/tokens`
  *
  * Token permissions (any one): Workers CI Write.
+ *
+ * OAuth scopes (any one): `workers-ci.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -34,6 +36,8 @@ export type DeleteResult = { [key: string]: unknown } | { [key: string]: unknown
  * `DELETE /accounts/{account_id}/builds/tokens/{build_token_uuid}`
  *
  * Token permissions (any one): Workers CI Write.
+ *
+ * OAuth scopes (any one): `workers-ci.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -56,5 +60,7 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/builds/tokens`
  *
  * Token permissions (any one): Workers Metadata Read-Only, Workers CI Write, Workers CI Read.
+ *
+ * OAuth scopes (any one): `workers-ci.read`, `workers-ci.write`, `workers-scripts.metadata_read`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;

@@ -36,5 +36,7 @@ export type PreviewResult = {
  * `POST /zones/{zone_id}/waiting_rooms/preview`
  *
  * Token permissions (any one): Waiting Rooms Write.
+ *
+ * OAuth scopes (any one): `waiting-rooms.write`.
  */
 export declare const preview: Operation<PreviewRequest, PreviewResult>;

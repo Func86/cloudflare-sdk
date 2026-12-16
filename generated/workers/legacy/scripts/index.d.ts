@@ -26,6 +26,8 @@ export type DeleteResult = null;
  *
  * Token permissions (any one): Workers Scripts Write, Workers Admin, Individual Workers Admin.
  *
+ * OAuth scopes (any one): `workers-scripts.write`, `workers-scripts.admin`.
+ *
  * @deprecated
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
@@ -46,6 +48,8 @@ export type GetResult = Uint8Array;
  * `GET /accounts/{account_id}/workers/scripts/{script_name}`
  *
  * Token permissions (any one): Workers Tail Read, Workers Scripts Write, Workers Scripts Read, Workers Admin, Workers Editor, Workers Content Read-Only, Individual Workers Admin, Individual Workers Editor, Individual Workers Content Read-Only.
+ *
+ * OAuth scopes (any one): `workers-tail.read`, `workers-scripts.read`, `workers-scripts.write`, `workers-scripts.content_read`, `workers-scripts.edit`, `workers-scripts.admin`.
  *
  * @deprecated
  */
@@ -69,6 +73,8 @@ export type ListResult = ($workers.ScriptResponse & ({
  * `GET /accounts/{account_id}/workers/scripts`
  *
  * Token permissions (any one): Workers Tail Read, Workers Scripts Write, Workers Scripts Read, Workers Admin, Workers Editor, Workers Content Read-Only, Workers Metadata Read-Only, Individual Workers Admin, Individual Workers Editor, Individual Workers Content Read-Only, Individual Workers Metadata Read-Only.
+ *
+ * OAuth scopes (any one): `workers-tail.read`, `workers-scripts.read`, `workers-scripts.write`, `workers-scripts.content_read`, `workers-scripts.metadata_read`, `workers-scripts.edit`, `workers-scripts.admin`.
  *
  * @deprecated
  */
@@ -115,6 +121,8 @@ export type UpdateResult = $workers.ScriptResponseUpload;
  * `PUT /accounts/{account_id}/workers/scripts/{script_name}`
  *
  * Token permissions (any one): Workers Scripts Write, Workers Admin, Workers Editor, Individual Workers Admin, Individual Workers Editor.
+ *
+ * OAuth scopes (any one): `workers-scripts.write`, `workers-scripts.admin`.
  *
  * @deprecated
  */

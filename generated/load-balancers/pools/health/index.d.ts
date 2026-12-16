@@ -45,5 +45,7 @@ export type GetResult = {
  * `GET /accounts/{account_id}/load_balancers/pools/{pool_id}/health`
  *
  * Token permissions (any one): Load Balancing: Monitors and Pools Write, Load Balancing: Monitors and Pools Read.
+ *
+ * OAuth scopes (any one): `load-balancing-monitors-and-pools.read`, `load-balancing-monitors-and-pools.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;

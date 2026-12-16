@@ -22,6 +22,8 @@ export type DeleteResult = $workers.ApiResponseCommon;
  *
  * Token permissions (any one): Workers Admin, Individual Workers Editor, Individual Workers Admin, Workers Scripts Write.
  *
+ * OAuth scopes (any one): `workers-scripts.write`, `workers-scripts.admin`.
+ *
  * @beta
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;

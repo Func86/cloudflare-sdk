@@ -26,5 +26,7 @@ export type ListResult = {
  * `GET /accounts/{account_id}/intel/asn/{asn}/subnets`
  *
  * Token permissions (any one): Intel Write, Intel Read.
+ *
+ * OAuth scopes (any one): `intel.read`, `intel.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;

@@ -21,6 +21,8 @@ export type CreateResult = {
  * `POST /accounts/{account_id}/cloudforce-one/v2/credential-monitor/domains`
  *
  * Token permissions (any one): Cloudforce One Write.
+ *
+ * OAuth scopes (any one): `cloudforce-one.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -43,6 +45,8 @@ export type DeleteResult = {
  * `DELETE /accounts/{account_id}/cloudforce-one/v2/credential-monitor/domains/{id}`
  *
  * Token permissions (any one): Cloudforce One Write.
+ *
+ * OAuth scopes (any one): `cloudforce-one.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -69,5 +73,7 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/cloudforce-one/v2/credential-monitor/domains`
  *
  * Token permissions (any one): Cloudforce One Write, Cloudforce One Read.
+ *
+ * OAuth scopes (any one): `cloudforce-one.read`, `cloudforce-one.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;

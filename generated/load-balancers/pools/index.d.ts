@@ -21,6 +21,8 @@ export type BulkEditResult = $load_balancing.Pool[];
  * `PATCH /accounts/{account_id}/load_balancers/pools`
  *
  * Token permissions (any one): Load Balancing: Monitors and Pools Write.
+ *
+ * OAuth scopes (any one): `load-balancing-monitors-and-pools.write`.
  */
 export declare const bulkEdit: Operation<BulkEditRequest, BulkEditResult>;
 
@@ -71,6 +73,8 @@ export type CreateResult = $load_balancing.Pool;
  * `POST /accounts/{account_id}/load_balancers/pools`
  *
  * Token permissions (any one): Load Balancing: Monitors and Pools Write.
+ *
+ * OAuth scopes (any one): `load-balancing-monitors-and-pools.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -90,6 +94,8 @@ export type DeleteResult = {
  * `DELETE /accounts/{account_id}/load_balancers/pools/{pool_id}`
  *
  * Token permissions (any one): Load Balancing: Monitors and Pools Write.
+ *
+ * OAuth scopes (any one): `load-balancing-monitors-and-pools.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -144,6 +150,8 @@ export type EditResult = $load_balancing.Pool;
  * `PATCH /accounts/{account_id}/load_balancers/pools/{pool_id}`
  *
  * Token permissions (any one): Load Balancing: Monitors and Pools Write.
+ *
+ * OAuth scopes (any one): `load-balancing-monitors-and-pools.write`.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 
@@ -161,6 +169,8 @@ export type GetResult = $load_balancing.Pool;
  * `GET /accounts/{account_id}/load_balancers/pools/{pool_id}`
  *
  * Token permissions (any one): Load Balancing: Monitors and Pools Write, Load Balancing: Monitors and Pools Read.
+ *
+ * OAuth scopes (any one): `load-balancing-monitors-and-pools.read`, `load-balancing-monitors-and-pools.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -179,6 +189,8 @@ export type ListResult = $load_balancing.Pool[];
  * `GET /accounts/{account_id}/load_balancers/pools`
  *
  * Token permissions (any one): Load Balancing: Monitors and Pools Write, Load Balancing: Monitors and Pools Read.
+ *
+ * OAuth scopes (any one): `load-balancing-monitors-and-pools.read`, `load-balancing-monitors-and-pools.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;
 
@@ -232,5 +244,7 @@ export type UpdateResult = $load_balancing.Pool;
  * `PUT /accounts/{account_id}/load_balancers/pools/{pool_id}`
  *
  * Token permissions (any one): Load Balancing: Monitors and Pools Write.
+ *
+ * OAuth scopes (any one): `load-balancing-monitors-and-pools.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

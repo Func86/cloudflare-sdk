@@ -16,5 +16,7 @@ export type SubmitResult = $pay_per_crawl.UsageReportCreated;
  * `POST /accounts/{account_id}/pay-per-use/usage-reports`
  *
  * Token permissions (any one): Account Settings Write.
+ *
+ * OAuth scopes (any one): `account-settings.write`.
  */
 export declare const submit: Operation<SubmitRequest, SubmitResult>;

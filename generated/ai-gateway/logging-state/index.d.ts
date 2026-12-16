@@ -17,6 +17,8 @@ export type GetResult = {
  * `GET /accounts/{account_id}/ai-gateway/logging-state`
  *
  * Token permissions (any one): AI Gateway Metadata Read, AI Search Index Engine, Auto Rag Write Run Engine, AI Gateway Write, AI Gateway Read.
+ *
+ * OAuth scopes (any one): `aig.metadata_read`, `aig.read`, `aig.write`, `ai-search.index`, `rag.run`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -36,5 +38,7 @@ export type UpdateResult = {
  * `PATCH /accounts/{account_id}/ai-gateway/logging-state`
  *
  * Token permissions (any one): AI Search Index Engine, Auto Rag Write Run Engine, AI Gateway Write.
+ *
+ * OAuth scopes (any one): `aig.write`, `ai-search.index`, `rag.run`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

@@ -15,6 +15,8 @@ export type CreateResult = "on";
  *
  * Token permissions (any one): Zone Settings Write.
  *
+ * OAuth scopes (any one): `workers-routes.write`, `zone-settings.write`.
+ *
  * @beta
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
@@ -32,6 +34,8 @@ export type DeleteResult = "off";
  * `DELETE /zones/{zone_id}/settings/ohttp-gateway`
  *
  * Token permissions (any one): Zone Settings Write.
+ *
+ * OAuth scopes (any one): `workers-routes.write`, `zone-settings.write`.
  *
  * @beta
  */
@@ -51,6 +55,8 @@ export type GetResult = "on" | "off";
  * `GET /zones/{zone_id}/settings/ohttp-gateway`
  *
  * Token permissions (any one): Zone Settings Read.
+ *
+ * OAuth scopes (any one): `workers-routes.read`, `zone-settings.read`, `workers-scripts.content_read`, `workers-scripts.metadata_read`, `workers-routes.write`, `workers-scripts.edit`, `workers-scripts.admin`, `zone-settings.write`.
  *
  * @beta
  */

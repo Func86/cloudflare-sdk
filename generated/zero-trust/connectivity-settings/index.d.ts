@@ -26,6 +26,8 @@ export type EditResult = {
  * `PATCH /accounts/{account_id}/zerotrust/connectivity_settings`
  *
  * Token permissions (any one): Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.write`.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 
@@ -47,5 +49,7 @@ export type GetResult = {
  * `GET /accounts/{account_id}/zerotrust/connectivity_settings`
  *
  * Token permissions (any one): Zero Trust Report, Zero Trust Read, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.report`, `teams.read`, `teams.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;

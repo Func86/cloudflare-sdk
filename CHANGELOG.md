@@ -55,6 +55,12 @@ change something few callers rely on; its entry says how to update a call.
   `zero-trust.devices.profiles.custom` is paginated, and takes `page` and `per_page`. Without either, it still returns
   the whole list.
 - A Logpush job's `dataset` can be `zero_trust_risk_events`.
+- 3,060 operations list the OAuth scopes they take, any one of which is enough by the spec: in their doc comments, after
+  their token permissions, and as `oauthScopes` on the operation, for an account and a zone apart where they differ,
+  such as `account-logs.write` and `logs.write` for `logpush.jobs.list`. The new `missingScopes` says which a login
+  lacks for operations called on an account or a zone, and an `ApiError` with status 403 has those of the one called,
+  as `oauthScopes`, from a mock client too. They make a bundle larger: Libreflare's 42 operations by 13 KB minified,
+  or 1.2 KB gzipped.
 
 ### Changed
 

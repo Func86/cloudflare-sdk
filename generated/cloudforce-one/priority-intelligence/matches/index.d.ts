@@ -104,6 +104,8 @@ export type AggregateResult = {
  * `GET /accounts/{account_id}/cloudforce-one/v2/priority-intelligence/{priority_id}/matches/aggregate`
  *
  * Token permissions (any one): Cloudforce One Write, Cloudforce One Read.
+ *
+ * OAuth scopes (any one): `cloudforce-one.read`, `cloudforce-one.write`.
  */
 export declare const aggregate: Operation<AggregateRequest, AggregateResult>;
 
@@ -252,6 +254,8 @@ export type AggregateAllResult = {
  * `GET /accounts/{account_id}/cloudforce-one/v2/priority-intelligence/matches/aggregate`
  *
  * Token permissions (any one): Cloudforce One Write, Cloudforce One Read.
+ *
+ * OAuth scopes (any one): `cloudforce-one.read`, `cloudforce-one.write`.
  */
 export declare const aggregateAll: Operation<AggregateAllRequest, AggregateAllResult>;
 
@@ -293,5 +297,7 @@ export type SeriesResult = {
  * `GET /accounts/{account_id}/cloudforce-one/v2/priority-intelligence/{priority_id}/matches/series`
  *
  * Token permissions (any one): Cloudforce One Write, Cloudforce One Read.
+ *
+ * OAuth scopes (any one): `cloudforce-one.read`, `cloudforce-one.write`.
  */
 export declare const series: Operation<SeriesRequest, SeriesResult>;

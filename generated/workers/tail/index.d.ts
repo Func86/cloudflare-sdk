@@ -19,6 +19,8 @@ export type DeleteResult = $workers.ApiResponseCommon;
  * `DELETE /accounts/{account_id}/workers/scripts/{script_name}/tails/{id}`
  *
  * Token permissions (any one): Workers Tail Read, Workers Scripts Write, Workers Admin, Workers Editor, Individual Workers Admin, Individual Workers Editor.
+ *
+ * OAuth scopes (any one): `workers-tail.read`, `workers-scripts.write`, `workers-scripts.content_read`, `workers-scripts.metadata_read`, `workers-scripts.edit`, `workers-scripts.admin`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -38,6 +40,8 @@ export type ListResult = $workers.Tail;
  * `GET /accounts/{account_id}/workers/scripts/{script_name}/tails`
  *
  * Token permissions (any one): Workers Tail Read, Workers Scripts Write, Workers Admin, Workers Editor, Workers Content Read-Only, Workers Metadata Read-Only, Individual Workers Admin, Individual Workers Editor, Individual Workers Content Read-Only, Individual Workers Metadata Read-Only.
+ *
+ * OAuth scopes (any one): `workers-tail.read`, `workers-scripts.write`, `workers-scripts.content_read`, `workers-scripts.metadata_read`, `workers-scripts.edit`, `workers-scripts.admin`.
  */
 export declare const list: Operation<ListRequest, ListResult>;
 
@@ -56,5 +60,7 @@ export type StartResult = $workers.Tail;
  * `POST /accounts/{account_id}/workers/scripts/{script_name}/tails`
  *
  * Token permissions (any one): Workers Tail Read, Workers Scripts Write, Workers Admin, Workers Editor, Individual Workers Admin, Individual Workers Editor.
+ *
+ * OAuth scopes (any one): `workers-tail.read`, `workers-scripts.write`, `workers-scripts.content_read`, `workers-scripts.metadata_read`, `workers-scripts.edit`, `workers-scripts.admin`.
  */
 export declare const start: Operation<StartRequest, StartResult>;

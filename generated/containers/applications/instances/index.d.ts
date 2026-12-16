@@ -19,6 +19,8 @@ export type GetResult = $cc.ContainerInstance;
  * `GET /accounts/{account_id}/containers/applications/{application_id}/instances/{instance_id}`
  *
  * Token permissions (any one): Workers Containers Write, Workers Containers Read.
+ *
+ * OAuth scopes (any one): `containers.read`, `containers.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -46,5 +48,7 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/containers/applications/{application_id}/instances-v2`
  *
  * Token permissions (any one): Workers Containers Write, Workers Containers Read.
+ *
+ * OAuth scopes (any one): `containers.read`, `containers.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;

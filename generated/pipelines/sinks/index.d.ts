@@ -41,6 +41,8 @@ export type CreateResult = {
  * `POST /accounts/{account_id}/pipelines/v1/sinks`
  *
  * Token permissions (any one): Pipelines Write.
+ *
+ * OAuth scopes (any one): `pipelines.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -76,6 +78,8 @@ export type GetResult = $cloudflare_pipelines.Sink;
  * `GET /accounts/{account_id}/pipelines/v1/sinks/{sink_id}`
  *
  * Token permissions (any one): Pipelines Write, Pipelines Read.
+ *
+ * OAuth scopes (any one): `pipelines.read`, `pipelines.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -117,6 +121,8 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/pipelines/v1/sinks`
  *
  * Token permissions (any one): Pipelines Write, Pipelines Read.
+ *
+ * OAuth scopes (any one): `pipelines.read`, `pipelines.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
 

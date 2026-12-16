@@ -20,6 +20,8 @@ export type DisableResult = $email.Settings;
  * `DELETE /zones/{zone_id}/email/routing/dns`
  *
  * Token permissions (any one): Zone Settings Write.
+ *
+ * OAuth scopes (any one): `zone-settings.write`.
  */
 export declare const disable: Operation<DisableRequest, DisableResult>;
 
@@ -37,5 +39,7 @@ export type EnableResult = $email.Settings;
  * `POST /zones/{zone_id}/email/routing/dns`
  *
  * Token permissions (any one): Zone Settings Write.
+ *
+ * OAuth scopes (any one): `zone-settings.write`.
  */
 export declare const enable: Operation<EnableRequest, EnableResult>;

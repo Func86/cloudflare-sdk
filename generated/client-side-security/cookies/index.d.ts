@@ -17,6 +17,8 @@ export type GetResult = $client_side_security.Cookie;
  * `GET /zones/{zone_id}/page_shield/cookies/{cookie_id}`
  *
  * Token permissions (any one): Page Shield, Domain Page Shield Read, Domain Page Shield, Page Shield Read, Zone Settings Write, Zone Settings Read.
+ *
+ * OAuth scopes (any one): `domain-page-shield.read`, `page-shield.read`, `domain-page.shield`, `page.shield`, `zone-settings.read`, `zone-settings.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -82,5 +84,7 @@ export type ListItem = RootItem<ListResult>;
  * `GET /zones/{zone_id}/page_shield/cookies`
  *
  * Token permissions (any one): Page Shield, Domain Page Shield Read, Domain Page Shield, Page Shield Read, Zone Settings Write, Zone Settings Read.
+ *
+ * OAuth scopes (any one): `domain-page-shield.read`, `page-shield.read`, `domain-page.shield`, `page.shield`, `zone-settings.read`, `zone-settings.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;

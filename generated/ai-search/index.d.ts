@@ -141,6 +141,8 @@ export type ChatCompletionsResult = {
  *
  * Token permissions (any one): AI Search Run.
  *
+ * OAuth scopes (any one): `ai-search.run`.
+ *
  * @beta
  */
 export declare const chatCompletions: Operation<ChatCompletionsRequest, ChatCompletionsResult>;
@@ -492,6 +494,8 @@ export type CreateResult = {
  *
  * Token permissions (any one): AI Search Write, Auto Rag Write.
  *
+ * OAuth scopes (any one): `rag.write`, `ai-search.write`.
+ *
  * @beta
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
@@ -682,6 +686,8 @@ export type DeleteResult = {
  * `DELETE /accounts/{account_id}/ai-search/namespaces/{namespace}/instances/{id}`
  *
  * Token permissions (any one): AI Search Write, Auto Rag Write.
+ *
+ * OAuth scopes (any one): `rag.write`, `ai-search.write`.
  *
  * @beta
  */
@@ -874,6 +880,8 @@ export type GetResult = {
  * `GET /accounts/{account_id}/ai-search/namespaces/{namespace}/instances/{id}`
  *
  * Token permissions (any one): AI Search Metadata Read, AI Search Write, AI Search Read, Auto Rag Write, Auto Rag Read.
+ *
+ * OAuth scopes (any one): `ai-search.metadata_read`, `rag.read`, `ai-search.read`, `rag.write`, `ai-search.write`.
  *
  * @beta
  */
@@ -1072,6 +1080,8 @@ export type ListItem = RootItem<ListResult>;
  *
  * Token permissions (any one): AI Search Metadata Read, AI Search Write, AI Search Read, Auto Rag Write, Auto Rag Read.
  *
+ * OAuth scopes (any one): `ai-search.metadata_read`, `rag.read`, `ai-search.read`, `rag.write`, `ai-search.write`.
+ *
  * @beta
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
@@ -1096,6 +1106,8 @@ export type MoveResult = { [key: string]: unknown };
  * `PATCH /accounts/{account_id}/ai-search/namespaces/{namespace}/instances/{id}`
  *
  * Token permissions (any one): AI Search Write, Auto Rag Write.
+ *
+ * OAuth scopes (any one): `rag.write`, `ai-search.write`.
  */
 export declare const move: Operation<MoveRequest, MoveResult>;
 
@@ -1239,6 +1251,8 @@ export type MultiChatCompletionsResult = {
  *
  * Token permissions (any one): AI Search Write, Auto Rag Write.
  *
+ * OAuth scopes (any one): `rag.write`, `ai-search.write`.
+ *
  * @beta
  */
 export declare const multiChatCompletions: Operation<MultiChatCompletionsRequest, MultiChatCompletionsResult>;
@@ -1357,6 +1371,8 @@ export type MultiSearchResult = {
  *
  * Token permissions (any one): AI Search Run.
  *
+ * OAuth scopes (any one): `ai-search.run`.
+ *
  * @beta
  */
 export declare const multiSearch: Operation<MultiSearchRequest, MultiSearchResult>;
@@ -1379,6 +1395,8 @@ export type PurgeCacheResult = {
  * `POST /accounts/{account_id}/ai-search/namespaces/{namespace}/instances/{id}/purge_cache`
  *
  * Token permissions (any one): AI Search Write, Auto Rag Write.
+ *
+ * OAuth scopes (any one): `rag.write`, `ai-search.write`.
  *
  * @beta
  */
@@ -1494,6 +1512,8 @@ export type SearchResult = {
  *
  * Token permissions (any one): AI Search Run.
  *
+ * OAuth scopes (any one): `ai-search.run`.
+ *
  * @beta
  */
 export declare const search: Operation<SearchRequest, SearchResult>;
@@ -1540,6 +1560,8 @@ export type StatsResult = {
  * `GET /accounts/{account_id}/ai-search/namespaces/{namespace}/instances/{id}/stats`
  *
  * Token permissions (any one): AI Search Metadata Read, AI Search Write, AI Search Read, Auto Rag Write, Auto Rag Read.
+ *
+ * OAuth scopes (any one): `ai-search.metadata_read`, `rag.read`, `ai-search.read`, `rag.write`, `ai-search.write`.
  *
  * @beta
  */
@@ -1901,6 +1923,8 @@ export type UpdateResult = {
  * `PUT /accounts/{account_id}/ai-search/namespaces/{namespace}/instances/{id}`
  *
  * Token permissions (any one): AI Search Write, Auto Rag Write.
+ *
+ * OAuth scopes (any one): `rag.write`, `ai-search.write`.
  *
  * @beta
  */

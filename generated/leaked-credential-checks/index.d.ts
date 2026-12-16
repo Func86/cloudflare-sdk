@@ -16,6 +16,8 @@ export type GetResult = $wad_public.Status;
  * `GET /zones/{zone_id}/leaked-credential-checks`
  *
  * Token permissions (any one): Zone WAF Write, Zone WAF Read, Account WAF Write, Account WAF Read.
+ *
+ * OAuth scopes (any one): `zone-waf.read`, `account-waf.read`, `zone-waf.write`, `account-waf.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -33,5 +35,7 @@ export type UpdateResult = $wad_public.Status;
  * `POST /zones/{zone_id}/leaked-credential-checks`
  *
  * Token permissions (any one): Zone WAF Write, Account WAF Write.
+ *
+ * OAuth scopes (any one): `zone-waf.write`, `account-waf.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

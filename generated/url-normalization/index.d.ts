@@ -15,6 +15,8 @@ export type DeleteResult = void;
  * `DELETE /zones/{zone_id}/url_normalization`
  *
  * Token permissions (any one): Sanitize Write.
+ *
+ * OAuth scopes (any one): `sanitize.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -32,6 +34,8 @@ export type GetResult = $url_normalization.UrlNormalization;
  * `GET /zones/{zone_id}/url_normalization`
  *
  * Token permissions (any one): Sanitize Write, Sanitize Read.
+ *
+ * OAuth scopes (any one): `sanitize.read`, `sanitize.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -49,5 +53,7 @@ export type UpdateResult = $url_normalization.UrlNormalization;
  * `PUT /zones/{zone_id}/url_normalization`
  *
  * Token permissions (any one): Sanitize Write.
+ *
+ * OAuth scopes (any one): `sanitize.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

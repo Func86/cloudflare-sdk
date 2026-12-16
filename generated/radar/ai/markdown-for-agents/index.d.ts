@@ -62,6 +62,8 @@ export type SummaryResult = {
  * `GET /radar/ai/markdown_for_agents/summary`
  *
  * Token permissions (any one): User Details Write, User Details Read.
+ *
+ * OAuth scopes (any one): `user-details.read`, `user-details.write`.
  */
 export declare const summary: Operation<SummaryRequest, SummaryResult>;
 
@@ -127,5 +129,7 @@ export type TimeseriesResult = {
  * `GET /radar/ai/markdown_for_agents/timeseries`
  *
  * Token permissions (any one): User Details Write, User Details Read.
+ *
+ * OAuth scopes (any one): `user-details.read`, `user-details.write`.
  */
 export declare const timeseries: Operation<TimeseriesRequest, TimeseriesResult>;

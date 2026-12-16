@@ -19,5 +19,7 @@ export type GetResult = $pages.DeploymentLog;
  * `GET /accounts/{account_id}/pages/projects/{project_name}/deployments/{deployment_id}/history/logs`
  *
  * Token permissions (any one): Pages Read, Pages Write.
+ *
+ * OAuth scopes (any one): `page.read`, `page.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;

@@ -16,5 +16,9 @@ export type CreateResult = $custom_pages.PreviewToken;
  * Token permissions on an account (any one): Zero Trust: PII Read, Account Custom Pages Write, Account Custom Pages Read, Account Settings Write, Account Settings Read.
  *
  * Token permissions on a zone (any one): Custom Pages Write, Custom Pages Read, Zone Settings Write, Zone Settings Read.
+ *
+ * OAuth scopes on an account (any one): `teams-pii.read`, `account-custom-pages.read`, `account-settings.read`, `account-custom-pages.write`, `account-settings.write`.
+ *
+ * OAuth scopes on a zone (any one): `custom-pages.read`, `custom-pages.write`, `zone-settings.read`, `zone-settings.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;

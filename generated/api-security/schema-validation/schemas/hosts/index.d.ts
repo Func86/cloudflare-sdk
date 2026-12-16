@@ -19,5 +19,7 @@ export type ListItem = RootItem<ListResult>;
  * `GET /zones/{zone_id}/schema_validation/schemas/hosts`
  *
  * Token permissions (any one): Account API Gateway, Account API Gateway Read, Domain API Gateway, Domain API Gateway Read.
+ *
+ * OAuth scopes (any one): `api-gateway.read`, `api-gateway.write`, `account-api-gateway.read`, `account-api-gateway.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;

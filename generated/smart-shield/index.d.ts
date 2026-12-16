@@ -17,6 +17,8 @@ export type GetResult = $smartshield.SmartShieldSettingsGetResponse;
  * `GET /zones/{zone_id}/smart_shield`
  *
  * Token permissions (any one): Zone Settings Write, Zone Settings Read, Zone Read, Zone Write.
+ *
+ * OAuth scopes (any one): `zone.read`, `zone.write`, `zone-settings.read`, `zone-settings.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -34,5 +36,7 @@ export type UpdateResult = $smartshield.SmartShieldSettingsPatchResponse;
  * `PATCH /zones/{zone_id}/smart_shield`
  *
  * Token permissions (any one): Zone Settings Write, Zone Write.
+ *
+ * OAuth scopes (any one): `zone.write`, `zone-settings.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

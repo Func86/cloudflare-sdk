@@ -23,6 +23,8 @@ export type CreateResult = $firewall.Firewalluablock;
  * `POST /zones/{zone_id}/firewall/ua_rules`
  *
  * Token permissions (any one): Firewall Services Write.
+ *
+ * OAuth scopes (any one): `firewall-services.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -44,6 +46,8 @@ export type DeleteResult = {
  * `DELETE /zones/{zone_id}/firewall/ua_rules/{ua_rule_id}`
  *
  * Token permissions (any one): Firewall Services Write.
+ *
+ * OAuth scopes (any one): `firewall-services.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -63,6 +67,8 @@ export type GetResult = $firewall.Firewalluablock;
  * `GET /zones/{zone_id}/firewall/ua_rules/{ua_rule_id}`
  *
  * Token permissions (any one): Firewall Services Write, Firewall Services Read.
+ *
+ * OAuth scopes (any one): `firewall-services.read`, `firewall-services.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -89,6 +95,8 @@ export type ListItem = RootItem<ListResult>;
  * `GET /zones/{zone_id}/firewall/ua_rules`
  *
  * Token permissions (any one): Firewall Services Write, Firewall Services Read.
+ *
+ * OAuth scopes (any one): `firewall-services.read`, `firewall-services.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
 
@@ -118,5 +126,7 @@ export type UpdateResult = $firewall.Firewalluablock;
  * `PUT /zones/{zone_id}/firewall/ua_rules/{ua_rule_id}`
  *
  * Token permissions (any one): Firewall Services Write.
+ *
+ * OAuth scopes (any one): `firewall-services.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

@@ -23,6 +23,10 @@ export type ClassifyResult = $security_center.ApiResponseSingle;
  * Token permissions on an account (any one): Account Security Center Insights Write.
  *
  * Token permissions on a zone (any one): Zone Settings Write.
+ *
+ * OAuth scopes on an account (any one): `account-security-center-insights.write`.
+ *
+ * OAuth scopes on a zone (any one): `zone-settings.write`.
  */
 export declare const classify: Operation<ClassifyRequest, ClassifyResult>;
 
@@ -43,6 +47,10 @@ export type DismissResult = $security_center.ApiResponseSingle;
  * Token permissions on an account (any one): Account Security Center Insights Write.
  *
  * Token permissions on a zone (any one): Zone Settings Write.
+ *
+ * OAuth scopes on an account (any one): `account-security-center-insights.write`.
+ *
+ * OAuth scopes on a zone (any one): `zone-settings.write`.
  */
 export declare const dismiss: Operation<DismissRequest, DismissResult>;
 
@@ -82,5 +90,9 @@ export type ListItem = ItemOf<ListResult, "issues">;
  * Token permissions on an account (any one): Account Security Center Insights Write, Account Security Center Insights Read.
  *
  * Token permissions on a zone (any one): Zone Settings Write, Zone Settings Read.
+ *
+ * OAuth scopes on an account (any one): `account-security-center-insights.read`, `account-security-center-insights.write`.
+ *
+ * OAuth scopes on a zone (any one): `zone-settings.read`, `zone-settings.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;

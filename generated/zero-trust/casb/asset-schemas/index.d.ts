@@ -18,6 +18,8 @@ export type GetResult = $posture_api.AssetSchemaDetail;
  * `GET /accounts/{account_id}/data-security/posture/asset_schemas/{asset_class}`
  *
  * Token permissions (any one): CASB Write, CASB Read, Zero Trust Read, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `casb.read`, `casb.write`, `teams.read`, `teams.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -38,5 +40,7 @@ export type ListResult = $posture_api.AssetSchemaVendorGroup[];
  * `GET /accounts/{account_id}/data-security/posture/asset_schemas`
  *
  * Token permissions (any one): CASB Write, CASB Read, Zero Trust Read, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `casb.read`, `casb.write`, `teams.read`, `teams.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;

@@ -17,6 +17,8 @@ export type EditResult = $api_shield.Credentials;
  * `PATCH /zones/{zone_id}/token_validation/config/{config_id}/credentials`
  *
  * Token permissions (any one): Account API Gateway, Domain API Gateway.
+ *
+ * OAuth scopes (any one): `api-gateway.write`, `account-api-gateway.write`.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 
@@ -35,5 +37,7 @@ export type UpdateResult = $api_shield.Credentials;
  * `PUT /zones/{zone_id}/token_validation/config/{config_id}/credentials`
  *
  * Token permissions (any one): Account API Gateway, Domain API Gateway.
+ *
+ * OAuth scopes (any one): `api-gateway.write`, `account-api-gateway.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

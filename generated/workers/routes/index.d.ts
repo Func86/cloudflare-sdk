@@ -16,6 +16,8 @@ export type CreateResult = $workers.Route;
  * `POST /zones/{zone_id}/workers/routes`
  *
  * Token permissions (any one): Workers Routes Write.
+ *
+ * OAuth scopes (any one): `workers-routes.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -37,6 +39,8 @@ export type DeleteResult = {
  * `DELETE /zones/{zone_id}/workers/routes/{route_id}`
  *
  * Token permissions (any one): Workers Routes Write.
+ *
+ * OAuth scopes (any one): `workers-routes.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -56,6 +60,8 @@ export type GetResult = $workers.Route;
  * `GET /zones/{zone_id}/workers/routes/{route_id}`
  *
  * Token permissions (any one): Workers Metadata Read-Only, Workers Routes Write, Workers Routes Read.
+ *
+ * OAuth scopes (any one): `workers-routes.read`, `workers-scripts.metadata_read`, `workers-routes.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -72,6 +78,8 @@ export type ListResult = $workers.Route[];
  * `GET /zones/{zone_id}/workers/routes`
  *
  * Token permissions (any one): Workers Metadata Read-Only, Workers Routes Write, Workers Routes Read.
+ *
+ * OAuth scopes (any one): `workers-routes.read`, `workers-scripts.metadata_read`, `workers-routes.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;
 
@@ -91,5 +99,7 @@ export type UpdateResult = $workers.Route;
  * `PUT /zones/{zone_id}/workers/routes/{route_id}`
  *
  * Token permissions (any one): Workers Routes Write.
+ *
+ * OAuth scopes (any one): `workers-routes.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

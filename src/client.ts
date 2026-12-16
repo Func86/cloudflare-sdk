@@ -5,6 +5,7 @@
  */
 import { formatOfMediaType } from './media.ts';
 import { ACCOUNT_OR_ZONE, afterAccountOrZone } from './routes.ts';
+import { scopesOfFailure } from './scopes.ts';
 
 /** Where a paginated operation keeps its items, and how it picks the next page. */
 export type Pagination =
@@ -84,9 +85,17 @@ export interface Operation<Req = unknown, Res = unknown> {
 	accept?: string;
 	/** Whether a request with `dry_run: true` only validates, and its result is then `null`. */
 	dryRun?: true;
+	/**
+	 * The OAuth scopes it takes, as the spec lists them. Without any listed, the spec doesn't say
+	 * whether it needs one. `missingScopes` compares them with a login's.
+	 */
+	oauthScopes?: OAuthScopes;
 	readonly __req?: (request: Req) => void;
 	readonly __res?: () => Res;
 }
+
+/** OAuth scopes, any one of which is enough, and for an account and a zone apart where they differ. */
+export type OAuthScopes = readonly string[] | { readonly account?: readonly string[]; readonly zone?: readonly string[] };
 
 /**
  * An operation that a request with `dry_run: true` only validates. `Res` includes the dry run's
@@ -223,10 +232,17 @@ export class ApiError extends Error {
 	readonly headers: Headers;
 	/** The parsed JSON body, or the text of a body that isn't JSON. */
 	readonly body: unknown;
+	/**
+	 * With a 403, the OAuth scopes the operation lists for the account or the zone called, any one of
+	 * which is enough. A login may lack one, though a 403 can have another cause, such as the user's
+	 * role. They say nothing of an API token, which has permissions instead.
+	 */
+	readonly oauthScopes: readonly string[] | undefined;
 
 	/**
 	 * A test can give `response` as its status and any headers alone, and leave out `method` and
-	 * `path`, which its message then names as far as it can, such as `A POST request`.
+	 * `path`, which its message then names as far as it can, such as `A POST request`. A mock
+	 * client gives a 403 its `oauthScopes`, as the client does.
 	 */
 	constructor(
 		response: { readonly status: number; readonly headers?: Headers },
@@ -234,6 +250,7 @@ export class ApiError extends Error {
 		method?: string,
 		path?: string,
 		problem?: string,
+		oauthScopes?: readonly string[],
 	) {
 		const envelope = isRecord(body) ? body : {};
 		const listed = entriesOf(envelope['errors']);
@@ -257,6 +274,7 @@ export class ApiError extends Error {
 		this.messages = entriesOf(envelope['messages']).map(messageOf);
 		this.headers = response.headers ?? new Headers();
 		this.body = body;
+		this.oauthScopes = oauthScopes;
 	}
 }
 
@@ -794,7 +812,14 @@ export function createClient(options: ClientOptions = {}): Client {
 		stopTimeout: () => void,
 	): Promise<unknown> {
 		const fail = (body: unknown, problem?: string): ApiError =>
-			new ApiError(response, body, operation.method, route, problem);
+			new ApiError(
+				response,
+				body,
+				operation.method,
+				route,
+				problem,
+				scopesOfFailure(operation, route, response.status),
+			);
 		if (response.status < 200 || response.status > 299) {
 			const text = await read(operation, route, call, () => response.text());
 			throw fail(text === '' ? undefined : (jsonOf(text) ?? text));

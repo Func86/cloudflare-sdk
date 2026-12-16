@@ -23,6 +23,8 @@ export type CreateResult = $pages.Tail;
  * `POST /accounts/{account_id}/pages/projects/{project_name}/deployments/{deployment_id}/tails`
  *
  * Token permissions (any one): Pages Write.
+ *
+ * OAuth scopes (any one): `page.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -45,6 +47,8 @@ export type DeleteResult = { [key: string]: unknown } | null;
  * `DELETE /accounts/{account_id}/pages/projects/{project_name}/deployments/{deployment_id}/tails/{tail_id}`
  *
  * Token permissions (any one): Pages Write.
+ *
+ * OAuth scopes (any one): `page.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };

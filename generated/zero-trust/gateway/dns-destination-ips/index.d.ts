@@ -15,5 +15,7 @@ export type ListResult = $zero_trust_gateway.DnsDestinationIpPair[];
  * `GET /accounts/{account_id}/gateway/dns_destination_ips`
  *
  * Token permissions (any one): Cloudflare Zero Trust Secure DNS Locations Write, Zero Trust Read, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams-secure.location`, `teams.read`, `teams.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;

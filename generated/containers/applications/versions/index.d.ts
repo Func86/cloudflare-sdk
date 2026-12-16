@@ -18,5 +18,7 @@ export type ListResult = $cc.ApplicationVersion[];
  * `GET /accounts/{account_id}/containers/applications/{application_id}/versions`
  *
  * Token permissions (any one): Workers Containers Write, Workers Containers Read.
+ *
+ * OAuth scopes (any one): `containers.read`, `containers.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;

@@ -15,5 +15,7 @@ export type ListResult = $addressing.Lease[];
  * `GET /accounts/{account_id}/addressing/leases`
  *
  * Token permissions (any one): Magic Transit Read, Magic Transit Write.
+ *
+ * OAuth scopes (any one): `magic-transit.read`, `magic-transit.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;

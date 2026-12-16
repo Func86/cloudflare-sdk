@@ -17,5 +17,7 @@ export type GetResult = {
  * `GET /zones/{zone_id}/ssl/certificate_packs/quota`
  *
  * Token permissions (any one): SSL and Certificates Write, SSL and Certificates Read.
+ *
+ * OAuth scopes (any one): `ssl-and-certificates.read`, `ssl-and-certificates.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;

@@ -14,6 +14,8 @@ export type DeleteResult = $dlp.DlpSettings;
  * `DELETE /accounts/{account_id}/dlp/settings`
  *
  * Token permissions (any one): Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -32,6 +34,8 @@ export type EditResult = $dlp.DlpSettings;
  * `PATCH /accounts/{account_id}/dlp/settings`
  *
  * Token permissions (any one): Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.write`.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 
@@ -47,6 +51,8 @@ export type GetResult = $dlp.DlpSettings;
  * `GET /accounts/{account_id}/dlp/settings`
  *
  * Token permissions (any one): Zero Trust Read, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.read`, `teams.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -64,5 +70,7 @@ export type UpdateResult = $dlp.DlpSettings;
  * `PUT /accounts/{account_id}/dlp/settings`
  *
  * Token permissions (any one): Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

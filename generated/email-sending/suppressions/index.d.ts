@@ -45,6 +45,8 @@ export type CreateResult = {
  * `POST /accounts/{account_id}/email/sending/suppressions`
  *
  * Token permissions (any one): Email Sending Write.
+ *
+ * OAuth scopes (any one): `email-sending.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -76,6 +78,8 @@ export type DeleteResult = {
  * `DELETE /accounts/{account_id}/email/sending/suppressions/{suppression_id}`
  *
  * Token permissions (any one): Email Sending Write.
+ *
+ * OAuth scopes (any one): `email-sending.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -128,6 +132,8 @@ export type EditResult = {
  * `PATCH /accounts/{account_id}/email/sending/suppressions/{suppression_id}`
  *
  * Token permissions (any one): Email Sending Write.
+ *
+ * OAuth scopes (any one): `email-sending.write`.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 
@@ -171,6 +177,8 @@ export type GetResult = {
  * `GET /accounts/{account_id}/email/sending/suppressions/{suppression_id}`
  *
  * Token permissions (any one): Email Sending Write, Email Sending Read.
+ *
+ * OAuth scopes (any one): `email-sending.read`, `email-sending.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -244,6 +252,8 @@ export type ImportResult = {
  * `POST /accounts/{account_id}/email/sending/suppressions/bulk`
  *
  * Token permissions (any one): Email Sending Write.
+ *
+ * OAuth scopes (any one): `email-sending.write`.
  */
 declare const import_: Operation<ImportRequest, ImportResult>;
 export { import_ as import };
@@ -301,5 +311,7 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/email/sending/suppressions`
  *
  * Token permissions (any one): Email Sending Write, Email Sending Read.
+ *
+ * OAuth scopes (any one): `email-sending.read`, `email-sending.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;

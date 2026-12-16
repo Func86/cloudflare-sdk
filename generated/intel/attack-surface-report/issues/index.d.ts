@@ -31,6 +31,8 @@ export type ClassResult = {
  *
  * Token permissions (any one): Intel Write, Intel Read.
  *
+ * OAuth scopes (any one): `intel.read`, `intel.write`.
+ *
  * @deprecated
  */
 declare const class_: Operation<ClassRequest, ClassResult>;
@@ -93,6 +95,8 @@ export type ListItem = ItemOf<ListResult, "issues">;
  *
  * Token permissions (any one): Intel Write, Intel Read.
  *
+ * OAuth scopes (any one): `intel.read`, `intel.write`.
+ *
  * @deprecated
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
@@ -126,6 +130,8 @@ export type SeverityResult = {
  *
  * Token permissions (any one): Intel Write, Intel Read.
  *
+ * OAuth scopes (any one): `intel.read`, `intel.write`.
+ *
  * @deprecated
  */
 export declare const severity: Operation<SeverityRequest, SeverityResult>;
@@ -158,6 +164,8 @@ export type TypeResult = {
  * `GET /accounts/{account_id}/intel/attack-surface-report/issues/type`
  *
  * Token permissions (any one): Intel Write, Intel Read.
+ *
+ * OAuth scopes (any one): `intel.read`, `intel.write`.
  *
  * @deprecated
  */

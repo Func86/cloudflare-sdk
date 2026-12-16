@@ -29,6 +29,8 @@ export type EditResult = $csam_config_service.CsamScannerSetting;
  * `PATCH /zones/{zone_id}/settings/csam_scanner_third_party`
  *
  * Token permissions (any one): Zone Settings Write.
+ *
+ * OAuth scopes (any one): `workers-routes.write`, `zone-settings.write`.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 
@@ -47,5 +49,7 @@ export type GetResult = $csam_config_service.CsamScannerSetting;
  * `GET /zones/{zone_id}/settings/csam_scanner_third_party`
  *
  * Token permissions (any one): Zone Settings Read.
+ *
+ * OAuth scopes (any one): `workers-routes.read`, `zone-settings.read`, `workers-scripts.content_read`, `workers-scripts.metadata_read`, `workers-routes.write`, `workers-scripts.edit`, `workers-scripts.admin`, `zone-settings.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;

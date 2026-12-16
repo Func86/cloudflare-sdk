@@ -19,5 +19,7 @@ export type RetryResult = $pages.Domain;
  * `PATCH /accounts/{account_id}/pages/projects/{project_name}/domains/{domain_name}`
  *
  * Token permissions (any one): Pages Write.
+ *
+ * OAuth scopes (any one): `page.write`.
  */
 export declare const retry: Operation<RetryRequest, RetryResult>;

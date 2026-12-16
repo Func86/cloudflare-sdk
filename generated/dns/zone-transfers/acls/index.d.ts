@@ -20,6 +20,8 @@ export type CreateResult = $secondary_dns.Acl;
  * `POST /accounts/{account_id}/secondary_dns/acls`
  *
  * Token permissions (any one): Account Settings Write.
+ *
+ * OAuth scopes (any one): `account-settings.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -38,6 +40,8 @@ export type DeleteResult = {
  * `DELETE /accounts/{account_id}/secondary_dns/acls/{acl_id}`
  *
  * Token permissions (any one): Account Settings Write.
+ *
+ * OAuth scopes (any one): `account-settings.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -55,6 +59,8 @@ export type GetResult = $secondary_dns.Acl;
  * `GET /accounts/{account_id}/secondary_dns/acls/{acl_id}`
  *
  * Token permissions (any one): Account Settings Write, Account Settings Read.
+ *
+ * OAuth scopes (any one): `account-settings.read`, `account-settings.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -70,6 +76,8 @@ export type ListResult = $secondary_dns.Acl[];
  * `GET /accounts/{account_id}/secondary_dns/acls`
  *
  * Token permissions (any one): Account Settings Write, Account Settings Read.
+ *
+ * OAuth scopes (any one): `account-settings.read`, `account-settings.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;
 
@@ -87,5 +95,7 @@ export type UpdateResult = $secondary_dns.Acl;
  * `PUT /accounts/{account_id}/secondary_dns/acls/{acl_id}`
  *
  * Token permissions (any one): Account Settings Write.
+ *
+ * OAuth scopes (any one): `account-settings.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

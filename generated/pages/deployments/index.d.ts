@@ -58,6 +58,8 @@ export type CreateResult = $pages.Deployment;
  * `POST /accounts/{account_id}/pages/projects/{project_name}/deployments`
  *
  * Token permissions (any one): Pages Write.
+ *
+ * OAuth scopes (any one): `page.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -80,6 +82,8 @@ export type DeleteResult = { [key: string]: unknown } | null;
  * `DELETE /accounts/{account_id}/pages/projects/{project_name}/deployments/{deployment_id}`
  *
  * Token permissions (any one): Pages Write.
+ *
+ * OAuth scopes (any one): `page.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -101,6 +105,8 @@ export type GetResult = $pages.Deployment;
  * `GET /accounts/{account_id}/pages/projects/{project_name}/deployments/{deployment_id}`
  *
  * Token permissions (any one): Pages Metadata Read, Pages Read, Pages Write.
+ *
+ * OAuth scopes (any one): `pages.metadata_read`, `page.read`, `page.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -126,6 +132,8 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/pages/projects/{project_name}/deployments`
  *
  * Token permissions (any one): Pages Metadata Read, Pages Read, Pages Write.
+ *
+ * OAuth scopes (any one): `pages.metadata_read`, `page.read`, `page.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
 
@@ -146,6 +154,8 @@ export type RetryResult = $pages.Deployment;
  * `POST /accounts/{account_id}/pages/projects/{project_name}/deployments/{deployment_id}/retry`
  *
  * Token permissions (any one): Pages Write.
+ *
+ * OAuth scopes (any one): `page.write`.
  */
 export declare const retry: Operation<RetryRequest, RetryResult>;
 
@@ -166,5 +176,7 @@ export type RollbackResult = $pages.Deployment;
  * `POST /accounts/{account_id}/pages/projects/{project_name}/deployments/{deployment_id}/rollback`
  *
  * Token permissions (any one): Pages Write.
+ *
+ * OAuth scopes (any one): `page.write`.
  */
 export declare const rollback: Operation<RollbackRequest, RollbackResult>;

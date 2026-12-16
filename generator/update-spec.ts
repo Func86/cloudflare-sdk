@@ -2,8 +2,10 @@
  * Moves the spec pin to a newer commit of cloudflare/api-schemas, the newest by default, and
  * regenerates. Then it reports what changed against the index, or a commit given as `--base`,
  * for the review a bump still needs by hand: the operations and schemas the document changed,
- * the operations the output changed, fields that turn required or optional, new query parameter
- * descriptions that say parameters exclude each other, and the README counts it updates.
+ * the OAuth scopes operations lose or gain, the operations the output changed, fields that turn
+ * required or optional, new query parameter descriptions that say parameters exclude each other,
+ * and the README counts it updates. An operation that loses a scope can stop working for a login
+ * that has only that one, so it's worth a CHANGELOG entry.
  *
  *     npm run update-spec [-- <sha>] [--base <git ref>]
  *
@@ -23,6 +25,7 @@ import type { ManifestEntry } from './manifest.ts';
 import { formatOfMediaType } from '../src/media.ts';
 import { REQUEST_VARIANTS, UNNAMED_OPERATIONS } from './patches.ts';
 import { type Prepared, prepare } from './prepare.ts';
+import { reportScopeChanges } from './scope-changes.ts';
 import { type OpenApiDocument, type Schema, Spec } from './spec.ts';
 
 const GENERATE = 'generator/generate.ts';
@@ -158,6 +161,7 @@ function reportDocument(before: OpenApiDocument, after: OpenApiDocument): string
 		...added.map(([key, operation]) => `  + ${key} (${describe(operation)})`),
 		...removed.map(([key, operation]) => `  - ${key} (${describe(operation)})`),
 		...changed.map(([key, operation]) => `  ~ ${key}: ${operationChanges(spec, old.get(key) ?? {}, operation).join(', ')}`),
+		...reportScopeChanges(old, now),
 	];
 	const sections = new Set([...Object.keys(before.components), ...Object.keys(after.components)]);
 	for (const section of [...sections].sort()) {

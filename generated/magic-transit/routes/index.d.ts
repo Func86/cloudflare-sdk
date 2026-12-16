@@ -19,6 +19,8 @@ export type BulkDeleteResult = {
  * `DELETE /accounts/{account_id}/magic/routes`
  *
  * Token permissions (any one): Magic WAN Write, Magic Transit Write.
+ *
+ * OAuth scopes (any one): `magic-wan.write`, `magic-transit.write`.
  */
 export declare const bulkDelete: Operation<BulkDeleteRequest, BulkDeleteResult>;
 
@@ -39,6 +41,8 @@ export type BulkUpdateResult = {
  * `PUT /accounts/{account_id}/magic/routes`
  *
  * Token permissions (any one): Magic WAN Write, Magic Transit Write.
+ *
+ * OAuth scopes (any one): `magic-wan.write`, `magic-transit.write`.
  */
 export declare const bulkUpdate: Operation<BulkUpdateRequest, BulkUpdateResult>;
 
@@ -56,6 +60,8 @@ export type CreateResult = $magic.Route;
  * `POST /accounts/{account_id}/magic/routes`
  *
  * Token permissions (any one): Magic WAN Write, Magic Transit Write.
+ *
+ * OAuth scopes (any one): `magic-wan.write`, `magic-transit.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -77,6 +83,8 @@ export type DeleteResult = {
  * `DELETE /accounts/{account_id}/magic/routes/{route_id}`
  *
  * Token permissions (any one): Magic WAN Write, Magic Transit Write.
+ *
+ * OAuth scopes (any one): `magic-wan.write`, `magic-transit.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -98,6 +106,8 @@ export type GetResult = {
  * `GET /accounts/{account_id}/magic/routes/{route_id}`
  *
  * Token permissions (any one): Magic WAN Write, Magic WAN Read, Magic Transit Read, Magic Transit Write.
+ *
+ * OAuth scopes (any one): `magic-wan.read`, `magic-transit.read`, `magic-wan.write`, `magic-transit.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -116,6 +126,8 @@ export type ListResult = {
  * `GET /accounts/{account_id}/magic/routes`
  *
  * Token permissions (any one): Magic WAN Write, Magic WAN Read, Magic Transit Read, Magic Transit Write.
+ *
+ * OAuth scopes (any one): `magic-wan.read`, `magic-transit.read`, `magic-wan.write`, `magic-transit.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;
 
@@ -138,5 +150,7 @@ export type UpdateResult = {
  * `PUT /accounts/{account_id}/magic/routes/{route_id}`
  *
  * Token permissions (any one): Magic WAN Write, Magic Transit Write.
+ *
+ * OAuth scopes (any one): `magic-wan.write`, `magic-transit.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

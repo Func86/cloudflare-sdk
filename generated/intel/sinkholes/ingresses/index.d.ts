@@ -18,6 +18,8 @@ export type CreateResult = $intel_sinkholes.IngressItem;
  * `POST /zones/{zone_id}/intel/sinkholes/{sinkhole_id}/ingresses`
  *
  * Token permissions (any one): Intel Write.
+ *
+ * OAuth scopes (any one): `intel.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -38,6 +40,8 @@ export type DeleteResult = { [key: string]: unknown };
  * `DELETE /zones/{zone_id}/intel/sinkholes/{sinkhole_id}/ingresses/{ingress_id}`
  *
  * Token permissions (any one): Intel Write.
+ *
+ * OAuth scopes (any one): `intel.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -59,6 +63,8 @@ export type GetResult = $intel_sinkholes.IngressItem;
  * `GET /zones/{zone_id}/intel/sinkholes/{sinkhole_id}/ingresses/{ingress_id}`
  *
  * Token permissions (any one): Intel Write, Intel Read.
+ *
+ * OAuth scopes (any one): `intel.read`, `intel.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -75,6 +81,8 @@ export type ListResult = $intel_sinkholes.IngressItem[];
  * `GET /accounts/{account_id}/intel/sinkholes/{sinkhole_id}/ingresses` or `GET /zones/{zone_id}/intel/sinkholes/{sinkhole_id}/ingresses`
  *
  * Token permissions on an account (any one): Intel Write, Intel Read.
+ *
+ * OAuth scopes on an account (any one): `intel.read`, `intel.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;
 
@@ -96,5 +104,7 @@ export type UpdateResult = { [key: string]: unknown };
  * `PUT /zones/{zone_id}/intel/sinkholes/{sinkhole_id}/ingresses/{ingress_id}`
  *
  * Token permissions (any one): Intel Write.
+ *
+ * OAuth scopes (any one): `intel.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

@@ -24,6 +24,8 @@ export type DeleteResult = {
  * `DELETE /zones/{zone_id}/custom_hostnames/{custom_hostname_id}/certificate_pack/{certificate_pack_id}/certificates/{certificate_id}`
  *
  * Token permissions (any one): SSL and Certificates Write.
+ *
+ * OAuth scopes (any one): `ssl-and-certificates.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -48,5 +50,7 @@ export type UpdateResult = $tls_certificates_and_hostnames.CustomHostname;
  * `PUT /zones/{zone_id}/custom_hostnames/{custom_hostname_id}/certificate_pack/{certificate_pack_id}/certificates/{certificate_id}`
  *
  * Token permissions (any one): SSL and Certificates Write.
+ *
+ * OAuth scopes (any one): `ssl-and-certificates.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

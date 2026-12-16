@@ -17,6 +17,8 @@ export type CreateResult = $secrets_store.StoreObject;
  *
  * Token permissions (any one): Secrets Store Write.
  *
+ * OAuth scopes (any one): `secrets-store.write`.
+ *
  * @beta
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
@@ -46,6 +48,8 @@ export type DeleteResult = { [key: string]: unknown } | null;
  *
  * Token permissions (any one): Secrets Store Write.
  *
+ * OAuth scopes (any one): `secrets-store.write`.
+ *
  * @beta
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
@@ -66,6 +70,8 @@ export type GetResult = $secrets_store.StoreObject;
  * `GET /accounts/{account_id}/secrets_store/stores/{store_id}`
  *
  * Token permissions (any one): Secrets Store Write, Secrets Store Read.
+ *
+ * OAuth scopes (any one): `secrets-store.read`, `secrets-store.write`.
  *
  * @beta
  */
@@ -95,6 +101,8 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/secrets_store/stores`
  *
  * Token permissions (any one): Secrets Store Write, Secrets Store Read.
+ *
+ * OAuth scopes (any one): `secrets-store.read`, `secrets-store.write`.
  *
  * @beta
  */

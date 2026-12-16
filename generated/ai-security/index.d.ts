@@ -16,6 +16,8 @@ export type GetResult = $wad_public.Settings;
  * `GET /zones/{zone_id}/ai-security/settings`
  *
  * Token permissions (any one): Firewall for AI Write, Firewall for AI Read.
+ *
+ * OAuth scopes (any one): `firewall-for-ai.read`, `firewall-for-ai.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -33,5 +35,7 @@ export type UpdateResult = $wad_public.Settings;
  * `PUT /zones/{zone_id}/ai-security/settings`
  *
  * Token permissions (any one): Firewall for AI Write.
+ *
+ * OAuth scopes (any one): `firewall-for-ai.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

@@ -32,6 +32,8 @@ export type GetResult = $analytics_sql.IntrospectionResponse;
  *
  * Token permissions (any one): Account Analytics Read.
  *
+ * OAuth scopes (any one): `account-analytics.read`, `dns-firewall.read`, `dns-firewall.write`, `teams.report`, `observability.read`, `workers-scripts.read`, `observability.write`, `workers-scripts.write`, `workers-scripts.content_read`, `workers-scripts.metadata_read`, `teams.read`, `workers-scripts.edit`, `workers-scripts.admin`.
+ *
  * @alpha
  */
 export declare const get: Operation<GetRequest, GetResult>;

@@ -17,6 +17,8 @@ export type CreateResult = $nsc.Interconnect;
  * `POST /accounts/{account_id}/cni/interconnects`
  *
  * Token permissions (any one): Magic WAN Write, Magic Transit Write.
+ *
+ * OAuth scopes (any one): `magic-wan.write`, `magic-transit.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -36,6 +38,8 @@ export type DeleteResult = void;
  * `DELETE /accounts/{account_id}/cni/interconnects/{icon}`
  *
  * Token permissions (any one): Magic WAN Write, Magic Transit Write.
+ *
+ * OAuth scopes (any one): `magic-wan.write`, `magic-transit.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -55,6 +59,8 @@ export type GetResult = $nsc.Interconnect;
  * `GET /accounts/{account_id}/cni/interconnects/{icon}`
  *
  * Token permissions (any one): Magic WAN Write, Magic WAN Read, Magic Transit Read, Magic Transit Write.
+ *
+ * OAuth scopes (any one): `magic-wan.read`, `magic-transit.read`, `magic-wan.write`, `magic-transit.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -78,6 +84,8 @@ export type ListResult = $nsc.InterconnectList;
  * `GET /accounts/{account_id}/cni/interconnects`
  *
  * Token permissions (any one): Magic WAN Write, Magic WAN Read, Magic Transit Read, Magic Transit Write.
+ *
+ * OAuth scopes (any one): `magic-wan.read`, `magic-transit.read`, `magic-wan.write`, `magic-transit.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;
 
@@ -97,6 +105,8 @@ export type LoaDefaultNameResult = $nsc.DefaultNameResponse;
  * `GET /accounts/{account_id}/cni/interconnects/{icon}/loa/default`
  *
  * Token permissions (any one): Magic WAN Write, Magic WAN Read, Magic Transit Read, Magic Transit Write.
+ *
+ * OAuth scopes (any one): `magic-wan.read`, `magic-transit.read`, `magic-wan.write`, `magic-transit.write`.
  */
 export declare const loaDefaultName: Operation<LoaDefaultNameRequest, LoaDefaultNameResult>;
 
@@ -116,5 +126,7 @@ export type StatusResult = $nsc.StatusInfo;
  * `GET /accounts/{account_id}/cni/interconnects/{icon}/status`
  *
  * Token permissions (any one): Magic WAN Write, Magic WAN Read, Magic Transit Read, Magic Transit Write.
+ *
+ * OAuth scopes (any one): `magic-wan.read`, `magic-transit.read`, `magic-wan.write`, `magic-transit.write`.
  */
 export declare const status: Operation<StatusRequest, StatusResult>;

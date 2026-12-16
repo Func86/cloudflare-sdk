@@ -21,5 +21,7 @@ export type GetResult = $logshare.LogsResponseJsonLines;
  * `GET /zones/{zone_id}/logs/rayids/{ray_id}`
  *
  * Token permissions (any one): Observability Write, Observability Read, Logs Write, Logs Read.
+ *
+ * OAuth scopes (any one): `logs.read`, `observability.read`, `logs.write`, `observability.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;

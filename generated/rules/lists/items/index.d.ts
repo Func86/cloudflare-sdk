@@ -51,6 +51,8 @@ export type DeleteResult = $lists.AsyncOperation;
  * `DELETE /accounts/{account_id}/rules/lists/{list_id}/items`
  *
  * Token permissions (any one): Account Filter Lists Edit.
+ *
+ * OAuth scopes (any one): `account-rule-lists.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -72,6 +74,8 @@ export type GetResult = $lists.Item;
  * `GET /accounts/{account_id}/rules/lists/{list_id}/items/{item_id}`
  *
  * Token permissions (any one): Account Filter Lists Edit, Account Filter Lists Read.
+ *
+ * OAuth scopes (any one): `account-rule-lists.read`, `account-rule-lists.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -97,6 +101,8 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/rules/lists/{list_id}/items`
  *
  * Token permissions (any one): Account Filter Lists Edit, Account Filter Lists Read.
+ *
+ * OAuth scopes (any one): `account-rule-lists.read`, `account-rule-lists.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
 
@@ -120,5 +126,7 @@ export type UpdateResult = $lists.AsyncOperation;
  * `PUT /accounts/{account_id}/rules/lists/{list_id}/items`
  *
  * Token permissions (any one): Account Filter Lists Edit.
+ *
+ * OAuth scopes (any one): `account-rule-lists.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

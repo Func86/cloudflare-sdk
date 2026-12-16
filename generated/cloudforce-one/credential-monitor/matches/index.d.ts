@@ -28,5 +28,7 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/cloudforce-one/v2/credential-monitor/matches`
  *
  * Token permissions (any one): Cloudforce One Write, Cloudforce One Read.
+ *
+ * OAuth scopes (any one): `cloudforce-one.read`, `cloudforce-one.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;

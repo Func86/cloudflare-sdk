@@ -39,6 +39,8 @@ export type AddResult = {
  *
  * Token permissions (any one): Observability Write, Workers Observability Write.
  *
+ * OAuth scopes (any one): `workers-observability.write`, `observability.write`.
+ *
  * @beta
  */
 export declare const add: Operation<AddRequest, AddResult>;
@@ -97,6 +99,8 @@ export type GetResult = {
  *
  * Token permissions (any one): Observability Write, Observability Read, Workers Metadata Read-Only, Workers Observability Write, Workers Observability Read.
  *
+ * OAuth scopes (any one): `workers-observability.read`, `workers-observability.write`, `observability.read`, `observability.write`, `workers-scripts.metadata_read`.
+ *
  * @beta
  */
 export declare const get: Operation<GetRequest, GetResult>;
@@ -136,6 +140,8 @@ export type GroupResult = {
  * `POST /accounts/{account_id}/workers/observability/issues/groups`
  *
  * Token permissions (any one): Observability Write, Workers Observability Write.
+ *
+ * OAuth scopes (any one): `workers-observability.write`, `observability.write`.
  *
  * @beta
  */
@@ -201,6 +207,8 @@ export type ListItem = RootItem<ListResult>;
  *
  * Token permissions (any one): Observability Write, Observability Read, Workers Metadata Read-Only, Workers Observability Write, Workers Observability Read.
  *
+ * OAuth scopes (any one): `workers-observability.read`, `workers-observability.write`, `observability.read`, `observability.write`, `workers-scripts.metadata_read`.
+ *
  * @beta
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
@@ -242,6 +250,8 @@ export type NotifyResult = {
  *
  * Token permissions (any one): Observability Write, Workers Observability Write.
  *
+ * OAuth scopes (any one): `workers-observability.write`, `observability.write`.
+ *
  * @beta
  */
 export declare const notify: Operation<NotifyRequest, NotifyResult>;
@@ -265,6 +275,8 @@ export type OccurrencesItem = RootItem<OccurrencesResult>;
  * `GET /accounts/{account_id}/workers/observability/issues/{issueId}/occurrences`
  *
  * Token permissions (any one): Observability Write, Observability Read, Workers Metadata Read-Only, Workers Observability Write, Workers Observability Read.
+ *
+ * OAuth scopes (any one): `workers-observability.read`, `workers-observability.write`, `observability.read`, `observability.write`, `workers-scripts.metadata_read`.
  *
  * @beta
  */
@@ -304,6 +316,8 @@ export type RemoveResult = {
  *
  * Token permissions (any one): Observability Write, Workers Observability Write.
  *
+ * OAuth scopes (any one): `workers-observability.write`, `observability.write`.
+ *
  * @beta
  */
 export declare const remove: Operation<RemoveRequest, RemoveResult>;
@@ -328,6 +342,8 @@ export type SummaryResult = {
  *
  * Token permissions (any one): Observability Write, Observability Read, Workers Metadata Read-Only, Workers Observability Write, Workers Observability Read.
  *
+ * OAuth scopes (any one): `workers-observability.read`, `workers-observability.write`, `observability.read`, `observability.write`, `workers-scripts.metadata_read`.
+ *
  * @beta
  */
 export declare const summary: Operation<SummaryRequest, SummaryResult>;
@@ -348,6 +364,8 @@ export type UngroupResult = {
  * `DELETE /accounts/{account_id}/workers/observability/issues/groups/{groupId}`
  *
  * Token permissions (any one): Observability Write, Workers Observability Write.
+ *
+ * OAuth scopes (any one): `workers-observability.write`, `observability.write`.
  *
  * @beta
  */
@@ -390,6 +408,8 @@ export type UpdateResult = {
  * `PATCH /accounts/{account_id}/workers/observability/issues/{issueId}`
  *
  * Token permissions (any one): Observability Write, Workers Observability Write.
+ *
+ * OAuth scopes (any one): `workers-observability.write`, `observability.write`.
  *
  * @beta
  */

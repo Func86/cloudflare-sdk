@@ -22,6 +22,8 @@ export type GetResult = {
  *
  * Token permissions (any one): Realtime Read, Realtime Admin, Realtime.
  *
+ * OAuth scopes (any one): `realtime.read`, `realtime.write`, `realtime.admin`.
+ *
  * @beta
  */
 export declare const get: Operation<GetRequest, GetResult>;
@@ -48,6 +50,8 @@ export type ListActiveResult = {
  * `GET /accounts/{account_id}/realtime/kit/{app_id}/livestreams/{livestream_id}/active-livestream-session`
  *
  * Token permissions (any one): Realtime Read, Realtime Admin, Realtime.
+ *
+ * OAuth scopes (any one): `realtime.read`, `realtime.write`, `realtime.admin`.
  *
  * @beta
  */

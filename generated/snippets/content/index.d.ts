@@ -16,5 +16,7 @@ export type GetResult = Uint8Array;
  * `GET /zones/{zone_id}/snippets/{snippet_name}/content`
  *
  * Token permissions (any one): Snippets Write, Snippets Read.
+ *
+ * OAuth scopes (any one): `snippets.read`, `snippets.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;

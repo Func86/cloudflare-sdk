@@ -37,6 +37,8 @@ export type DeleteResult = {
  *
  * Token permissions (any one): Access: Apps Write, Zero Trust Write, Access: Apps and Policies Write.
  *
+ * OAuth scopes (any one): `access-app.write`, `access.write`, `teams.write`.
+ *
  * @deprecated This endpoint is deprecated in favor of using a specialized Access Application App Type.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
@@ -57,6 +59,8 @@ export type GetResult = $access.Bookmarks;
  *
  * Token permissions (any one): Access: Apps Write, Access: Apps Read, Zero Trust Read, Zero Trust Write, Access: Apps and Policies Write, Access: Apps and Policies Read.
  *
+ * OAuth scopes (any one): `access-app.read`, `access.read`, `access-app.write`, `access.write`, `teams.read`, `teams.write`.
+ *
  * @deprecated This endpoint is deprecated in favor of using a specialized Access Application App Type.
  */
 export declare const get: Operation<GetRequest, GetResult>;
@@ -73,6 +77,8 @@ export type ListResult = $access.Bookmarks[];
  * `GET /accounts/{account_id}/access/bookmarks`
  *
  * Token permissions (any one): Access: Apps Write, Access: Apps Revoke, Access: Apps Read, Access: Apps and Policies Revoke, Zero Trust Read, Zero Trust Write, Access: Apps and Policies Write, Access: Apps and Policies Read.
+ *
+ * OAuth scopes (any one): `access-app.read`, `access-app.revoke`, `access.revoke`, `access.read`, `access-app.write`, `access.write`, `teams.read`, `teams.write`.
  *
  * @deprecated This endpoint is deprecated in favor of using a specialized Access Application App Type.
  */
@@ -92,6 +98,8 @@ export type UpdateResult = $access.Bookmarks;
  * `PUT /accounts/{account_id}/access/bookmarks/{bookmark_id}`
  *
  * Token permissions (any one): Access: Apps Write, Zero Trust Write, Access: Apps and Policies Write.
+ *
+ * OAuth scopes (any one): `access-app.write`, `access.write`, `teams.write`.
  *
  * @deprecated This endpoint is deprecated in favor of using a specialized Access Application App Type.
  */

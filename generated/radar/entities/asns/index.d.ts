@@ -39,6 +39,8 @@ export type AsSetResult = {
  * `GET /radar/entities/asns/{asn}/as_set`
  *
  * Token permissions (any one): User Details Write, User Details Read.
+ *
+ * OAuth scopes (any one): `user-details.read`, `user-details.write`.
  */
 export declare const asSet: Operation<AsSetRequest, AsSetResult>;
 
@@ -85,6 +87,8 @@ export type BotnetThreatFeedItem = ItemOf<BotnetThreatFeedResult, "ases">;
  * `GET /radar/entities/asns/botnet_threat_feed`
  *
  * Token permissions (any one): User Details Write, User Details Read.
+ *
+ * OAuth scopes (any one): `user-details.read`, `user-details.write`.
  */
 export declare const botnetThreatFeed: PagedOperation<BotnetThreatFeedRequest, BotnetThreatFeedResult, BotnetThreatFeedItem>;
 
@@ -140,6 +144,8 @@ export type GetResult = {
  * `GET /radar/entities/asns/{asn}`
  *
  * Token permissions (any one): User Details Write, User Details Read.
+ *
+ * OAuth scopes (any one): `user-details.read`, `user-details.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -191,6 +197,8 @@ export type IpResult = {
  * `GET /radar/entities/asns/ip`
  *
  * Token permissions (any one): User Details Write, User Details Read.
+ *
+ * OAuth scopes (any one): `user-details.read`, `user-details.write`.
  */
 export declare const ip: Operation<IpRequest, IpResult>;
 
@@ -234,6 +242,8 @@ export type ListItem = ItemOf<ListResult, "asns">;
  * `GET /radar/entities/asns`
  *
  * Token permissions (any one): User Details Write, User Details Read.
+ *
+ * OAuth scopes (any one): `user-details.read`, `user-details.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
 
@@ -269,5 +279,7 @@ export type RelResult = {
  * `GET /radar/entities/asns/{asn}/rel`
  *
  * Token permissions (any one): User Details Write, User Details Read.
+ *
+ * OAuth scopes (any one): `user-details.read`, `user-details.write`.
  */
 export declare const rel: Operation<RelRequest, RelResult>;

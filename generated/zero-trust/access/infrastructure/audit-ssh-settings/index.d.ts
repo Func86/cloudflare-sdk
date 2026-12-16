@@ -15,6 +15,8 @@ export type GetResult = $zero_trust_gateway.Settings;
  * `GET /accounts/{account_id}/gateway/audit_ssh_settings`
  *
  * Token permissions (any one): Zero Trust Read, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.read`, `teams.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -31,6 +33,8 @@ export type RotateSeedResult = $zero_trust_gateway.Settings;
  * `POST /accounts/{account_id}/gateway/audit_ssh_settings/rotate_seed`
  *
  * Token permissions (any one): Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.write`.
  */
 export declare const rotateSeed: Operation<RotateSeedRequest, RotateSeedResult>;
 
@@ -51,5 +55,7 @@ export type UpdateResult = $zero_trust_gateway.Settings;
  * `PUT /accounts/{account_id}/gateway/audit_ssh_settings`
  *
  * Token permissions (any one): Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

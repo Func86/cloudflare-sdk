@@ -26,6 +26,8 @@ export type GetResult = {
  *
  * Token permissions (any one): Cloudforce One Write, Cloudforce One Read, Intel Write, Intel Read.
  *
+ * OAuth scopes (any one): `intel.read`, `cloudforce-one.read`, `intel.write`, `cloudforce-one.write`.
+ *
  * @deprecated The v2 URL submit/info endpoints are unused and not equivalent to BPA v1. They will be removed on 2027-03-01. Continue using the BPA v1 URL submission and info endpoints.
  */
 export declare const get: Operation<GetRequest, GetResult>;
@@ -53,6 +55,8 @@ export type SubmitResult = {
  * `POST /accounts/{account_id}/cloudforce-one/v2/brand-protection/url/submit`
  *
  * Token permissions (any one): Cloudforce One Write, Intel Write.
+ *
+ * OAuth scopes (any one): `intel.write`, `cloudforce-one.write`.
  *
  * @deprecated The v2 URL submit/info endpoints are unused and not equivalent to BPA v1. They will be removed on 2027-03-01. Continue using the BPA v1 URL submission and info endpoints.
  */

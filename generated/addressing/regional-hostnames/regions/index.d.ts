@@ -20,5 +20,7 @@ export type ListResult = {
  * `GET /accounts/{account_id}/addressing/regional_hostnames/regions`
  *
  * Token permissions (any one): DLS: Write, DLS: Read, DNS Read, DNS Write.
+ *
+ * OAuth scopes (any one): `dls.read`, `dns.read`, `dls.write`, `dns.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;

@@ -28,6 +28,8 @@ export type GetResult = ({
  *
  * Token permissions (any one): Artifacts Read.
  *
+ * OAuth scopes (any one): `artifacts.read`, `artifacts.write`, `ai-search.index`.
+ *
  * @beta
  */
 export declare const get: Operation<GetRequest, GetResult>;
@@ -82,6 +84,8 @@ export type ListItem = ItemOf<ListResult, "entries">;
  * `GET /accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}/tree`
  *
  * Token permissions (any one): Artifacts Read.
+ *
+ * OAuth scopes (any one): `artifacts.read`, `artifacts.write`, `ai-search.index`.
  *
  * @beta
  */

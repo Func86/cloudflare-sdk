@@ -49,6 +49,10 @@ export type CreateResult = $logpush.LogpushJob | null;
  * `POST /accounts/{account_id}/logpush/jobs` or `POST /zones/{zone_id}/logpush/jobs`
  *
  * Token permissions (any one): Logs Write.
+ *
+ * OAuth scopes on an account (any one): `account-logs.write`, `observability.write`.
+ *
+ * OAuth scopes on a zone (any one): `logs.write`, `observability.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -68,6 +72,10 @@ export type DeleteResult = {
  * `DELETE /accounts/{account_id}/logpush/jobs/{job_id}` or `DELETE /zones/{zone_id}/logpush/jobs/{job_id}`
  *
  * Token permissions (any one): Logs Write.
+ *
+ * OAuth scopes on an account (any one): `account-logs.write`, `observability.write`.
+ *
+ * OAuth scopes on a zone (any one): `logs.write`, `observability.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -85,6 +93,10 @@ export type GetResult = $logpush.LogpushJob | null;
  * `GET /accounts/{account_id}/logpush/jobs/{job_id}` or `GET /zones/{zone_id}/logpush/jobs/{job_id}`
  *
  * Token permissions (any one): Logs Write.
+ *
+ * OAuth scopes on an account (any one): `account-logs.write`, `observability.write`.
+ *
+ * OAuth scopes on a zone (any one): `logs.write`, `observability.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -98,6 +110,10 @@ export type ListResult = $logpush.LogpushJob[];
  * `GET /accounts/{account_id}/logpush/jobs` or `GET /zones/{zone_id}/logpush/jobs`
  *
  * Token permissions (any one): Logs Write.
+ *
+ * OAuth scopes on an account (any one): `account-logs.write`, `observability.write`.
+ *
+ * OAuth scopes on a zone (any one): `logs.write`, `observability.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;
 
@@ -148,5 +164,9 @@ export type UpdateResult = $logpush.LogpushJob | null;
  * `PUT /accounts/{account_id}/logpush/jobs/{job_id}` or `PUT /zones/{zone_id}/logpush/jobs/{job_id}`
  *
  * Token permissions (any one): Logs Write.
+ *
+ * OAuth scopes on an account (any one): `account-logs.write`, `observability.write`.
+ *
+ * OAuth scopes on a zone (any one): `logs.write`, `observability.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

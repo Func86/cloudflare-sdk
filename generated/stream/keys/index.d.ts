@@ -15,6 +15,8 @@ export type CreateResult = $stream.Keys;
  * `POST /accounts/{account_id}/stream/keys`
  *
  * Token permissions (any one): Stream Write.
+ *
+ * OAuth scopes (any one): `stream.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -33,6 +35,8 @@ export type DeleteResult = string;
  * `DELETE /accounts/{account_id}/stream/keys/{identifier}`
  *
  * Token permissions (any one): Stream Write.
+ *
+ * OAuth scopes (any one): `stream.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -57,5 +61,7 @@ export type ListResult = {
  * `GET /accounts/{account_id}/stream/keys`
  *
  * Token permissions (any one): Stream Metadata Read, Stream Write, Stream Read.
+ *
+ * OAuth scopes (any one): `stream.metadata_read`, `stream.read`, `stream.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;

@@ -15,5 +15,7 @@ export type GetResult = { [key: string]: unknown };
  * `GET /accounts/{account_id}/security-center/insights/{issue_id}/context`
  *
  * Token permissions (any one): Account Security Center Insights Write, Account Security Center Insights Read.
+ *
+ * OAuth scopes (any one): `account-security-center-insights.read`, `account-security-center-insights.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;

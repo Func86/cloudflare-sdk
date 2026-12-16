@@ -26,6 +26,8 @@ export type CreateResult = $tls_certificates_and_hostnames.CertificateObjectPost
  * `POST /accounts/{account_id}/mtls_certificates`
  *
  * Token permissions (any one): Account: SSL and Certificates Write.
+ *
+ * OAuth scopes (any one): `account-ssl-and-certificates.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -44,6 +46,8 @@ export type DeleteResult = $tls_certificates_and_hostnames.CertificateObject3;
  * `DELETE /accounts/{account_id}/mtls_certificates/{mtls_certificate_id}`
  *
  * Token permissions (any one): Account: SSL and Certificates Write.
+ *
+ * OAuth scopes (any one): `account-ssl-and-certificates.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -63,6 +67,8 @@ export type GetResult = $tls_certificates_and_hostnames.CertificateObject3;
  * `GET /accounts/{account_id}/mtls_certificates/{mtls_certificate_id}`
  *
  * Token permissions (any one): Account: SSL and Certificates Read, Account: SSL and Certificates Write.
+ *
+ * OAuth scopes (any one): `account-ssl-and-certificates.read`, `account-ssl-and-certificates.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -90,5 +96,7 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/mtls_certificates`
  *
  * Token permissions (any one): Account: SSL and Certificates Read, Account: SSL and Certificates Write.
+ *
+ * OAuth scopes (any one): `account-ssl-and-certificates.read`, `account-ssl-and-certificates.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;

@@ -15,5 +15,9 @@ export type GetResult = $logpush.LogpushJob[];
  * `GET /accounts/{account_id}/logpush/datasets/{dataset_id}/jobs` or `GET /zones/{zone_id}/logpush/datasets/{dataset_id}/jobs`
  *
  * Token permissions (any one): Logs Write.
+ *
+ * OAuth scopes on an account (any one): `account-logs.write`, `observability.write`.
+ *
+ * OAuth scopes on a zone (any one): `logs.write`, `observability.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;

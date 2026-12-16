@@ -28,6 +28,8 @@ export type CreateNamespaceResult = {
  *
  * Token permissions (any one): Agent Memory Write.
  *
+ * OAuth scopes (any one): `agent-memory.write`.
+ *
  * @beta
  */
 export declare const createNamespace: Operation<CreateNamespaceRequest, CreateNamespaceResult>;
@@ -164,6 +166,8 @@ export type GetMemoryResult = {
  *
  * Token permissions (any one): Agent Memory Write.
  *
+ * OAuth scopes (any one): `agent-memory.write`.
+ *
  * @beta
  */
 export declare const getMemory: Operation<GetMemoryRequest, GetMemoryResult>;
@@ -192,6 +196,8 @@ export type GetNamespaceResult = {
  * `GET /accounts/{account_id}/agent-memory/namespaces/{namespace_name}`
  *
  * Token permissions (any one): Agent Memory Write.
+ *
+ * OAuth scopes (any one): `agent-memory.write`.
  *
  * @beta
  */
@@ -227,6 +233,8 @@ export type IngestResult = { [key: string]: unknown } | null;
  * `POST /accounts/{account_id}/agent-memory/namespaces/{namespace_name}/profiles/{profile_name}/ingest`
  *
  * Token permissions (any one): Agent Memory Write.
+ *
+ * OAuth scopes (any one): `agent-memory.write`.
  *
  * @beta
  */
@@ -272,6 +280,8 @@ export type ListMemoriesItem = RootItem<ListMemoriesResult>;
  *
  * Token permissions (any one): Agent Memory Write.
  *
+ * OAuth scopes (any one): `agent-memory.write`.
+ *
  * @beta
  */
 export declare const listMemories: PagedOperation<ListMemoriesRequest, ListMemoriesResult, ListMemoriesItem>;
@@ -308,6 +318,8 @@ export type ListNamespacesItem = RootItem<ListNamespacesResult>;
  *
  * Token permissions (any one): Agent Memory Write.
  *
+ * OAuth scopes (any one): `agent-memory.write`.
+ *
  * @beta
  */
 export declare const listNamespaces: PagedOperation<ListNamespacesRequest, ListNamespacesResult, ListNamespacesItem>;
@@ -337,6 +349,8 @@ export type ListProfilesItem = RootItem<ListProfilesResult>;
  * `GET /accounts/{account_id}/agent-memory/namespaces/{namespace_name}/profiles`
  *
  * Token permissions (any one): Agent Memory Write.
+ *
+ * OAuth scopes (any one): `agent-memory.write`.
  *
  * @beta
  */
@@ -386,6 +400,8 @@ export type RecallResult = {
  *
  * Token permissions (any one): Agent Memory Write.
  *
+ * OAuth scopes (any one): `agent-memory.write`.
+ *
  * @beta
  */
 export declare const recall: Operation<RecallRequest, RecallResult>;
@@ -429,6 +445,8 @@ export type RememberResult = {
  *
  * Token permissions (any one): Agent Memory Write.
  *
+ * OAuth scopes (any one): `agent-memory.write`.
+ *
  * @beta
  */
 export declare const remember: Operation<RememberRequest, RememberResult>;
@@ -457,6 +475,8 @@ export type SummaryResult = {
  * `POST /accounts/{account_id}/agent-memory/namespaces/{namespace_name}/profiles/{profile_name}/summary`
  *
  * Token permissions (any one): Agent Memory Write.
+ *
+ * OAuth scopes (any one): `agent-memory.write`.
  *
  * @beta
  */

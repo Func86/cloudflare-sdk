@@ -18,6 +18,8 @@ export type CreateResult = $magic.Lan[];
  * `POST /accounts/{account_id}/magic/sites/{site_id}/lans`
  *
  * Token permissions (any one): Magic WAN Write, Magic Transit Write.
+ *
+ * OAuth scopes (any one): `magic-wan.write`, `magic-transit.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -38,6 +40,8 @@ export type DeleteResult = $magic.Lan;
  * `DELETE /accounts/{account_id}/magic/sites/{site_id}/lans/{lan_id}`
  *
  * Token permissions (any one): Magic WAN Write, Magic Transit Write.
+ *
+ * OAuth scopes (any one): `magic-wan.write`, `magic-transit.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -60,6 +64,8 @@ export type EditResult = $magic.Lan;
  * `PATCH /accounts/{account_id}/magic/sites/{site_id}/lans/{lan_id}`
  *
  * Token permissions (any one): Magic WAN Write, Magic Transit Write.
+ *
+ * OAuth scopes (any one): `magic-wan.write`, `magic-transit.write`.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 
@@ -80,6 +86,8 @@ export type GetResult = $magic.Lan;
  * `GET /accounts/{account_id}/magic/sites/{site_id}/lans/{lan_id}`
  *
  * Token permissions (any one): Magic WAN Write, Magic WAN Read, Magic Transit Read, Magic Transit Write.
+ *
+ * OAuth scopes (any one): `magic-wan.read`, `magic-transit.read`, `magic-wan.write`, `magic-transit.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -98,6 +106,8 @@ export type ListResult = $magic.Lan[];
  * `GET /accounts/{account_id}/magic/sites/{site_id}/lans`
  *
  * Token permissions (any one): Magic WAN Write, Magic WAN Read, Magic Transit Read, Magic Transit Write.
+ *
+ * OAuth scopes (any one): `magic-wan.read`, `magic-transit.read`, `magic-wan.write`, `magic-transit.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;
 
@@ -119,5 +129,7 @@ export type UpdateResult = $magic.Lan;
  * `PUT /accounts/{account_id}/magic/sites/{site_id}/lans/{lan_id}`
  *
  * Token permissions (any one): Magic WAN Write, Magic Transit Write.
+ *
+ * OAuth scopes (any one): `magic-wan.write`, `magic-transit.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

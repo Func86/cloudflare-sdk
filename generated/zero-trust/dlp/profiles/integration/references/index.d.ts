@@ -17,5 +17,7 @@ export type ListResult = $dlp.IntegrationProfileReferences;
  * `GET /accounts/{account_id}/dlp/profiles/integration/{profile_id}/references`
  *
  * Token permissions (any one): Zero Trust Read, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.read`, `teams.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;

@@ -17,6 +17,8 @@ export type DeleteResult = $tunnel.Configuration | null;
  * `DELETE /accounts/{account_id}/cfd_tunnel/{tunnel_id}/configurations`
  *
  * Token permissions (any one): Cloudflare One Connectors Write, Cloudflare One Connector: cloudflared Write, Cloudflare Tunnel Write.
+ *
+ * OAuth scopes (any one): `teams-connector-cloudflared.write`, `teams-connectors.write`, `argotunnel.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -36,6 +38,8 @@ export type GetResult = $tunnel.Configuration;
  * `GET /accounts/{account_id}/cfd_tunnel/{tunnel_id}/configurations`
  *
  * Token permissions (any one): Connectivity Directory Read, Connectivity Directory Bind, Connectivity Directory Admin, Cloudflare One Connectors Write, Cloudflare One Connectors Read, Cloudflare One Connector: cloudflared Write, Cloudflare One Connector: cloudflared Read, Cloudflare Tunnel Write, Cloudflare Tunnel Read.
+ *
+ * OAuth scopes (any one): `teams-connector-cloudflared.read`, `teams-connectors.read`, `connectivity-directory.read`, `argotunnel.read`, `connectivity-directory.bind`, `teams-connector-cloudflared.write`, `connectivity-directory.admin`, `teams-connectors.write`, `argotunnel.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -57,5 +61,7 @@ export type UpdateResult = $tunnel.Configuration;
  * `PUT /accounts/{account_id}/cfd_tunnel/{tunnel_id}/configurations`
  *
  * Token permissions (any one): Cloudflare One Connectors Write, Cloudflare One Connector: cloudflared Write, Cloudflare Tunnel Write.
+ *
+ * OAuth scopes (any one): `teams-connector-cloudflared.write`, `teams-connectors.write`, `argotunnel.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

@@ -44,6 +44,8 @@ export type AggregateRelevanceResult = {
  * `GET /accounts/{account_id}/cloudforce-one/v2/threat-signals/articles/relevance/aggregate`
  *
  * Token permissions (any one): Cloudforce One Write, Cloudforce One Read.
+ *
+ * OAuth scopes (any one): `cloudforce-one.read`, `cloudforce-one.write`.
  */
 export declare const aggregateRelevance: Operation<AggregateRelevanceRequest, AggregateRelevanceResult>;
 
@@ -93,6 +95,8 @@ export type AggregateSeverityResult = {
  * `GET /accounts/{account_id}/cloudforce-one/v2/threat-signals/articles/severity/aggregate`
  *
  * Token permissions (any one): Cloudforce One Write, Cloudforce One Read.
+ *
+ * OAuth scopes (any one): `cloudforce-one.read`, `cloudforce-one.write`.
  */
 export declare const aggregateSeverity: Operation<AggregateSeverityRequest, AggregateSeverityResult>;
 
@@ -116,6 +120,8 @@ export type BulkEditResult = {
  * `PATCH /accounts/{account_id}/cloudforce-one/v2/threat-signals/articles`
  *
  * Token permissions (any one): Cloudforce One Write.
+ *
+ * OAuth scopes (any one): `cloudforce-one.write`.
  */
 export declare const bulkEdit: Operation<BulkEditRequest, BulkEditResult>;
 
@@ -170,6 +176,8 @@ export type EditResult = {
  * `PATCH /accounts/{account_id}/cloudforce-one/v2/threat-signals/articles/{article_id}`
  *
  * Token permissions (any one): Cloudforce One Write.
+ *
+ * OAuth scopes (any one): `cloudforce-one.write`.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 
@@ -310,6 +318,8 @@ export type GetResult = {
  * `GET /accounts/{account_id}/cloudforce-one/v2/threat-signals/articles/{article_id}`
  *
  * Token permissions (any one): Cloudforce One Write, Cloudforce One Read.
+ *
+ * OAuth scopes (any one): `cloudforce-one.read`, `cloudforce-one.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -329,6 +339,8 @@ export type GetContentResult = string;
  * `GET /accounts/{account_id}/cloudforce-one/v2/threat-signals/articles/{article_id}/content`
  *
  * Token permissions (any one): Cloudforce One Write, Cloudforce One Read.
+ *
+ * OAuth scopes (any one): `cloudforce-one.read`, `cloudforce-one.write`.
  */
 export declare const getContent: Operation<GetContentRequest, GetContentResult>;
 
@@ -448,6 +460,8 @@ export type ListResult = {
  * `GET /accounts/{account_id}/cloudforce-one/v2/threat-signals/articles`
  *
  * Token permissions (any one): Cloudforce One Write, Cloudforce One Read.
+ *
+ * OAuth scopes (any one): `cloudforce-one.read`, `cloudforce-one.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;
 
@@ -479,5 +493,7 @@ export type ReprocessResult = {
  * `POST /accounts/{account_id}/cloudforce-one/v2/threat-signals/articles/{article_id}/reprocess`
  *
  * Token permissions (any one): Cloudforce One Write.
+ *
+ * OAuth scopes (any one): `cloudforce-one.write`.
  */
 export declare const reprocess: Operation<ReprocessRequest, ReprocessResult>;

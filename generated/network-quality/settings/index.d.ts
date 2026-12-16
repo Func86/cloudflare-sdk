@@ -16,6 +16,8 @@ export type GetResult = $networkquality.SettingsResult;
  *
  * Token permissions (any one): Network Quality Read, Network Quality Write.
  *
+ * OAuth scopes (any one): `cfspeed.read`, `cfspeed.write`.
+ *
  * @beta
  */
 export declare const get: Operation<GetRequest, GetResult>;
@@ -34,6 +36,8 @@ export type UpdateResult = $networkquality.SettingsResult;
  * `PUT /accounts/{account_id}/networkquality/settings`
  *
  * Token permissions (any one): Network Quality Write.
+ *
+ * OAuth scopes (any one): `cfspeed.write`.
  *
  * @beta
  */

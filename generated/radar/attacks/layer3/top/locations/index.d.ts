@@ -74,6 +74,8 @@ export type OriginResult = {
  * `GET /radar/attacks/layer3/top/locations/origin`
  *
  * Token permissions (any one): User Details Write, User Details Read.
+ *
+ * OAuth scopes (any one): `user-details.read`, `user-details.write`.
  */
 export declare const origin: Operation<OriginRequest, OriginResult>;
 
@@ -150,5 +152,7 @@ export type TargetResult = {
  * `GET /radar/attacks/layer3/top/locations/target`
  *
  * Token permissions (any one): User Details Write, User Details Read.
+ *
+ * OAuth scopes (any one): `user-details.read`, `user-details.write`.
  */
 export declare const target: Operation<TargetRequest, TargetResult>;

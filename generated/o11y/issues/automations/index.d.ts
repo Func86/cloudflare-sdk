@@ -41,6 +41,8 @@ export type CreateResult = {
  *
  * Token permissions (any one): Observability Write, Workers Observability Write.
  *
+ * OAuth scopes (any one): `workers-observability.write`, `observability.write`.
+ *
  * @beta
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
@@ -77,6 +79,8 @@ export type DeleteResult = {
  * `DELETE /accounts/{account_id}/workers/observability/issues/automations/{automationId}`
  *
  * Token permissions (any one): Observability Write, Workers Observability Write.
+ *
+ * OAuth scopes (any one): `workers-observability.write`, `observability.write`.
  *
  * @beta
  */
@@ -116,6 +120,8 @@ export type GetResult = {
  *
  * Token permissions (any one): Observability Write, Observability Read, Workers Metadata Read-Only, Workers Observability Write, Workers Observability Read.
  *
+ * OAuth scopes (any one): `workers-observability.read`, `workers-observability.write`, `observability.read`, `observability.write`, `workers-scripts.metadata_read`.
+ *
  * @beta
  */
 export declare const get: Operation<GetRequest, GetResult>;
@@ -152,6 +158,8 @@ export type ListResult = {
  * `GET /accounts/{account_id}/workers/observability/issues/automations`
  *
  * Token permissions (any one): Observability Write, Observability Read, Workers Metadata Read-Only, Workers Observability Write, Workers Observability Read.
+ *
+ * OAuth scopes (any one): `workers-observability.read`, `workers-observability.write`, `observability.read`, `observability.write`, `workers-scripts.metadata_read`.
  *
  * @beta
  */
@@ -197,6 +205,8 @@ export type UpdateResult = {
  * `PUT /accounts/{account_id}/workers/observability/issues/automations/{automationId}`
  *
  * Token permissions (any one): Observability Write, Workers Observability Write.
+ *
+ * OAuth scopes (any one): `workers-observability.write`, `observability.write`.
  *
  * @beta
  */

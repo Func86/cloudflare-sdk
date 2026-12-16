@@ -19,6 +19,8 @@ export type CancelResult = $email_security.BulkJobDetail;
  *
  * Token permissions (any one): Cloud Email Security: Write.
  *
+ * OAuth scopes (any one): `cloud-email-security.write`.
+ *
  * @beta
  */
 export declare const cancel: Operation<CancelRequest, CancelResult>;
@@ -37,6 +39,8 @@ export type CreateResult = $email_security.BulkJobDetail;
  * `POST /accounts/{account_id}/email-security/investigate/bulk`
  *
  * Token permissions (any one): Cloud Email Security: Write.
+ *
+ * OAuth scopes (any one): `cloud-email-security.write`.
  *
  * @beta
  */
@@ -60,6 +64,8 @@ export type DeleteResult = {
  *
  * Token permissions (any one): Cloud Email Security: Write.
  *
+ * OAuth scopes (any one): `cloud-email-security.write`.
+ *
  * @beta
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
@@ -80,6 +86,8 @@ export type GetResult = $email_security.BulkJobDetail;
  * `GET /accounts/{account_id}/email-security/investigate/bulk/{job_id}`
  *
  * Token permissions (any one): Cloud Email Security: Write, Cloud Email Security: Read.
+ *
+ * OAuth scopes (any one): `cloud-email-security.read`, `cloud-email-security.write`.
  *
  * @beta
  */
@@ -107,6 +115,8 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/email-security/investigate/bulk`
  *
  * Token permissions (any one): Cloud Email Security: Write, Cloud Email Security: Read.
+ *
+ * OAuth scopes (any one): `cloud-email-security.read`, `cloud-email-security.write`.
  *
  * @beta
  */

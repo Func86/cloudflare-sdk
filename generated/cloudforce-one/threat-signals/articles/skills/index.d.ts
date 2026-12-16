@@ -32,6 +32,8 @@ export type GetOutputResult = {
  * `GET /accounts/{account_id}/cloudforce-one/v2/threat-signals/articles/{article_id}/skills/{skill_id}/output`
  *
  * Token permissions (any one): Cloudforce One Write, Cloudforce One Read.
+ *
+ * OAuth scopes (any one): `cloudforce-one.read`, `cloudforce-one.write`.
  */
 export declare const getOutput: Operation<GetOutputRequest, GetOutputResult>;
 
@@ -64,6 +66,8 @@ export type ListResult = {
  * `GET /accounts/{account_id}/cloudforce-one/v2/threat-signals/articles/{article_id}/skills`
  *
  * Token permissions (any one): Cloudforce One Write, Cloudforce One Read.
+ *
+ * OAuth scopes (any one): `cloudforce-one.read`, `cloudforce-one.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;
 
@@ -162,5 +166,7 @@ export type RunResult = {
  * `POST /accounts/{account_id}/cloudforce-one/v2/threat-signals/articles/{article_id}/skills/{skill_id}/run`
  *
  * Token permissions (any one): Cloudforce One Write.
+ *
+ * OAuth scopes (any one): `cloudforce-one.write`.
  */
 export declare const run: Operation<RunRequest, RunResult>;

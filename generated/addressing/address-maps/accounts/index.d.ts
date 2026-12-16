@@ -37,6 +37,8 @@ export type DeleteResult = $addressing.ApiResponseCollection;
  * `DELETE /accounts/{account_id}/addressing/address_maps/{address_map_id}/accounts/{member_account_id}`
  *
  * Token permissions (any one): Address Maps Write.
+ *
+ * OAuth scopes (any one): `address-maps.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };

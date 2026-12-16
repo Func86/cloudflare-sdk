@@ -28,6 +28,8 @@ export type GetResult = $email_security.MessageDetails;
  *
  * Token permissions (any one): Cloud Email Security: Write, Cloud Email Security: Read.
  *
+ * OAuth scopes (any one): `cloud-email-security.read`, `cloud-email-security.write`.
+ *
  * @beta
  */
 export declare const get: Operation<GetRequest, GetResult>;
@@ -83,6 +85,8 @@ export type ListItem = RootItem<ListResult>;
  *
  * Token permissions (any one): Cloud Email Security: Write, Cloud Email Security: Read.
  *
+ * OAuth scopes (any one): `cloud-email-security.read`, `cloud-email-security.write`.
+ *
  * @beta
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
@@ -117,6 +121,8 @@ export type MoveResult = $email_security.MoveResponseItem[];
  *
  * Token permissions (any one): Cloud Email Security: Write.
  *
+ * OAuth scopes (any one): `cloud-email-security.write`.
+ *
  * @beta
  */
 export declare const move: Operation<MoveRequest, MoveResult>;
@@ -146,6 +152,8 @@ export type MoveOneResult = $email_security.MoveResponseItem[];
  *
  * Token permissions (any one): Cloud Email Security: Write.
  *
+ * OAuth scopes (any one): `cloud-email-security.write`.
+ *
  * @beta
  */
 export declare const moveOne: Operation<MoveOneRequest, MoveOneResult>;
@@ -168,6 +176,8 @@ export type ReleaseResult = $email_security.ReleaseResponse[];
  * `POST /accounts/{account_id}/email-security/investigate/release`
  *
  * Token permissions (any one): Cloud Email Security: Write.
+ *
+ * OAuth scopes (any one): `cloud-email-security.write`.
  *
  * @beta
  */

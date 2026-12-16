@@ -35,5 +35,7 @@ export type GetResult = {
  * `GET /radar/traffic_anomalies/locations`
  *
  * Token permissions (any one): User Details Write, User Details Read.
+ *
+ * OAuth scopes (any one): `user-details.read`, `user-details.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;

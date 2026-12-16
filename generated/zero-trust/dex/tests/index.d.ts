@@ -17,6 +17,8 @@ export type CreateResult = $digital_experience_monitoring.DeviceDexTestSchemasHt
  * `POST /accounts/{account_id}/dex/devices/dex_tests`
  *
  * Token permissions (any one): Cloudflare DEX Write.
+ *
+ * OAuth scopes (any one): `teams-dex.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -37,6 +39,8 @@ export type DeleteResult = {
  * `DELETE /accounts/{account_id}/dex/devices/dex_tests/{dex_test_id}`
  *
  * Token permissions (any one): Cloudflare DEX Write.
+ *
+ * OAuth scopes (any one): `teams-dex.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -56,6 +60,8 @@ export type GetResult = $digital_experience_monitoring.DeviceDexTestSchemasHttp;
  * `GET /accounts/{account_id}/dex/devices/dex_tests/{dex_test_id}`
  *
  * Token permissions (any one): Cloudflare DEX Write, Cloudflare DEX Read, Zero Trust Report, Zero Trust Read.
+ *
+ * OAuth scopes (any one): `teams-dex.read`, `teams-dex.write`, `teams.report`, `teams.read`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -81,6 +87,8 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/dex/devices/dex_tests`
  *
  * Token permissions (any one): Cloudflare DEX Write, Cloudflare DEX Read, Zero Trust Report, Zero Trust Read.
+ *
+ * OAuth scopes (any one): `teams-dex.read`, `teams-dex.write`, `teams.report`, `teams.read`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
 
@@ -100,5 +108,7 @@ export type UpdateResult = $digital_experience_monitoring.DeviceDexTestSchemasHt
  * `PUT /accounts/{account_id}/dex/devices/dex_tests/{dex_test_id}`
  *
  * Token permissions (any one): Cloudflare DEX Write.
+ *
+ * OAuth scopes (any one): `teams-dex.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

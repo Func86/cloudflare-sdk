@@ -31,6 +31,8 @@ export type StartResult = $realtimekit.GenericSuccessResponse & {
  *
  * Token permissions (any one): Realtime Admin, Realtime.
  *
+ * OAuth scopes (any one): `realtime.write`, `realtime.admin`.
+ *
  * @beta
  */
 export declare const start: Operation<StartRequest, StartResult>;

@@ -21,6 +21,8 @@ export type EvaluateResult = $flagship.OfrepEvaluationSuccess;
  *
  * Token permissions (any one): Flagship Read, Flagship Write, Flagship Evaluate.
  *
+ * OAuth scopes (any one): `flagship.evaluate`, `flagship.read`, `flagship.write`.
+ *
  * @beta
  */
 export declare const evaluate: Operation<EvaluateRequest, EvaluateResult>;
@@ -49,6 +51,8 @@ export type EvaluateAllResult = $flagship.OfrepBulkEvaluationResponse;
  * Throws an `ApiError` with status 304: Evaluated results have not changed.
  *
  * Token permissions (any one): Flagship Read, Flagship Write, Flagship Evaluate.
+ *
+ * OAuth scopes (any one): `flagship.evaluate`, `flagship.read`, `flagship.write`.
  *
  * @beta
  */

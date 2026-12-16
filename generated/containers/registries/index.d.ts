@@ -23,6 +23,8 @@ export type CreateResult = $cc.CustomerImageRegistry;
  * `POST /accounts/{account_id}/containers/registries`
  *
  * Token permissions (any one): Workers Containers Write.
+ *
+ * OAuth scopes (any one): `containers.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -41,6 +43,8 @@ export type DeleteResult = $cc.ContainersDeleteImageRegistryResponseBody;
  * `DELETE /accounts/{account_id}/containers/registries/{domain}`
  *
  * Token permissions (any one): Workers Containers Write.
+ *
+ * OAuth scopes (any one): `containers.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -58,5 +62,7 @@ export type ListResult = $cc.CustomerImageRegistry[];
  * `GET /accounts/{account_id}/containers/registries`
  *
  * Token permissions (any one): Workers Containers Write, Workers Containers Read.
+ *
+ * OAuth scopes (any one): `containers.read`, `containers.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;

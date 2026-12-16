@@ -27,6 +27,8 @@ export type EventsItem = RootItem<EventsResult>;
  *
  * Token permissions (any one): Observability Write, Observability Read, Workers Metadata Read-Only, Workers Observability Write, Workers Observability Read.
  *
+ * OAuth scopes (any one): `workers-observability.read`, `workers-observability.write`, `observability.read`, `observability.write`, `workers-scripts.metadata_read`.
+ *
  * @beta
  */
 export declare const events: PagedOperation<EventsRequest, EventsResult, EventsItem>;
@@ -50,6 +52,8 @@ export type GetResult = $workers_observability.AgentTraceSummary;
  * `GET /accounts/{account_id}/workers/observability/agents/traces/{traceId}`
  *
  * Token permissions (any one): Observability Write, Observability Read, Workers Metadata Read-Only, Workers Observability Write, Workers Observability Read.
+ *
+ * OAuth scopes (any one): `workers-observability.read`, `workers-observability.write`, `observability.read`, `observability.write`, `workers-scripts.metadata_read`.
  *
  * @beta
  */
@@ -81,6 +85,8 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/workers/observability/agents/traces`
  *
  * Token permissions (any one): Observability Write, Observability Read, Workers Metadata Read-Only, Workers Observability Write, Workers Observability Read.
+ *
+ * OAuth scopes (any one): `workers-observability.read`, `workers-observability.write`, `observability.read`, `observability.write`, `workers-scripts.metadata_read`.
  *
  * @beta
  */

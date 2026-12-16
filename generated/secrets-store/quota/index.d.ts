@@ -16,6 +16,8 @@ export type GetResult = $secrets_store.SecretsUsageObject;
  *
  * Token permissions (any one): Secrets Store Write, Secrets Store Read.
  *
+ * OAuth scopes (any one): `secrets-store.read`, `secrets-store.write`.
+ *
  * @beta
  */
 export declare const get: Operation<GetRequest, GetResult>;

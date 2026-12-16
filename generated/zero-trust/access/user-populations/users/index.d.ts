@@ -18,6 +18,8 @@ export type CreateResult = $access.ScimUser;
  * `POST /accounts/{account_id}/access/user_populations/{user_population_id}/users`
  *
  * Token permissions (any one): Access: Organizations Write, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write.
+ *
+ * OAuth scopes (any one): `access-org.write`, `access-acct.write`, `teams.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -38,6 +40,8 @@ export type DeleteResult = void;
  * `DELETE /accounts/{account_id}/access/user_populations/{user_population_id}/users/{user_id}`
  *
  * Token permissions (any one): Access: Organizations Write, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write.
+ *
+ * OAuth scopes (any one): `access-org.write`, `access-acct.write`, `teams.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -63,6 +67,8 @@ export type GetResult = $access.ScimUser;
  * `GET /accounts/{account_id}/access/user_populations/{user_population_id}/users/{user_id}`
  *
  * Token permissions (any one): Access: Organizations Write, Access: Organizations Revoke, Access: Organizations Read, Access: Organizations, Identity Providers, and Groups Revoke, Zero Trust Read, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write, Access: Organizations, Identity Providers, and Groups Read.
+ *
+ * OAuth scopes (any one): `access-org.read`, `access-acct.revoke`, `access-org.revoke`, `access-org.write`, `access-acct.read`, `access-acct.write`, `teams.read`, `teams.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -91,6 +97,8 @@ export type ListResult = $access.ScimUserListResponse;
  * `GET /accounts/{account_id}/access/user_populations/{user_population_id}/users`
  *
  * Token permissions (any one): Access: Organizations Write, Access: Organizations Revoke, Access: Organizations Read, Access: Organizations, Identity Providers, and Groups Revoke, Zero Trust Read, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write, Access: Organizations, Identity Providers, and Groups Read.
+ *
+ * OAuth scopes (any one): `access-org.read`, `access-acct.revoke`, `access-org.revoke`, `access-org.write`, `access-acct.read`, `access-acct.write`, `teams.read`, `teams.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;
 
@@ -112,6 +120,8 @@ export type ReplaceResult = $access.ScimUser;
  * `PUT /accounts/{account_id}/access/user_populations/{user_population_id}/users/{user_id}`
  *
  * Token permissions (any one): Access: Organizations Write, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write.
+ *
+ * OAuth scopes (any one): `access-org.write`, `access-acct.write`, `teams.write`.
  */
 export declare const replace: Operation<ReplaceRequest, ReplaceResult>;
 
@@ -133,5 +143,7 @@ export type UpdateResult = $access.ScimUser;
  * `PATCH /accounts/{account_id}/access/user_populations/{user_population_id}/users/{user_id}`
  *
  * Token permissions (any one): Access: Organizations Write, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write.
+ *
+ * OAuth scopes (any one): `access-org.write`, `access-acct.write`, `teams.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

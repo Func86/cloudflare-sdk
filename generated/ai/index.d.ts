@@ -31,6 +31,8 @@ export type GetModelSchemaResult = {
  * `GET /accounts/{account_id}/ai/models/schema`
  *
  * Token permissions (any one): Workers AI Metadata Read, AI Search Index Engine, Auto Rag Write Run Engine, Workers AI Write, Workers AI Read.
+ *
+ * OAuth scopes (any one): `workers_ai.metadata_read`, `ai.read`, `ai.write`, `ai-search.index`, `rag.run`.
  */
 export declare const getModelSchema: Operation<GetModelSchemaRequest, GetModelSchemaResult>;
 
@@ -50,6 +52,8 @@ export type ListMarkdownSupportedFormatsResult = {
  * `GET /accounts/{account_id}/ai/tomarkdown/supported`
  *
  * Token permissions (any one): Workers AI Metadata Read, AI Search Index Engine, Auto Rag Write Run Engine, Workers AI Write, Workers AI Read.
+ *
+ * OAuth scopes (any one): `workers_ai.metadata_read`, `ai.read`, `ai.write`, `ai-search.index`, `rag.run`.
  */
 export declare const listMarkdownSupportedFormats: Operation<ListMarkdownSupportedFormatsRequest, ListMarkdownSupportedFormatsResult>;
 
@@ -88,6 +92,8 @@ export type RunResult = { [key: string]: unknown };
  * `POST /accounts/{account_id}/ai/run`
  *
  * Token permissions (any one): AI Search Index Engine, Auto Rag Write Run Engine, Workers AI Write, Workers AI Read.
+ *
+ * OAuth scopes (any one): `ai.read`, `ai.write`, `ai-search.index`, `rag.run`.
  */
 export declare const run: Operation<RunRequest, RunResult>;
 
@@ -444,6 +450,8 @@ export type RunModelResult = {
  * `POST /accounts/{account_id}/ai/run/{model_name}`
  *
  * Token permissions (any one): AI Search Index Engine, Auto Rag Write Run Engine, Workers AI Write, Workers AI Read.
+ *
+ * OAuth scopes (any one): `ai.read`, `ai.write`, `ai-search.index`, `rag.run`.
  */
 export declare const runModel: Operation<RunModelRequest, RunModelResult>;
 
@@ -470,6 +478,8 @@ export type ToMarkdownResult = {
  * `POST /accounts/{account_id}/ai/tomarkdown`
  *
  * Token permissions (any one): AI Search Index Engine, Auto Rag Write Run Engine, Workers AI Write, Workers AI Read.
+ *
+ * OAuth scopes (any one): `ai.read`, `ai.write`, `ai-search.index`, `rag.run`.
  */
 export declare const toMarkdown: Operation<ToMarkdownRequest, ToMarkdownResult>;
 
@@ -510,5 +520,7 @@ export type WebsearchResult = {
  * `POST /accounts/{account_id}/ai/websearch`
  *
  * Token permissions (any one): AI Search Index Engine, Auto Rag Write Run Engine, Workers AI Write, Workers AI Read.
+ *
+ * OAuth scopes (any one): `ai.read`, `ai.write`, `ai-search.index`, `rag.run`.
  */
 export declare const websearch: Operation<WebsearchRequest, WebsearchResult>;

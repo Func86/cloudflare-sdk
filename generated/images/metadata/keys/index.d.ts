@@ -17,5 +17,7 @@ export type ListResult = {
  * `GET /accounts/{account_id}/images/v2/metadata/keys`
  *
  * Token permissions (any one): Images Metadata Read, Images Read, Images Write.
+ *
+ * OAuth scopes (any one): `images.metadata_read`, `images.read`, `images.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;

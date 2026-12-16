@@ -65,6 +65,8 @@ export type ListItem = RootItem<ListResult>;
  *
  * Token permissions (any one): Memberships Write, Memberships Read.
  *
+ * OAuth scopes (any one): `memberships.read`, `memberships.write`.
+ *
  * @deprecated This endpoint and its related APIs are deprecated in favor of the `/accounts` equivalent APIs, which have a broader range of features and are backwards compatible with these API.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;

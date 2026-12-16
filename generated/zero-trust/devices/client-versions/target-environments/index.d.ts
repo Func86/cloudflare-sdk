@@ -15,6 +15,8 @@ export type ListResult = $teams_devices.TargetEnvironmentInfo[];
  *
  * Token permissions (any one): Zero Trust Read, Zero Trust Write.
  *
+ * OAuth scopes (any one): `teams.read`, `teams.write`.
+ *
  * @beta
  */
 export declare const list: Operation<ListRequest, ListResult>;

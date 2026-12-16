@@ -36,6 +36,8 @@ export type GetResult = {
  *
  * Token permissions (any one): Artifacts Read.
  *
+ * OAuth scopes (any one): `artifacts.read`, `artifacts.write`, `ai-search.index`.
+ *
  * @beta
  */
 export declare const get: Operation<GetRequest, GetResult>;

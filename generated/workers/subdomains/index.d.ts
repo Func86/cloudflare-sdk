@@ -15,6 +15,8 @@ export type DeleteResult = void;
  * `DELETE /accounts/{account_id}/workers/subdomain`
  *
  * Token permissions (any one): Workers Admin, Workers Scripts Write.
+ *
+ * OAuth scopes (any one): `workers-scripts.write`, `workers-scripts.admin`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -32,6 +34,8 @@ export type GetResult = $workers.Subdomain2;
  * `GET /accounts/{account_id}/workers/subdomain`
  *
  * Token permissions (any one): Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Workers Scripts Write, Workers Scripts Read.
+ *
+ * OAuth scopes (any one): `workers-scripts.read`, `workers-scripts.write`, `workers-scripts.content_read`, `workers-scripts.metadata_read`, `workers-scripts.edit`, `workers-scripts.admin`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -49,5 +53,7 @@ export type UpdateResult = $workers.Subdomain2;
  * `PUT /accounts/{account_id}/workers/subdomain`
  *
  * Token permissions (any one): Workers Admin, Workers Scripts Write.
+ *
+ * OAuth scopes (any one): `workers-scripts.write`, `workers-scripts.admin`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

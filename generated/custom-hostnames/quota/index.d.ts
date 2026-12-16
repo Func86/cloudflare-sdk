@@ -15,5 +15,7 @@ export type GetResult = $tls_certificates_and_hostnames.CustomHostnameQuota;
  * `GET /zones/{zone_id}/custom_hostnames/quota`
  *
  * Token permissions (any one): SSL and Certificates Write, SSL and Certificates Read.
+ *
+ * OAuth scopes (any one): `ssl-and-certificates.read`, `ssl-and-certificates.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;

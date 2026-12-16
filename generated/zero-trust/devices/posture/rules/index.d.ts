@@ -30,6 +30,8 @@ export type CreateResult = $teams_devices.DevicePostureRules;
  * `POST /accounts/{account_id}/devices/posture`
  *
  * Token permissions (any one): Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -50,6 +52,8 @@ export type DeleteResult = {
  * `DELETE /accounts/{account_id}/devices/posture/{rule_id}`
  *
  * Token permissions (any one): Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -112,5 +116,7 @@ export type UpdateResult = $teams_devices.DevicePostureRules;
  * `PUT /accounts/{account_id}/devices/posture/{rule_id}`
  *
  * Token permissions (any one): Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

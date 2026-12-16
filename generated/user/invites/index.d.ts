@@ -15,6 +15,8 @@ export type GetResult = $iam.UserInvite;
  * `GET /user/invites/{invite_id}`
  *
  * Token permissions (any one): Memberships Write, Memberships Read.
+ *
+ * OAuth scopes (any one): `memberships.read`, `memberships.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -28,6 +30,8 @@ export type ListResult = $iam.UserInvite[];
  * `GET /user/invites`
  *
  * Token permissions (any one): Memberships Write, Memberships Read.
+ *
+ * OAuth scopes (any one): `memberships.read`, `memberships.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;
 
@@ -48,5 +52,7 @@ export type RespondResult = $iam.UserInvite;
  * `PATCH /user/invites/{invite_id}`
  *
  * Token permissions (any one): Memberships Write.
+ *
+ * OAuth scopes (any one): `memberships.write`.
  */
 export declare const respond: Operation<RespondRequest, RespondResult>;

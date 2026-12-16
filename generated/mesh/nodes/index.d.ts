@@ -26,6 +26,8 @@ export type CreateResult = $tunnel.WarpConnectorTunnel;
  * `POST /accounts/{account_id}/warp_connector`
  *
  * Token permissions (any one): Cloudflare One Connectors Write, Cloudflare One Connector: WARP Write.
+ *
+ * OAuth scopes (any one): `teams-connector-warp.write`, `teams-connectors.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -44,6 +46,8 @@ export type DeleteResult = $tunnel.WarpConnectorTunnel;
  * `DELETE /accounts/{account_id}/warp_connector/{tunnel_id}`
  *
  * Token permissions (any one): Cloudflare One Connectors Write, Cloudflare One Connector: WARP Write.
+ *
+ * OAuth scopes (any one): `teams-connector-warp.write`, `teams-connectors.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -69,6 +73,8 @@ export type EditResult = $tunnel.WarpConnectorTunnel;
  * `PATCH /accounts/{account_id}/warp_connector/{tunnel_id}`
  *
  * Token permissions (any one): Cloudflare One Connectors Write, Cloudflare One Connector: WARP Write.
+ *
+ * OAuth scopes (any one): `teams-connector-warp.write`, `teams-connectors.write`.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 
@@ -90,6 +96,8 @@ export type FailoverResult = null;
  * `PUT /accounts/{account_id}/warp_connector/{tunnel_id}/failover`
  *
  * Token permissions (any one): Cloudflare One Connectors Write, Cloudflare One Connector: WARP Write.
+ *
+ * OAuth scopes (any one): `teams-connector-warp.write`, `teams-connectors.write`.
  */
 export declare const failover: Operation<FailoverRequest, FailoverResult>;
 
@@ -108,6 +116,8 @@ export type GetResult = $tunnel.WarpConnectorTunnel;
  * `GET /accounts/{account_id}/warp_connector/{tunnel_id}`
  *
  * Token permissions (any one): Cloudflare One Connectors Write, Cloudflare One Connectors Read, Cloudflare One Connector: WARP Write, Cloudflare One Connector: WARP Read.
+ *
+ * OAuth scopes (any one): `teams-connector-warp.read`, `teams-connector-warp.write`, `teams-connectors.read`, `teams-connectors.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -143,5 +153,7 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/warp_connector`
  *
  * Token permissions (any one): Cloudflare One Connectors Write, Cloudflare One Connectors Read, Cloudflare One Connector: WARP Write, Cloudflare One Connector: WARP Read.
+ *
+ * OAuth scopes (any one): `teams-connector-warp.read`, `teams-connector-warp.write`, `teams-connectors.read`, `teams-connectors.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;

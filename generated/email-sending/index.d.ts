@@ -19,6 +19,8 @@ export type GetResult = Uint8Array;
  * `GET /accounts/{account_id}/email/sending/messages/{message_id}`
  *
  * Token permissions (any one): Email Sending Write, Email Sending Read.
+ *
+ * OAuth scopes (any one): `email-sending.read`, `email-sending.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -36,6 +38,8 @@ export type SendResult = $email_sending.EmailSendResponse;
  * `POST /accounts/{account_id}/email/sending/send`
  *
  * Token permissions (any one): Email Sending Write.
+ *
+ * OAuth scopes (any one): `email-sending.write`.
  */
 export declare const send: Operation<SendRequest, SendResult>;
 
@@ -53,5 +57,7 @@ export type SendRawResult = $email_sending.EmailSendResponse;
  * `POST /accounts/{account_id}/email/sending/send_raw`
  *
  * Token permissions (any one): Email Sending Write.
+ *
+ * OAuth scopes (any one): `email-sending.write`.
  */
 export declare const sendRaw: Operation<SendRawRequest, SendRawResult>;

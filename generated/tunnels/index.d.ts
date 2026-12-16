@@ -27,6 +27,8 @@ export type CreateResult = $tunnel.CfdTunnel;
  * `POST /accounts/{account_id}/cfd_tunnel`
  *
  * Token permissions (any one): Cloudflare One Connectors Write, Cloudflare One Connector: cloudflared Write, Cloudflare Tunnel Write.
+ *
+ * OAuth scopes (any one): `teams-connector-cloudflared.write`, `teams-connectors.write`, `argotunnel.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -45,6 +47,8 @@ export type DeleteResult = $tunnel.CfdTunnel;
  * `DELETE /accounts/{account_id}/cfd_tunnel/{tunnel_id}`
  *
  * Token permissions (any one): Cloudflare One Connectors Write, Cloudflare One Connector: cloudflared Write, Cloudflare Tunnel Write.
+ *
+ * OAuth scopes (any one): `teams-connector-cloudflared.write`, `teams-connectors.write`, `argotunnel.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -70,6 +74,8 @@ export type EditResult = $tunnel.CfdTunnel;
  * `PATCH /accounts/{account_id}/cfd_tunnel/{tunnel_id}`
  *
  * Token permissions (any one): Cloudflare One Connectors Write, Cloudflare One Connector: cloudflared Write, Cloudflare Tunnel Write.
+ *
+ * OAuth scopes (any one): `teams-connector-cloudflared.write`, `teams-connectors.write`, `argotunnel.write`.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 
@@ -88,6 +94,8 @@ export type GetResult = $tunnel.CfdTunnel;
  * `GET /accounts/{account_id}/cfd_tunnel/{tunnel_id}`
  *
  * Token permissions (any one): Connectivity Directory Read, Connectivity Directory Bind, Connectivity Directory Admin, Cloudflare One Connectors Write, Cloudflare One Connectors Read, Cloudflare One Connector: cloudflared Write, Cloudflare One Connector: cloudflared Read, Cloudflare Tunnel Write, Cloudflare Tunnel Read.
+ *
+ * OAuth scopes (any one): `teams-connector-cloudflared.read`, `teams-connectors.read`, `connectivity-directory.read`, `argotunnel.read`, `connectivity-directory.bind`, `teams-connector-cloudflared.write`, `connectivity-directory.admin`, `teams-connectors.write`, `argotunnel.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -123,6 +131,8 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/cfd_tunnel`
  *
  * Token permissions (any one): Connectivity Directory Read, Connectivity Directory Bind, Connectivity Directory Admin, Cloudflare One Connectors Write, Cloudflare One Connectors Read, Cloudflare One Connector: cloudflared Write, Cloudflare One Connector: cloudflared Read, Cloudflare Tunnel Write, Cloudflare Tunnel Read.
+ *
+ * OAuth scopes (any one): `teams-connector-cloudflared.read`, `teams-connectors.read`, `connectivity-directory.read`, `argotunnel.read`, `connectivity-directory.bind`, `teams-connector-cloudflared.write`, `connectivity-directory.admin`, `teams-connectors.write`, `argotunnel.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
 
@@ -160,5 +170,7 @@ export type ListAllItem = RootItem<ListAllResult>;
  * `GET /accounts/{account_id}/tunnels`
  *
  * Token permissions (any one): Connectivity Directory Read, Connectivity Directory Bind, Connectivity Directory Admin, Cloudflare One Connectors Write, Cloudflare One Connectors Read, Cloudflare One Connector: cloudflared Write, Cloudflare One Connector: cloudflared Read, Cloudflare Tunnel Write, Cloudflare Tunnel Read.
+ *
+ * OAuth scopes (any one): `teams-connector-cloudflared.read`, `teams-connectors.read`, `connectivity-directory.read`, `argotunnel.read`, `connectivity-directory.bind`, `teams-connector-cloudflared.write`, `connectivity-directory.admin`, `teams-connectors.write`, `argotunnel.write`.
  */
 export declare const listAll: PagedOperation<ListAllRequest, ListAllResult, ListAllItem>;

@@ -22,6 +22,8 @@ export type CreateResult = {
  * `POST /accounts/{account_id}/access/policy-tests`
  *
  * Token permissions (any one): Access: Policy Test Write.
+ *
+ * OAuth scopes (any one): `access-policy-test.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -61,5 +63,7 @@ export type GetResult = {
  * `GET /accounts/{account_id}/access/policy-tests/{policy_test_id}`
  *
  * Token permissions (any one): Access: Policy Test Write, Access: Policy Test Read.
+ *
+ * OAuth scopes (any one): `access-policy-test.read`, `access-policy-test.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;

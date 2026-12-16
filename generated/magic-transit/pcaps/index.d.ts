@@ -18,6 +18,8 @@ export type CreateResult = $magic_visibility_pcaps.PcapsResponseSimple | $magic_
  * `POST /accounts/{account_id}/pcaps`
  *
  * Token permissions (any one): Magic Firewall Packet Captures - Write PCAPs API.
+ *
+ * OAuth scopes (any one): `pcaps-api.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -36,6 +38,8 @@ export type GetResult = $magic_visibility_pcaps.PcapsResponseSimple | $magic_vis
  * `GET /accounts/{account_id}/pcaps/{pcap_id}`
  *
  * Token permissions (any one): Magic Firewall Packet Captures - Write PCAPs API, Magic Firewall Packet Captures - Read PCAPs API.
+ *
+ * OAuth scopes (any one): `pcaps-api.read`, `pcaps-api.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -52,6 +56,8 @@ export type ListResult = ($magic_visibility_pcaps.PcapsResponseSimple | $magic_v
  * `GET /accounts/{account_id}/pcaps`
  *
  * Token permissions (any one): Magic Firewall Packet Captures - Write PCAPs API, Magic Firewall Packet Captures - Read PCAPs API.
+ *
+ * OAuth scopes (any one): `pcaps-api.read`, `pcaps-api.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;
 
@@ -70,5 +76,7 @@ export type StopResult = void;
  * `PUT /accounts/{account_id}/pcaps/{pcap_id}/stop`
  *
  * Token permissions (any one): Magic Firewall Packet Captures - Write PCAPs API.
+ *
+ * OAuth scopes (any one): `pcaps-api.write`.
  */
 export declare const stop: Operation<StopRequest, StopResult>;

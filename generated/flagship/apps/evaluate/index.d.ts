@@ -22,6 +22,8 @@ export type GetResult = $flagship.EvaluationResult;
  *
  * Token permissions (any one): Flagship Read, Flagship Write, Flagship Evaluate.
  *
+ * OAuth scopes (any one): `flagship.evaluate`, `flagship.read`, `flagship.write`.
+ *
  * @beta
  */
 export declare const get: Operation<GetRequest, GetResult>;

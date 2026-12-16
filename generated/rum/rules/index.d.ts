@@ -22,6 +22,8 @@ export type BulkCreateResult = {
  * `POST /accounts/{account_id}/rum/v2/{ruleset_id}/rules`
  *
  * Token permissions (any one): Account Settings Write.
+ *
+ * OAuth scopes (any one): `account-settings.write`.
  */
 export declare const bulkCreate: Operation<BulkCreateRequest, BulkCreateResult>;
 
@@ -41,6 +43,8 @@ export type CreateResult = $rum.Rule;
  * `POST /accounts/{account_id}/rum/v2/{ruleset_id}/rule`
  *
  * Token permissions (any one): Account Settings Write.
+ *
+ * OAuth scopes (any one): `account-settings.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -64,6 +68,8 @@ export type DeleteResult = {
  * `DELETE /accounts/{account_id}/rum/v2/{ruleset_id}/rule/{rule_id}`
  *
  * Token permissions (any one): Account Settings Write.
+ *
+ * OAuth scopes (any one): `account-settings.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -87,6 +93,8 @@ export type ListResult = {
  * `GET /accounts/{account_id}/rum/v2/{ruleset_id}/rules`
  *
  * Token permissions (any one): Account Settings Read.
+ *
+ * OAuth scopes (any one): `account-settings.read`.
  */
 export declare const list: Operation<ListRequest, ListResult>;
 
@@ -108,5 +116,7 @@ export type UpdateResult = $rum.Rule;
  * `PUT /accounts/{account_id}/rum/v2/{ruleset_id}/rule/{rule_id}`
  *
  * Token permissions (any one): Account Settings Write.
+ *
+ * OAuth scopes (any one): `account-settings.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

@@ -19,6 +19,8 @@ export type CreateResult = $addressing.ServiceBinding;
  * `POST /accounts/{account_id}/addressing/prefixes/{prefix_id}/bindings`
  *
  * Token permissions (any one): IP Prefixes: Write.
+ *
+ * OAuth scopes (any one): `ip-prefix.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -39,6 +41,8 @@ export type DeleteResult = $addressing.ApiResponseCommon;
  * `DELETE /accounts/{account_id}/addressing/prefixes/{prefix_id}/bindings/{binding_id}`
  *
  * Token permissions (any one): IP Prefixes: Write.
+ *
+ * OAuth scopes (any one): `ip-prefix.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -60,6 +64,8 @@ export type GetResult = $addressing.ServiceBinding;
  * `GET /accounts/{account_id}/addressing/prefixes/{prefix_id}/bindings/{binding_id}`
  *
  * Token permissions (any one): IP Prefixes: Write, IP Prefixes: Read.
+ *
+ * OAuth scopes (any one): `ip-prefix.read`, `ip-prefix.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -79,5 +85,7 @@ export type ListResult = $addressing.ServiceBinding[];
  * `GET /accounts/{account_id}/addressing/prefixes/{prefix_id}/bindings`
  *
  * Token permissions (any one): IP Prefixes: Write, IP Prefixes: Read.
+ *
+ * OAuth scopes (any one): `ip-prefix.read`, `ip-prefix.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;

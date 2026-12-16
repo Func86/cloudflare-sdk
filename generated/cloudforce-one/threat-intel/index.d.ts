@@ -71,5 +71,7 @@ export type SearchResult = {
  * `POST /accounts/{account_id}/cloudforce-one/v2/search`
  *
  * Token permissions (any one): Cloudforce One Write.
+ *
+ * OAuth scopes (any one): `cloudforce-one.write`.
  */
 export declare const search: Operation<SearchRequest, SearchResult>;

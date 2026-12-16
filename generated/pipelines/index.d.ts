@@ -34,6 +34,8 @@ export type CreateResult = {
  * `POST /accounts/{account_id}/pipelines/v1/pipelines`
  *
  * Token permissions (any one): Pipelines Write.
+ *
+ * OAuth scopes (any one): `pipelines.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -69,6 +71,8 @@ export type GetResult = $cloudflare_pipelines.PipelineExtended;
  * `GET /accounts/{account_id}/pipelines/v1/pipelines/{pipeline_id}`
  *
  * Token permissions (any one): Pipelines Write, Pipelines Read.
+ *
+ * OAuth scopes (any one): `pipelines.read`, `pipelines.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -127,6 +131,8 @@ export type LegacyCreateResult = $cloudflare_pipelines.WorkersPipelinesPipeline;
  *
  * Token permissions (any one): Pipelines Write.
  *
+ * OAuth scopes (any one): `pipelines.write`.
+ *
  * @deprecated
  */
 export declare const legacyCreate: Operation<LegacyCreateRequest, LegacyCreateResult>;
@@ -147,6 +153,8 @@ export type LegacyDeleteResult = void;
  *
  * Token permissions (any one): Pipelines Write.
  *
+ * OAuth scopes (any one): `pipelines.write`.
+ *
  * @deprecated
  */
 export declare const legacyDelete: Operation<LegacyDeleteRequest, LegacyDeleteResult>;
@@ -166,6 +174,8 @@ export type LegacyGetResult = $cloudflare_pipelines.WorkersPipelinesPipeline;
  * `GET /accounts/{account_id}/pipelines/{pipeline_name}`
  *
  * Token permissions (any one): Pipelines Write, Pipelines Read.
+ *
+ * OAuth scopes (any one): `pipelines.read`, `pipelines.write`.
  *
  * @deprecated
  */
@@ -204,6 +214,8 @@ export type LegacyListResult = {
  * `GET /accounts/{account_id}/pipelines`
  *
  * Token permissions (any one): Pipelines Write, Pipelines Read.
+ *
+ * OAuth scopes (any one): `pipelines.read`, `pipelines.write`.
  *
  * @deprecated
  */
@@ -266,6 +278,8 @@ export type LegacyUpdateResult = $cloudflare_pipelines.WorkersPipelinesPipeline;
  *
  * Token permissions (any one): Pipelines Write.
  *
+ * OAuth scopes (any one): `pipelines.write`.
+ *
  * @deprecated
  */
 export declare const legacyUpdate: Operation<LegacyUpdateRequest, LegacyUpdateResult>;
@@ -299,6 +313,8 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/pipelines/v1/pipelines`
  *
  * Token permissions (any one): Pipelines Write, Pipelines Read.
+ *
+ * OAuth scopes (any one): `pipelines.read`, `pipelines.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
 
@@ -317,6 +333,8 @@ export type UpdateTablesResult = $cloudflare_pipelines.PipelineExtended;
  * `POST /accounts/{account_id}/pipelines/v1/pipelines/{pipeline_id}/update_tables`
  *
  * Token permissions (any one): Pipelines Write.
+ *
+ * OAuth scopes (any one): `pipelines.write`.
  */
 export declare const updateTables: Operation<UpdateTablesRequest, UpdateTablesResult>;
 
@@ -347,5 +365,7 @@ export type ValidateSqlResult = {
  * `POST /accounts/{account_id}/pipelines/v1/validate_sql`
  *
  * Token permissions (any one): Pipelines Write.
+ *
+ * OAuth scopes (any one): `pipelines.write`.
  */
 export declare const validateSql: Operation<ValidateSqlRequest, ValidateSqlResult>;

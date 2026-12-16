@@ -15,5 +15,7 @@ export type GetResult = $iam.ScimServiceProviderConfig;
  * `GET /accounts/{account_id}/scim/v2/ServiceProviderConfig`
  *
  * Token permissions (any one): SCIM Provisioning, Account Settings Write, Account Settings Read.
+ *
+ * OAuth scopes (any one): `scim-provisioning.write`, `account-settings.read`, `account-settings.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;

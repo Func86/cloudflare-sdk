@@ -17,6 +17,8 @@ export type CreateResult = $magic_visibility_mnm.MnmRule;
  * `POST /accounts/{account_id}/mnm/rules`
  *
  * Token permissions (any one): Magic Network Monitoring Admin.
+ *
+ * OAuth scopes (any one): `fbm.admin`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -34,6 +36,8 @@ export type DeleteResult = $magic_visibility_mnm.MnmRule;
  * `DELETE /accounts/{account_id}/mnm/rules/{rule_id}`
  *
  * Token permissions (any one): Magic Network Monitoring Admin.
+ *
+ * OAuth scopes (any one): `fbm.admin`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -53,6 +57,8 @@ export type EditResult = $magic_visibility_mnm.MnmRule;
  * `PATCH /accounts/{account_id}/mnm/rules/{rule_id}`
  *
  * Token permissions (any one): Magic Network Monitoring Admin, Magic Network Monitoring Config Write.
+ *
+ * OAuth scopes (any one): `fbm.write`, `fbm.admin`.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 
@@ -70,6 +76,8 @@ export type GetResult = $magic_visibility_mnm.MnmRule;
  * `GET /accounts/{account_id}/mnm/rules/{rule_id}`
  *
  * Token permissions (any one): Magic Network Monitoring Admin, Magic Network Monitoring Config Write, Magic Network Monitoring Config Read.
+ *
+ * OAuth scopes (any one): `fbm.read`, `fbm.write`, `fbm.admin`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -85,6 +93,8 @@ export type ListResult = $magic_visibility_mnm.MnmRule[] | null;
  * `GET /accounts/{account_id}/mnm/rules`
  *
  * Token permissions (any one): Magic Network Monitoring Admin, Magic Network Monitoring Config Write, Magic Network Monitoring Config Read.
+ *
+ * OAuth scopes (any one): `fbm.read`, `fbm.write`, `fbm.admin`.
  */
 export declare const list: Operation<ListRequest, ListResult>;
 
@@ -101,5 +111,7 @@ export type UpdateResult = $magic_visibility_mnm.MnmRule;
  * `PUT /accounts/{account_id}/mnm/rules`
  *
  * Token permissions (any one): Magic Network Monitoring Admin, Magic Network Monitoring Config Write.
+ *
+ * OAuth scopes (any one): `fbm.write`, `fbm.admin`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

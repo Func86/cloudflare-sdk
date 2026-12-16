@@ -15,5 +15,7 @@ export type EditResult = $access.Seats[];
  * `PATCH /accounts/{account_id}/access/seats`
  *
  * Token permissions (any one): Access: Users Write, Zero Trust: Seats Write, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write.
+ *
+ * OAuth scopes (any one): `access-seats.write`, `access-users.write`, `access-acct.write`, `teams.write`.
  */
 export declare const edit: Operation<EditRequest, EditResult>;

@@ -16,6 +16,8 @@ export type CreateResult = $rum.Site;
  * `POST /accounts/{account_id}/rum/site_info`
  *
  * Token permissions (any one): Account Settings Write.
+ *
+ * OAuth scopes (any one): `account-settings.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -37,6 +39,8 @@ export type DeleteResult = {
  * `DELETE /accounts/{account_id}/rum/site_info/{site_id}`
  *
  * Token permissions (any one): Account Settings Write.
+ *
+ * OAuth scopes (any one): `account-settings.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -56,6 +60,8 @@ export type GetResult = $rum.Site;
  * `GET /accounts/{account_id}/rum/site_info/{site_id}`
  *
  * Token permissions (any one): Account Settings Read.
+ *
+ * OAuth scopes (any one): `account-settings.read`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -79,6 +85,8 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/rum/site_info/list`
  *
  * Token permissions (any one): Account Settings Read.
+ *
+ * OAuth scopes (any one): `account-settings.read`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
 
@@ -97,6 +105,8 @@ export type ListSiteTagsResult = $rum.SiteTag[];
  * `GET /accounts/{account_id}/rum/site_info/site_tag/list`
  *
  * Token permissions (any one): Account Settings Read.
+ *
+ * OAuth scopes (any one): `account-settings.read`.
  */
 export declare const listSiteTags: Operation<ListSiteTagsRequest, ListSiteTagsResult>;
 
@@ -113,6 +123,8 @@ export type ListZoneTagsResult = $rum.ZoneTag[];
  * `GET /accounts/{account_id}/rum/site_info/zone_tag/list`
  *
  * Token permissions (any one): Account Settings Read.
+ *
+ * OAuth scopes (any one): `account-settings.read`.
  */
 export declare const listZoneTags: Operation<ListZoneTagsRequest, ListZoneTagsResult>;
 
@@ -132,6 +144,8 @@ export type UpdateResult = $rum.Site;
  * `PUT /accounts/{account_id}/rum/site_info/{site_id}`
  *
  * Token permissions (any one): Account Settings Write.
+ *
+ * OAuth scopes (any one): `account-settings.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;
 
@@ -150,5 +164,7 @@ export type ValidateHostnameResult = { [key: string]: unknown };
  * `GET /accounts/{account_id}/rum/site_info/validate/{hostname}`
  *
  * Token permissions (any one): Account Settings Read.
+ *
+ * OAuth scopes (any one): `account-settings.read`.
  */
 export declare const validateHostname: Operation<ValidateHostnameRequest, ValidateHostnameResult>;

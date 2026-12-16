@@ -15,6 +15,8 @@ export type CreateResult = $mconn.CustomerConnector;
  * `POST /accounts/{account_id}/magic/connectors`
  *
  * Token permissions (any one): Magic WAN Write.
+ *
+ * OAuth scopes (any one): `magic-wan.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -31,6 +33,8 @@ export type DeleteResult = $mconn.CustomerConnector;
  * `DELETE /accounts/{account_id}/magic/connectors/{connector_id}`
  *
  * Token permissions (any one): Magic WAN Write.
+ *
+ * OAuth scopes (any one): `magic-wan.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -49,6 +53,8 @@ export type EditResult = $mconn.CustomerConnector;
  * `PATCH /accounts/{account_id}/magic/connectors/{connector_id}`
  *
  * Token permissions (any one): Magic WAN Write.
+ *
+ * OAuth scopes (any one): `magic-wan.write`.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 
@@ -65,6 +71,8 @@ export type GetResult = $mconn.CustomerConnector;
  * `GET /accounts/{account_id}/magic/connectors/{connector_id}`
  *
  * Token permissions (any one): Magic WAN Write, Magic WAN Read.
+ *
+ * OAuth scopes (any one): `magic-wan.read`, `magic-wan.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -82,6 +90,8 @@ export type ListResult = $mconn.CustomerConnector[];
  * `GET /accounts/{account_id}/magic/connectors`
  *
  * Token permissions (any one): Magic WAN Write, Magic WAN Read.
+ *
+ * OAuth scopes (any one): `magic-wan.read`, `magic-wan.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;
 
@@ -99,5 +109,7 @@ export type UpdateResult = $mconn.CustomerConnector;
  * `PUT /accounts/{account_id}/magic/connectors/{connector_id}`
  *
  * Token permissions (any one): Magic WAN Write.
+ *
+ * OAuth scopes (any one): `magic-wan.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

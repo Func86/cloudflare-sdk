@@ -42,6 +42,8 @@ export type CreateResult = {
  * `POST /accounts/{account_id}/browser-rendering/devtools/browser`
  *
  * Token permissions (any one): AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
+ *
+ * OAuth scopes (any one): `browser-rendering.write`, `ai-search.index`, `rag.run`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -62,6 +64,8 @@ export type DeleteResult = {
  * `DELETE /accounts/{account_id}/browser-rendering/devtools/browser/{session_id}`
  *
  * Token permissions (any one): AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
+ *
+ * OAuth scopes (any one): `browser-rendering.write`, `ai-search.index`, `rag.run`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -104,6 +108,8 @@ export type ProtocolResult = {
  * `GET /accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/json/protocol`
  *
  * Token permissions (any one): AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
+ *
+ * OAuth scopes (any one): `browser-rendering.write`, `ai-search.index`, `rag.run`.
  */
 export declare const protocol: Operation<ProtocolRequest, ProtocolResult>;
 
@@ -133,5 +139,7 @@ export type VersionResult = {
  * `GET /accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/json/version`
  *
  * Token permissions (any one): AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
+ *
+ * OAuth scopes (any one): `browser-rendering.write`, `ai-search.index`, `rag.run`.
  */
 export declare const version: Operation<VersionRequest, VersionResult>;

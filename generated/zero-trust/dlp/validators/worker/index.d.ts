@@ -18,6 +18,8 @@ export type CreateResult = $dlp.WorkerValidator;
  * `POST /accounts/{account_id}/dlp/validators/worker`
  *
  * Token permissions (any one): Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -35,6 +37,8 @@ export type DeleteResult = $dlp.Empty;
  * `DELETE /accounts/{account_id}/dlp/validators/worker/{validator_id}`
  *
  * Token permissions (any one): Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -52,6 +56,8 @@ export type GetResult = $dlp.WorkerValidator;
  * `GET /accounts/{account_id}/dlp/validators/worker/{validator_id}`
  *
  * Token permissions (any one): Zero Trust Read, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.read`, `teams.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -67,6 +73,8 @@ export type ListResult = $dlp.WorkerValidatorArray;
  * `GET /accounts/{account_id}/dlp/validators/worker`
  *
  * Token permissions (any one): Zero Trust Read, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.read`, `teams.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;
 
@@ -86,5 +94,7 @@ export type UpdateResult = $dlp.WorkerValidator;
  * `PUT /accounts/{account_id}/dlp/validators/worker/{validator_id}`
  *
  * Token permissions (any one): Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

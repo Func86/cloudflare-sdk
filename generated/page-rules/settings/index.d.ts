@@ -16,6 +16,8 @@ export type ListResult = $zones.Settings;
  *
  * Token permissions (any one): Zone Read, Zone Write, Page Rules Write, Page Rules Read.
  *
+ * OAuth scopes (any one): `page-rules.read`, `zone.read`, `page-rules.write`, `zone.write`.
+ *
  * @deprecated
  */
 export declare const list: Operation<ListRequest, ListResult>;

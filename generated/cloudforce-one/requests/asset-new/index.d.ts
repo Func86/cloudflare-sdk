@@ -18,5 +18,7 @@ export type CreateResult = $cloudforce_one_requests.RequestAssetItem;
  * `POST /accounts/{account_id}/cloudforce-one/requests/{request_id}/asset/new`
  *
  * Token permissions (any one): Cloudforce One Write.
+ *
+ * OAuth scopes (any one): `cloudforce-one.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;

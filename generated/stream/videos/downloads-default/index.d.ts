@@ -41,6 +41,8 @@ export type DeleteResult = string;
  *
  * Token permissions (any one): Stream Write.
  *
+ * OAuth scopes (any one): `stream.write`.
+ *
  * @deprecated
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
@@ -66,6 +68,8 @@ export type ListResult = {
  * `GET /accounts/{account_id}/stream/{identifier}/downloads`
  *
  * Token permissions (any one): Stream Metadata Read, AI Search Index Engine, Stream Write, Stream Read.
+ *
+ * OAuth scopes (any one): `stream.metadata_read`, `stream.read`, `stream.write`, `ai-search.index`.
  *
  * @deprecated
  */

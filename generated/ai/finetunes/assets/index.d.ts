@@ -23,6 +23,8 @@ export type CreateResult = {
  * `POST /accounts/{account_id}/ai/finetunes/{finetune_id}/finetune-assets`
  *
  * Token permissions (any one): AI Search Index Engine, Auto Rag Write Run Engine, Workers AI Write.
+ *
+ * OAuth scopes (any one): `ai.write`, `ai-search.index`, `rag.run`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -43,5 +45,7 @@ export type DownloadResult = {
  * `GET /accounts/{account_id}/ai/finetunes/{finetune_id}/finetune-assets/{file_name}`
  *
  * Token permissions (any one): Workers AI Metadata Read, AI Search Index Engine, Auto Rag Write Run Engine, Workers AI Write, Workers AI Read.
+ *
+ * OAuth scopes (any one): `workers_ai.metadata_read`, `ai.read`, `ai.write`, `ai-search.index`, `rag.run`.
  */
 export declare const download: Operation<DownloadRequest, DownloadResult>;

@@ -17,6 +17,8 @@ export type CreateResult = $posture_api.CustomFindingTypeResponse;
  * `POST /accounts/{account_id}/data-security/posture/finding_types`
  *
  * Token permissions (any one): CASB Write, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `casb.write`, `teams.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -37,6 +39,8 @@ export type DeleteResult = void;
  * `DELETE /accounts/{account_id}/data-security/posture/finding_types/{finding_type_id}`
  *
  * Token permissions (any one): CASB Write, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `casb.write`, `teams.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -56,6 +60,8 @@ export type GetResult = $posture_api.BaseFindingType;
  * `GET /accounts/{account_id}/data-security/posture/finding_types/{finding_type_id}`
  *
  * Token permissions (any one): CASB Write, CASB Read, Zero Trust Read, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `casb.read`, `casb.write`, `teams.read`, `teams.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -105,6 +111,8 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/data-security/posture/finding_types`
  *
  * Token permissions (any one): CASB Write, CASB Read, Zero Trust Read, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `casb.read`, `casb.write`, `teams.read`, `teams.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
 
@@ -128,6 +136,8 @@ export type UpdateResult = $posture_api.CustomFindingTypeResponse;
  * `PUT /accounts/{account_id}/data-security/posture/finding_types/{finding_type_id}`
  *
  * Token permissions (any one): CASB Write, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `casb.write`, `teams.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;
 
@@ -156,5 +166,7 @@ export type ValidateResult = $posture_api.ValidateFindingTypeResult;
  * `POST /accounts/{account_id}/data-security/posture/finding_types/validate`
  *
  * Token permissions (any one): CASB Write, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `casb.write`, `teams.write`.
  */
 export declare const validate: Operation<ValidateRequest, ValidateResult>;

@@ -19,5 +19,7 @@ export type ForceAxfrResult = $secondary_dns.ForceResult;
  * `POST /zones/{zone_id}/secondary_dns/force_axfr`
  *
  * Token permissions (any one): Zone Settings Write, Zone Write, DNS Write.
+ *
+ * OAuth scopes (any one): `zone.write`, `dns.write`, `zone-settings.write`.
  */
 export declare const forceAxfr: Operation<ForceAxfrRequest, ForceAxfrResult>;

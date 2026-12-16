@@ -42,5 +42,7 @@ export type SearchItem = RootItem<SearchResult>;
  * `GET /accounts/{account_id}/workers/scripts-search`
  *
  * Token permissions (any one): Workers Tail Read, Workers Scripts Write, Workers Scripts Read, Workers Admin, Workers Editor, Workers Content Read-Only, Workers Metadata Read-Only, Individual Workers Admin, Individual Workers Editor, Individual Workers Content Read-Only, Individual Workers Metadata Read-Only.
+ *
+ * OAuth scopes (any one): `workers-tail.read`, `workers-scripts.read`, `workers-scripts.write`, `workers-scripts.content_read`, `workers-scripts.metadata_read`, `workers-scripts.edit`, `workers-scripts.admin`.
  */
 export declare const search: PagedOperation<SearchRequest, SearchResult, SearchItem>;

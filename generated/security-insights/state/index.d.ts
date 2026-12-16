@@ -15,6 +15,8 @@ export type GetResult = $security_center.AccountStateResponse;
  * `GET /accounts/{account_id}/security-center/state`
  *
  * Token permissions (any one): Account Security Center Insights Write, Account Security Center Insights Read.
+ *
+ * OAuth scopes (any one): `account-security-center-insights.read`, `account-security-center-insights.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -32,5 +34,7 @@ export type UpdateResult = $security_center.AccountStateResponse;
  * `PUT /accounts/{account_id}/security-center/state`
  *
  * Token permissions (any one): Account Security Center Insights Write.
+ *
+ * OAuth scopes (any one): `account-security-center-insights.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

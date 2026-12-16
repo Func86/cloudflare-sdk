@@ -15,5 +15,7 @@ export type ListResult = $intel.IpList[];
  * `GET /accounts/{account_id}/intel/ip-lists`
  *
  * Token permissions (any one): Intel Write, Intel Read.
+ *
+ * OAuth scopes (any one): `intel.read`, `intel.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;

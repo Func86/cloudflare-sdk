@@ -15,6 +15,8 @@ export type GetResult = $client_side_security.GetZoneSettingsResponse;
  * `GET /zones/{zone_id}/page_shield`
  *
  * Token permissions (any one): Page Shield, Domain Page Shield Read, Domain Page Shield, Page Shield Read, Zone Settings Write, Zone Settings Read.
+ *
+ * OAuth scopes (any one): `domain-page-shield.read`, `page-shield.read`, `domain-page.shield`, `page.shield`, `zone-settings.read`, `zone-settings.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -39,5 +41,7 @@ export type UpdateResult = $client_side_security.UpdateZoneSettingsResponse;
  * `PUT /zones/{zone_id}/page_shield`
  *
  * Token permissions (any one): Page Shield, Domain Page Shield, Zone Settings Write.
+ *
+ * OAuth scopes (any one): `domain-page.shield`, `page.shield`, `zone-settings.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

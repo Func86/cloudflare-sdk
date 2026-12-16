@@ -19,6 +19,8 @@ export type CreateResult = $stream.LiveInput_2;
  * `POST /accounts/{account_id}/stream/live_inputs`
  *
  * Token permissions (any one): Stream Write.
+ *
+ * OAuth scopes (any one): `stream.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -37,6 +39,8 @@ export type DeleteResult = unknown;
  * `DELETE /accounts/{account_id}/stream/live_inputs/{live_input_identifier}`
  *
  * Token permissions (any one): Stream Write.
+ *
+ * OAuth scopes (any one): `stream.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -88,6 +92,8 @@ export type GetResult = $stream.LiveInput_2;
  * `GET /accounts/{account_id}/stream/live_inputs/{live_input_identifier}`
  *
  * Token permissions (any one): Stream Metadata Read, Stream Write, Stream Read.
+ *
+ * OAuth scopes (any one): `stream.metadata_read`, `stream.read`, `stream.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -112,6 +118,8 @@ export type ListResult = {
  * `GET /accounts/{account_id}/stream/live_inputs`
  *
  * Token permissions (any one): Stream Metadata Read, Stream Write, Stream Read.
+ *
+ * OAuth scopes (any one): `stream.metadata_read`, `stream.read`, `stream.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;
 
@@ -147,5 +155,7 @@ export type UpdateResult = $stream.LiveInput_2;
  * `PUT /accounts/{account_id}/stream/live_inputs/{live_input_identifier}`
  *
  * Token permissions (any one): Stream Write.
+ *
+ * OAuth scopes (any one): `stream.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

@@ -25,5 +25,7 @@ export type GetResult = $digital_experience_monitoring.DeviceStatusOverTimeResul
  * `GET /accounts/{account_id}/dex/devices/{device_id}/fleet-status/over-time`
  *
  * Token permissions (any one): Cloudflare DEX Write, Cloudflare DEX Read, Zero Trust Report, Zero Trust Read.
+ *
+ * OAuth scopes (any one): `teams-dex.read`, `teams-dex.write`, `teams.report`, `teams.read`.
  */
 export declare const get: Operation<GetRequest, GetResult>;

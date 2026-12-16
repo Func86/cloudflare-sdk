@@ -15,6 +15,8 @@ export type CreateResult = $magic_visibility_mnm.MnmRule[] | null;
  * `POST /accounts/{account_id}/mnm/rules/bulk`
  *
  * Token permissions (any one): Magic Network Monitoring Admin.
+ *
+ * OAuth scopes (any one): `fbm.admin`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -31,5 +33,7 @@ export type UpdateResult = $magic_visibility_mnm.MnmRule[] | null;
  * `PUT /accounts/{account_id}/mnm/rules/bulk`
  *
  * Token permissions (any one): Magic Network Monitoring Admin, Magic Network Monitoring Config Write.
+ *
+ * OAuth scopes (any one): `fbm.write`, `fbm.admin`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

@@ -21,5 +21,7 @@ export type CreateResult = {
  * `POST /accounts/{account_id}/data-security/posture/webhooks/jobs`
  *
  * Token permissions (any one): CASB Write, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `casb.write`, `teams.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;

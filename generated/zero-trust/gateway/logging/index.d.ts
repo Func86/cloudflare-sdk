@@ -15,6 +15,8 @@ export type GetResult = $zero_trust_gateway.GatewayAccountLoggingSettings;
  * `GET /accounts/{account_id}/gateway/logging`
  *
  * Token permissions (any one): Zero Trust Read, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.read`, `teams.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -32,5 +34,7 @@ export type UpdateResult = $zero_trust_gateway.GatewayAccountLoggingSettings;
  * `PUT /accounts/{account_id}/gateway/logging`
  *
  * Token permissions (any one): Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

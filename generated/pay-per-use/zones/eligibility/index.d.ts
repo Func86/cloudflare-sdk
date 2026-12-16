@@ -17,6 +17,8 @@ export type BulkEditResult = $pay_per_crawl.ApiNoResultResponse;
  * `PATCH /accounts/{account_id}/pay-per-use/zones_can_be_enabled`
  *
  * Token permissions (any one): Account Settings Write.
+ *
+ * OAuth scopes (any one): `account-settings.write`.
  */
 export declare const bulkEdit: Operation<BulkEditRequest, BulkEditResult>;
 
@@ -33,5 +35,7 @@ export type GetResult = $pay_per_crawl.PPUZoneCanBeEnabled;
  * `GET /zones/{zone_id}/pay-per-use/can_be_enabled`
  *
  * Token permissions (any one): Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Zone Settings Write, Zone Settings Read, Workers Routes Write, Workers Routes Read.
+ *
+ * OAuth scopes (any one): `workers-routes.read`, `zone-settings.read`, `workers-scripts.content_read`, `workers-scripts.metadata_read`, `workers-routes.write`, `workers-scripts.edit`, `workers-scripts.admin`, `zone-settings.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;

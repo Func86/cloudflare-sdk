@@ -16,6 +16,8 @@ export type BulkCreateResult = $api_shield.Operation[];
  * `POST /zones/{zone_id}/api_gateway/operations`
  *
  * Token permissions (any one): Account API Gateway, Domain API Gateway.
+ *
+ * OAuth scopes (any one): `api-gateway.write`, `account-api-gateway.write`.
  */
 export declare const bulkCreate: Operation<BulkCreateRequest, BulkCreateResult>;
 
@@ -32,6 +34,8 @@ export type BulkDeleteResult = $api_shield.ApiResponseCommon;
  * `DELETE /zones/{zone_id}/api_gateway/operations`
  *
  * Token permissions (any one): Account API Gateway, Domain API Gateway.
+ *
+ * OAuth scopes (any one): `api-gateway.write`, `account-api-gateway.write`.
  */
 export declare const bulkDelete: Operation<BulkDeleteRequest, BulkDeleteResult>;
 
@@ -51,6 +55,8 @@ export type CreateResult = $api_shield.Operation & {
  * `POST /zones/{zone_id}/api_gateway/operations/item`
  *
  * Token permissions (any one): Account API Gateway, Domain API Gateway.
+ *
+ * OAuth scopes (any one): `api-gateway.write`, `account-api-gateway.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -68,6 +74,8 @@ export type DeleteResult = $api_shield.ApiResponseCommon;
  * `DELETE /zones/{zone_id}/api_gateway/operations/{operation_id}`
  *
  * Token permissions (any one): Account API Gateway, Domain API Gateway.
+ *
+ * OAuth scopes (any one): `api-gateway.write`, `account-api-gateway.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -93,6 +101,8 @@ export type GetResult = $api_shield.Operation & {
  * `GET /zones/{zone_id}/api_gateway/operations/{operation_id}`
  *
  * Token permissions (any one): Account API Gateway, Account API Gateway Read, Domain API Gateway, Domain API Gateway Read.
+ *
+ * OAuth scopes (any one): `api-gateway.read`, `api-gateway.write`, `account-api-gateway.read`, `account-api-gateway.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -125,5 +135,7 @@ export type ListItem = RootItem<ListResult>;
  * `GET /zones/{zone_id}/api_gateway/operations`
  *
  * Token permissions (any one): Account API Gateway, Account API Gateway Read, Domain API Gateway, Domain API Gateway Read.
+ *
+ * OAuth scopes (any one): `api-gateway.read`, `api-gateway.write`, `account-api-gateway.read`, `account-api-gateway.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;

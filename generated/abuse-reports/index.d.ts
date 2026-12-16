@@ -56,6 +56,8 @@ export type GetResult = $abuse_reports.AbuseReport;
  * `GET /accounts/{account_id}/abuse-reports/{report_param}`
  *
  * Token permissions (any one): Trust and Safety Write, Trust and Safety Read.
+ *
+ * OAuth scopes (any one): `trust-and-safety.read`, `trust-and-safety.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -74,6 +76,8 @@ export type GetSubmittedResult = $abuse_reports.SubmittedAbuseReportDetail;
  * `GET /accounts/{account_id}/abuse-reports/submitted/{report_id}`
  *
  * Token permissions (any one): Trust and Safety Write, Trust and Safety Read.
+ *
+ * OAuth scopes (any one): `trust-and-safety.read`, `trust-and-safety.write`.
  */
 export declare const getSubmitted: Operation<GetSubmittedRequest, GetSubmittedResult>;
 
@@ -115,6 +119,8 @@ export type ListItem = ItemOf<ListResult, "reports">;
  * `GET /accounts/{account_id}/abuse-reports`
  *
  * Token permissions (any one): Trust and Safety Write, Trust and Safety Read.
+ *
+ * OAuth scopes (any one): `trust-and-safety.read`, `trust-and-safety.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
 
@@ -152,5 +158,7 @@ export type ListSubmittedItem = ItemOf<ListSubmittedResult, "reports">;
  * `GET /accounts/{account_id}/abuse-reports/submitted`
  *
  * Token permissions (any one): Trust and Safety Write, Trust and Safety Read.
+ *
+ * OAuth scopes (any one): `trust-and-safety.read`, `trust-and-safety.write`.
  */
 export declare const listSubmitted: PagedOperation<ListSubmittedRequest, ListSubmittedResult, ListSubmittedItem>;

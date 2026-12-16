@@ -27,5 +27,7 @@ export type CreateResult = {
  * `POST /accounts/{account_id}/cloudforce-one/v2/brand-protection/domain/trial`
  *
  * Token permissions (any one): Cloudforce One Write, Intel Write.
+ *
+ * OAuth scopes (any one): `intel.write`, `cloudforce-one.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;

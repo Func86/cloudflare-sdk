@@ -19,6 +19,8 @@ export type DeleteResult = { [key: string]: unknown } | { [key: string]: unknown
  * `DELETE /accounts/{account_id}/builds/triggers/{trigger_uuid}/environment_variables/{environment_variable_key}`
  *
  * Token permissions (any one): Workers CI Write.
+ *
+ * OAuth scopes (any one): `workers-ci.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -39,6 +41,8 @@ export type EditResult = $builds.EnvironmentVariablesResponse;
  * `PATCH /accounts/{account_id}/builds/triggers/{trigger_uuid}/environment_variables`
  *
  * Token permissions (any one): Workers CI Write.
+ *
+ * OAuth scopes (any one): `workers-ci.write`.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 
@@ -57,5 +61,7 @@ export type ListResult = $builds.EnvironmentVariablesResponse;
  * `GET /accounts/{account_id}/builds/triggers/{trigger_uuid}/environment_variables`
  *
  * Token permissions (any one): Workers Metadata Read-Only, Workers CI Write, Workers CI Read.
+ *
+ * OAuth scopes (any one): `workers-ci.read`, `workers-ci.write`, `workers-scripts.metadata_read`.
  */
 export declare const list: Operation<ListRequest, ListResult>;

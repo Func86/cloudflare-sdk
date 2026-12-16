@@ -23,6 +23,8 @@ export type CreateResult = $logpush.InstantLogsJob | null;
  * `POST /zones/{zone_id}/logpush/edge/jobs`
  *
  * Token permissions (any one): Logs Read.
+ *
+ * OAuth scopes (any one): `logs.read`, `observability.read`, `logs.write`, `observability.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -39,5 +41,7 @@ export type GetResult = ($logpush.InstantLogsJob | null)[];
  * `GET /zones/{zone_id}/logpush/edge/jobs`
  *
  * Token permissions (any one): Logs Read.
+ *
+ * OAuth scopes (any one): `logs.read`, `observability.read`, `logs.write`, `observability.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;

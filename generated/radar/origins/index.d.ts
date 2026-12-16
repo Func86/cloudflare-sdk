@@ -25,6 +25,8 @@ export type GetResult = {
  * `GET /radar/origins/{slug}`
  *
  * Token permissions (any one): User Details Write, User Details Read.
+ *
+ * OAuth scopes (any one): `user-details.read`, `user-details.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -55,6 +57,8 @@ export type ListItem = ItemOf<ListResult, "origins">;
  * `GET /radar/origins`
  *
  * Token permissions (any one): User Details Write, User Details Read.
+ *
+ * OAuth scopes (any one): `user-details.read`, `user-details.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
 
@@ -126,6 +130,8 @@ export type SummaryResult = {
  * `GET /radar/origins/summary/{dimension}`
  *
  * Token permissions (any one): User Details Write, User Details Read.
+ *
+ * OAuth scopes (any one): `user-details.read`, `user-details.write`.
  */
 export declare const summary: Operation<SummaryRequest, SummaryResult>;
 
@@ -197,6 +203,8 @@ export type TimeseriesResult = {
  * `GET /radar/origins/timeseries`
  *
  * Token permissions (any one): User Details Write, User Details Read.
+ *
+ * OAuth scopes (any one): `user-details.read`, `user-details.write`.
  */
 export declare const timeseries: Operation<TimeseriesRequest, TimeseriesResult>;
 
@@ -277,5 +285,7 @@ export type TimeseriesGroupsResult = {
  * `GET /radar/origins/timeseries_groups/{dimension}`
  *
  * Token permissions (any one): User Details Write, User Details Read.
+ *
+ * OAuth scopes (any one): `user-details.read`, `user-details.write`.
  */
 export declare const timeseriesGroups: Operation<TimeseriesGroupsRequest, TimeseriesGroupsResult>;

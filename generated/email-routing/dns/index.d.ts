@@ -17,6 +17,8 @@ export type GetResult = $email.DnsRecord[];
  * `GET /zones/{zone_id}/email/routing/dns`
  *
  * Token permissions (any one): Zone Settings Write, Zone Settings Read.
+ *
+ * OAuth scopes (any one): `zone-settings.read`, `zone-settings.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -34,5 +36,7 @@ export type UnlockResult = $email.Settings;
  * `PATCH /zones/{zone_id}/email/routing/dns`
  *
  * Token permissions (any one): Zone Settings Write.
+ *
+ * OAuth scopes (any one): `zone-settings.write`.
  */
 export declare const unlock: Operation<UnlockRequest, UnlockResult>;

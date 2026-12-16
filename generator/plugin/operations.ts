@@ -3,11 +3,11 @@
  * Cloudflare envelope, and how a list pages.
  */
 import type { Field, Method, Model, ModelType, Type } from '@cloudflare/forge/plugin';
-import type { Pagination } from '../../src/client.ts';
+import type { OAuthScopes, Pagination } from '../../src/client.ts';
 import { formatOfMediaType } from '../../src/media.ts';
 import { afterAccountOrZone } from '../../src/routes.ts';
 import { DRY_RUNS, type EnumValue, PAGINATION_OVERRIDES, REQUEST_VARIANTS, type RequestVariant } from '../patches.ts';
-import { EXCLUSIVE_BODY, LITERAL_SLASHES, type OPERATION_EXTENSIONS, SCOPED_PERMISSIONS } from '../spec.ts';
+import { ACCESS_LISTS, EXCLUSIVE_BODY, LITERAL_SLASHES, type OPERATION_EXTENSIONS } from '../spec.ts';
 
 /**
  * Headers the runtime or fetch sets, which a request field must not override. A declared
@@ -71,6 +71,12 @@ export interface ResolvedResponse {
 	data: boolean;
 }
 
+/**
+ * The token permissions or the OAuth scopes an operation takes, any one of which is enough. One
+ * that takes the account or the zone can list them for each apart, as the runtime reads them.
+ */
+export type AccessList = OAuthScopes;
+
 export interface ResolvedOperation {
 	/** The group path and method, as `workers.deployments.list`. */
 	id: string;
@@ -82,11 +88,8 @@ export interface ResolvedOperation {
 	description: string;
 	availability: string | undefined;
 	deprecated: string | undefined;
-	/**
-	 * The token permissions, any one of which the operation takes. One that takes the account
-	 * or the zone can list them for each apart.
-	 */
-	permissions: { scope: 'account' | 'zone' | undefined; names: string[] }[];
+	permissions: AccessList | undefined;
+	oauthScopes: AccessList | undefined;
 	/** The 3xx responses that reach the caller, which throw an `ApiError` though a caller may take one for success. */
 	throws3xx: StatusNote[];
 	/**
@@ -862,16 +865,10 @@ export function throws3xx(method: Pick<Method, 'errors'>): StatusNote[] {
 		.map(({ status, description }) => ({ status, description: description.trim() }));
 }
 
-function permissionsOf(method: Method): ResolvedOperation['permissions'] {
-	const names = extensionOf(method, 'x-api-token-group');
-	const scoped = extensionOf(method, SCOPED_PERMISSIONS) as Partial<Record<'account' | 'zone', string[]>> | undefined;
-	return [
-		...(Array.isArray(names) && names.length > 0 ? [{ scope: undefined, names: names as string[] }] : []),
-		...(['account', 'zone'] as const).flatMap((scope) => {
-			const forScope = scoped?.[scope];
-			return forScope === undefined ? [] : [{ scope, names: forScope }];
-		}),
-	];
+/** An alias can list its own beside those for each scope it's given, and then takes its own. */
+function accessOf(method: Method, { listed, scoped }: (typeof ACCESS_LISTS)[keyof typeof ACCESS_LISTS]): AccessList | undefined {
+	const names = extensionOf(method, listed);
+	return Array.isArray(names) && names.length > 0 ? (names as string[]) : (extensionOf(method, scoped) as AccessList | undefined);
 }
 
 export function resolveOperation(method: Method, report: Report, model: VariantContext['model'] = () => undefined): ResolvedOperation {
@@ -896,7 +893,8 @@ export function resolveOperation(method: Method, report: Report, model: VariantC
 		description: method.description,
 		availability: method.availability,
 		deprecated: deprecationOf(method),
-		permissions: permissionsOf(method),
+		permissions: accessOf(method, ACCESS_LISTS.permissions),
+		oauthScopes: accessOf(method, ACCESS_LISTS.oauthScopes),
 		throws3xx: throws3xx(method),
 		accountOrZone,
 		dryRun: readDryRun(key, params, response),

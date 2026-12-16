@@ -26,6 +26,8 @@ export type CreateResult = $organizations.Organization;
  * `POST /organizations`
  *
  * Token permissions (any one): User Details Write.
+ *
+ * OAuth scopes (any one): `user-details.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -153,6 +155,8 @@ export type ListItem = RootItem<ListResult>;
  * `GET /organizations`
  *
  * Token permissions (any one): User Details Read, User Details Write.
+ *
+ * OAuth scopes (any one): `user-details.read`, `user-details.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
 

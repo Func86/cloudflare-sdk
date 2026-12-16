@@ -25,6 +25,8 @@ export type DeleteResult = $tls_certificates_and_hostnames.SettingObjectDelete;
  * `DELETE /zones/{zone_id}/hostnames/settings/{setting_id}/{hostname}`
  *
  * Token permissions (any one): SSL and Certificates Write.
+ *
+ * OAuth scopes (any one): `ssl-and-certificates.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -76,6 +78,8 @@ export type GetItem = RootItem<GetResult>;
  * `GET /zones/{zone_id}/hostnames/settings/{setting_id}`
  *
  * Token permissions (any one): SSL and Certificates Write, SSL and Certificates Read.
+ *
+ * OAuth scopes (any one): `ssl-and-certificates.read`, `ssl-and-certificates.write`.
  */
 export declare const get: PagedOperation<GetRequest, GetResult, GetItem>;
 
@@ -112,5 +116,7 @@ export type UpdateResult = $tls_certificates_and_hostnames.SettingObject;
  * `PUT /zones/{zone_id}/hostnames/settings/{setting_id}/{hostname}`
  *
  * Token permissions (any one): SSL and Certificates Write.
+ *
+ * OAuth scopes (any one): `ssl-and-certificates.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

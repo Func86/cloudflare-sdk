@@ -17,5 +17,7 @@ export type GetResult = $tunnel.TunnelToken;
  * `GET /accounts/{account_id}/cfd_tunnel/{tunnel_id}/token`
  *
  * Token permissions (any one): Cloudflare One Connectors Write, Cloudflare One Connector: cloudflared Write, Cloudflare Tunnel Write.
+ *
+ * OAuth scopes (any one): `teams-connector-cloudflared.write`, `teams-connectors.write`, `argotunnel.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;

@@ -15,6 +15,8 @@ export type GetResult = $tls_certificates_and_hostnames.CtAlertingSubscription;
  * `GET /zones/{zone_id}/ct/alerting`
  *
  * Token permissions (any one): SSL and Certificates Write, SSL and Certificates Read.
+ *
+ * OAuth scopes (any one): `ssl-and-certificates.read`, `ssl-and-certificates.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -35,5 +37,7 @@ export type UpdateResult = $tls_certificates_and_hostnames.CtAlertingSubscriptio
  * `PATCH /zones/{zone_id}/ct/alerting`
  *
  * Token permissions (any one): SSL and Certificates Write.
+ *
+ * OAuth scopes (any one): `ssl-and-certificates.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

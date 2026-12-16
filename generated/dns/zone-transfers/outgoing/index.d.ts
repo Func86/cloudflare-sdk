@@ -29,6 +29,8 @@ export type CreateResult = {
  * `POST /zones/{zone_id}/secondary_dns/outgoing`
  *
  * Token permissions (any one): Zone Settings Write, Zone Write, DNS Write.
+ *
+ * OAuth scopes (any one): `zone.write`, `dns.write`, `zone-settings.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -46,6 +48,8 @@ export type DeleteResult = {
  * `DELETE /zones/{zone_id}/secondary_dns/outgoing`
  *
  * Token permissions (any one): Zone Settings Write, Zone Write, DNS Write.
+ *
+ * OAuth scopes (any one): `zone.write`, `dns.write`, `zone-settings.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -62,6 +66,8 @@ export type DisableResult = $secondary_dns.DisableTransferResult;
  * `POST /zones/{zone_id}/secondary_dns/outgoing/disable`
  *
  * Token permissions (any one): Zone Settings Write, Zone Write, DNS Write.
+ *
+ * OAuth scopes (any one): `zone.write`, `dns.write`, `zone-settings.write`.
  */
 export declare const disable: Operation<DisableRequest, DisableResult>;
 
@@ -77,6 +83,8 @@ export type EnableResult = $secondary_dns.EnableTransferResult;
  * `POST /zones/{zone_id}/secondary_dns/outgoing/enable`
  *
  * Token permissions (any one): Zone Settings Write, Zone Write, DNS Write.
+ *
+ * OAuth scopes (any one): `zone.write`, `dns.write`, `zone-settings.write`.
  */
 export declare const enable: Operation<EnableRequest, EnableResult>;
 
@@ -92,6 +100,8 @@ export type ForceNotifyResult = $secondary_dns.ForceResult2;
  * `POST /zones/{zone_id}/secondary_dns/outgoing/force_notify`
  *
  * Token permissions (any one): Zone Settings Write, Zone Write, DNS Write.
+ *
+ * OAuth scopes (any one): `zone.write`, `dns.write`, `zone-settings.write`.
  */
 export declare const forceNotify: Operation<ForceNotifyRequest, ForceNotifyResult>;
 
@@ -121,6 +131,8 @@ export type GetResult = {
  * `GET /zones/{zone_id}/secondary_dns/outgoing`
  *
  * Token permissions (any one): Zone Settings Write, Zone Settings Read, DNS Read, Zone Write, DNS Write.
+ *
+ * OAuth scopes (any one): `dns.read`, `zone.write`, `dns.write`, `zone-settings.read`, `zone-settings.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -136,6 +148,8 @@ export type StatusResult = $secondary_dns.EnableTransferResult;
  * `GET /zones/{zone_id}/secondary_dns/outgoing/status`
  *
  * Token permissions (any one): Zone Settings Write, Zone Settings Read, DNS Read, Zone Write, DNS Write.
+ *
+ * OAuth scopes (any one): `dns.read`, `zone.write`, `dns.write`, `zone-settings.read`, `zone-settings.write`.
  */
 export declare const status: Operation<StatusRequest, StatusResult>;
 
@@ -166,5 +180,7 @@ export type UpdateResult = {
  * `PUT /zones/{zone_id}/secondary_dns/outgoing`
  *
  * Token permissions (any one): Zone Settings Write, Zone Write, DNS Write.
+ *
+ * OAuth scopes (any one): `zone.write`, `dns.write`, `zone-settings.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

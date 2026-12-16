@@ -23,6 +23,10 @@ export type CreateResult = $firewall.SchemasRule;
  * Token permissions on an account (any one): Account Firewall Access Rules Write.
  *
  * Token permissions on a zone (any one): Firewall Services Write.
+ *
+ * OAuth scopes on an account (any one): `account-firewall-access-rules.write`.
+ *
+ * OAuth scopes on a zone (any one): `firewall-services.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -46,6 +50,10 @@ export type DeleteResult = {
  * Token permissions on an account (any one): Account Firewall Access Rules Write.
  *
  * Token permissions on a zone (any one): Firewall Services Write.
+ *
+ * OAuth scopes on an account (any one): `account-firewall-access-rules.write`.
+ *
+ * OAuth scopes on a zone (any one): `firewall-services.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -68,6 +76,10 @@ export type EditResult = $firewall.SchemasRule;
  * Token permissions on an account (any one): Account Firewall Access Rules Write.
  *
  * Token permissions on a zone (any one): Firewall Services Write.
+ *
+ * OAuth scopes on an account (any one): `account-firewall-access-rules.write`.
+ *
+ * OAuth scopes on a zone (any one): `firewall-services.write`.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 
@@ -84,6 +96,8 @@ export type GetResult = $firewall.SchemasRule;
  * `GET /accounts/{account_id}/firewall/access_rules/rules/{rule_id}` or `GET /zones/{zone_id}/firewall/access_rules/rules/{rule_id}`
  *
  * Token permissions on an account (any one): Account Firewall Access Rules Write, Account Firewall Access Rules Read.
+ *
+ * OAuth scopes on an account (any one): `account-firewall-access-rules.read`, `account-firewall-access-rules.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -125,5 +139,9 @@ export type ListItem = RootItem<ListResult>;
  * Token permissions on an account (any one): Account Firewall Access Rules Write, Account Firewall Access Rules Read.
  *
  * Token permissions on a zone (any one): Firewall Services Write, Firewall Services Read.
+ *
+ * OAuth scopes on an account (any one): `account-firewall-access-rules.read`, `account-firewall-access-rules.write`.
+ *
+ * OAuth scopes on a zone (any one): `firewall-services.read`, `firewall-services.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;

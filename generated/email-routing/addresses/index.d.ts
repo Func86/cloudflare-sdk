@@ -16,6 +16,8 @@ export type CreateResult = $email.Addresses;
  * `POST /accounts/{account_id}/email/routing/addresses`
  *
  * Token permissions (any one): Email Routing Addresses Write.
+ *
+ * OAuth scopes (any one): `email-routing-address.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -34,6 +36,8 @@ export type DeleteResult = $email.Addresses;
  * `DELETE /accounts/{account_id}/email/routing/addresses/{destination_address_identifier}`
  *
  * Token permissions (any one): Email Routing Addresses Write.
+ *
+ * OAuth scopes (any one): `email-routing-address.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -54,6 +58,8 @@ export type EditResult = $email.Addresses;
  * `PATCH /accounts/{account_id}/email/routing/addresses/{destination_address_identifier}`
  *
  * Token permissions (any one): Email Routing Addresses Write.
+ *
+ * OAuth scopes (any one): `email-routing-address.write`.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 
@@ -72,6 +78,8 @@ export type GetResult = $email.Addresses;
  * `GET /accounts/{account_id}/email/routing/addresses/{destination_address_identifier}`
  *
  * Token permissions (any one): Email Routing Addresses Write, Email Routing Addresses Read.
+ *
+ * OAuth scopes (any one): `email-routing-address.read`, `email-routing-address.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -97,5 +105,7 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/email/routing/addresses`
  *
  * Token permissions (any one): Email Routing Addresses Write, Email Routing Addresses Read.
+ *
+ * OAuth scopes (any one): `email-routing-address.read`, `email-routing-address.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;

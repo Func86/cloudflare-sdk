@@ -16,6 +16,8 @@ export type CreateResult = $access.ReusablePolicyResp;
  * `POST /accounts/{account_id}/access/policies`
  *
  * Token permissions (any one): Access: Policies Write, Zero Trust Write, Access: Apps and Policies Write.
+ *
+ * OAuth scopes (any one): `access-policy.write`, `access.write`, `teams.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -37,6 +39,8 @@ export type DeleteResult = {
  * `DELETE /accounts/{account_id}/access/policies/{policy_id}`
  *
  * Token permissions (any one): Access: Policies Write, Zero Trust Write, Access: Apps and Policies Write.
+ *
+ * OAuth scopes (any one): `access-policy.write`, `access.write`, `teams.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -56,6 +60,8 @@ export type GetResult = $access.ReusablePolicyResp;
  * `GET /accounts/{account_id}/access/policies/{policy_id}`
  *
  * Token permissions (any one): Access: Policies Write, Access: Policies Read, Zero Trust Read, Zero Trust Write, Access: Apps and Policies Write, Access: Apps and Policies Read.
+ *
+ * OAuth scopes (any one): `access-policy.read`, `access.read`, `access-policy.write`, `access.write`, `teams.read`, `teams.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -77,6 +83,8 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/access/policies`
  *
  * Token permissions (any one): Access: Policies Write, Access: Policies Read, Zero Trust Read, Zero Trust Write, Access: Apps and Policies Write, Access: Apps and Policies Read.
+ *
+ * OAuth scopes (any one): `access-policy.read`, `access.read`, `access-policy.write`, `access.write`, `teams.read`, `teams.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
 
@@ -96,5 +104,7 @@ export type UpdateResult = $access.ReusablePolicyResp;
  * `PUT /accounts/{account_id}/access/policies/{policy_id}`
  *
  * Token permissions (any one): Access: Policies Write, Zero Trust Write, Access: Apps and Policies Write.
+ *
+ * OAuth scopes (any one): `access-policy.write`, `access.write`, `teams.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

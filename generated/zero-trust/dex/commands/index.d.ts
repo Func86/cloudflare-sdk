@@ -46,6 +46,8 @@ export type CreateResult = $digital_experience_monitoring.PostCommandsResponse;
  * `POST /accounts/{account_id}/dex/commands`
  *
  * Token permissions (any one): Cloudflare DEX Write.
+ *
+ * OAuth scopes (any one): `teams-dex.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -79,5 +81,7 @@ export type ListItem = ItemOf<ListResult, "commands">;
  * `GET /accounts/{account_id}/dex/commands`
  *
  * Token permissions (any one): Cloudflare DEX Write, Cloudflare DEX Read, Zero Trust Report, Zero Trust Read.
+ *
+ * OAuth scopes (any one): `teams-dex.read`, `teams-dex.write`, `teams.report`, `teams.read`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;

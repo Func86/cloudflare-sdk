@@ -15,5 +15,7 @@ export type CreateResult = string;
  * `POST /zones/{zone_id}/settings/zaraz/publish`
  *
  * Token permissions (any one): Zaraz Admin.
+ *
+ * OAuth scopes (any one): `zaraz.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;

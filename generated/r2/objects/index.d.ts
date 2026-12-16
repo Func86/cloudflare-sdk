@@ -44,6 +44,8 @@ export type BulkDeleteResult = $r2.R2DeleteObjectResult[] | null | $r2.PrefixDel
  * `DELETE /accounts/{account_id}/r2/buckets/{bucket_name}/objects`
  *
  * Token permissions (any one): Auto Rag Write Run Engine, Workers R2 Storage Bucket Item Write, Workers R2 Storage Write.
+ *
+ * OAuth scopes (any one): `workers-r2-bucket-item.write`, `workers-r2.write`, `rag.run`.
  */
 export declare const bulkDelete: Operation<BulkDeleteRequest, BulkDeleteResult>;
 
@@ -75,6 +77,8 @@ export type DeleteResult = $r2.R2DeleteObjectResult;
  * `DELETE /accounts/{account_id}/r2/buckets/{bucket_name}/objects/{object_key}`
  *
  * Token permissions (any one): Auto Rag Write Run Engine, Workers R2 Storage Write.
+ *
+ * OAuth scopes (any one): `workers-r2.write`, `rag.run`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -116,6 +120,8 @@ export type GetResult = Uint8Array;
  * Throws an `ApiError` with status 304: Not Modified. Returned when conditional request headers indicate the object has not changed.
  *
  * Token permissions (any one): AI Search Index Engine, Auto Rag Write Run Engine, Workers R2 Storage Bucket Item Write, Workers R2 Storage Bucket Item Read, Workers R2 Storage Write, Workers R2 Storage Read.
+ *
+ * OAuth scopes (any one): `workers-r2-bucket-item.read`, `workers-r2-bucket-item.write`, `workers-r2.read`, `workers-r2.write`, `ai-search.index`, `rag.run`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -149,6 +155,8 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/r2/buckets/{bucket_name}/objects`
  *
  * Token permissions (any one): AI Search Index Engine, Auto Rag Write Run Engine, Workers R2 Storage Bucket Item Write, Workers R2 Storage Bucket Item Read, Workers R2 Storage Write, Workers R2 Storage Read.
+ *
+ * OAuth scopes (any one): `workers-r2-bucket-item.read`, `workers-r2-bucket-item.write`, `workers-r2.read`, `workers-r2.write`, `ai-search.index`, `rag.run`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
 
@@ -185,5 +193,7 @@ export type PutResult = $r2.R2PutObjectResult;
  * `PUT /accounts/{account_id}/r2/buckets/{bucket_name}/objects/{object_key}`
  *
  * Token permissions (any one): Auto Rag Write Run Engine, Workers R2 Storage Bucket Item Write, Workers R2 Storage Write.
+ *
+ * OAuth scopes (any one): `workers-r2-bucket-item.write`, `workers-r2.write`, `rag.run`.
  */
 export declare const put: Operation<PutRequest, PutResult>;

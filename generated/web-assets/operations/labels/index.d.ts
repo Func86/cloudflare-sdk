@@ -15,6 +15,8 @@ export type BulkCreateResult = $api_shield.OperationWithLabelsOnly[];
  * `POST /zones/{zone_id}/api_gateway/operations/labels`
  *
  * Token permissions (any one): Account API Gateway, Domain API Gateway.
+ *
+ * OAuth scopes (any one): `api-gateway.write`, `account-api-gateway.write`.
  */
 export declare const bulkCreate: Operation<BulkCreateRequest, BulkCreateResult>;
 
@@ -31,6 +33,8 @@ export type BulkDeleteResult = $api_shield.OperationWithLabelsOnly[];
  * `DELETE /zones/{zone_id}/api_gateway/operations/labels`
  *
  * Token permissions (any one): Account API Gateway, Domain API Gateway.
+ *
+ * OAuth scopes (any one): `api-gateway.write`, `account-api-gateway.write`.
  */
 export declare const bulkDelete: Operation<BulkDeleteRequest, BulkDeleteResult>;
 
@@ -47,6 +51,8 @@ export type BulkUpdateResult = $api_shield.OperationWithLabelsOnly[];
  * `PUT /zones/{zone_id}/api_gateway/operations/labels`
  *
  * Token permissions (any one): Account API Gateway, Domain API Gateway.
+ *
+ * OAuth scopes (any one): `api-gateway.write`, `account-api-gateway.write`.
  */
 export declare const bulkUpdate: Operation<BulkUpdateRequest, BulkUpdateResult>;
 
@@ -65,6 +71,8 @@ export type CreateResult = $api_shield.OperationWithLabelsOnly;
  * `POST /zones/{zone_id}/api_gateway/operations/{operation_id}/labels`
  *
  * Token permissions (any one): Account API Gateway, Domain API Gateway.
+ *
+ * OAuth scopes (any one): `api-gateway.write`, `account-api-gateway.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -83,6 +91,8 @@ export type DeleteResult = $api_shield.OperationWithLabelsOnly;
  * `DELETE /zones/{zone_id}/api_gateway/operations/{operation_id}/labels`
  *
  * Token permissions (any one): Account API Gateway, Domain API Gateway.
+ *
+ * OAuth scopes (any one): `api-gateway.write`, `account-api-gateway.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -102,5 +112,7 @@ export type UpdateResult = $api_shield.OperationWithLabelsOnly;
  * `PUT /zones/{zone_id}/api_gateway/operations/{operation_id}/labels`
  *
  * Token permissions (any one): Account API Gateway, Domain API Gateway.
+ *
+ * OAuth scopes (any one): `api-gateway.write`, `account-api-gateway.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

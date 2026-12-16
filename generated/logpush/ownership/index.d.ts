@@ -21,6 +21,10 @@ export type CreateResult = {
  * `POST /accounts/{account_id}/logpush/ownership` or `POST /zones/{zone_id}/logpush/ownership`
  *
  * Token permissions (any one): Logs Write.
+ *
+ * OAuth scopes on an account (any one): `account-logs.write`, `observability.write`.
+ *
+ * OAuth scopes on a zone (any one): `logs.write`, `observability.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -43,5 +47,9 @@ export type ValidateResult = {
  * `POST /accounts/{account_id}/logpush/ownership/validate` or `POST /zones/{zone_id}/logpush/ownership/validate`
  *
  * Token permissions (any one): Logs Write.
+ *
+ * OAuth scopes on an account (any one): `account-logs.write`, `observability.write`.
+ *
+ * OAuth scopes on a zone (any one): `logs.write`, `observability.write`.
  */
 export declare const validate: Operation<ValidateRequest, ValidateResult>;

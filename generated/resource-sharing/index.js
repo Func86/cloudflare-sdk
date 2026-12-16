@@ -2,8 +2,8 @@
 export const create = {"method":"POST","route":"/accounts/{account_id}/shares","body":"json"};
 const delete_ = {"method":"DELETE","route":"/accounts/{account_id}/shares/{share_id}"};
 export { delete_ as delete };
-export const get = {"method":"GET","route":"/accounts/{account_id}/shares/{share_id}","query":["include_resources","include_recipient_counts","include_tags_from"]};
-export const list = {"method":"GET","route":"/accounts/{account_id}/shares","query":["status","kind","target_type","resource_types","order","direction","page","per_page","include_resources","include_recipient_counts","include_tags_from","tag"],"page":{"kind":"page"}};
+export const get = {"method":"GET","route":"/accounts/{account_id}/shares/{share_id}","query":["include_resources","include_recipient_counts","include_tags_from"],"oauthScopes":["resource-sharing.read"]};
+export const list = {"method":"GET","route":"/accounts/{account_id}/shares","query":["status","kind","target_type","resource_types","order","direction","page","per_page","include_resources","include_recipient_counts","include_tags_from","tag"],"page":{"kind":"page"},"oauthScopes":["resource-sharing.read"]};
 export const update = {"method":"PUT","route":"/accounts/{account_id}/shares/{share_id}","body":"json"};
 export * as excludedRecipients from "./excluded-recipients/index.js";
 export * as recipients from "./recipients/index.js";

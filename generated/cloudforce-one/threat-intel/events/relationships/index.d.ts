@@ -55,6 +55,8 @@ export type CreateResult = {
  * `POST /accounts/{account_id}/cloudforce-one/events/relationships/create`
  *
  * Token permissions (any one): Cloudforce One Write, Cloudforce One Read.
+ *
+ * OAuth scopes (any one): `cloudforce-one.read`, `cloudforce-one.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -117,5 +119,7 @@ export type ListResult = {
  * `GET /accounts/{account_id}/cloudforce-one/events/by-id/{event_id}/relationships`
  *
  * Token permissions (any one): Cloudforce One Write, Cloudforce One Read.
+ *
+ * OAuth scopes (any one): `cloudforce-one.read`, `cloudforce-one.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;

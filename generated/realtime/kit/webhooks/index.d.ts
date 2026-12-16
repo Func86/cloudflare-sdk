@@ -20,6 +20,8 @@ export type CreateResult = $realtimekit.WebhookSuccessResponse;
  *
  * Token permissions (any one): Realtime Admin, Realtime.
  *
+ * OAuth scopes (any one): `realtime.write`, `realtime.admin`.
+ *
  * @beta
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
@@ -41,6 +43,8 @@ export type DeleteResult = $realtimekit.WebhookSuccessResponse;
  * `DELETE /accounts/{account_id}/realtime/kit/{app_id}/webhooks/{webhook_id}`
  *
  * Token permissions (any one): Realtime Admin, Realtime.
+ *
+ * OAuth scopes (any one): `realtime.write`, `realtime.admin`.
  *
  * @beta
  */
@@ -66,6 +70,8 @@ export type EditResult = $realtimekit.WebhookSuccessResponse;
  *
  * Token permissions (any one): Realtime Admin, Realtime.
  *
+ * OAuth scopes (any one): `realtime.write`, `realtime.admin`.
+ *
  * @beta
  */
 export declare const edit: Operation<EditRequest, EditResult>;
@@ -88,6 +94,8 @@ export type GetResult = $realtimekit.WebhookSuccessResponse;
  *
  * Token permissions (any one): Realtime Read, Realtime Admin, Realtime.
  *
+ * OAuth scopes (any one): `realtime.read`, `realtime.write`, `realtime.admin`.
+ *
  * @beta
  */
 export declare const get: Operation<GetRequest, GetResult>;
@@ -107,6 +115,8 @@ export type ListResult = $realtimekit.WebhooksListSuccessResponse;
  * `GET /accounts/{account_id}/realtime/kit/{app_id}/webhooks`
  *
  * Token permissions (any one): Realtime Read, Realtime Admin, Realtime.
+ *
+ * OAuth scopes (any one): `realtime.read`, `realtime.write`, `realtime.admin`.
  *
  * @beta
  */
@@ -130,6 +140,8 @@ export type ReplaceResult = $realtimekit.WebhookSuccessResponse;
  * `PUT /accounts/{account_id}/realtime/kit/{app_id}/webhooks/{webhook_id}`
  *
  * Token permissions (any one): Realtime Admin, Realtime.
+ *
+ * OAuth scopes (any one): `realtime.write`, `realtime.admin`.
  *
  * @beta
  */

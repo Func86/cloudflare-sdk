@@ -28,6 +28,8 @@ export type DeleteResult = {
  *
  * Token permissions (any one): Zone Observability Write.
  *
+ * OAuth scopes (any one): `zone-observability.write`, `observability.write`.
+ *
  * @beta
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
@@ -59,6 +61,8 @@ export type GetResult = {
  * `GET /zones/{zone_id}/observability/tracing/settings`
  *
  * Token permissions (any one): Zone Observability Write, Zone Observability Read.
+ *
+ * OAuth scopes (any one): `zone-observability.read`, `zone-observability.write`, `observability.read`, `observability.write`.
  *
  * @beta
  */
@@ -105,6 +109,8 @@ export type UpdateResult = {
  * `PATCH /zones/{zone_id}/observability/tracing/settings`
  *
  * Token permissions (any one): Zone Observability Write.
+ *
+ * OAuth scopes (any one): `zone-observability.write`, `observability.write`.
  *
  * @beta
  */

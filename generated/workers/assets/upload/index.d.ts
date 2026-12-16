@@ -43,5 +43,7 @@ export type CreateSessionResult = {
  * `POST /accounts/{account_id}/workers/scripts/{script_name}/assets-upload-session`
  *
  * Token permissions (any one): Workers Admin, Workers Scripts Write.
+ *
+ * OAuth scopes (any one): `workers-scripts.write`, `workers-scripts.admin`.
  */
 export declare const createSession: Operation<CreateSessionRequest, CreateSessionResult>;

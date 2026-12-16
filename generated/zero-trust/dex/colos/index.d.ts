@@ -21,5 +21,7 @@ export type ListResult = $digital_experience_monitoring.ColosResponse;
  * `GET /accounts/{account_id}/dex/colos`
  *
  * Token permissions (any one): Cloudflare DEX Write, Cloudflare DEX Read, Zero Trust Report, Zero Trust Read.
+ *
+ * OAuth scopes (any one): `teams-dex.read`, `teams-dex.write`, `teams.report`, `teams.read`.
  */
 export declare const list: Operation<ListRequest, ListResult>;

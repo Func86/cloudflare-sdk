@@ -28,5 +28,7 @@ export type GetResult = $intel.Domain;
  * `GET /accounts/{account_id}/intel/domain`
  *
  * Token permissions (any one): Intel Write, Intel Read.
+ *
+ * OAuth scopes (any one): `intel.read`, `intel.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;

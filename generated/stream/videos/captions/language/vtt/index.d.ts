@@ -18,5 +18,7 @@ export type GetResult = string;
  * `GET /accounts/{account_id}/stream/{identifier}/captions/{language}/vtt`
  *
  * Token permissions (any one): AI Search Index Engine, Stream Write, Stream Read.
+ *
+ * OAuth scopes (any one): `stream.read`, `stream.write`, `ai-search.index`.
  */
 export declare const get: Operation<GetRequest, GetResult>;

@@ -15,6 +15,8 @@ export type CreateResult = $access.Certificates2;
  * `POST /accounts/{account_id}/access/gateway_ca`
  *
  * Token permissions (any one): Access: SSH Auditing Write, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `access-ssh-auditing.write`, `teams.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -34,6 +36,8 @@ export type DeleteResult = {
  * `DELETE /accounts/{account_id}/access/gateway_ca`
  *
  * Token permissions (any one): Access: SSH Auditing Write, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `access-ssh-auditing.write`, `teams.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -51,5 +55,7 @@ export type GetResult = $access.Certificates2;
  * `GET /accounts/{account_id}/access/gateway_ca`
  *
  * Token permissions (any one): Access: SSH Auditing Write, Access: SSH Auditing Read, Zero Trust Read, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `access-ssh-auditing.read`, `access-ssh-auditing.write`, `teams.read`, `teams.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;

@@ -26,6 +26,8 @@ export type EditResult = $waf_managed_rules.AnomalyRule | $waf_managed_rules.Tra
  *
  * Token permissions (any one): Firewall Services Write.
  *
+ * OAuth scopes (any one): `firewall-services.write`.
+ *
  * @deprecated
  */
 export declare const edit: Operation<EditRequest, EditResult>;
@@ -49,6 +51,8 @@ export type GetResult = { [key: string]: unknown };
  * `GET /zones/{zone_id}/firewall/waf/packages/{package_id}/rules/{rule_id}`
  *
  * Token permissions (any one): Firewall Services Write, Firewall Services Read.
+ *
+ * OAuth scopes (any one): `firewall-services.read`, `firewall-services.write`.
  *
  * @deprecated
  */
@@ -89,6 +93,8 @@ export type ListItem = RootItem<ListResult>;
  * `GET /zones/{zone_id}/firewall/waf/packages/{package_id}/rules`
  *
  * Token permissions (any one): Firewall Services Write, Firewall Services Read.
+ *
+ * OAuth scopes (any one): `firewall-services.read`, `firewall-services.write`.
  *
  * @deprecated
  */

@@ -9,6 +9,7 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { DRY_RUNS } from '../generator/patches.ts';
 import { createClient, type Operation, type PagedOperation } from '../src/client.ts';
+import { missingScopes } from '../src/scopes.ts';
 
 interface Entry {
 	id: string;
@@ -232,17 +233,19 @@ test('a declared Accept or Content-Type is a field of the request', async () => 
 	assert.deepEqual(ndjson.accepts, ['application/x-ndjson']);
 });
 
+/** The doc comment of a generated operation. */
+function docOf(module: string, name: string): string {
+	const declarations = readFileSync(`generated/${module}/index.d.ts`, 'utf8');
+	const declared = new RegExp(String.raw`(/\*\*(?:(?!\*/)[^])*\*/)\n(?:export )?declare const ${name}: `).exec(declarations);
+	assert.ok(declared, `${module} ${name} has no declaration with a doc comment`);
+	return declared[1]!;
+}
+
 test('an alias takes the place of the name it renames, as it does in cf', () => {
 	assert.ok(byId.has('o11y.agents.traces.list'));
 	assert.equal(byId.has('observability.agents.traces.list'), false);
 	// With the token permissions and the availability of its own operation, which Forge gives only a
 	// method of the operation's own name.
-	const docOf = (module: string, name: string): string => {
-		const declarations = readFileSync(`generated/${module}/index.d.ts`, 'utf8');
-		const declared = new RegExp(String.raw`(/\*\*(?:(?!\*/)[^])*\*/)\n(?:export )?declare const ${name}: `).exec(declarations);
-		assert.ok(declared, `${module} ${name} has no declaration with a doc comment`);
-		return declared[1]!;
-	};
 	for (const [module, name, permission, beta] of [
 		['o11y/issues', 'list', 'Workers Observability Read', true],
 		['o11y/issues', 'update', 'Workers Observability Write', true],
@@ -257,6 +260,16 @@ test('an alias takes the place of the name it renames, as it does in cf', () => 
 	}
 	// A write's own permissions, not those of the reads beside it.
 	assert.doesNotMatch(docOf('o11y/issues', 'update'), /Observability Read/);
+	assert.match(docOf('o11y/issues', 'update'), /^ \* OAuth scopes \(any one\): `workers-observability\.write`, /m);
+});
+
+test('an operation that takes the account or the zone has the OAuth scopes of its copies, and its comment says them', async () => {
+	const { list } = (await import('../generated/logpush/jobs/index.js')) as unknown as { list: Operation };
+	assert.deepEqual(missingScopes({ account: [list] }, ['account-logs.write']), []);
+	assert.equal(missingScopes({ zone: [list] }, ['account-logs.write']).length, 1);
+	const jobs = docOf('logpush/jobs', 'list');
+	assert.match(jobs, /^ \* OAuth scopes on an account \(any one\): `account-logs\.write`, /m);
+	assert.match(jobs, /^ \* OAuth scopes on a zone \(any one\): `logs\.write`, /m);
 });
 
 test('JSON with no schema is still unwrapped from the envelope', () => {

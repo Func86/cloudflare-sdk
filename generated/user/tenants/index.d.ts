@@ -14,5 +14,7 @@ export type ListResult = $organizations.LegacyTenant[];
  * `GET /user/tenants`
  *
  * Token permissions (any one): User Details Write, User Details Read.
+ *
+ * OAuth scopes (any one): `user-details.read`, `user-details.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;

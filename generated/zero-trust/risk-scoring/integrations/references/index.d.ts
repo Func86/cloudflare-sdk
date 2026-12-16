@@ -15,5 +15,7 @@ export type GetResult = $dlp.RiskScoreIntegration;
  * `GET /accounts/{account_id}/zt_risk_scoring/integrations/reference_id/{reference_id}`
  *
  * Token permissions (any one): Zero Trust Read, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.read`, `teams.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;

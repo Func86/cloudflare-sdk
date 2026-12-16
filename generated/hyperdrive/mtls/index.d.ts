@@ -17,6 +17,8 @@ export type BindResult = $hyperdrive.HyperdriveMtlsCertificateBindingResponse;
  *
  * Token permissions (any one): Hyperdrive Write.
  *
+ * OAuth scopes (any one): `query-cache.write`.
+ *
  * @beta
  */
 export declare const bind: Operation<BindRequest, BindResult>;

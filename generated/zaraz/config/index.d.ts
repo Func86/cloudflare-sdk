@@ -15,6 +15,8 @@ export type GetResult = $zaraz.ZarazConfigReturn;
  * `GET /zones/{zone_id}/settings/zaraz/config`
  *
  * Token permissions (any one): Zaraz Edit, Zaraz Read, Zaraz Admin.
+ *
+ * OAuth scopes (any one): `zaraz.read`, `zaraz.edit`, `zaraz.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -32,5 +34,7 @@ export type UpdateResult = $zaraz.ZarazConfigReturn;
  * `PUT /zones/{zone_id}/settings/zaraz/config`
  *
  * Token permissions (any one): Zaraz Edit, Zaraz Admin.
+ *
+ * OAuth scopes (any one): `zaraz.edit`, `zaraz.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

@@ -67,6 +67,8 @@ export type CheckResult = {
  * `POST /accounts/{account_id}/registrar/domain-check`
  *
  * Token permissions (any one): Registrar Domains Admin, Registrar Domains Read.
+ *
+ * OAuth scopes (any one): `registrar-domains.read`, `registrar-domains.admin`.
  */
 export declare const check: Operation<CheckRequest, CheckResult>;
 
@@ -141,6 +143,8 @@ export type CreateResult = $registrar.WorkflowStatus;
  * `POST /accounts/{account_id}/registrar/registrations`
  *
  * Token permissions (any one): Registrar Domains Admin.
+ *
+ * OAuth scopes (any one): `registrar-domains.admin`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -164,6 +168,8 @@ export type GetResult = $registrar.Registration;
  * `GET /accounts/{account_id}/registrar/registrations/{domain_name}`
  *
  * Token permissions (any one): Registrar Domains Admin, Registrar Domains Read.
+ *
+ * OAuth scopes (any one): `registrar-domains.read`, `registrar-domains.admin`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -229,6 +235,8 @@ export type GetRegistrationStatusResult = $registrar.WorkflowStatus;
  * `GET /accounts/{account_id}/registrar/registrations/{domain_name}/registration-status`
  *
  * Token permissions (any one): Registrar Domains Admin, Registrar Domains Read.
+ *
+ * OAuth scopes (any one): `registrar-domains.read`, `registrar-domains.admin`.
  */
 export declare const getRegistrationStatus: Operation<GetRegistrationStatusRequest, GetRegistrationStatusResult>;
 
@@ -285,6 +293,8 @@ export type GetTransferStatusResult = $registrar.WorkflowStatus;
  * `GET /accounts/{account_id}/registrar/registrations/{domain_name}/transfer-in-status`
  *
  * Token permissions (any one): Registrar Domains Admin, Registrar Domains Read.
+ *
+ * OAuth scopes (any one): `registrar-domains.read`, `registrar-domains.admin`.
  */
 export declare const getTransferStatus: Operation<GetTransferStatusRequest, GetTransferStatusResult>;
 
@@ -318,6 +328,8 @@ export type GetUpdateStatusResult = $registrar.WorkflowStatus;
  * `GET /accounts/{account_id}/registrar/registrations/{domain_name}/update-status`
  *
  * Token permissions (any one): Registrar Domains Admin, Registrar Domains Read.
+ *
+ * OAuth scopes (any one): `registrar-domains.read`, `registrar-domains.admin`.
  */
 export declare const getUpdateStatus: Operation<GetUpdateStatusRequest, GetUpdateStatusResult>;
 
@@ -353,6 +365,8 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/registrar/registrations`
  *
  * Token permissions (any one): Registrar Domains Admin, Registrar Domains Read.
+ *
+ * OAuth scopes (any one): `registrar-domains.read`, `registrar-domains.admin`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
 
@@ -408,6 +422,8 @@ export type SearchResult = {
  * `GET /accounts/{account_id}/registrar/domain-search`
  *
  * Token permissions (any one): Registrar Domains Admin, Registrar Domains Read.
+ *
+ * OAuth scopes (any one): `registrar-domains.read`, `registrar-domains.admin`.
  */
 export declare const search: Operation<SearchRequest, SearchResult>;
 
@@ -457,6 +473,8 @@ export type TransferCheckResult = {
  * `POST /accounts/{account_id}/registrar/domain-transfer-check`
  *
  * Token permissions (any one): Registrar Domains Admin, Registrar Domains Read.
+ *
+ * OAuth scopes (any one): `registrar-domains.read`, `registrar-domains.admin`.
  */
 export declare const transferCheck: Operation<TransferCheckRequest, TransferCheckResult>;
 
@@ -555,5 +573,7 @@ export type UpdateResult = $registrar.WorkflowStatus;
  * `PATCH /accounts/{account_id}/registrar/registrations/{domain_name}`
  *
  * Token permissions (any one): Registrar Domains Admin.
+ *
+ * OAuth scopes (any one): `registrar-domains.admin`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

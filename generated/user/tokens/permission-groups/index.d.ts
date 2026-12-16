@@ -33,5 +33,7 @@ export type ListResult = ({
  * `GET /user/tokens/permission_groups`
  *
  * Token permissions (any one): API Tokens Write, API Tokens Read.
+ *
+ * OAuth scopes (any one): `user-api-tokens.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;

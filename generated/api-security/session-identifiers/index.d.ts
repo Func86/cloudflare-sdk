@@ -16,6 +16,8 @@ export type GetResult = $api_shield.Configuration;
  * `GET /zones/{zone_id}/api_gateway/configuration`
  *
  * Token permissions (any one): Account API Gateway, Account API Gateway Read, Domain API Gateway, Domain API Gateway Read.
+ *
+ * OAuth scopes (any one): `api-gateway.read`, `api-gateway.write`, `account-api-gateway.read`, `account-api-gateway.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -34,5 +36,7 @@ export type UpdateResult = $api_shield.Configuration;
  * `PUT /zones/{zone_id}/api_gateway/configuration`
  *
  * Token permissions (any one): Account API Gateway, Domain API Gateway.
+ *
+ * OAuth scopes (any one): `api-gateway.write`, `account-api-gateway.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

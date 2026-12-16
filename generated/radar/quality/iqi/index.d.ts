@@ -74,6 +74,8 @@ export type SummaryResult = {
  * `GET /radar/quality/iqi/summary`
  *
  * Token permissions (any one): User Details Write, User Details Read.
+ *
+ * OAuth scopes (any one): `user-details.read`, `user-details.write`.
  */
 export declare const summary: Operation<SummaryRequest, SummaryResult>;
 
@@ -152,5 +154,7 @@ export type TimeseriesGroupsResult = {
  * `GET /radar/quality/iqi/timeseries_groups`
  *
  * Token permissions (any one): User Details Write, User Details Read.
+ *
+ * OAuth scopes (any one): `user-details.read`, `user-details.write`.
  */
 export declare const timeseriesGroups: Operation<TimeseriesGroupsRequest, TimeseriesGroupsResult>;

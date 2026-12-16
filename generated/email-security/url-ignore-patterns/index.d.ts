@@ -40,6 +40,8 @@ export type BulkApplyResult = {
  *
  * Token permissions (any one): Cloud Email Security: Write.
  *
+ * OAuth scopes (any one): `cloud-email-security.write`.
+ *
  * @beta
  */
 export declare const bulkApply: Operation<BulkApplyRequest, BulkApplyResult>;
@@ -58,6 +60,8 @@ export type CreateResult = $email_security.UrlIgnorePattern;
  * `POST /accounts/{account_id}/email-security/settings/url_ignore_patterns`
  *
  * Token permissions (any one): Cloud Email Security: Write.
+ *
+ * OAuth scopes (any one): `cloud-email-security.write`.
  *
  * @beta
  */
@@ -78,6 +82,8 @@ export type DeleteResult = $email_security.DeletedUrlIgnorePattern;
  * `DELETE /accounts/{account_id}/email-security/settings/url_ignore_patterns/{pattern_id}`
  *
  * Token permissions (any one): Cloud Email Security: Write.
+ *
+ * OAuth scopes (any one): `cloud-email-security.write`.
  *
  * @beta
  */
@@ -101,6 +107,8 @@ export type EditResult = $email_security.UrlIgnorePattern;
  *
  * Token permissions (any one): Cloud Email Security: Write.
  *
+ * OAuth scopes (any one): `cloud-email-security.write`.
+ *
  * @beta
  */
 export declare const edit: Operation<EditRequest, EditResult>;
@@ -120,6 +128,8 @@ export type GetResult = $email_security.UrlIgnorePattern;
  * `GET /accounts/{account_id}/email-security/settings/url_ignore_patterns/{pattern_id}`
  *
  * Token permissions (any one): Cloud Email Security: Write, Cloud Email Security: Read.
+ *
+ * OAuth scopes (any one): `cloud-email-security.read`, `cloud-email-security.write`.
  *
  * @beta
  */
@@ -143,6 +153,8 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/email-security/settings/url_ignore_patterns`
  *
  * Token permissions (any one): Cloud Email Security: Write, Cloud Email Security: Read.
+ *
+ * OAuth scopes (any one): `cloud-email-security.read`, `cloud-email-security.write`.
  *
  * @beta
  */

@@ -38,5 +38,7 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/audit_logs`
  *
  * Token permissions (any one): Audit Logs Read, Account Settings Write, Account Settings Read.
+ *
+ * OAuth scopes (any one): `audit-logs.read`, `account-settings.read`, `account-settings.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;

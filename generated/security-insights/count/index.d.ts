@@ -30,6 +30,10 @@ export type ByClassResult = {
  * Token permissions on an account (any one): Account Security Center Insights Write, Account Security Center Insights Read.
  *
  * Token permissions on a zone (any one): Zone Settings Write, Zone Settings Read.
+ *
+ * OAuth scopes on an account (any one): `account-security-center-insights.read`, `account-security-center-insights.write`.
+ *
+ * OAuth scopes on a zone (any one): `zone-settings.read`, `zone-settings.write`.
  */
 export declare const byClass: Operation<ByClassRequest, ByClassResult>;
 
@@ -49,6 +53,10 @@ export type ByPartnerResult = {
  * Token permissions on an account (any one): Account Security Center Insights Write, Account Security Center Insights Read.
  *
  * Token permissions on a zone (any one): Zone Settings Write, Zone Settings Read.
+ *
+ * OAuth scopes on an account (any one): `account-security-center-insights.read`, `account-security-center-insights.write`.
+ *
+ * OAuth scopes on a zone (any one): `zone-settings.read`, `zone-settings.write`.
  *
  * @beta
  */
@@ -82,6 +90,10 @@ export type BySeverityResult = {
  * Token permissions on an account (any one): Account Security Center Insights Write, Account Security Center Insights Read.
  *
  * Token permissions on a zone (any one): Zone Settings Write, Zone Settings Read.
+ *
+ * OAuth scopes on an account (any one): `account-security-center-insights.read`, `account-security-center-insights.write`.
+ *
+ * OAuth scopes on a zone (any one): `zone-settings.read`, `zone-settings.write`.
  */
 export declare const bySeverity: Operation<BySeverityRequest, BySeverityResult>;
 
@@ -113,5 +125,9 @@ export type ByTypeResult = {
  * Token permissions on an account (any one): Account Security Center Insights Write, Account Security Center Insights Read.
  *
  * Token permissions on a zone (any one): Zone Settings Write, Zone Settings Read.
+ *
+ * OAuth scopes on an account (any one): `account-security-center-insights.read`, `account-security-center-insights.write`.
+ *
+ * OAuth scopes on a zone (any one): `zone-settings.read`, `zone-settings.write`.
  */
 export declare const byType: Operation<ByTypeRequest, ByTypeResult>;

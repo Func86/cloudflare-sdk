@@ -16,6 +16,8 @@ export type DisableResult = { [key: string]: unknown } | { [key: string]: unknow
  * `POST /zones/{zone_id}/content-upload-scan/disable`
  *
  * Token permissions (any one): Zone WAF Write, Account WAF Write.
+ *
+ * OAuth scopes (any one): `zone-waf.write`, `account-waf.write`.
  */
 export declare const disable: Operation<DisableRequest, DisableResult>;
 
@@ -32,6 +34,8 @@ export type EnableResult = { [key: string]: unknown } | { [key: string]: unknown
  * `POST /zones/{zone_id}/content-upload-scan/enable`
  *
  * Token permissions (any one): Zone WAF Write, Account WAF Write.
+ *
+ * OAuth scopes (any one): `zone-waf.write`, `account-waf.write`.
  */
 export declare const enable: Operation<EnableRequest, EnableResult>;
 
@@ -48,6 +52,8 @@ export type GetResult = $wad_public.Status2;
  * `GET /zones/{zone_id}/content-upload-scan/settings`
  *
  * Token permissions (any one): Zone WAF Write, Zone WAF Read, Account WAF Write, Account WAF Read.
+ *
+ * OAuth scopes (any one): `zone-waf.read`, `account-waf.read`, `zone-waf.write`, `account-waf.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -69,5 +75,7 @@ export type UpdateResult = $wad_public.Status2;
  * `PUT /zones/{zone_id}/content-upload-scan/settings`
  *
  * Token permissions (any one): Zone WAF Write, Account WAF Write.
+ *
+ * OAuth scopes (any one): `zone-waf.write`, `account-waf.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

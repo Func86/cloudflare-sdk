@@ -16,6 +16,8 @@ export type GetResult = $zero_trust_gateway.CustomCertificateSettings;
  *
  * Token permissions (any one): Zero Trust Read, Zero Trust Write.
  *
+ * OAuth scopes (any one): `teams.read`, `teams.write`.
+ *
  * @deprecated
  */
 export declare const get: Operation<GetRequest, GetResult>;

@@ -20,6 +20,8 @@ export type DeleteResult = {
  *
  * Token permissions (any one): Cloudforce One Write.
  *
+ * OAuth scopes (any one): `cloudforce-one.write`.
+ *
  * @deprecated Use DELETE /events/tag-categories/{category_uuid} before 2026-11-28.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
@@ -48,6 +50,8 @@ export type GetResult = {
  * `GET /accounts/{account_id}/cloudforce-one/events/tags/categories/{category_uuid}`
  *
  * Token permissions (any one): Cloudforce One Write, Cloudforce One Read.
+ *
+ * OAuth scopes (any one): `cloudforce-one.read`, `cloudforce-one.write`.
  *
  * @deprecated Use GET /events/tag-categories/{category_uuid} before 2026-11-28.
  */
@@ -82,6 +86,8 @@ export type UpdateResult = {
  * `PATCH /accounts/{account_id}/cloudforce-one/events/tags/categories/{category_uuid}`
  *
  * Token permissions (any one): Cloudforce One Write.
+ *
+ * OAuth scopes (any one): `cloudforce-one.write`.
  *
  * @deprecated Use PATCH /events/tag-categories/{category_uuid} before 2026-11-28.
  */

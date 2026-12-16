@@ -17,5 +17,7 @@ export type GetResult = $intel.SchemasIp[];
  * `GET /accounts/{account_id}/intel/ip`
  *
  * Token permissions (any one): Intel Write, Intel Read.
+ *
+ * OAuth scopes (any one): `intel.read`, `intel.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;

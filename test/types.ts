@@ -2,7 +2,7 @@
  * Compile-time checks, run by `npm run check:type`. Each `@ts-expect-error` is a
  * mistake the types must reject: tsc fails if one of them stops being an error.
  */
-import { createClient, type AccountOrZone, type ApiError, type Client, type Operation } from '@libreflare/cloudflare-sdk';
+import { createClient, missingScopes, type AccountOrZone, type ApiError, type Client, type Operation } from '@libreflare/cloudflare-sdk';
 import { createMockClient, withResultInfo } from '@libreflare/cloudflare-sdk/testing';
 import { get as getEntitlements } from '@libreflare/cloudflare-sdk/accounts/entitlements';
 import { list as listModels } from '@libreflare/cloudflare-sdk/ai/models';
@@ -89,6 +89,12 @@ function assertType<_T extends true>(): void {}
 
 const cf = createClient({ token: 't', headers: { 'api-version': '2026-11-07' } });
 const scope = { account_id: 'a', script_name: 's' };
+// Operations of any request, and a login's scopes as a list, or a set.
+missingScopes({ account: [deployments.list, createImage], zone: [createRuleset] }, new Set(['zone.read']));
+// @ts-expect-error Whether they're called on an account or a zone has to be said, as the scopes can differ.
+missingScopes([createRuleset], ['zone.read']);
+// @ts-expect-error A grant's text would be read letter by letter, so split it first.
+missingScopes({ account: [deployments.list] }, 'zone.read logs.write');
 
 export async function checks(): Promise<void> {
 	// #2805: the list's result is what the API sends, and its items are deployments.

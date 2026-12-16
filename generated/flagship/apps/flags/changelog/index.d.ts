@@ -25,6 +25,8 @@ export type ListItem = RootItem<ListResult>;
  *
  * Token permissions (any one): Flagship Read, Flagship Write.
  *
+ * OAuth scopes (any one): `flagship.read`, `flagship.write`.
+ *
  * @beta
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;

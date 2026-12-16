@@ -57,6 +57,8 @@ export type ExportResult = Uint8Array;
  *
  * Token permissions (any one): Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Workers Scripts Write, Workers Scripts Read.
  *
+ * OAuth scopes (any one): `workers-scripts.read`, `workers-scripts.write`, `workers-scripts.content_read`, `workers-scripts.metadata_read`, `workers-scripts.edit`, `workers-scripts.admin`.
+ *
  * @beta
  */
 declare const export_: Operation<ExportRequest, ExportResult>;
@@ -80,6 +82,8 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/workers/durable_objects/namespaces`
  *
  * Token permissions (any one): Workers Scripts Write, Workers Scripts Read, Workers Admin, Workers Editor, Workers Content Read-Only, Workers Metadata Read-Only, Individual Workers Admin, Individual Workers Editor, Individual Workers Content Read-Only, Individual Workers Metadata Read-Only.
+ *
+ * OAuth scopes (any one): `workers-scripts.read`, `workers-scripts.write`, `workers-scripts.content_read`, `workers-scripts.metadata_read`, `workers-scripts.edit`, `workers-scripts.admin`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
 
@@ -99,5 +103,7 @@ export type QueryResult = $workers.QueryResult;
  * `POST /accounts/{account_id}/workers/durable_objects/namespaces/{id}/query/v2`
  *
  * Token permissions (any one): Workers Editor, Workers Admin, Workers Scripts Write.
+ *
+ * OAuth scopes (any one): `workers-scripts.write`, `workers-scripts.edit`, `workers-scripts.admin`.
  */
 export declare const query: Operation<QueryRequest, QueryResult>;

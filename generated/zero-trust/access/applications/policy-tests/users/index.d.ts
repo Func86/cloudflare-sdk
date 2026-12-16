@@ -24,5 +24,7 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/access/policy-tests/{policy_test_id}/users`
  *
  * Token permissions (any one): Access: Policy Test Write, Access: Policy Test Read.
+ *
+ * OAuth scopes (any one): `access-policy-test.read`, `access-policy-test.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;

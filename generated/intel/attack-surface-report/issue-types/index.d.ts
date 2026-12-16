@@ -14,5 +14,7 @@ export type ListResult = string[];
  * `GET /accounts/{account_id}/intel/attack-surface-report/issue-types`
  *
  * Token permissions (any one): Intel Write, Intel Read.
+ *
+ * OAuth scopes (any one): `intel.read`, `intel.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;

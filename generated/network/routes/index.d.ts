@@ -22,5 +22,7 @@ export type ResolveResult = $tunnel.Teamnet;
  * `GET /accounts/{account_id}/teamnet/routes/ip/{ip}`
  *
  * Token permissions (any one): Cloudflare One Networks Write, Cloudflare One Networks Read, Cloudflare Tunnel Write, Cloudflare Tunnel Read.
+ *
+ * OAuth scopes (any one): `teams-networks.read`, `argotunnel.read`, `teams-networks.write`, `argotunnel.write`.
  */
 export declare const resolve: Operation<ResolveRequest, ResolveResult>;

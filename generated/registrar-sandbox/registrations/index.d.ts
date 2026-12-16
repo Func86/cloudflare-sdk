@@ -67,6 +67,8 @@ export type CheckResult = {
  * `POST /accounts/{account_id}/registrar-sandbox/domain-check`
  *
  * Token permissions (any one): Registrar Sandbox Domains Read, Registrar Sandbox Domains Admin.
+ *
+ * OAuth scopes (any one): `registrar-sandbox-domains.read`, `registrar-sandbox-domains.admin`.
  */
 export declare const check: Operation<CheckRequest, CheckResult>;
 
@@ -124,6 +126,8 @@ export type CreateResult = $registrar_sandbox.WorkflowStatus;
  * `POST /accounts/{account_id}/registrar-sandbox/registrations`
  *
  * Token permissions (any one): Registrar Sandbox Domains Admin.
+ *
+ * OAuth scopes (any one): `registrar-sandbox-domains.admin`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -147,6 +151,8 @@ export type GetResult = $registrar_sandbox.Registration;
  * `GET /accounts/{account_id}/registrar-sandbox/registrations/{domain_name}`
  *
  * Token permissions (any one): Registrar Sandbox Domains Read, Registrar Sandbox Domains Admin.
+ *
+ * OAuth scopes (any one): `registrar-sandbox-domains.read`, `registrar-sandbox-domains.admin`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -212,6 +218,8 @@ export type GetRegistrationStatusResult = $registrar_sandbox.WorkflowStatus;
  * `GET /accounts/{account_id}/registrar-sandbox/registrations/{domain_name}/registration-status`
  *
  * Token permissions (any one): Registrar Sandbox Domains Read, Registrar Sandbox Domains Admin.
+ *
+ * OAuth scopes (any one): `registrar-sandbox-domains.read`, `registrar-sandbox-domains.admin`.
  */
 export declare const getRegistrationStatus: Operation<GetRegistrationStatusRequest, GetRegistrationStatusResult>;
 
@@ -245,6 +253,8 @@ export type GetUpdateStatusResult = $registrar_sandbox.WorkflowStatus;
  * `GET /accounts/{account_id}/registrar-sandbox/registrations/{domain_name}/update-status`
  *
  * Token permissions (any one): Registrar Sandbox Domains Read, Registrar Sandbox Domains Admin.
+ *
+ * OAuth scopes (any one): `registrar-sandbox-domains.read`, `registrar-sandbox-domains.admin`.
  */
 export declare const getUpdateStatus: Operation<GetUpdateStatusRequest, GetUpdateStatusResult>;
 
@@ -280,6 +290,8 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/registrar-sandbox/registrations`
  *
  * Token permissions (any one): Registrar Sandbox Domains Read, Registrar Sandbox Domains Admin.
+ *
+ * OAuth scopes (any one): `registrar-sandbox-domains.read`, `registrar-sandbox-domains.admin`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
 
@@ -335,6 +347,8 @@ export type SearchResult = {
  * `GET /accounts/{account_id}/registrar-sandbox/domain-search`
  *
  * Token permissions (any one): Registrar Sandbox Domains Read, Registrar Sandbox Domains Admin.
+ *
+ * OAuth scopes (any one): `registrar-sandbox-domains.read`, `registrar-sandbox-domains.admin`.
  */
 export declare const search: Operation<SearchRequest, SearchResult>;
 
@@ -370,5 +384,7 @@ export type UpdateResult = $registrar_sandbox.WorkflowStatus;
  * `PATCH /accounts/{account_id}/registrar-sandbox/registrations/{domain_name}`
  *
  * Token permissions (any one): Registrar Sandbox Domains Admin.
+ *
+ * OAuth scopes (any one): `registrar-sandbox-domains.admin`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

@@ -44,5 +44,7 @@ export type ListResult = {
  * `GET /radar/bgp/routes/paths/{asn}`
  *
  * Token permissions (any one): User Details Write, User Details Read.
+ *
+ * OAuth scopes (any one): `user-details.read`, `user-details.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;

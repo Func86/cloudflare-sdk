@@ -42,6 +42,8 @@ export type DeleteResult = string;
  * `DELETE /accounts/{account_id}/stream/{identifier}/downloads/{download_type}`
  *
  * Token permissions (any one): Stream Write.
+ *
+ * OAuth scopes (any one): `stream.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };

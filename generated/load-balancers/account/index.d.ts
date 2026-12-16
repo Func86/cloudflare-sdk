@@ -80,6 +80,10 @@ export type CreateResult = $load_balancing.LoadBalancer;
  * Token permissions on an account (any one): Load Balancers Account Write.
  *
  * Token permissions on a zone (any one): Load Balancers Write.
+ *
+ * OAuth scopes on an account (any one): `load-balancers-account.write`.
+ *
+ * OAuth scopes on a zone (any one): `load-balancers.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -99,6 +103,10 @@ export type DeleteResult = {
  * Token permissions on an account (any one): Load Balancers Account Write.
  *
  * Token permissions on a zone (any one): Load Balancers Write.
+ *
+ * OAuth scopes on an account (any one): `load-balancers-account.write`.
+ *
+ * OAuth scopes on a zone (any one): `load-balancers.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -118,6 +126,10 @@ export type EditResult = $load_balancing.LoadBalancer;
  * Token permissions on an account (any one): Load Balancers Account Write.
  *
  * Token permissions on a zone (any one): Load Balancers Write.
+ *
+ * OAuth scopes on an account (any one): `load-balancers-account.write`.
+ *
+ * OAuth scopes on a zone (any one): `load-balancers.write`.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 
@@ -135,6 +147,10 @@ export type GetResult = $load_balancing.LoadBalancer;
  * Token permissions on an account (any one): Load Balancers Account Write, Load Balancers Account Read.
  *
  * Token permissions on a zone (any one): Load Balancers Write, Load Balancers Read.
+ *
+ * OAuth scopes on an account (any one): `load-balancers-account.read`, `load-balancers-account.write`.
+ *
+ * OAuth scopes on a zone (any one): `load-balancers.read`, `load-balancers.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -150,6 +166,10 @@ export type ListResult = $load_balancing.LoadBalancer[];
  * Token permissions on an account (any one): Load Balancers Account Write, Load Balancers Account Read.
  *
  * Token permissions on a zone (any one): Load Balancers Write, Load Balancers Read.
+ *
+ * OAuth scopes on an account (any one): `load-balancers-account.read`, `load-balancers-account.write`.
+ *
+ * OAuth scopes on a zone (any one): `load-balancers.read`, `load-balancers.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;
 
@@ -231,5 +251,9 @@ export type UpdateResult = $load_balancing.LoadBalancer;
  * Token permissions on an account (any one): Load Balancers Account Write.
  *
  * Token permissions on a zone (any one): Load Balancers Write.
+ *
+ * OAuth scopes on an account (any one): `load-balancers-account.write`.
+ *
+ * OAuth scopes on a zone (any one): `load-balancers.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

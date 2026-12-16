@@ -92,5 +92,7 @@ export type GetResult = {
  * `GET /radar/http/top/ases/ip_version/{ip_version}`
  *
  * Token permissions (any one): User Details Write, User Details Read.
+ *
+ * OAuth scopes (any one): `user-details.read`, `user-details.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;

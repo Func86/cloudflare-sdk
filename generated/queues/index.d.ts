@@ -30,6 +30,8 @@ export type CreateResult = $mq.Queue;
  * `POST /accounts/{account_id}/queues`
  *
  * Token permissions (any one): Workers Admin, Queues Write, Workers Scripts Write.
+ *
+ * OAuth scopes (any one): `queues.write`, `workers-scripts.write`, `workers-scripts.admin`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -48,6 +50,8 @@ export type DeleteResult = $mq.ApiV4Success;
  * `DELETE /accounts/{account_id}/queues/{queue_id}`
  *
  * Token permissions (any one): Workers Admin, Queues Write, Workers Scripts Write.
+ *
+ * OAuth scopes (any one): `queues.write`, `workers-scripts.write`, `workers-scripts.admin`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -68,6 +72,8 @@ export type EditResult = $mq.Queue;
  * `PATCH /accounts/{account_id}/queues/{queue_id}`
  *
  * Token permissions (any one): Workers Editor, Workers Admin, Queues Write, Workers Scripts Write.
+ *
+ * OAuth scopes (any one): `queues.write`, `workers-scripts.write`, `workers-scripts.edit`, `workers-scripts.admin`.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 
@@ -86,6 +92,8 @@ export type GetResult = $mq.Queue;
  * `GET /accounts/{account_id}/queues/{queue_id}`
  *
  * Token permissions (any one): Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Queues Metadata Read, Queues Write, Queues Read, Workers Scripts Write, Workers Scripts Read.
+ *
+ * OAuth scopes (any one): `queues.metadata_read`, `queues.read`, `queues.write`, `workers-scripts.read`, `workers-scripts.write`, `workers-scripts.content_read`, `workers-scripts.metadata_read`, `workers-scripts.edit`, `workers-scripts.admin`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -109,6 +117,8 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/queues`
  *
  * Token permissions (any one): Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Queues Metadata Read, Queues Write, Queues Read, Workers Scripts Write, Workers Scripts Read.
+ *
+ * OAuth scopes (any one): `queues.metadata_read`, `queues.read`, `queues.write`, `workers-scripts.read`, `workers-scripts.write`, `workers-scripts.content_read`, `workers-scripts.metadata_read`, `workers-scripts.edit`, `workers-scripts.admin`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
 
@@ -128,5 +138,7 @@ export type UpdateResult = $mq.Queue;
  * `PUT /accounts/{account_id}/queues/{queue_id}`
  *
  * Token permissions (any one): Workers Admin, Queues Write, Workers Scripts Write.
+ *
+ * OAuth scopes (any one): `queues.write`, `workers-scripts.write`, `workers-scripts.admin`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

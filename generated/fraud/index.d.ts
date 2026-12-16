@@ -15,6 +15,8 @@ export type GetResult = $fraud.FraudSettings;
  * `GET /zones/{zone_id}/fraud_detection/settings`
  *
  * Token permissions (any one): Fraud Detection Read, Fraud Detection Write.
+ *
+ * OAuth scopes (any one): `fraud-detection.read`, `fraud-detection.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -36,5 +38,7 @@ export type UpdateResult = $fraud.FraudSettings;
  * `PUT /zones/{zone_id}/fraud_detection/settings`
  *
  * Token permissions (any one): Fraud Detection Write.
+ *
+ * OAuth scopes (any one): `fraud-detection.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

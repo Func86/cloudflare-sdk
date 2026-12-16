@@ -81,6 +81,8 @@ export type CreateResult = {
  *
  * Token permissions (any one): AI Search Write, Auto Rag Write.
  *
+ * OAuth scopes (any one): `rag.write`, `ai-search.write`.
+ *
  * @beta
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
@@ -98,6 +100,8 @@ export type DeleteResult = { [key: string]: unknown };
  * `DELETE /accounts/{account_id}/ai-search/namespaces/{name}`
  *
  * Token permissions (any one): AI Search Write, Auto Rag Write.
+ *
+ * OAuth scopes (any one): `rag.write`, `ai-search.write`.
  *
  * @beta
  */
@@ -151,6 +155,8 @@ export type GetResult = {
  * `GET /accounts/{account_id}/ai-search/namespaces/{name}`
  *
  * Token permissions (any one): AI Search Metadata Read, AI Search Write, AI Search Read, Auto Rag Write, Auto Rag Read.
+ *
+ * OAuth scopes (any one): `ai-search.metadata_read`, `rag.read`, `ai-search.read`, `rag.write`, `ai-search.write`.
  *
  * @beta
  */
@@ -209,6 +215,8 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/ai-search/namespaces`
  *
  * Token permissions (any one): AI Search Metadata Read, AI Search Write, AI Search Read, Auto Rag Write, Auto Rag Read.
+ *
+ * OAuth scopes (any one): `ai-search.metadata_read`, `rag.read`, `ai-search.read`, `rag.write`, `ai-search.write`.
  *
  * @beta
  */
@@ -293,6 +301,8 @@ export type UpdateResult = {
  * `PUT /accounts/{account_id}/ai-search/namespaces/{name}`
  *
  * Token permissions (any one): AI Search Write, Auto Rag Write.
+ *
+ * OAuth scopes (any one): `rag.write`, `ai-search.write`.
  *
  * @beta
  */

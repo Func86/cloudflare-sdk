@@ -41,6 +41,8 @@ export type BulkApplyResult = {
  *
  * Token permissions (any one): Cloud Email Security: Write.
  *
+ * OAuth scopes (any one): `cloud-email-security.write`.
+ *
  * @beta
  */
 export declare const bulkApply: Operation<BulkApplyRequest, BulkApplyResult>;
@@ -59,6 +61,8 @@ export type CreateResult = $email_security.ContentPolicy;
  * `POST /accounts/{account_id}/email-security/settings/content_policies`
  *
  * Token permissions (any one): Cloud Email Security: Write.
+ *
+ * OAuth scopes (any one): `cloud-email-security.write`.
  *
  * @beta
  */
@@ -79,6 +83,8 @@ export type DeleteResult = $email_security.DeletedContentPolicy;
  * `DELETE /accounts/{account_id}/email-security/settings/content_policies/{policy_id}`
  *
  * Token permissions (any one): Cloud Email Security: Write.
+ *
+ * OAuth scopes (any one): `cloud-email-security.write`.
  *
  * @beta
  */
@@ -102,6 +108,8 @@ export type EditResult = $email_security.ContentPolicy;
  *
  * Token permissions (any one): Cloud Email Security: Write.
  *
+ * OAuth scopes (any one): `cloud-email-security.write`.
+ *
  * @beta
  */
 export declare const edit: Operation<EditRequest, EditResult>;
@@ -121,6 +129,8 @@ export type GetResult = $email_security.ContentPolicy;
  * `GET /accounts/{account_id}/email-security/settings/content_policies/{policy_id}`
  *
  * Token permissions (any one): Cloud Email Security: Write, Cloud Email Security: Read.
+ *
+ * OAuth scopes (any one): `cloud-email-security.read`, `cloud-email-security.write`.
  *
  * @beta
  */
@@ -156,6 +166,8 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/email-security/settings/content_policies`
  *
  * Token permissions (any one): Cloud Email Security: Write, Cloud Email Security: Read.
+ *
+ * OAuth scopes (any one): `cloud-email-security.read`, `cloud-email-security.write`.
  *
  * @beta
  */

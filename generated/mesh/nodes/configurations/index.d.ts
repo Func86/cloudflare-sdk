@@ -17,6 +17,8 @@ export type GetResult = $tunnel.MeshConfigurationResponse;
  * `GET /accounts/{account_id}/warp_connector/{tunnel_id}/configurations`
  *
  * Token permissions (any one): Cloudflare One Connectors Write, Cloudflare One Connectors Read, Cloudflare One Connector: WARP Write, Cloudflare One Connector: WARP Read.
+ *
+ * OAuth scopes (any one): `teams-connector-warp.read`, `teams-connector-warp.write`, `teams-connectors.read`, `teams-connectors.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -36,5 +38,7 @@ export type ReplaceResult = $tunnel.MeshConfigurationResponse;
  * `PUT /accounts/{account_id}/warp_connector/{tunnel_id}/configurations`
  *
  * Token permissions (any one): Cloudflare One Connectors Write, Cloudflare One Connector: WARP Write.
+ *
+ * OAuth scopes (any one): `teams-connector-warp.write`, `teams-connectors.write`.
  */
 export declare const replace: Operation<ReplaceRequest, ReplaceResult>;

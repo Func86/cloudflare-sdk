@@ -15,5 +15,7 @@ export type ListSupportedResult = $cache_settings.SupportedCloudRegionsResult;
  * `GET /zones/{zone_id}/origin/cloud_regions/supported_regions`
  *
  * Token permissions (any one): Zone Settings Write, Zone Settings Read, Zone Read, Zone Write.
+ *
+ * OAuth scopes (any one): `zone.read`, `zone.write`, `zone-settings.read`, `zone-settings.write`.
  */
 export declare const listSupported: Operation<ListSupportedRequest, ListSupportedResult>;

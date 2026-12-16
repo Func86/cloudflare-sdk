@@ -42,6 +42,26 @@ for await (const deployment of cf.paginate(list, { account_id, script_name })) {
   `Operation`; `send` leaves it out of a request whose `dry_run` is left out or `false`. A helper that builds such a
   request types it as `CreateRequest & { dry_run?: false }` to keep that.
 - Types are importable from `@libreflare/cloudflare-sdk/types/<prefix>`, such as `types/workers`.
+- An operation's doc comment lists the API token permissions and the OAuth scopes it takes, as the spec gives them. Any
+  one of either list is enough. Where an account and a zone take different ones, it lists each: `logpush.jobs.list`
+  takes `account-logs.write` on an account and `logs.write` on a zone. With no such line, an operation may need none, or
+  may not take OAuth, as the spec doesn't say which.
+- The scopes are on the operation too, as `oauthScopes`, by the IDs that `iam.oauth-scopes.list` returns.
+  `missingScopes` compares them with a login's, and an `ApiError` with status 403 has those of the account or the zone
+  called:
+
+  ```ts
+  // [['logs.write', 'observability.write']], any one of which would do, or [] with nothing known to be missing.
+  const missing = missingScopes({ account: [getEntitlements], zone: [listJobs, createJob] }, grantedScopes);
+  ```
+
+  Give each operation under what it's called on, even where it lists the same scopes for both, as a new version can list
+  them apart.
+
+  Use them to ask for a scope or to explain a failure, rather than to refuse a call or to promise that one will work.
+  Few of the spec's lists were checked live, and a ruleset's has the scopes of every phase, so `logs.write` alone meets
+  it on a zone, though it may not be enough for the phase of a WAF rule. A 403 can have another cause, such as the
+  user's role. The lists don't say which scope grants the least, either.
 - `paginate` only accepts paginated operations, so calling it on anything else is a compile error. It throws a
   `TypeError` on a response that isn't a page, such as CSV, rather than looking like an empty list.
 - Failures throw `ApiError` (with `status`, `errors`, `messages`) or `ApiConnectionError`. `errors` keeps what the server
@@ -120,7 +140,8 @@ const cf = createMockClient()
   `dns.records.list` does, reads one only when the request sets it, where its `page.cursors` say. The handler gets each
   page's `page`, `offset` or cursor in its request. The first page is as the caller gave it, and each later one a
   number, even for the few operations that declare it as text.
-- What a handler throws, the call throws as it is, such as an `ApiError` of any status, or an `ApiConnectionError`.
+- What a handler throws, the call throws as it is, such as an `ApiError` of any status, or an `ApiConnectionError`. An
+  `ApiError` with status 403 gets the operation's `oauthScopes`, as the client's has, unless the test gave it some.
 - For an operation that can answer in another format, text or bytes is that format, so `paginate` refuses it as the
   client refuses a CSV response.
 - A ruleset write's dry run answers `null`, and only a dry run does: another answer throws `TypeError`.
@@ -166,10 +187,12 @@ of a bump stays by hand: the CHANGELOG, the patches and notes the changes touch,
 | `generator/plugin/index.ts` | Writes each group's `index.js` and `index.d.ts`, and `_types/` |
 | `generator/plugin/names.ts` | Finds names that need a look, for `_meta/report.json` |
 | `generator/manifest.ts` | Lists the names a run changes against the last output |
+| `generator/scope-changes.ts` | Groups the OAuth scopes a bump changes, for `npm run update-spec` |
 | `generator/names.ts` | Lists the names the output changes against a commit, for release notes |
 | `generator/conformance.ts` | Compares captured live response shapes with the spec |
 | `src/index.ts` | The package's entry: the runtime's public names |
 | `src/client.ts` | The hand-written runtime |
+| `src/scopes.ts` | `missingScopes`, and which scopes an error names |
 | `src/testing.ts` | The mock client for tests, `@libreflare/cloudflare-sdk/testing` |
 | `src/media.ts` | How a media type is read, a rule the runtime and the generator share |
 | `src/routes.ts` | The account-or-zone route prefix, which the runtime and the generator share |
@@ -371,7 +394,7 @@ unless there's a concrete reason not to, because the mark doesn't mean an operat
 | Left out | Operations | Reason |
 | --- | --- | --- |
 | Deprecated | 344 | The spec marks them deprecated |
-| Copies, on one account or one zone, of an operation that takes either | 215 | The operation that takes either is generated, as above, and its doc comment lists the token permissions of every copy, deprecated ones too, for an account and a zone apart where they differ |
+| Copies, on one account or one zone, of an operation that takes either | 215 | The operation that takes either is generated, as above, and its doc comment lists the token permissions and OAuth scopes of every copy, deprecated ones too, for an account and a zone apart where they differ |
 | For Terraform alone | 9 | `x-fern-audiences` names only Terraform |
 | Workers AI's OpenAI- and Anthropic-compatible API, under `/ai/v1` | 4 | The spec names neither their group nor their method, so `UNNAMED_OPERATIONS` leaves them out, as above |
 | `PUT` and `DELETE /zones/{zone_id}/subscriptions` | 2 | Documented as replaced by the singular `/zones/{zone_id}/subscription` |
@@ -433,8 +456,11 @@ outside the usual shape, the order of headers and a cap on its own backoff, as t
 Libreflare's hand-kept resource list already avoids the official client's worst cost, so the bundle and cold-start
 gains are modest in absolute terms. Coverage, correctness and not maintaining that list matter more.
 
+The operations have had their OAuth scopes since 2026-12-16, after this table. On the 42 operations Libreflare had by
+then, that took this package from 14.7 KB to 27.7 KB minified, and from 5.0 KB to 6.2 KB gzipped.
+
 Import through direct group paths. `import * as workers` followed by `workers.deployments.list` compiles, but
-esbuild keeps the whole nested group: 32 KB for the same operations.
+esbuild keeps the whole nested group: 70.2 KB minified for those 42 operations, and 10.9 KB gzipped.
 
 ### Accuracy of the spec
 
@@ -517,6 +543,10 @@ Expect to write patches.
   or so old 409, and an 11th export within a minute 429.
 - Updating an AI Gateway provider that holds a key, on a test account on 2026-12-16: no body, `{}` and an `aws_role`,
   alone or beside a `secret`, each got 400, 7001.
+- OAuth scopes on 2026-12-16: any one listed is enough to list a zone's Logpush jobs, as Libreflare's login does, which
+  never asks for the `observability.write` listed beside `logs.write`, and Cloudflare's MCP reads every list that way.
+  On a test account, the GET of `/accounts/{account_id}/tokens` answered 403 to a login without its one scope. Each of
+  the spec's 352 scopes was in `GET /oauth/scopes`. No other list was checked.
 - The operations marked `data` on a test account on 2026-12-15: a failure of each had a 400, 403 or 404, never a 200.
 - Browser Isolation's watermarks on a test account on 2026-12-15: `metadata` is taken as a form part with no content
   type, as the runtime sends it, and refused as a JSON file, with 422, 1102. On `replace`, an empty `logo` removes the

@@ -124,6 +124,8 @@ export type CreateResult = {
  * `POST /accounts/{account_id}/workers/observability/shared/query`
  *
  * Token permissions (any one): Observability Write, Workers Observability Write.
+ *
+ * OAuth scopes (any one): `workers-observability.write`, `observability.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -144,5 +146,7 @@ export type GetResult = $workers_observability.QueryResults;
  * `GET /accounts/{account_id}/workers/observability/shared/query/{id}`
  *
  * Token permissions (any one): Observability Write, Observability Read, Workers Metadata Read-Only, Workers Observability Write, Workers Observability Read.
+ *
+ * OAuth scopes (any one): `workers-observability.read`, `workers-observability.write`, `observability.read`, `observability.write`, `workers-scripts.metadata_read`.
  */
 export declare const get: Operation<GetRequest, GetResult>;

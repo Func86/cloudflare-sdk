@@ -17,5 +17,7 @@ export type CreateResult = $addressing.IpamPrefixes;
  * `POST /accounts/{account_id}/addressing/prefixes/{prefix_id}/validate`
  *
  * Token permissions (any one): Magic Transit Write, IP Prefixes: Write.
+ *
+ * OAuth scopes (any one): `ip-prefix.write`, `magic-transit.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;

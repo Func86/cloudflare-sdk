@@ -21,6 +21,8 @@ export type CreateResult = $waitingroom.Waitingroom;
  * `POST /zones/{zone_id}/waiting_rooms`
  *
  * Token permissions (any one): Waiting Rooms Write.
+ *
+ * OAuth scopes (any one): `waiting-rooms.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -40,6 +42,8 @@ export type DeleteResult = {
  * `DELETE /zones/{zone_id}/waiting_rooms/{waiting_room_id}`
  *
  * Token permissions (any one): Waiting Rooms Write.
+ *
+ * OAuth scopes (any one): `waiting-rooms.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -59,6 +63,8 @@ export type EditResult = $waitingroom.Waitingroom;
  * `PATCH /zones/{zone_id}/waiting_rooms/{waiting_room_id}`
  *
  * Token permissions (any one): Waiting Rooms Write.
+ *
+ * OAuth scopes (any one): `waiting-rooms.write`.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 
@@ -76,6 +82,8 @@ export type GetResult = $waitingroom.Waitingroom;
  * `GET /zones/{zone_id}/waiting_rooms/{waiting_room_id}`
  *
  * Token permissions (any one): Waiting Rooms Read, Waiting Rooms Write.
+ *
+ * OAuth scopes (any one): `waiting-rooms.read`, `waiting-rooms.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -97,6 +105,10 @@ export type ListItem = RootItem<ListResult>;
  * Token permissions on an account (any one): Account Waiting Rooms Read.
  *
  * Token permissions on a zone (any one): Waiting Rooms Read, Waiting Rooms Write.
+ *
+ * OAuth scopes on an account (any one): `account-waiting-rooms.read`.
+ *
+ * OAuth scopes on a zone (any one): `waiting-rooms.read`, `waiting-rooms.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
 
@@ -115,5 +127,7 @@ export type UpdateResult = $waitingroom.Waitingroom;
  * `PUT /zones/{zone_id}/waiting_rooms/{waiting_room_id}`
  *
  * Token permissions (any one): Waiting Rooms Write.
+ *
+ * OAuth scopes (any one): `waiting-rooms.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

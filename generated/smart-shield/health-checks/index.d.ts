@@ -16,6 +16,8 @@ export type CreateResult = $smartshield.Healthchecks;
  * `POST /zones/{zone_id}/smart_shield/healthchecks`
  *
  * Token permissions (any one): Health Checks Write.
+ *
+ * OAuth scopes (any one): `healthcheck.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -37,6 +39,8 @@ export type DeleteResult = {
  * `DELETE /zones/{zone_id}/smart_shield/healthchecks/{healthcheck_id}`
  *
  * Token permissions (any one): Health Checks Write.
+ *
+ * OAuth scopes (any one): `healthcheck.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -57,6 +61,8 @@ export type EditResult = $smartshield.Healthchecks;
  * `PATCH /zones/{zone_id}/smart_shield/healthchecks/{healthcheck_id}`
  *
  * Token permissions (any one): Health Checks Write.
+ *
+ * OAuth scopes (any one): `healthcheck.write`.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 
@@ -75,6 +81,8 @@ export type GetResult = $smartshield.Healthchecks;
  * `GET /zones/{zone_id}/smart_shield/healthchecks/{healthcheck_id}`
  *
  * Token permissions (any one): Health Checks Write, Health Checks Read.
+ *
+ * OAuth scopes (any one): `healthcheck.read`, `healthcheck.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -96,6 +104,8 @@ export type ListItem = RootItem<ListResult>;
  * `GET /zones/{zone_id}/smart_shield/healthchecks`
  *
  * Token permissions (any one): Health Checks Write, Health Checks Read.
+ *
+ * OAuth scopes (any one): `healthcheck.read`, `healthcheck.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
 
@@ -115,5 +125,7 @@ export type UpdateResult = $smartshield.Healthchecks;
  * `PUT /zones/{zone_id}/smart_shield/healthchecks/{healthcheck_id}`
  *
  * Token permissions (any one): Health Checks Write.
+ *
+ * OAuth scopes (any one): `healthcheck.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

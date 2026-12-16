@@ -18,6 +18,8 @@ export type DeleteResult = {
  * `DELETE /memberships/{membership_id}`
  *
  * Token permissions (any one): Memberships Write.
+ *
+ * OAuth scopes (any one): `memberships.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -35,6 +37,8 @@ export type GetResult = $iam.MembershipWithPolicies;
  * `GET /user/memberships/{membership_id}`
  *
  * Token permissions (any one): Memberships Write, Memberships Read.
+ *
+ * OAuth scopes (any one): `memberships.read`, `memberships.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -51,6 +55,8 @@ export type GetLegacyResult = $iam.MembershipWithPolicies;
  * `GET /memberships/{membership_id}`
  *
  * Token permissions (any one): Memberships Write, Memberships Read.
+ *
+ * OAuth scopes (any one): `memberships.read`, `memberships.write`.
  */
 export declare const getLegacy: Operation<GetLegacyRequest, GetLegacyResult>;
 
@@ -80,6 +86,8 @@ export type ListItem = RootItem<ListResult>;
  * `GET /memberships`
  *
  * Token permissions (any one): Memberships Write, Memberships Read.
+ *
+ * OAuth scopes (any one): `memberships.read`, `memberships.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
 
@@ -100,5 +108,7 @@ export type UpdateResult = $iam.MembershipWithPolicies;
  * `PUT /memberships/{membership_id}`
  *
  * Token permissions (any one): Memberships Write.
+ *
+ * OAuth scopes (any one): `memberships.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

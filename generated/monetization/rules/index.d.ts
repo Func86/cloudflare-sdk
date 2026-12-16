@@ -18,6 +18,8 @@ export type DeleteResult = $monetization.MonetizationRuleCollection;
  *
  * Token permissions (any one): Payments Gateway Write.
  *
+ * OAuth scopes (any one): `payments-gateway.write`.
+ *
  * @beta
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
@@ -36,6 +38,8 @@ export type DeleteAllResult = $monetization.MonetizationRuleCollection;
  * `DELETE /zones/{zone_id}/monetization/rules`
  *
  * Token permissions (any one): Payments Gateway Write.
+ *
+ * OAuth scopes (any one): `payments-gateway.write`.
  *
  * @beta
  */
@@ -58,6 +62,8 @@ export type EditResult = $monetization.MonetizationRuleCollection;
  *
  * Token permissions (any one): Payments Gateway Write.
  *
+ * OAuth scopes (any one): `payments-gateway.write`.
+ *
  * @beta
  */
 export declare const edit: Operation<EditRequest, EditResult>;
@@ -78,6 +84,8 @@ export type GetResult = $monetization.MonetizationRule;
  *
  * Token permissions (any one): Payments Gateway Write, Payments Gateway Read.
  *
+ * OAuth scopes (any one): `payments-gateway.read`, `payments-gateway.write`.
+ *
  * @beta
  */
 export declare const get: Operation<GetRequest, GetResult>;
@@ -95,6 +103,8 @@ export type ListResult = $monetization.MonetizationRuleCollection;
  * `GET /zones/{zone_id}/monetization/rules`
  *
  * Token permissions (any one): Payments Gateway Write, Payments Gateway Read.
+ *
+ * OAuth scopes (any one): `payments-gateway.read`, `payments-gateway.write`.
  *
  * @beta
  */
@@ -114,6 +124,8 @@ export type UpdateResult = $monetization.MonetizationRuleCollection;
  * `PUT /zones/{zone_id}/monetization/rules`
  *
  * Token permissions (any one): Payments Gateway Write.
+ *
+ * OAuth scopes (any one): `payments-gateway.write`.
  *
  * @beta
  */

@@ -44,5 +44,7 @@ export type UsageResult = {
  * `GET /accounts/{account_id}/workers/observability/usage`
  *
  * Token permissions (any one): Observability Write, Observability Read, Workers Metadata Read-Only, Workers Observability Write, Workers Observability Read.
+ *
+ * OAuth scopes (any one): `workers-observability.read`, `workers-observability.write`, `observability.read`, `observability.write`, `workers-scripts.metadata_read`.
  */
 export declare const usage: Operation<UsageRequest, UsageResult>;

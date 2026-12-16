@@ -25,5 +25,7 @@ export type GetResult = $builds.ConfigAutofillResponse;
  * `GET /accounts/{account_id}/builds/repos/{provider_type}/{provider_account_id}/{repo_id}/config_autofill`
  *
  * Token permissions (any one): Workers Metadata Read-Only, Workers CI Write, Workers CI Read.
+ *
+ * OAuth scopes (any one): `workers-ci.read`, `workers-ci.write`, `workers-scripts.metadata_read`.
  */
 export declare const get: Operation<GetRequest, GetResult>;

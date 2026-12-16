@@ -73,6 +73,8 @@ export type HistogramResult = {
  * `GET /radar/quality/speed/histogram`
  *
  * Token permissions (any one): User Details Write, User Details Read.
+ *
+ * OAuth scopes (any one): `user-details.read`, `user-details.write`.
  */
 export declare const histogram: Operation<HistogramRequest, HistogramResult>;
 
@@ -151,5 +153,7 @@ export type SummaryResult = {
  * `GET /radar/quality/speed/summary`
  *
  * Token permissions (any one): User Details Write, User Details Read.
+ *
+ * OAuth scopes (any one): `user-details.read`, `user-details.write`.
  */
 export declare const summary: Operation<SummaryRequest, SummaryResult>;

@@ -25,6 +25,8 @@ export type ExportResult = {
  *
  * Token permissions (any one): Realtime Read, Realtime Admin, Realtime.
  *
+ * OAuth scopes (any one): `realtime.read`, `realtime.write`, `realtime.admin`.
+ *
  * @beta
  */
 declare const export_: Operation<ExportRequest, ExportResult>;

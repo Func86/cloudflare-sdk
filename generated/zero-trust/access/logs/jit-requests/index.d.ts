@@ -16,6 +16,8 @@ export type GetResult = $access.JitRequestLogDetail;
  * `GET /accounts/{account_id}/access/logs/jit_requests/{knock_request_id}`
  *
  * Token permissions (any one): Access: Audit Logs Read, Zero Trust Read, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `access-audit-log.read`, `teams.read`, `teams.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -45,5 +47,7 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/access/logs/jit_requests`
  *
  * Token permissions (any one): Access: Audit Logs Read, Zero Trust Read, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `access-audit-log.read`, `teams.read`, `teams.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;

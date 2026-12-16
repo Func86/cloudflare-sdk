@@ -16,6 +16,8 @@ export type CreateResult = $teams_devices.DeploymentGroup;
  *
  * Token permissions (any one): Zero Trust Write.
  *
+ * OAuth scopes (any one): `teams.write`.
+ *
  * @beta
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
@@ -37,6 +39,8 @@ export type DeleteResult = {
  *
  * Token permissions (any one): Zero Trust Write.
  *
+ * OAuth scopes (any one): `teams.write`.
+ *
  * @beta
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
@@ -55,6 +59,8 @@ export type GetResult = $teams_devices.DeploymentGroup;
  * `GET /accounts/{account_id}/devices/deployment-groups/{group_id}`
  *
  * Token permissions (any one): Zero Trust Read, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.read`, `teams.write`.
  *
  * @beta
  */
@@ -78,6 +84,8 @@ export type ListItem = RootItem<ListResult>;
  *
  * Token permissions (any one): Zero Trust Read, Zero Trust Write.
  *
+ * OAuth scopes (any one): `teams.read`, `teams.write`.
+ *
  * @beta
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
@@ -96,6 +104,8 @@ export type UpdateResult = $teams_devices.DeploymentGroup;
  * `PATCH /accounts/{account_id}/devices/deployment-groups/{group_id}`
  *
  * Token permissions (any one): Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.write`.
  *
  * @beta
  */

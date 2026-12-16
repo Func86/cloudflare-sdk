@@ -37,6 +37,8 @@ export type CreateResult = {
  *
  * Token permissions (any one): Realtime Admin, Realtime.
  *
+ * OAuth scopes (any one): `realtime.write`, `realtime.admin`.
+ *
  * @beta
  */
 export declare const create: Operation<CreateRequest, CreateResult>;

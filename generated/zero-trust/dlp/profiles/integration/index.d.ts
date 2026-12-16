@@ -24,6 +24,8 @@ export type DeleteResult = $dlp.Empty;
  * `DELETE /accounts/{account_id}/dlp/profiles/integration/{profile_id}`
  *
  * Token permissions (any one): Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };

@@ -19,6 +19,8 @@ export type CreateResult = $zero_trust_gateway.ProxyEndpoints;
  * `POST /accounts/{account_id}/gateway/proxy_endpoints`
  *
  * Token permissions (any one): Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -36,6 +38,8 @@ export type DeleteResult = { [key: string]: unknown };
  * `DELETE /accounts/{account_id}/gateway/proxy_endpoints/{proxy_endpoint_id}`
  *
  * Token permissions (any one): Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -60,6 +64,8 @@ export type EditResult = $zero_trust_gateway.ProxyEndpoints;
  * `PATCH /accounts/{account_id}/gateway/proxy_endpoints/{proxy_endpoint_id}`
  *
  * Token permissions (any one): Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.write`.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 
@@ -77,6 +83,8 @@ export type GetResult = $zero_trust_gateway.ProxyEndpoints;
  * `GET /accounts/{account_id}/gateway/proxy_endpoints/{proxy_endpoint_id}`
  *
  * Token permissions (any one): Zero Trust Read, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.read`, `teams.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -130,5 +138,7 @@ export type ListResult = $zero_trust_gateway.ProxyEndpoints[];
  * `GET /accounts/{account_id}/gateway/proxy_endpoints`
  *
  * Token permissions (any one): Zero Trust Read, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.read`, `teams.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;

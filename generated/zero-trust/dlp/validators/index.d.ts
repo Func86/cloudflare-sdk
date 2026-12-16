@@ -17,6 +17,8 @@ export type GetResult = $dlp.Validator;
  * `GET /accounts/{account_id}/dlp/validators/{validator_id}`
  *
  * Token permissions (any one): Zero Trust Read, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.read`, `teams.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -34,5 +36,7 @@ export type ListResult = $dlp.ValidatorArray;
  * `GET /accounts/{account_id}/dlp/validators`
  *
  * Token permissions (any one): Zero Trust Read, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.read`, `teams.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;

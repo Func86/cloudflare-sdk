@@ -31,5 +31,7 @@ export type GetResult = {
  * `GET /zones/{zone_id}/waiting_rooms/{waiting_room_id}/status`
  *
  * Token permissions (any one): Waiting Rooms Read, Waiting Rooms Write.
+ *
+ * OAuth scopes (any one): `waiting-rooms.read`, `waiting-rooms.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;

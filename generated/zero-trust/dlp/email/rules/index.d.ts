@@ -16,6 +16,8 @@ export type BulkEditResult = $dlp.EmailRule;
  * `PATCH /accounts/{account_id}/dlp/email/rules`
  *
  * Token permissions (any one): Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.write`.
  */
 export declare const bulkEdit: Operation<BulkEditRequest, BulkEditResult>;
 
@@ -33,6 +35,8 @@ export type CreateResult = $dlp.EmailRule;
  * `POST /accounts/{account_id}/dlp/email/rules`
  *
  * Token permissions (any one): Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -49,6 +53,8 @@ export type DeleteResult = $dlp.EmailRule;
  * `DELETE /accounts/{account_id}/dlp/email/rules/{rule_id}`
  *
  * Token permissions (any one): Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -66,6 +72,8 @@ export type GetResult = $dlp.EmailRule;
  * `GET /accounts/{account_id}/dlp/email/rules/{rule_id}`
  *
  * Token permissions (any one): Zero Trust Read, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.read`, `teams.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -81,6 +89,8 @@ export type ListResult = $dlp.EmailRuleArray;
  * `GET /accounts/{account_id}/dlp/email/rules`
  *
  * Token permissions (any one): Zero Trust Read, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.read`, `teams.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;
 
@@ -99,5 +109,7 @@ export type UpdateResult = $dlp.EmailRule;
  * `PUT /accounts/{account_id}/dlp/email/rules/{rule_id}`
  *
  * Token permissions (any one): Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

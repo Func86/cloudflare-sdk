@@ -16,6 +16,8 @@ export type CreateResult = $dlp.CustomPromptTopic;
  * `POST /accounts/{account_id}/dlp/custom_prompt_topics`
  *
  * Token permissions (any one): Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -32,6 +34,8 @@ export type DeleteResult = $dlp.Empty;
  * `DELETE /accounts/{account_id}/dlp/custom_prompt_topics/{entry_id}`
  *
  * Token permissions (any one): Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -49,6 +53,8 @@ export type GetResult = $dlp.CustomPromptTopic;
  * `GET /accounts/{account_id}/dlp/custom_prompt_topics/{entry_id}`
  *
  * Token permissions (any one): Zero Trust Read, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.read`, `teams.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -64,6 +70,8 @@ export type ListResult = $dlp.CustomPromptTopic[];
  * `GET /accounts/{account_id}/dlp/custom_prompt_topics`
  *
  * Token permissions (any one): Zero Trust Read, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.read`, `teams.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;
 
@@ -82,5 +90,7 @@ export type UpdateResult = $dlp.CustomPromptTopic;
  * `PUT /accounts/{account_id}/dlp/custom_prompt_topics/{entry_id}`
  *
  * Token permissions (any one): Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

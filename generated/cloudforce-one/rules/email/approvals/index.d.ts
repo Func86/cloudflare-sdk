@@ -71,5 +71,7 @@ export type ResubmitResult = $cloudforce_one.ResubmitApprovalResponse;
  * `POST /accounts/{account_id}/cloudforce-one/rules/structured/approvals/{id}/resubmit`
  *
  * Token permissions (any one): Cloudforce One Write.
+ *
+ * OAuth scopes (any one): `cloudforce-one.write`.
  */
 export declare const resubmit: Operation<ResubmitRequest, ResubmitResult>;

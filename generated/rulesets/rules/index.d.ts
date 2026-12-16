@@ -39,6 +39,10 @@ export type CreateResult = $rulesets.Ruleset & {
  * Token permissions on an account (any one): Account Custom Error Rules Write, Account Custom Pages Write, Mass URL Redirects Write, Magic Firewall Write, L4 DDoS Managed Ruleset Write, Transform Rules Write, Select Configuration Write, Account WAF Write, Account Rulesets Write, Logs Write.
  *
  * Token permissions on a zone (any one): Account Custom Error Rules Write, Response Compression Write, Account Custom Pages Write, Custom Pages Write, Config Settings Write, Dynamic URL Redirects Write, Cache Settings Write, Custom Errors Write, Origin Write, Managed headers Write, Zone Transform Rules Write, Mass URL Redirects Write, Magic Firewall Write, L4 DDoS Managed Ruleset Write, HTTP DDoS Managed Ruleset Write, Sanitize Write, Transform Rules Write, Select Configuration Write, Bot Management Write, Zone WAF Write, Account WAF Write, Account Rulesets Write, Logs Write.
+ *
+ * OAuth scopes on an account (any one): `l4-ddos-managed-ruleset.write`, `mass-url-redirects.write`, `account-custom-error-rules.write`, `select-configuration.write`, `account-custom-pages.write`, `account-logs.write`, `magic-firewall.write`, `transform-rules.write`, `account-waf.write`, `account-rulesets.write`.
+ *
+ * OAuth scopes on a zone (any one): `config-settings.write`, `dynamic-redirect.write`, `http-ddos-managed-ruleset.write`, `origin.write`, `response-compression.write`, `sanitize.write`, `cache-settings.write`, `custom-errors.write`, `l4-ddos-managed-ruleset.write`, `managed-headers.write`, `mass-url-redirects.write`, `bot-management.write`, `custom-pages.write`, `logs.write`, `account-custom-error-rules.write`, `select-configuration.write`, `zone-transform-rules.write`, `account-custom-pages.write`, `account-logs.write`, `magic-firewall.write`, `zone-waf.write`, `transform-rules.write`, `account-waf.write`, `account-rulesets.write`.
  */
 export declare const create: DryRunOperation<CreateRequest, CreateResult>;
 
@@ -69,6 +73,10 @@ export type DeleteResult = $rulesets.Ruleset & {
  * Token permissions on an account (any one): Account Custom Error Rules Write, Account Custom Pages Write, Mass URL Redirects Write, Magic Firewall Write, L4 DDoS Managed Ruleset Write, Transform Rules Write, Select Configuration Write, Account WAF Write, Account Rulesets Write, Logs Write.
  *
  * Token permissions on a zone (any one): Account Custom Error Rules Write, Response Compression Write, Account Custom Pages Write, Custom Pages Write, Config Settings Write, Dynamic URL Redirects Write, Cache Settings Write, Custom Errors Write, Origin Write, Managed headers Write, Zone Transform Rules Write, Mass URL Redirects Write, Magic Firewall Write, L4 DDoS Managed Ruleset Write, HTTP DDoS Managed Ruleset Write, Sanitize Write, Transform Rules Write, Select Configuration Write, Bot Management Write, Zone WAF Write, Account WAF Write, Account Rulesets Write, Logs Write.
+ *
+ * OAuth scopes on an account (any one): `l4-ddos-managed-ruleset.write`, `mass-url-redirects.write`, `account-custom-error-rules.write`, `select-configuration.write`, `account-custom-pages.write`, `account-logs.write`, `magic-firewall.write`, `transform-rules.write`, `account-waf.write`, `account-rulesets.write`.
+ *
+ * OAuth scopes on a zone (any one): `config-settings.write`, `dynamic-redirect.write`, `http-ddos-managed-ruleset.write`, `origin.write`, `response-compression.write`, `sanitize.write`, `cache-settings.write`, `custom-errors.write`, `l4-ddos-managed-ruleset.write`, `managed-headers.write`, `mass-url-redirects.write`, `bot-management.write`, `custom-pages.write`, `logs.write`, `account-custom-error-rules.write`, `select-configuration.write`, `zone-transform-rules.write`, `account-custom-pages.write`, `account-logs.write`, `magic-firewall.write`, `zone-waf.write`, `transform-rules.write`, `account-waf.write`, `account-rulesets.write`.
  */
 declare const delete_: DryRunOperation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -137,5 +145,9 @@ export type UpdateResult = $rulesets.Ruleset & {
  * Token permissions on an account (any one): Account Custom Error Rules Write, Account Custom Pages Write, Mass URL Redirects Write, Magic Firewall Write, L4 DDoS Managed Ruleset Write, Transform Rules Write, Select Configuration Write, Account WAF Write, Account Rulesets Write, Logs Write.
  *
  * Token permissions on a zone (any one): Account Custom Error Rules Write, Response Compression Write, Account Custom Pages Write, Custom Pages Write, Config Settings Write, Dynamic URL Redirects Write, Cache Settings Write, Custom Errors Write, Origin Write, Managed headers Write, Zone Transform Rules Write, Mass URL Redirects Write, Magic Firewall Write, L4 DDoS Managed Ruleset Write, HTTP DDoS Managed Ruleset Write, Sanitize Write, Transform Rules Write, Select Configuration Write, Bot Management Write, Zone WAF Write, Account WAF Write, Account Rulesets Write, Logs Write.
+ *
+ * OAuth scopes on an account (any one): `l4-ddos-managed-ruleset.write`, `mass-url-redirects.write`, `account-custom-error-rules.write`, `select-configuration.write`, `account-custom-pages.write`, `account-logs.write`, `magic-firewall.write`, `transform-rules.write`, `account-waf.write`, `account-rulesets.write`.
+ *
+ * OAuth scopes on a zone (any one): `config-settings.write`, `dynamic-redirect.write`, `http-ddos-managed-ruleset.write`, `origin.write`, `response-compression.write`, `sanitize.write`, `cache-settings.write`, `custom-errors.write`, `l4-ddos-managed-ruleset.write`, `managed-headers.write`, `mass-url-redirects.write`, `bot-management.write`, `custom-pages.write`, `logs.write`, `account-custom-error-rules.write`, `select-configuration.write`, `zone-transform-rules.write`, `account-custom-pages.write`, `account-logs.write`, `magic-firewall.write`, `zone-waf.write`, `transform-rules.write`, `account-waf.write`, `account-rulesets.write`.
  */
 export declare const update: DryRunOperation<UpdateRequest, UpdateResult>;

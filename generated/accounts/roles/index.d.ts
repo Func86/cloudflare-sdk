@@ -18,6 +18,8 @@ export type GetResult = $iam.Role;
  *
  * Token permissions (any one): SCIM Provisioning, Account Settings Write, Account Settings Read.
  *
+ * OAuth scopes (any one): `scim-provisioning.write`, `account-settings.read`, `account-settings.write`.
+ *
  * @deprecated Use /accounts/{account_id}/iam/permission_groups/{permission_group_id} instead.
  */
 export declare const get: Operation<GetRequest, GetResult>;
@@ -40,6 +42,8 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/roles`
  *
  * Token permissions (any one): SCIM Provisioning, Account Settings Write, Account Settings Read.
+ *
+ * OAuth scopes (any one): `scim-provisioning.write`, `account-settings.read`, `account-settings.write`.
  *
  * @deprecated Use /accounts/{account_id}/iam/permission_groups instead.
  */

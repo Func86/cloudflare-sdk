@@ -15,6 +15,8 @@ export type GetResult = $dlp.SensitivityGroupTemplate;
  * `GET /accounts/{account_id}/dlp/sensitivity_groups/templates/{template_id}`
  *
  * Token permissions (any one): Zero Trust Read, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.read`, `teams.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -30,5 +32,7 @@ export type ListResult = $dlp.SensitivityGroupTemplateArray;
  * `GET /accounts/{account_id}/dlp/sensitivity_groups/templates`
  *
  * Token permissions (any one): Zero Trust Read, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.read`, `teams.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;

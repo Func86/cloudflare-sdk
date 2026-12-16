@@ -17,6 +17,8 @@ export type DeleteResult = {
  * `DELETE /accounts/{account_id}/botnet_feed/configs/asn/{asn_id}`
  *
  * Token permissions (any one): DDoS Botnet Feed Write.
+ *
+ * OAuth scopes (any one): `ddos-botnet-feed.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -36,5 +38,7 @@ export type GetResult = {
  * `GET /accounts/{account_id}/botnet_feed/configs/asn`
  *
  * Token permissions (any one): DDoS Botnet Feed Write, DDoS Botnet Feed Read.
+ *
+ * OAuth scopes (any one): `ddos-botnet-feed.read`, `ddos-botnet-feed.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;

@@ -18,5 +18,7 @@ export type ListResult = $stream.Captions[];
  * `GET /accounts/{account_id}/stream/{identifier}/captions`
  *
  * Token permissions (any one): Stream Metadata Read, AI Search Index Engine, Stream Write, Stream Read.
+ *
+ * OAuth scopes (any one): `stream.metadata_read`, `stream.read`, `stream.write`, `ai-search.index`.
  */
 export declare const list: Operation<ListRequest, ListResult>;

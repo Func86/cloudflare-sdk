@@ -15,5 +15,7 @@ export type GetResult = $zaraz.ZarazConfigReturn;
  * `GET /zones/{zone_id}/settings/zaraz/default`
  *
  * Token permissions (any one): Zaraz Edit, Zaraz Read, Zaraz Admin.
+ *
+ * OAuth scopes (any one): `zaraz.read`, `zaraz.edit`, `zaraz.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;

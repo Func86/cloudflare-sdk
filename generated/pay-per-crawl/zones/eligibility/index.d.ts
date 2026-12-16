@@ -17,6 +17,8 @@ export type BulkEditResult = $pay_per_crawl.ApiNoResultResponse;
  * `PATCH /accounts/{account_id}/pay-per-crawl/zones_can_be_enabled`
  *
  * Token permissions (any one): Account Settings Write.
+ *
+ * OAuth scopes (any one): `account-settings.write`.
  */
 export declare const bulkEdit: Operation<BulkEditRequest, BulkEditResult>;
 
@@ -35,6 +37,8 @@ export type BulkGetResult = $pay_per_crawl.ZonesCanBeEnabledPayload;
  * `POST /accounts/{account_id}/pay-per-crawl/zones_can_be_enabled/query`
  *
  * Token permissions (any one): Observability Write, Observability Read, Account Security Insights Partner Integrations Write, Account Security Insights Partner Integrations Read, Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Account Abuse Protection PII Read, Workers R2 Storage Metadata Read, AI Search Index Engine, Account Security Center Insights Write, Account Security Center Insights Read, Auto Rag Write Run Engine, Trust and Safety Write, Trust and Safety Read, DNS View Write, DNS View Read, SCIM Provisioning, Load Balancers Account Write, Load Balancers Account Read, Zero Trust: PII Read, DDoS Botnet Feed Write, DDoS Botnet Feed Read, Workers R2 Storage Write, Workers R2 Storage Read, DDoS Protection Write, DDoS Protection Read, Workers Tail Read, Workers KV Storage Write, Workers KV Storage Read, Workers Scripts Write, Workers Scripts Read, Load Balancing: Monitors and Pools Write, Load Balancing: Monitors and Pools Read, Account Firewall Access Rules Write, Account Firewall Access Rules Read, DNS Firewall Write, DNS Firewall Read, Billing Write, Billing Read, Account Settings Write, Account Settings Read.
+ *
+ * OAuth scopes (any one): `workers-r2.metadata_read`, `account-firewall-access-rules.read`, `account-security-center-partner-integrations.read`, `dns-view.read`, `load-balancers-account.read`, `workers-r2.read`, `ddos-botnet-feed.read`, `account-security-center-partner-integrations.write`, `dns-firewall.read`, `fraud-detection-pii.read`, `account-firewall-access-rules.write`, `ddos-botnet-feed.write`, `dns-view.write`, `load-balancers-account.write`, `ddos-protection.read`, `workers-kv-storage.read`, `workers-r2.write`, `dns-firewall.write`, `teams-pii.read`, `account-security-center-insights.read`, `scim-provisioning.write`, `load-balancing-monitors-and-pools.read`, `trust-and-safety.read`, `workers-tail.read`, `workers-kv-storage.write`, `ddos-protection.write`, `account-security-center-insights.write`, `trust-and-safety.write`, `observability.read`, `account-settings.read`, `load-balancing-monitors-and-pools.write`, `workers-scripts.read`, `ai-search.index`, `rag.run`, `observability.write`, `account-settings.write`, `workers-scripts.write`, `workers-scripts.content_read`, `workers-scripts.metadata_read`, `workers-scripts.edit`, `workers-scripts.admin`.
  */
 export declare const bulkGet: Operation<BulkGetRequest, BulkGetResult>;
 
@@ -51,5 +55,7 @@ export type GetResult = $pay_per_crawl.DaricZoneCanBeEnabled;
  * `GET /zones/{zone_id}/pay-per-crawl/can_be_enabled`
  *
  * Token permissions (any one): Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Zone Settings Write, Zone Settings Read, Workers Routes Write, Workers Routes Read.
+ *
+ * OAuth scopes (any one): `workers-routes.read`, `zone-settings.read`, `workers-scripts.content_read`, `workers-scripts.metadata_read`, `workers-routes.write`, `workers-scripts.edit`, `workers-scripts.admin`, `zone-settings.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;

@@ -18,6 +18,8 @@ export type BulkDeleteResult = $workers_kv.BulkResult;
  * `POST /accounts/{account_id}/storage/kv/namespaces/{namespace_id}/bulk/delete`
  *
  * Token permissions (any one): Workers KV Storage Write.
+ *
+ * OAuth scopes (any one): `workers-kv-storage.write`.
  */
 export declare const bulkDelete: Operation<BulkDeleteRequest, BulkDeleteResult>;
 
@@ -44,6 +46,8 @@ export type BulkGetResult = $workers_kv.BulkGetResult | $workers_kv.BulkGetResul
  * `POST /accounts/{account_id}/storage/kv/namespaces/{namespace_id}/bulk/get`
  *
  * Token permissions (any one): Workers KV Storage Write, Workers KV Storage Read.
+ *
+ * OAuth scopes (any one): `workers-kv-storage.read`, `workers-kv-storage.write`.
  */
 export declare const bulkGet: Operation<BulkGetRequest, BulkGetResult>;
 
@@ -63,6 +67,8 @@ export type BulkPutResult = $workers_kv.BulkResult;
  * `PUT /accounts/{account_id}/storage/kv/namespaces/{namespace_id}/bulk`
  *
  * Token permissions (any one): Workers KV Storage Write.
+ *
+ * OAuth scopes (any one): `workers-kv-storage.write`.
  */
 export declare const bulkPut: Operation<BulkPutRequest, BulkPutResult>;
 
@@ -83,6 +89,8 @@ export type DeleteResult = { [key: string]: unknown } | null;
  * `DELETE /accounts/{account_id}/storage/kv/namespaces/{namespace_id}/values/{key_name}`
  *
  * Token permissions (any one): Workers KV Storage Write.
+ *
+ * OAuth scopes (any one): `workers-kv-storage.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -104,6 +112,8 @@ export type GetResult = Uint8Array;
  * `GET /accounts/{account_id}/storage/kv/namespaces/{namespace_id}/values/{key_name}`
  *
  * Token permissions (any one): Workers KV Storage Write, Workers KV Storage Read.
+ *
+ * OAuth scopes (any one): `workers-kv-storage.read`, `workers-kv-storage.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -129,6 +139,8 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/storage/kv/namespaces/{namespace_id}/keys`
  *
  * Token permissions (any one): Workers KV Storage Write, Workers KV Storage Read.
+ *
+ * OAuth scopes (any one): `workers-kv-storage.read`, `workers-kv-storage.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
 
@@ -159,5 +171,7 @@ export type PutResult = { [key: string]: unknown } | null;
  * `PUT /accounts/{account_id}/storage/kv/namespaces/{namespace_id}/values/{key_name}`
  *
  * Token permissions (any one): Workers KV Storage Write.
+ *
+ * OAuth scopes (any one): `workers-kv-storage.write`.
  */
 export declare const put: Operation<PutRequest, PutResult>;

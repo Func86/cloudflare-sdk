@@ -31,6 +31,8 @@ export type ControlResult = $realtimekit.GenericSuccessResponse & ({
  *
  * Token permissions (any one): Realtime Admin, Realtime.
  *
+ * OAuth scopes (any one): `realtime.write`, `realtime.admin`.
+ *
  * @beta
  */
 export declare const control: Operation<ControlRequest, ControlResult>;
@@ -58,6 +60,8 @@ export type GetResult = $realtimekit.GenericSuccessResponse & ({
  * `GET /accounts/{account_id}/realtime/kit/{app_id}/recordings/{recording_id}`
  *
  * Token permissions (any one): Realtime Read, Realtime Admin, Realtime.
+ *
+ * OAuth scopes (any one): `realtime.read`, `realtime.write`, `realtime.admin`.
  *
  * @beta
  */
@@ -102,6 +106,8 @@ export type ListResult = $realtimekit.PagingResponse & ({
  * `GET /accounts/{account_id}/realtime/kit/{app_id}/recordings`
  *
  * Token permissions (any one): Realtime Read, Realtime Admin, Realtime.
+ *
+ * OAuth scopes (any one): `realtime.read`, `realtime.write`, `realtime.admin`.
  *
  * @beta
  */
@@ -148,6 +154,8 @@ export type StartResult = $realtimekit.GenericSuccessResponse & ({
  * `POST /accounts/{account_id}/realtime/kit/{app_id}/recordings`
  *
  * Token permissions (any one): Realtime Admin, Realtime.
+ *
+ * OAuth scopes (any one): `realtime.write`, `realtime.admin`.
  *
  * @beta
  */

@@ -28,6 +28,8 @@ export type ListItem = RootItem<ListResult>;
  * `GET /zones/{zone_id}/settings/zaraz/history`
  *
  * Token permissions (any one): Zaraz Edit, Zaraz Read, Zaraz Admin.
+ *
+ * OAuth scopes (any one): `zaraz.read`, `zaraz.edit`, `zaraz.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
 
@@ -45,5 +47,7 @@ export type UpdateResult = $zaraz.ZarazConfigReturn;
  * `PUT /zones/{zone_id}/settings/zaraz/history`
  *
  * Token permissions (any one): Zaraz Edit, Zaraz Admin.
+ *
+ * OAuth scopes (any one): `zaraz.edit`, `zaraz.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

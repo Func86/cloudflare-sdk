@@ -16,6 +16,8 @@ export type BulkCreateResult = $api_shield.Label[];
  * `POST /zones/{zone_id}/api_gateway/labels/user`
  *
  * Token permissions (any one): Account API Gateway, Domain API Gateway.
+ *
+ * OAuth scopes (any one): `api-gateway.write`, `account-api-gateway.write`.
  */
 export declare const bulkCreate: Operation<BulkCreateRequest, BulkCreateResult>;
 
@@ -32,6 +34,8 @@ export type BulkDeleteResult = $api_shield.Label[];
  * `DELETE /zones/{zone_id}/api_gateway/labels/user`
  *
  * Token permissions (any one): Account API Gateway, Domain API Gateway.
+ *
+ * OAuth scopes (any one): `api-gateway.write`, `account-api-gateway.write`.
  */
 export declare const bulkDelete: Operation<BulkDeleteRequest, BulkDeleteResult>;
 
@@ -49,6 +53,8 @@ export type DeleteResult = $api_shield.Label;
  * `DELETE /zones/{zone_id}/api_gateway/labels/user/{name}`
  *
  * Token permissions (any one): Account API Gateway, Domain API Gateway.
+ *
+ * OAuth scopes (any one): `api-gateway.write`, `account-api-gateway.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -68,6 +74,8 @@ export type EditResult = $api_shield.Label;
  * `PATCH /zones/{zone_id}/api_gateway/labels/user/{name}`
  *
  * Token permissions (any one): Account API Gateway, Domain API Gateway.
+ *
+ * OAuth scopes (any one): `api-gateway.write`, `account-api-gateway.write`.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 
@@ -87,6 +95,8 @@ export type GetResult = $api_shield.FullLabel;
  * `GET /zones/{zone_id}/api_gateway/labels/user/{name}`
  *
  * Token permissions (any one): Account API Gateway, Account API Gateway Read, Domain API Gateway, Domain API Gateway Read.
+ *
+ * OAuth scopes (any one): `api-gateway.read`, `api-gateway.write`, `account-api-gateway.read`, `account-api-gateway.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -105,5 +115,7 @@ export type UpdateResult = $api_shield.Label;
  * `PUT /zones/{zone_id}/api_gateway/labels/user/{name}`
  *
  * Token permissions (any one): Account API Gateway, Domain API Gateway.
+ *
+ * OAuth scopes (any one): `api-gateway.write`, `account-api-gateway.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

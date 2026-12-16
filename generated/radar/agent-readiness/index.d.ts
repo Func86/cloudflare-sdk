@@ -48,5 +48,7 @@ export type SummaryResult = {
  * `GET /radar/agent_readiness/summary/{dimension}`
  *
  * Token permissions (any one): User Details Write, User Details Read.
+ *
+ * OAuth scopes (any one): `user-details.read`, `user-details.write`.
  */
 export declare const summary: Operation<SummaryRequest, SummaryResult>;

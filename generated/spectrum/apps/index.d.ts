@@ -16,6 +16,8 @@ export type CreateResult = $spectrum_config.AppConfig | $spectrum_config.PaygoAp
  * `POST /zones/{zone_id}/spectrum/apps`
  *
  * Token permissions (any one): Zone Settings Write.
+ *
+ * OAuth scopes (any one): `zone-settings.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -37,6 +39,8 @@ export type DeleteResult = {
  * `DELETE /zones/{zone_id}/spectrum/apps/{app_id}`
  *
  * Token permissions (any one): Zone Settings Write.
+ *
+ * OAuth scopes (any one): `zone-settings.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -56,6 +60,8 @@ export type GetResult = $spectrum_config.AppConfig | $spectrum_config.PaygoAppCo
  * `GET /zones/{zone_id}/spectrum/apps/{app_id}`
  *
  * Token permissions (any one): Zone Settings Write, Zone Settings Read.
+ *
+ * OAuth scopes (any one): `zone-settings.read`, `zone-settings.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -81,6 +87,8 @@ export type ListItem = RootItem<ListResult>;
  * `GET /zones/{zone_id}/spectrum/apps`
  *
  * Token permissions (any one): Zone Settings Write, Zone Settings Read.
+ *
+ * OAuth scopes (any one): `zone-settings.read`, `zone-settings.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
 
@@ -100,5 +108,7 @@ export type UpdateResult = $spectrum_config.AppConfig | $spectrum_config.PaygoAp
  * `PUT /zones/{zone_id}/spectrum/apps/{app_id}`
  *
  * Token permissions (any one): Zone Settings Write.
+ *
+ * OAuth scopes (any one): `zone-settings.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

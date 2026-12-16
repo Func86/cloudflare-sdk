@@ -34,6 +34,8 @@ export type DeleteResult = $waitingroom.RuleResult[];
  * `DELETE /zones/{zone_id}/waiting_rooms/{waiting_room_id}/rules/{rule_id}`
  *
  * Token permissions (any one): Waiting Rooms Write.
+ *
+ * OAuth scopes (any one): `waiting-rooms.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -55,6 +57,8 @@ export type EditResult = $waitingroom.RuleResult[];
  * `PATCH /zones/{zone_id}/waiting_rooms/{waiting_room_id}/rules/{rule_id}`
  *
  * Token permissions (any one): Waiting Rooms Write.
+ *
+ * OAuth scopes (any one): `waiting-rooms.write`.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 
@@ -72,6 +76,8 @@ export type ListResult = $waitingroom.RuleResult[];
  * `GET /zones/{zone_id}/waiting_rooms/{waiting_room_id}/rules`
  *
  * Token permissions (any one): Waiting Rooms Read, Waiting Rooms Write.
+ *
+ * OAuth scopes (any one): `waiting-rooms.read`, `waiting-rooms.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;
 
@@ -90,5 +96,7 @@ export type UpdateResult = $waitingroom.RuleResult[];
  * `PUT /zones/{zone_id}/waiting_rooms/{waiting_room_id}/rules`
  *
  * Token permissions (any one): Waiting Rooms Write.
+ *
+ * OAuth scopes (any one): `waiting-rooms.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

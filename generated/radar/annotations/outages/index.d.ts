@@ -99,6 +99,8 @@ export type ListItem = ItemOf<ListResult, "annotations">;
  * `GET /radar/annotations/outages`
  *
  * Token permissions (any one): User Details Write, User Details Read.
+ *
+ * OAuth scopes (any one): `user-details.read`, `user-details.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
 
@@ -135,5 +137,7 @@ export type LocationsResult = {
  * `GET /radar/annotations/outages/locations`
  *
  * Token permissions (any one): User Details Write, User Details Read.
+ *
+ * OAuth scopes (any one): `user-details.read`, `user-details.write`.
  */
 export declare const locations: Operation<LocationsRequest, LocationsResult>;

@@ -16,6 +16,8 @@ export type CreditBalanceResult = $aig_billing.GetCreditBalanceResult;
  * `GET /accounts/{account_id}/ai-gateway/billing/credit-balance`
  *
  * Token permissions (any one): AI Gateway Metadata Read, AI Search Index Engine, Auto Rag Write Run Engine, AI Gateway Write, AI Gateway Read.
+ *
+ * OAuth scopes (any one): `aig.metadata_read`, `aig.read`, `aig.write`, `ai-search.index`, `rag.run`.
  */
 export declare const creditBalance: Operation<CreditBalanceRequest, CreditBalanceResult>;
 
@@ -34,6 +36,8 @@ export type InvoiceHistoryResult = $aig_billing.GetInvoiceHistoryResult;
  * `GET /accounts/{account_id}/ai-gateway/billing/invoice-history`
  *
  * Token permissions (any one): AI Gateway Metadata Read, AI Search Index Engine, Auto Rag Write Run Engine, AI Gateway Write, AI Gateway Read.
+ *
+ * OAuth scopes (any one): `aig.metadata_read`, `aig.read`, `aig.write`, `ai-search.index`, `rag.run`.
  */
 export declare const invoiceHistory: Operation<InvoiceHistoryRequest, InvoiceHistoryResult>;
 
@@ -50,6 +54,8 @@ export type InvoicePreviewResult = $aig_billing.GetInvoicePreviewResult;
  * `GET /accounts/{account_id}/ai-gateway/billing/invoice-preview`
  *
  * Token permissions (any one): AI Gateway Metadata Read, AI Search Index Engine, Auto Rag Write Run Engine, AI Gateway Write, AI Gateway Read.
+ *
+ * OAuth scopes (any one): `aig.metadata_read`, `aig.read`, `aig.write`, `ai-search.index`, `rag.run`.
  */
 export declare const invoicePreview: Operation<InvoicePreviewRequest, InvoicePreviewResult>;
 
@@ -72,5 +78,7 @@ export type UsageHistoryResult = $aig_billing.GetUsageHistoryResult;
  * `GET /accounts/{account_id}/ai-gateway/billing/usage-history`
  *
  * Token permissions (any one): AI Gateway Metadata Read, AI Search Index Engine, Auto Rag Write Run Engine, AI Gateway Write, AI Gateway Read.
+ *
+ * OAuth scopes (any one): `aig.metadata_read`, `aig.read`, `aig.write`, `ai-search.index`, `rag.run`.
  */
 export declare const usageHistory: Operation<UsageHistoryRequest, UsageHistoryResult>;

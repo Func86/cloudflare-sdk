@@ -17,6 +17,8 @@ export type CreateResult = $iam.TokenWithValue;
  * `POST /accounts/{account_id}/tokens`
  *
  * Token permissions (any one): Account API Tokens Write.
+ *
+ * OAuth scopes (any one): `account-api-tokens.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -38,6 +40,8 @@ export type DeleteResult = {
  * `DELETE /accounts/{account_id}/tokens/{token_id}`
  *
  * Token permissions (any one): Account API Tokens Write.
+ *
+ * OAuth scopes (any one): `account-api-tokens.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -57,6 +61,8 @@ export type GetResult = $iam.TokenBase;
  * `GET /accounts/{account_id}/tokens/{token_id}`
  *
  * Token permissions (any one): Account API Tokens Write, Account API Tokens Read.
+ *
+ * OAuth scopes (any one): `account-api-tokens.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -85,6 +91,8 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/tokens`
  *
  * Token permissions (any one): Account API Tokens Write, Account API Tokens Read.
+ *
+ * OAuth scopes (any one): `account-api-tokens.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
 
@@ -103,6 +111,8 @@ export type RollResult = $iam.Value;
  * `PUT /accounts/{account_id}/tokens/{token_id}/value`
  *
  * Token permissions (any one): Account API Tokens Write.
+ *
+ * OAuth scopes (any one): `account-api-tokens.write`.
  */
 export declare const roll: Operation<RollRequest, RollResult>;
 
@@ -122,6 +132,8 @@ export type UpdateResult = $iam.TokenBase;
  * `PUT /accounts/{account_id}/tokens/{token_id}`
  *
  * Token permissions (any one): Account API Tokens Write.
+ *
+ * OAuth scopes (any one): `account-api-tokens.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;
 

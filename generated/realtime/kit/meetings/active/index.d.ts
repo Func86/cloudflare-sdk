@@ -24,6 +24,8 @@ export type GetResult = {
  *
  * Token permissions (any one): Realtime Read, Realtime Admin, Realtime.
  *
+ * OAuth scopes (any one): `realtime.read`, `realtime.write`, `realtime.admin`.
+ *
  * @beta
  */
 export declare const get: Operation<GetRequest, GetResult>;
@@ -58,6 +60,8 @@ export type KickResult = {
  *
  * Token permissions (any one): Realtime Admin, Realtime.
  *
+ * OAuth scopes (any one): `realtime.write`, `realtime.admin`.
+ *
  * @beta
  */
 export declare const kick: Operation<KickRequest, KickResult>;
@@ -86,6 +90,8 @@ export type KickAllResult = {
  * `POST /accounts/{account_id}/realtime/kit/{app_id}/meetings/{meeting_id}/active-session/kick-all`
  *
  * Token permissions (any one): Realtime Admin, Realtime.
+ *
+ * OAuth scopes (any one): `realtime.write`, `realtime.admin`.
  *
  * @beta
  */
@@ -120,6 +126,8 @@ export type MuteResult = {
  * `POST /accounts/{account_id}/realtime/kit/{app_id}/meetings/{meeting_id}/active-session/mute`
  *
  * Token permissions (any one): Realtime Admin, Realtime.
+ *
+ * OAuth scopes (any one): `realtime.write`, `realtime.admin`.
  *
  * @beta
  */
@@ -157,6 +165,8 @@ export type MuteAllResult = {
  * `POST /accounts/{account_id}/realtime/kit/{app_id}/meetings/{meeting_id}/active-session/mute-all`
  *
  * Token permissions (any one): Realtime Admin, Realtime.
+ *
+ * OAuth scopes (any one): `realtime.write`, `realtime.admin`.
  *
  * @beta
  */

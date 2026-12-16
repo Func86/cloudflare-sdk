@@ -17,5 +17,7 @@ export type GetResult = $pages.PagesUploadTokenResponse;
  * `GET /accounts/{account_id}/pages/projects/{project_name}/upload-token`
  *
  * Token permissions (any one): Pages Write.
+ *
+ * OAuth scopes (any one): `page.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;

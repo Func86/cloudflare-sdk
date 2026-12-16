@@ -14,5 +14,7 @@ export type GetResult = $magic_visibility_mnm.MnmConfig;
  * `GET /accounts/{account_id}/mnm/config/full`
  *
  * Token permissions (any one): Magic Network Monitoring Admin, Magic Network Monitoring Config Write, Magic Network Monitoring Config Read.
+ *
+ * OAuth scopes (any one): `fbm.read`, `fbm.write`, `fbm.admin`.
  */
 export declare const get: Operation<GetRequest, GetResult>;

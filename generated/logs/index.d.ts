@@ -31,5 +31,9 @@ export type QueryResult = $lex.QueryRow[] | null;
  * `POST /accounts/{account_id}/logs/explorer/query/sql` or `POST /zones/{zone_id}/logs/explorer/query/sql`
  *
  * Token permissions (any one): Observability Write, Observability Read, Logs Write, Logs Read.
+ *
+ * OAuth scopes on an account (any one): `account-logs.read`, `observability.read`, `account-logs.write`, `observability.write`.
+ *
+ * OAuth scopes on a zone (any one): `logs.read`, `observability.read`, `logs.write`, `observability.write`.
  */
 export declare const query: Operation<QueryRequest, QueryResult>;

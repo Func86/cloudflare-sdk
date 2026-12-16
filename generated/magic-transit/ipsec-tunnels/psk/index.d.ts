@@ -23,6 +23,8 @@ export type BulkSetResult = {
  * `POST /accounts/{account_id}/magic/ipsec_tunnels/psk`
  *
  * Token permissions (any one): Magic WAN Write, Magic Transit Write.
+ *
+ * OAuth scopes (any one): `magic-wan.write`, `magic-transit.write`.
  */
 export declare const bulkSet: Operation<BulkSetRequest, BulkSetResult>;
 
@@ -48,5 +50,7 @@ export type GenerateResult = {
  * `POST /accounts/{account_id}/magic/ipsec_tunnels/{ipsec_tunnel_id}/psk_generate`
  *
  * Token permissions (any one): Magic WAN Write, Magic Transit Write.
+ *
+ * OAuth scopes (any one): `magic-wan.write`, `magic-transit.write`.
  */
 export declare const generate: Operation<GenerateRequest, GenerateResult>;

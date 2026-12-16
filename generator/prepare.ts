@@ -14,7 +14,7 @@ import {
 	REQUEST_VARIANTS,
 	UNNAMED_OPERATIONS,
 } from './patches.ts';
-import { LITERAL_SLASHES, OPERATION_EXTENSIONS, type OpenApiDocument, SCOPED_PERMISSIONS, type Schema, Spec } from './spec.ts';
+import { ACCESS_LISTS, LITERAL_SLASHES, OPERATION_EXTENSIONS, type OpenApiDocument, type Schema, Spec } from './spec.ts';
 
 const HTTP_METHODS = ['get', 'put', 'post', 'delete', 'patch', 'head', 'options', 'trace'] as const;
 const SDK_AUDIENCE = 'sdk';
@@ -167,7 +167,7 @@ const OPERATION_NAME = /^[^.\s]+(\.[^.\s]+)+$/;
  * unless it's deprecated, listed in `exclusions`, or a copy, on one account or one zone,
  * of an operation that takes either, which stops generation if that one isn't generated;
  * one for other audiences isn't. A generated operation that takes either lists its copies'
- * token permissions, whether they're left out as copies or as deprecated.
+ * token permissions and OAuth scopes, whether they're left out as copies or as deprecated.
  * Nor is one served from another host, or one that doesn't describe its response,
  * until a spec patch or Cloudflare does, apart from a DELETE, whose caller doesn't
  * depend on the body, and a HEAD, which has none. One with no group or method name
@@ -200,7 +200,7 @@ export function selectOperations(
 	const spec = new Spec(doc);
 	const accountOrZone = accountOrZoneOperations(doc);
 	// Before any copy is left out.
-	const copiedPermissions = permissionsOfCopies(doc, accountOrZone);
+	const copied = copiesOf(doc, accountOrZone);
 	for (const [route, pathItem] of Object.entries<Schema>(doc.paths)) {
 		for (const verb of HTTP_METHODS) {
 			const operation: Schema | undefined = pathItem[verb];
@@ -280,7 +280,7 @@ export function selectOperations(
 			`These copies, on one account or one zone, are left out for the operation that takes either, but that one isn't generated, so check whether each should be: ${uncovered.map(({ key }) => key).join(', ')}`,
 		);
 	}
-	givePermissionsOfCopies(doc, copiedPermissions);
+	giveAccessOfCopies(doc, copied);
 	if (unlisted.length > 0) {
 		throw new Error(
 			`These have no group or method name, so Forge would name them by their operationId outside any group. List each in UNNAMED_OPERATIONS with a reason: ${unlisted.join(', ')}`,
@@ -300,72 +300,73 @@ export function selectOperations(
 	return skipped;
 }
 
-/** The token permissions the copies of an operation that takes the account or the zone list, by scope. */
-type CopiedPermissions = { at: OperationAt; account: Set<string>; zone: Set<string> };
+/** An operation that takes the account or the zone, and its copies on one account and on one zone. */
+type Copied = { either: OperationAt; account: Schema[]; zone: Schema[] };
 
 /**
- * The token permissions of the copies, on one account or one zone, of each operation that
- * takes either, by its `VERB /route`. Every copy counts, deprecated too, as the operation
- * still reaches its route: both copies of the Access application policies are. One
- * served from another host is another route, so it doesn't.
+ * The copies, on one account or one zone, of each operation that takes either. Every copy
+ * counts, deprecated too, as the operation still reaches its route: both copies of the Access
+ * application policies are. One served from another host is another route, so it doesn't.
  */
-function permissionsOfCopies(doc: OpenApiDocument, accountOrZone: ReadonlyMap<string, OperationAt>): Map<string, CopiedPermissions> {
-	const copied = new Map<string, CopiedPermissions>();
+function copiesOf(doc: OpenApiDocument, accountOrZone: ReadonlyMap<string, OperationAt>): Copied[] {
+	const copied = new Map<OperationAt, Copied>();
 	for (const [route, pathItem] of Object.entries<Schema>(doc.paths)) {
 		if (!ONE_SCOPE.test(route)) {
 			continue;
 		}
 		for (const verb of HTTP_METHODS) {
 			const copy: Schema | undefined = pathItem[verb];
-			const names: unknown = copy?.['x-api-token-group'];
 			const either = accountOrZone.get(afterScope(verb, route, ONE_SCOPE));
-			if (copy === undefined || either === undefined || !Array.isArray(names) || names.length === 0 || servedElsewhere(doc, pathItem, copy)) {
+			if (copy === undefined || either === undefined || servedElsewhere(doc, pathItem, copy)) {
 				continue;
 			}
-			const key = `${either.verb.toUpperCase()} ${either.route}`;
-			const scopes = copied.get(key) ?? { at: either, account: new Set<string>(), zone: new Set<string>() };
-			copied.set(key, scopes);
-			for (const name of names as string[]) {
-				scopes[route.startsWith('/accounts/') ? 'account' : 'zone'].add(name);
-			}
+			const copies = copied.get(either) ?? { either, account: [], zone: [] };
+			copied.set(either, copies);
+			copies[route.startsWith('/accounts/') ? 'account' : 'zone'].push(copy);
 		}
 	}
-	return copied;
+	return [...copied.values()];
 }
 
 /**
  * Gives each generated operation that takes the account or the zone its copies' token
- * permissions, which the spec lists, and lists for few of those that take either, and then
- * as its account copy's. They're kept apart where an account and a zone take different
- * ones, such as "Account Custom Pages Write" and "Custom Pages Write". One whose copies
- * list none keeps its own, and one whose own list names what no copy does stops
- * generation, as which scope that is for needs a look.
+ * permissions and OAuth scopes. The spec lists them for few of those that take either, and then
+ * as its account copy's. They're kept apart where an account and a zone take different ones,
+ * such as "Account Custom Pages Write" and "Custom Pages Write". One whose copies list none
+ * keeps its own, and one whose own list names what no copy does stops generation, as which
+ * scope that is for needs a look.
  */
-function givePermissionsOfCopies(doc: OpenApiDocument, copied: ReadonlyMap<string, CopiedPermissions>): void {
-	const generated = [...copied].flatMap(([key, { at, account, zone }]) => {
-		const operation: Schema | undefined = doc.paths[at.route]?.[at.verb];
-		return operation === undefined || operation['x-fern-ignore'] === true ? [] : [{ key, operation, account, zone }];
-	});
-	const unlisted = generated.flatMap(({ key, operation, account, zone }) => {
-		const own: unknown = operation['x-api-token-group'];
-		const lacking = (Array.isArray(own) ? (own as string[]) : []).filter((name) => !account.has(name) && !zone.has(name));
-		return lacking.length > 0 ? [`${key} (${lacking.join(', ')})`] : [];
-	});
-	if (unlisted.length > 0) {
-		throw new Error(
-			`These list token permissions that none of their copies on one account or one zone do, so check which scope each is for: ${unlisted.join(', ')}`,
-		);
-	}
-	for (const { operation, account, zone } of generated) {
-		if (account.size === zone.size && [...account].every((name) => zone.has(name))) {
-			operation['x-api-token-group'] = [...account];
+function giveAccessOfCopies(doc: OpenApiDocument, copied: readonly Copied[]): void {
+	const unlisted: string[] = [];
+	for (const { either, ...copies } of copied) {
+		const operation: Schema | undefined = doc.paths[either.route]?.[either.verb];
+		if (operation === undefined || operation['x-fern-ignore'] === true) {
 			continue;
 		}
-		delete operation['x-api-token-group'];
-		operation[SCOPED_PERMISSIONS] = Object.fromEntries(
-			Object.entries({ account, zone })
-				.filter(([, names]) => names.size > 0)
-				.map(([scope, names]) => [scope, [...names]]),
+		for (const { listed, scoped } of Object.values(ACCESS_LISTS)) {
+			const namesOf = (node: Schema): string[] => (Array.isArray(node[listed]) ? (node[listed] as string[]) : []);
+			const account = new Set(copies.account.flatMap(namesOf));
+			const zone = new Set(copies.zone.flatMap(namesOf));
+			if (account.size === 0 && zone.size === 0) {
+				continue;
+			}
+			const lacking = namesOf(operation).filter((name) => !account.has(name) && !zone.has(name));
+			if (lacking.length > 0) {
+				unlisted.push(`${either.verb.toUpperCase()} ${either.route} (${lacking.join(', ')})`);
+			} else if (account.size === zone.size && [...account].every((name) => zone.has(name))) {
+				operation[listed] = [...account];
+			} else {
+				delete operation[listed];
+				operation[scoped] = {
+					...(account.size > 0 ? { account: [...account] } : {}),
+					...(zone.size > 0 ? { zone: [...zone] } : {}),
+				};
+			}
+		}
+	}
+	if (unlisted.length > 0) {
+		throw new Error(
+			`These list token permissions or OAuth scopes that none of their copies on one account or one zone do, so check which scope each is for: ${unlisted.join(', ')}`,
 		);
 	}
 }

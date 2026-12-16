@@ -60,6 +60,8 @@ export type AiSearchResult = {
  * `POST /accounts/{account_id}/autorag/rags/{id}/ai-search`
  *
  * Token permissions (any one): AI Search Write, Auto Rag Write.
+ *
+ * OAuth scopes (any one): `rag.write`, `ai-search.write`.
  */
 export declare const aiSearch: Operation<AiSearchRequest, AiSearchResult>;
 
@@ -85,6 +87,8 @@ export type FilesItem = RootItem<FilesResult>;
  * `GET /accounts/{account_id}/autorag/rags/{id}/files`
  *
  * Token permissions (any one): AI Search Write, AI Search Read, Auto Rag Write, Auto Rag Read.
+ *
+ * OAuth scopes (any one): `rag.read`, `ai-search.read`, `rag.write`, `ai-search.write`.
  */
 export declare const files: PagedOperation<FilesRequest, FilesResult, FilesItem>;
 
@@ -142,6 +146,8 @@ export type SearchResult = {
  * `POST /accounts/{account_id}/autorag/rags/{id}/search`
  *
  * Token permissions (any one): AI Search Write, Auto Rag Write.
+ *
+ * OAuth scopes (any one): `rag.write`, `ai-search.write`.
  */
 export declare const search: Operation<SearchRequest, SearchResult>;
 
@@ -161,5 +167,7 @@ export type SyncResult = {
  * `PATCH /accounts/{account_id}/autorag/rags/{id}/sync`
  *
  * Token permissions (any one): AI Search Write, Auto Rag Write.
+ *
+ * OAuth scopes (any one): `rag.write`, `ai-search.write`.
  */
 export declare const sync: Operation<SyncRequest, SyncResult>;

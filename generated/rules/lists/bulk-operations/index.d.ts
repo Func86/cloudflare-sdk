@@ -19,5 +19,7 @@ export type GetResult = $lists.Operation;
  * `GET /accounts/{account_id}/rules/lists/bulk_operations/{operation_id}`
  *
  * Token permissions (any one): Account Filter Lists Edit, Account Filter Lists Read.
+ *
+ * OAuth scopes (any one): `account-rule-lists.read`, `account-rule-lists.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;

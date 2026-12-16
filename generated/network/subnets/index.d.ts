@@ -41,5 +41,7 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/zerotrust/subnets`
  *
  * Token permissions (any one): Cloudflare One Networks Write, Cloudflare One Networks Read.
+ *
+ * OAuth scopes (any one): `teams-networks.read`, `teams-networks.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;

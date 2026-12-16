@@ -36,6 +36,8 @@ export type AckResult = {
  * `POST /accounts/{account_id}/queues/{queue_id}/messages/ack`
  *
  * Token permissions (any one): Workers Editor, Workers Admin, Queues Write, Workers Scripts Write.
+ *
+ * OAuth scopes (any one): `queues.write`, `workers-scripts.write`, `workers-scripts.edit`, `workers-scripts.admin`.
  */
 export declare const ack: Operation<AckRequest, AckResult>;
 
@@ -60,6 +62,8 @@ export type BulkPushResult = {
  * `POST /accounts/{account_id}/queues/{queue_id}/messages/batch`
  *
  * Token permissions (any one): Workers Editor, Workers Admin, Queues Write, Workers Scripts Write.
+ *
+ * OAuth scopes (any one): `queues.write`, `workers-scripts.write`, `workers-scripts.edit`, `workers-scripts.admin`.
  */
 export declare const bulkPush: Operation<BulkPushRequest, BulkPushResult>;
 
@@ -91,6 +95,8 @@ export type ExtendLeasesResult = {
  * `POST /accounts/{account_id}/queues/{queue_id}/messages/extend`
  *
  * Token permissions (any one): Workers Editor, Workers Admin, Queues Write, Workers Scripts Write.
+ *
+ * OAuth scopes (any one): `queues.write`, `workers-scripts.write`, `workers-scripts.edit`, `workers-scripts.admin`.
  */
 export declare const extendLeases: Operation<ExtendLeasesRequest, ExtendLeasesResult>;
 
@@ -115,6 +121,8 @@ export type PeekResult = {
  * `POST /accounts/{account_id}/queues/{queue_id}/messages/peek`
  *
  * Token permissions (any one): Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Queues Write, Queues Read, Workers Scripts Write, Workers Scripts Read.
+ *
+ * OAuth scopes (any one): `queues.read`, `queues.write`, `workers-scripts.read`, `workers-scripts.write`, `workers-scripts.content_read`, `workers-scripts.metadata_read`, `workers-scripts.edit`, `workers-scripts.admin`.
  */
 export declare const peek: Operation<PeekRequest, PeekResult>;
 
@@ -147,6 +155,8 @@ export type PullResult = {
  * `POST /accounts/{account_id}/queues/{queue_id}/messages/pull`
  *
  * Token permissions (any one): Workers Editor, Workers Admin, Queues Write, Workers Scripts Write.
+ *
+ * OAuth scopes (any one): `queues.write`, `workers-scripts.write`, `workers-scripts.edit`, `workers-scripts.admin`.
  */
 export declare const pull: Operation<PullRequest, PullResult>;
 
@@ -178,6 +188,8 @@ export type PurgeResult = {
  * `POST /accounts/{account_id}/queues/{queue_id}/messages/purge`
  *
  * Token permissions (any one): Workers Editor, Workers Admin, Queues Write, Workers Scripts Write.
+ *
+ * OAuth scopes (any one): `queues.write`, `workers-scripts.write`, `workers-scripts.edit`, `workers-scripts.admin`.
  */
 export declare const purge: Operation<PurgeRequest, PurgeResult>;
 
@@ -202,5 +214,7 @@ export type PushResult = {
  * `POST /accounts/{account_id}/queues/{queue_id}/messages`
  *
  * Token permissions (any one): Workers Editor, Workers Admin, Queues Write, Workers Scripts Write.
+ *
+ * OAuth scopes (any one): `queues.write`, `workers-scripts.write`, `workers-scripts.edit`, `workers-scripts.admin`.
  */
 export declare const push: Operation<PushRequest, PushResult>;

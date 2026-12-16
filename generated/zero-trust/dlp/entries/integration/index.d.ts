@@ -17,5 +17,7 @@ export type UpdateResult = $dlp.IntegrationEntry;
  * `PUT /accounts/{account_id}/dlp/entries/integration/{entry_id}`
  *
  * Token permissions (any one): Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

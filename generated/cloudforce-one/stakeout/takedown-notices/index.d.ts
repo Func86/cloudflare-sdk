@@ -29,6 +29,8 @@ export type CreateResult = {
  * `POST /accounts/{account_id}/cloudforce-one/v2/brand-protection/takedown-notices`
  *
  * Token permissions (any one): Cloudforce One Write, Intel Write.
+ *
+ * OAuth scopes (any one): `intel.write`, `cloudforce-one.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -48,6 +50,8 @@ export type DeleteResult = {
  * `DELETE /accounts/{account_id}/cloudforce-one/v2/brand-protection/takedown-notices/{notice_id}`
  *
  * Token permissions (any one): Cloudforce One Write, Intel Write.
+ *
+ * OAuth scopes (any one): `intel.write`, `cloudforce-one.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -74,6 +78,8 @@ export type GetResult = {
  * `GET /accounts/{account_id}/cloudforce-one/v2/brand-protection/takedown-notices/{notice_id}`
  *
  * Token permissions (any one): Cloudforce One Write, Cloudforce One Read, Intel Write, Intel Read.
+ *
+ * OAuth scopes (any one): `intel.read`, `cloudforce-one.read`, `intel.write`, `cloudforce-one.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -100,6 +106,8 @@ export type ListResult = {
  * `GET /accounts/{account_id}/cloudforce-one/v2/brand-protection/takedown-notices`
  *
  * Token permissions (any one): Cloudforce One Write, Cloudforce One Read, Intel Write, Intel Read.
+ *
+ * OAuth scopes (any one): `intel.read`, `cloudforce-one.read`, `intel.write`, `cloudforce-one.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;
 
@@ -135,6 +143,8 @@ export type LookupResult = {
  * `POST /accounts/{account_id}/cloudforce-one/v2/brand-protection/takedown-notices/lookup`
  *
  * Token permissions (any one): Cloudforce One Write, Intel Write.
+ *
+ * OAuth scopes (any one): `intel.write`, `cloudforce-one.write`.
  */
 export declare const lookup: Operation<LookupRequest, LookupResult>;
 
@@ -167,5 +177,7 @@ export type UpdateResult = {
  * `PUT /accounts/{account_id}/cloudforce-one/v2/brand-protection/takedown-notices/{notice_id}`
  *
  * Token permissions (any one): Cloudforce One Write, Intel Write.
+ *
+ * OAuth scopes (any one): `intel.write`, `cloudforce-one.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

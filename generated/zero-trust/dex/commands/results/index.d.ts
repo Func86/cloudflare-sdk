@@ -18,5 +18,7 @@ export type GetResult = Uint8Array;
  * `GET /accounts/{account_id}/dex/commands/{command_id}/downloads/{filename}`
  *
  * Token permissions (any one): Cloudflare DEX Write, Cloudflare DEX Read, Zero Trust Report, Zero Trust Read.
+ *
+ * OAuth scopes (any one): `teams-dex.read`, `teams-dex.write`, `teams.report`, `teams.read`.
  */
 export declare const get: Operation<GetRequest, GetResult>;

@@ -15,6 +15,8 @@ export type CreateResult = $teams_devices.OverrideCode;
  * `POST /accounts/{account_id}/devices/override_codes`
  *
  * Token permissions (any one): Zero Trust Read, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.read`, `teams.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -35,6 +37,8 @@ export type ListResult = {
  * `GET /accounts/{account_id}/devices/{device_id}/override_codes`
  *
  * Token permissions (any one): Zero Trust Read, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.read`, `teams.write`.
  *
  * @deprecated
  */

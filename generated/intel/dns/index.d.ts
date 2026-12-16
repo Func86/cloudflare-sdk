@@ -22,5 +22,7 @@ export type ListItem = ItemOf<ListResult, "reverse_records">;
  * `GET /accounts/{account_id}/intel/dns`
  *
  * Token permissions (any one): Intel Write, Intel Read.
+ *
+ * OAuth scopes (any one): `intel.read`, `intel.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;

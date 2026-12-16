@@ -16,5 +16,7 @@ export type GetResult = $mconn_telemetry.CustomerSnapshotsLatestGetResult;
  * `GET /accounts/{account_id}/magic/connectors/{connector_id}/telemetry/snapshots/latest`
  *
  * Token permissions (any one): Magic WAN Write, Magic WAN Read.
+ *
+ * OAuth scopes (any one): `magic-wan.read`, `magic-wan.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;

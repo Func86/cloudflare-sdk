@@ -27,5 +27,7 @@ export type GetItem = ItemOf<GetResult, "users">;
  * `GET /accounts/{account_id}/zt_risk_scoring/summary`
  *
  * Token permissions (any one): Zero Trust: PII Read.
+ *
+ * OAuth scopes (any one): `teams-pii.read`.
  */
 export declare const get: PagedOperation<GetRequest, GetResult, GetItem>;

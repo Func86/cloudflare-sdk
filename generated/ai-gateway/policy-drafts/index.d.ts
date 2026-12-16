@@ -79,6 +79,8 @@ export type CommitResult = {
  *
  * Token permissions (any one): AI Search Index Engine, Auto Rag Write Run Engine, AI Gateway Write.
  *
+ * OAuth scopes (any one): `aig.write`, `ai-search.index`, `rag.run`.
+ *
  * @beta
  */
 export declare const commit: Operation<CommitRequest, CommitResult>;
@@ -190,6 +192,8 @@ export type CreateResult = {
  *
  * Token permissions (any one): AI Search Index Engine, Auto Rag Write Run Engine, AI Gateway Write.
  *
+ * OAuth scopes (any one): `aig.write`, `ai-search.index`, `rag.run`.
+ *
  * @beta
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
@@ -215,6 +219,8 @@ export type DeleteResult = {
  *
  * Token permissions (any one): AI Search Index Engine, Auto Rag Write Run Engine, AI Gateway Write.
  *
+ * OAuth scopes (any one): `aig.write`, `ai-search.index`, `rag.run`.
+ *
  * @beta
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
@@ -238,6 +244,8 @@ export type DeleteAllResult = {
  * `DELETE /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policy_drafts`
  *
  * Token permissions (any one): AI Search Index Engine, Auto Rag Write Run Engine, AI Gateway Write.
+ *
+ * OAuth scopes (any one): `aig.write`, `ai-search.index`, `rag.run`.
  *
  * @beta
  */
@@ -308,6 +316,8 @@ export type GetResult = {
  * `GET /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policy_drafts/{id}`
  *
  * Token permissions (any one): AI Gateway Metadata Read, AI Search Index Engine, Auto Rag Write Run Engine, AI Gateway Write, AI Gateway Read.
+ *
+ * OAuth scopes (any one): `aig.metadata_read`, `aig.read`, `aig.write`, `ai-search.index`, `rag.run`.
  *
  * @beta
  */
@@ -381,6 +391,8 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policy_drafts`
  *
  * Token permissions (any one): AI Gateway Metadata Read, AI Search Index Engine, Auto Rag Write Run Engine, AI Gateway Write, AI Gateway Read.
+ *
+ * OAuth scopes (any one): `aig.metadata_read`, `aig.read`, `aig.write`, `ai-search.index`, `rag.run`.
  *
  * @beta
  */
@@ -494,6 +506,8 @@ export type UpdateResult = {
  * `PUT /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policy_drafts/{id}`
  *
  * Token permissions (any one): AI Search Index Engine, Auto Rag Write Run Engine, AI Gateway Write.
+ *
+ * OAuth scopes (any one): `aig.write`, `ai-search.index`, `rag.run`.
  *
  * @beta
  */

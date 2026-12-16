@@ -27,6 +27,8 @@ export type CreateResult = {
  *
  * Token permissions (any one): Artifacts Edit.
  *
+ * OAuth scopes (any one): `artifacts.write`.
+ *
  * @beta
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
@@ -46,6 +48,8 @@ export type DeleteResult = void;
  * `DELETE /accounts/{account_id}/artifacts/namespaces/{namespace}`
  *
  * Token permissions (any one): Artifacts Edit.
+ *
+ * OAuth scopes (any one): `artifacts.write`.
  *
  * @beta
  */
@@ -74,6 +78,8 @@ export type GetResult = {
  *
  * Token permissions (any one): Artifacts Read.
  *
+ * OAuth scopes (any one): `artifacts.read`, `artifacts.write`, `ai-search.index`.
+ *
  * @beta
  */
 export declare const get: Operation<GetRequest, GetResult>;
@@ -99,6 +105,8 @@ export type ListResult = ({
  * `GET /accounts/{account_id}/artifacts/namespaces`
  *
  * Token permissions (any one): Artifacts Read.
+ *
+ * OAuth scopes (any one): `artifacts.read`, `artifacts.write`, `ai-search.index`.
  *
  * @beta
  */

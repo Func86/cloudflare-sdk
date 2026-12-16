@@ -21,6 +21,8 @@ export type CreateResult = $firewall.Rule;
  * `POST /user/firewall/access_rules/rules`
  *
  * Token permissions (any one): Account Firewall Access Rules Write.
+ *
+ * OAuth scopes (any one): `account-firewall-access-rules.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -42,6 +44,8 @@ export type DeleteResult = {
  * `DELETE /user/firewall/access_rules/rules/{rule_id}`
  *
  * Token permissions (any one): Account Firewall Access Rules Write.
+ *
+ * OAuth scopes (any one): `account-firewall-access-rules.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -64,6 +68,8 @@ export type EditResult = $firewall.Rule;
  * `PATCH /user/firewall/access_rules/rules/{rule_id}`
  *
  * Token permissions (any one): Account Firewall Access Rules Write.
+ *
+ * OAuth scopes (any one): `account-firewall-access-rules.write`.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 
@@ -80,6 +86,8 @@ export type GetResult = $firewall.Rule;
  * `GET /user/firewall/access_rules/rules/{rule_id}`
  *
  * Token permissions (any one): Account Firewall Access Rules Write, Account Firewall Access Rules Read.
+ *
+ * OAuth scopes (any one): `account-firewall-access-rules.read`, `account-firewall-access-rules.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -119,5 +127,7 @@ export type ListItem = RootItem<ListResult>;
  * `GET /user/firewall/access_rules/rules`
  *
  * Token permissions (any one): Account Firewall Access Rules Write, Account Firewall Access Rules Read.
+ *
+ * OAuth scopes (any one): `account-firewall-access-rules.read`, `account-firewall-access-rules.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;

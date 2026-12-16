@@ -17,6 +17,8 @@ export type CreateResult = $email.Rules;
  * `POST /zones/{zone_id}/email/routing/rules`
  *
  * Token permissions (any one): Email Routing Rules Write.
+ *
+ * OAuth scopes (any one): `email-routing-rule.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -35,6 +37,8 @@ export type DeleteResult = $email.Rules;
  * `DELETE /zones/{zone_id}/email/routing/rules/{rule_identifier}`
  *
  * Token permissions (any one): Email Routing Rules Write.
+ *
+ * OAuth scopes (any one): `email-routing-rule.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -54,6 +58,8 @@ export type GetResult = $email.Rules;
  * `GET /zones/{zone_id}/email/routing/rules/{rule_identifier}`
  *
  * Token permissions (any one): Email Routing Rules Write, Email Routing Rules Read.
+ *
+ * OAuth scopes (any one): `email-routing-rule.read`, `email-routing-rule.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -77,6 +83,10 @@ export type ListAccountItem = RootItem<ListAccountResult>;
  * Token permissions on an account (any one): Email Routing Account Rules Read.
  *
  * Token permissions on a zone (any one): Email Routing Rules Write, Email Routing Rules Read.
+ *
+ * OAuth scopes on an account (any one): `email-routing-account-rule.read`.
+ *
+ * OAuth scopes on a zone (any one): `email-routing-rule.read`, `email-routing-rule.write`.
  */
 export declare const listAccount: PagedOperation<ListAccountRequest, ListAccountResult, ListAccountItem>;
 
@@ -94,6 +104,8 @@ export type PlanResult = $email.AccountRulesPlan;
  * `POST /accounts/{account_id}/email/routing/rules/plan`
  *
  * Token permissions (any one): Email Routing Account Rules Read.
+ *
+ * OAuth scopes (any one): `email-routing-account-rule.read`.
  */
 export declare const plan: Operation<PlanRequest, PlanResult>;
 
@@ -113,5 +125,7 @@ export type UpdateResult = $email.Rules;
  * `PUT /zones/{zone_id}/email/routing/rules/{rule_identifier}`
  *
  * Token permissions (any one): Email Routing Rules Write.
+ *
+ * OAuth scopes (any one): `email-routing-rule.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

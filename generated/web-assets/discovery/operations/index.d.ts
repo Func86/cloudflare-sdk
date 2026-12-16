@@ -15,6 +15,8 @@ export type BulkEditResult = $api_shield.ApiDiscoveryPatchMultipleRequest;
  * `PATCH /zones/{zone_id}/api_gateway/discovery/operations`
  *
  * Token permissions (any one): Account API Gateway, Domain API Gateway.
+ *
+ * OAuth scopes (any one): `api-gateway.write`, `account-api-gateway.write`.
  */
 export declare const bulkEdit: Operation<BulkEditRequest, BulkEditResult>;
 
@@ -43,6 +45,8 @@ export type EditResult = {
  * `PATCH /zones/{zone_id}/api_gateway/discovery/operations/{discovery_id}`
  *
  * Token permissions (any one): Account API Gateway, Domain API Gateway.
+ *
+ * OAuth scopes (any one): `api-gateway.write`, `account-api-gateway.write`.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 
@@ -60,6 +64,8 @@ export type GetResult = $api_shield.DiscoveryOperation[];
  * `GET /zones/{zone_id}/api_gateway/discovery/operations/{discovery_id}`
  *
  * Token permissions (any one): Account API Gateway, Account API Gateway Read, Domain API Gateway, Domain API Gateway Read.
+ *
+ * OAuth scopes (any one): `api-gateway.read`, `api-gateway.write`, `account-api-gateway.read`, `account-api-gateway.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -105,5 +111,7 @@ export type ListItem = RootItem<ListResult>;
  * `GET /zones/{zone_id}/api_gateway/discovery/operations`
  *
  * Token permissions (any one): Account API Gateway, Account API Gateway Read, Domain API Gateway, Domain API Gateway Read.
+ *
+ * OAuth scopes (any one): `api-gateway.read`, `api-gateway.write`, `account-api-gateway.read`, `account-api-gateway.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;

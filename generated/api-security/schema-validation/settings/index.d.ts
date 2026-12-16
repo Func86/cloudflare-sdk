@@ -16,6 +16,8 @@ export type EditResult = $api_shield.GlobalSettings;
  * `PATCH /zones/{zone_id}/schema_validation/settings`
  *
  * Token permissions (any one): Account API Gateway, Domain API Gateway.
+ *
+ * OAuth scopes (any one): `api-gateway.write`, `account-api-gateway.write`.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 
@@ -31,6 +33,8 @@ export type GetResult = $api_shield.GlobalSettings;
  * `GET /zones/{zone_id}/schema_validation/settings`
  *
  * Token permissions (any one): Account API Gateway, Account API Gateway Read, Domain API Gateway, Domain API Gateway Read.
+ *
+ * OAuth scopes (any one): `api-gateway.read`, `api-gateway.write`, `account-api-gateway.read`, `account-api-gateway.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -74,5 +78,7 @@ export type UpdateResult = $api_shield.GlobalSettings;
  * `PUT /zones/{zone_id}/schema_validation/settings`
  *
  * Token permissions (any one): Account API Gateway, Domain API Gateway.
+ *
+ * OAuth scopes (any one): `api-gateway.write`, `account-api-gateway.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

@@ -17,6 +17,8 @@ export type BulkDeleteResult = $cache_settings.OriginCloudRegionV2BatchResult;
  * `DELETE /zones/{zone_id}/origin/cloud_regions/batch`
  *
  * Token permissions (any one): Zone Settings Write, Zone Write.
+ *
+ * OAuth scopes (any one): `zone.write`, `zone-settings.write`.
  */
 export declare const bulkDelete: Operation<BulkDeleteRequest, BulkDeleteResult>;
 
@@ -34,6 +36,8 @@ export type BulkReplaceResult = $cache_settings.OriginCloudRegionV2BatchResult;
  * `PUT /zones/{zone_id}/origin/cloud_regions/batch`
  *
  * Token permissions (any one): Zone Settings Write, Zone Write.
+ *
+ * OAuth scopes (any one): `zone.write`, `zone-settings.write`.
  */
 export declare const bulkReplace: Operation<BulkReplaceRequest, BulkReplaceResult>;
 
@@ -69,6 +73,8 @@ export type DeleteResult = $cache_settings.OriginCloudRegionV2DeleteResult;
  * `DELETE /zones/{zone_id}/origin/cloud_regions/{origin_ip}`
  *
  * Token permissions (any one): Zone Settings Write, Zone Write.
+ *
+ * OAuth scopes (any one): `zone.write`, `zone-settings.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -105,6 +111,8 @@ export type GetResult = $cache_settings.OriginCloudRegionV2Entry;
  * `GET /zones/{zone_id}/origin/cloud_regions/{origin_ip}`
  *
  * Token permissions (any one): Zone Settings Write, Zone Settings Read, Zone Read, Zone Write.
+ *
+ * OAuth scopes (any one): `zone.read`, `zone.write`, `zone-settings.read`, `zone-settings.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -126,6 +134,8 @@ export type ListItem = RootItem<ListResult>;
  * `GET /zones/{zone_id}/origin/cloud_regions`
  *
  * Token permissions (any one): Zone Settings Write, Zone Settings Read, Zone Read, Zone Write.
+ *
+ * OAuth scopes (any one): `zone.read`, `zone.write`, `zone-settings.read`, `zone-settings.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
 
@@ -161,5 +171,7 @@ export type UpdateResult = $cache_settings.OriginCloudRegionV2Entry;
  * `PUT /zones/{zone_id}/origin/cloud_regions/{origin_ip}`
  *
  * Token permissions (any one): Zone Settings Write, Zone Write.
+ *
+ * OAuth scopes (any one): `zone.write`, `zone-settings.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

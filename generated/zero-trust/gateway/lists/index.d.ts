@@ -39,6 +39,8 @@ export type CreateResult = {
  * `POST /accounts/{account_id}/gateway/lists`
  *
  * Token permissions (any one): Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -57,6 +59,8 @@ export type DeleteResult = { [key: string]: unknown };
  * `DELETE /accounts/{account_id}/gateway/lists/{list_id}`
  *
  * Token permissions (any one): Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -82,6 +86,8 @@ export type EditResult = $zero_trust_gateway.Lists;
  * `PATCH /accounts/{account_id}/gateway/lists/{list_id}`
  *
  * Token permissions (any one): Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.write`.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 
@@ -100,6 +106,8 @@ export type GetResult = $zero_trust_gateway.Lists;
  * `GET /accounts/{account_id}/gateway/lists/{list_id}`
  *
  * Token permissions (any one): Zero Trust Read, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.read`, `teams.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -163,6 +171,8 @@ export type ListResult = $zero_trust_gateway.Lists[];
  * `GET /accounts/{account_id}/gateway/lists`
  *
  * Token permissions (any one): Zero Trust Read, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.read`, `teams.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;
 
@@ -189,6 +199,8 @@ export type UpdateResult = $zero_trust_gateway.Lists;
  * `PUT /accounts/{account_id}/gateway/lists/{list_id}`
  *
  * Token permissions (any one): Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;
 
@@ -209,5 +221,7 @@ export type UploadResult = $zero_trust_gateway.CsvOperation;
  * `POST /accounts/{account_id}/gateway/lists/upload`
  *
  * Token permissions (any one): Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.write`.
  */
 export declare const upload: Operation<UploadRequest, UploadResult>;

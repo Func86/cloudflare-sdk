@@ -63,5 +63,7 @@ export type ListItem = ItemOf<ListResult, "events">;
  * `GET /radar/bgp/leaks/events`
  *
  * Token permissions (any one): User Details Write, User Details Read.
+ *
+ * OAuth scopes (any one): `user-details.read`, `user-details.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;

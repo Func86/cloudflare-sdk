@@ -15,6 +15,8 @@ export type CreateResult = $teams_devices.IpProfile;
  * `POST /accounts/{account_id}/devices/ip-profiles`
  *
  * Token permissions (any one): Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -34,6 +36,8 @@ export type DeleteResult = {
  * `DELETE /accounts/{account_id}/devices/ip-profiles/{profile_id}`
  *
  * Token permissions (any one): Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -51,6 +55,8 @@ export type GetResult = $teams_devices.IpProfile;
  * `GET /accounts/{account_id}/devices/ip-profiles/{profile_id}`
  *
  * Token permissions (any one): Zero Trust Read, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.read`, `teams.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -71,6 +77,8 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/devices/ip-profiles`
  *
  * Token permissions (any one): Zero Trust Read, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.read`, `teams.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
 
@@ -88,5 +96,7 @@ export type UpdateResult = $teams_devices.IpProfile;
  * `PATCH /accounts/{account_id}/devices/ip-profiles/{profile_id}`
  *
  * Token permissions (any one): Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

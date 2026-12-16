@@ -10,6 +10,7 @@ export type {
 	ClientOptions,
 	DryRunOperation,
 	ItemOf,
+	OAuthScopes,
 	Operation,
 	Page,
 	PagedOperation,
@@ -18,3 +19,4 @@ export type {
 	ResultInfo,
 	RootItem,
 } from './client.ts';
+export { missingScopes } from './scopes.ts';

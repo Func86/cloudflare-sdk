@@ -25,6 +25,8 @@ export type CreateResult = $lists.List;
  * `POST /accounts/{account_id}/rules/lists`
  *
  * Token permissions (any one): Account Filter Lists Edit.
+ *
+ * OAuth scopes (any one): `account-rule-lists.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -46,6 +48,8 @@ export type DeleteResult = {
  * `DELETE /accounts/{account_id}/rules/lists/{list_id}`
  *
  * Token permissions (any one): Account Filter Lists Edit.
+ *
+ * OAuth scopes (any one): `account-rule-lists.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -65,6 +69,8 @@ export type GetResult = $lists.List;
  * `GET /accounts/{account_id}/rules/lists/{list_id}`
  *
  * Token permissions (any one): Account Filter Lists Read.
+ *
+ * OAuth scopes (any one): `account-rule-lists.read`, `account-rule-lists.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -81,6 +87,8 @@ export type ListResult = $lists.List[];
  * `GET /accounts/{account_id}/rules/lists`
  *
  * Token permissions (any one): Account Filter Lists Read, Account Filter Lists Edit.
+ *
+ * OAuth scopes (any one): `account-rule-lists.read`, `account-rule-lists.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;
 
@@ -103,5 +111,7 @@ export type UpdateResult = $lists.List;
  * `PUT /accounts/{account_id}/rules/lists/{list_id}`
  *
  * Token permissions (any one): Account Filter Lists Edit.
+ *
+ * OAuth scopes (any one): `account-rule-lists.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

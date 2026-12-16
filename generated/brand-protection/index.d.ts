@@ -48,6 +48,8 @@ export type SubmitResult = {
  * `POST /accounts/{account_id}/cloudforce-one/v2/brand-protection/logo/search`
  *
  * Token permissions (any one): Cloudforce One Write, Intel Write.
+ *
+ * OAuth scopes (any one): `intel.write`, `cloudforce-one.write`.
  */
 export declare const submit: Operation<SubmitRequest, SubmitResult>;
 
@@ -66,5 +68,7 @@ export type UrlInfoResult = {
  * `GET /accounts/{account_id}/cloudforce-one/v2/brand-protection/total-queries`
  *
  * Token permissions (any one): Cloudforce One Write, Cloudforce One Read, Intel Write, Intel Read.
+ *
+ * OAuth scopes (any one): `intel.read`, `cloudforce-one.read`, `intel.write`, `cloudforce-one.write`.
  */
 export declare const urlInfo: Operation<UrlInfoRequest, UrlInfoResult>;

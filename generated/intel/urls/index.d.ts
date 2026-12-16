@@ -17,5 +17,7 @@ export type GetResult = $intel.UrlIntelligence;
  * `GET /accounts/{account_id}/intel/url`
  *
  * Token permissions (any one): Intel Write, Intel Read.
+ *
+ * OAuth scopes (any one): `intel.read`, `intel.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;

@@ -16,6 +16,8 @@ export type ExportResult = $posture_api.ExportJob;
  * `POST /accounts/{account_id}/data-security/posture/content/export`
  *
  * Token permissions (any one): CASB Write, CASB Read, Zero Trust Read, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `casb.read`, `casb.write`, `teams.read`, `teams.write`.
  */
 declare const export_: Operation<ExportRequest, ExportResult>;
 export { export_ as export };
@@ -52,5 +54,7 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/data-security/posture/content`
  *
  * Token permissions (any one): CASB Write, CASB Read, Zero Trust Read, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `casb.read`, `casb.write`, `teams.read`, `teams.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;

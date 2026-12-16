@@ -21,6 +21,8 @@ export type DayReportResult = {
  * `GET /accounts/{account_id}/botnet_feed/asn/{asn_id}/day_report`
  *
  * Token permissions (any one): DDoS Botnet Feed Write, DDoS Botnet Feed Read.
+ *
+ * OAuth scopes (any one): `ddos-botnet-feed.read`, `ddos-botnet-feed.write`.
  */
 export declare const dayReport: Operation<DayReportRequest, DayReportResult>;
 
@@ -42,5 +44,7 @@ export type FullReportResult = {
  * `GET /accounts/{account_id}/botnet_feed/asn/{asn_id}/full_report`
  *
  * Token permissions (any one): DDoS Botnet Feed Write, DDoS Botnet Feed Read.
+ *
+ * OAuth scopes (any one): `ddos-botnet-feed.read`, `ddos-botnet-feed.write`.
  */
 export declare const fullReport: Operation<FullReportRequest, FullReportResult>;

@@ -28,6 +28,8 @@ export type BulkDeleteResult = {
  *
  * Token permissions (any one): Cloud Email Security: Write.
  *
+ * OAuth scopes (any one): `cloud-email-security.write`.
+ *
  * @beta
  */
 export declare const bulkDelete: Operation<BulkDeleteRequest, BulkDeleteResult>;
@@ -46,6 +48,8 @@ export type CreateResult = $email_security.SendingDomainRestriction;
  * `POST /accounts/{account_id}/email-security/settings/sending_domain_restrictions`
  *
  * Token permissions (any one): Cloud Email Security: Write.
+ *
+ * OAuth scopes (any one): `cloud-email-security.write`.
  *
  * @beta
  */
@@ -66,6 +70,8 @@ export type DeleteResult = $email_security.DeletedSendingDomainRestriction;
  * `DELETE /accounts/{account_id}/email-security/settings/sending_domain_restrictions/{sending_domain_restriction_id}`
  *
  * Token permissions (any one): Cloud Email Security: Write.
+ *
+ * OAuth scopes (any one): `cloud-email-security.write`.
  *
  * @beta
  */
@@ -89,6 +95,8 @@ export type EditResult = $email_security.SendingDomainRestriction;
  *
  * Token permissions (any one): Cloud Email Security: Write.
  *
+ * OAuth scopes (any one): `cloud-email-security.write`.
+ *
  * @beta
  */
 export declare const edit: Operation<EditRequest, EditResult>;
@@ -108,6 +116,8 @@ export type GetResult = $email_security.SendingDomainRestriction;
  * `GET /accounts/{account_id}/email-security/settings/sending_domain_restrictions/{sending_domain_restriction_id}`
  *
  * Token permissions (any one): Cloud Email Security: Write, Cloud Email Security: Read.
+ *
+ * OAuth scopes (any one): `cloud-email-security.read`, `cloud-email-security.write`.
  *
  * @beta
  */
@@ -137,6 +147,8 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/email-security/settings/sending_domain_restrictions`
  *
  * Token permissions (any one): Cloud Email Security: Write, Cloud Email Security: Read.
+ *
+ * OAuth scopes (any one): `cloud-email-security.read`, `cloud-email-security.write`.
  *
  * @beta
  */

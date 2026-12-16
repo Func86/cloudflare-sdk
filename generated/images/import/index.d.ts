@@ -18,6 +18,8 @@ export type AbortResult = $images.SourcingkitMigration;
  * `PATCH /accounts/{account_id}/images/v2/sourcingkit/migrations/{migration_id}/lifecycle/abort`
  *
  * Token permissions (any one): Images Write.
+ *
+ * OAuth scopes (any one): `images.write`.
  */
 export declare const abort: Operation<AbortRequest, AbortResult>;
 
@@ -35,6 +37,8 @@ export type CreateResult = $images.SourcingkitMigration;
  * `POST /accounts/{account_id}/images/v2/sourcingkit/migrations`
  *
  * Token permissions (any one): Images Write.
+ *
+ * OAuth scopes (any one): `images.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -53,6 +57,8 @@ export type DeleteResult = { [key: string]: unknown };
  * `DELETE /accounts/{account_id}/images/v2/sourcingkit/migrations/{migration_id}`
  *
  * Token permissions (any one): Images Write.
+ *
+ * OAuth scopes (any one): `images.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -72,6 +78,8 @@ export type GetResult = $images.SourcingkitMigration;
  * `GET /accounts/{account_id}/images/v2/sourcingkit/migrations/{migration_id}`
  *
  * Token permissions (any one): Images Metadata Read, Images Read, Images Write.
+ *
+ * OAuth scopes (any one): `images.metadata_read`, `images.read`, `images.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -95,6 +103,8 @@ export type ListItem = ItemOf<ListResult, "migrations">;
  * `GET /accounts/{account_id}/images/v2/sourcingkit/migrations`
  *
  * Token permissions (any one): Images Metadata Read, Images Read, Images Write.
+ *
+ * OAuth scopes (any one): `images.metadata_read`, `images.read`, `images.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
 
@@ -120,6 +130,8 @@ export type LogsItem = ItemOf<LogsResult, "logs">;
  * `GET /accounts/{account_id}/images/v2/sourcingkit/migrations/{migration_id}/logs`
  *
  * Token permissions (any one): Images Metadata Read, Images Read, Images Write.
+ *
+ * OAuth scopes (any one): `images.metadata_read`, `images.read`, `images.write`.
  */
 export declare const logs: PagedOperation<LogsRequest, LogsResult, LogsItem>;
 
@@ -165,6 +177,8 @@ export type ProgressResult = {
  * `GET /accounts/{account_id}/images/v2/sourcingkit/migrations/{migration_id}/lifecycle`
  *
  * Token permissions (any one): Images Metadata Read, Images Read, Images Write.
+ *
+ * OAuth scopes (any one): `images.metadata_read`, `images.read`, `images.write`.
  */
 export declare const progress: Operation<ProgressRequest, ProgressResult>;
 
@@ -183,5 +197,7 @@ export type StartResult = $images.SourcingkitMigration;
  * `PATCH /accounts/{account_id}/images/v2/sourcingkit/migrations/{migration_id}/lifecycle/start`
  *
  * Token permissions (any one): Images Write.
+ *
+ * OAuth scopes (any one): `images.write`.
  */
 export declare const start: Operation<StartRequest, StartResult>;

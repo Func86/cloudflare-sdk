@@ -21,5 +21,7 @@ export type CreateResult = { [key: string]: unknown };
  * `POST /zones/{zone_id}/ssl/analyze`
  *
  * Token permissions (any one): Access: Mutual TLS Certificates Write, Access: Mutual TLS Certificates Read, SSL and Certificates Write, SSL and Certificates Read.
+ *
+ * OAuth scopes (any one): `access-certificate.read`, `access-certificate.write`, `ssl-and-certificates.read`, `ssl-and-certificates.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;

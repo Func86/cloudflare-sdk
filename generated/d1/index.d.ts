@@ -27,6 +27,8 @@ export type CreateResult = $d1.DatabaseDetailsResponse;
  * `POST /accounts/{account_id}/d1/database`
  *
  * Token permissions (any one): D1 Write.
+ *
+ * OAuth scopes (any one): `d1.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -45,6 +47,8 @@ export type DeleteResult = null;
  * `DELETE /accounts/{account_id}/d1/database/{database_id}`
  *
  * Token permissions (any one): D1 Write.
+ *
+ * OAuth scopes (any one): `d1.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -65,6 +69,8 @@ export type EditResult = $d1.DatabaseDetailsResponse;
  * `PATCH /accounts/{account_id}/d1/database/{database_id}`
  *
  * Token permissions (any one): D1 Write.
+ *
+ * OAuth scopes (any one): `d1.write`.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 
@@ -126,6 +132,8 @@ export type ExportResult = {
  * `POST /accounts/{account_id}/d1/database/{database_id}/export`
  *
  * Token permissions (any one): D1 Write.
+ *
+ * OAuth scopes (any one): `d1.write`.
  */
 declare const export_: Operation<ExportRequest, ExportResult>;
 export { export_ as export };
@@ -149,6 +157,8 @@ export type GetResult = $d1.DatabaseDetailsResponse;
  * `GET /accounts/{account_id}/d1/database/{database_id}`
  *
  * Token permissions (any one): D1 Metadata Read, AI Search Index Engine, D1 Read, D1 Write.
+ *
+ * OAuth scopes (any one): `d1.metadata_read`, `d1.read`, `d1.write`, `ai-search.index`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -216,6 +226,8 @@ export type ImportResult = {
  * `POST /accounts/{account_id}/d1/database/{database_id}/import`
  *
  * Token permissions (any one): D1 Write.
+ *
+ * OAuth scopes (any one): `d1.write`.
  */
 declare const import_: Operation<ImportRequest, ImportResult>;
 export { import_ as import };
@@ -242,6 +254,8 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/d1/database`
  *
  * Token permissions (any one): D1 Metadata Read, AI Search Index Engine, D1 Read, D1 Write.
+ *
+ * OAuth scopes (any one): `d1.metadata_read`, `d1.read`, `d1.write`, `ai-search.index`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
 
@@ -261,6 +275,8 @@ export type QueryResult = $d1.QueryResultResponse[];
  * `POST /accounts/{account_id}/d1/database/{database_id}/query`
  *
  * Token permissions (any one): AI Search Index Engine, D1 Read, D1 Write.
+ *
+ * OAuth scopes (any one): `d1.read`, `d1.write`, `ai-search.index`.
  */
 export declare const query: Operation<QueryRequest, QueryResult>;
 
@@ -280,6 +296,8 @@ export type RawResult = $d1.RawResultResponse[];
  * `POST /accounts/{account_id}/d1/database/{database_id}/raw`
  *
  * Token permissions (any one): AI Search Index Engine, D1 Read, D1 Write.
+ *
+ * OAuth scopes (any one): `d1.read`, `d1.write`, `ai-search.index`.
  */
 export declare const raw: Operation<RawRequest, RawResult>;
 
@@ -308,6 +326,8 @@ export type UndeleteResult = $d1.DatabaseDetailsResponse;
  * `POST /accounts/{account_id}/d1/database/{database_id}/undelete`
  *
  * Token permissions (any one): D1 Write.
+ *
+ * OAuth scopes (any one): `d1.write`.
  */
 export declare const undelete: Operation<UndeleteRequest, UndeleteResult>;
 
@@ -327,5 +347,7 @@ export type UpdateResult = $d1.DatabaseDetailsResponse;
  * `PUT /accounts/{account_id}/d1/database/{database_id}`
  *
  * Token permissions (any one): D1 Write.
+ *
+ * OAuth scopes (any one): `d1.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

@@ -23,6 +23,8 @@ export type EditResult = {
  * `PATCH /zones/{zone_id}/waiting_rooms/settings`
  *
  * Token permissions (any one): Waiting Rooms Write.
+ *
+ * OAuth scopes (any one): `waiting-rooms.write`.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 
@@ -46,6 +48,8 @@ export type GetResult = {
  * `GET /zones/{zone_id}/waiting_rooms/settings`
  *
  * Token permissions (any one): Waiting Rooms Read, Waiting Rooms Write.
+ *
+ * OAuth scopes (any one): `waiting-rooms.read`, `waiting-rooms.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -70,5 +74,7 @@ export type UpdateResult = {
  * `PUT /zones/{zone_id}/waiting_rooms/settings`
  *
  * Token permissions (any one): Waiting Rooms Write.
+ *
+ * OAuth scopes (any one): `waiting-rooms.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

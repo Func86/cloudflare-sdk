@@ -16,5 +16,7 @@ export type GetResult = Uint8Array;
  * `GET /accounts/{account_id}/pcaps/{pcap_id}/download`
  *
  * Token permissions (any one): Magic Firewall Packet Captures - Write PCAPs API, Magic Firewall Packet Captures - Read PCAPs API.
+ *
+ * OAuth scopes (any one): `pcaps-api.read`, `pcaps-api.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;

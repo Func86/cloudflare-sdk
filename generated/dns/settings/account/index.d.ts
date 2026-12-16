@@ -17,6 +17,10 @@ export type EditResult = $dns_settings.AccountSettings;
  * Token permissions on an account (any one): Account DNS Settings Write.
  *
  * Token permissions on a zone (any one): Zone DNS Settings Write, DNS Write.
+ *
+ * OAuth scopes on an account (any one): `account-dns-settings.write`.
+ *
+ * OAuth scopes on a zone (any one): `zone-dns-settings.write`, `dns.write`.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 
@@ -32,5 +36,9 @@ export type GetResult = $dns_settings.AccountSettings;
  * Token permissions on an account (any one): Account DNS Settings Write, Account DNS Settings Read.
  *
  * Token permissions on a zone (any one): Zone DNS Settings Write, Zone DNS Settings Read, DNS Read, DNS Write.
+ *
+ * OAuth scopes on an account (any one): `account-dns-settings.read`, `account-dns-settings.write`.
+ *
+ * OAuth scopes on a zone (any one): `zone-dns-settings.read`, `zone-dns-settings.write`, `dns.read`, `dns.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;

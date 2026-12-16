@@ -16,6 +16,8 @@ export type BulkGetResult = $ai_audit.BulkRobotsRules;
  * `POST /zones/{zone_id}/ai-audit/robots/bulk`
  *
  * Token permissions (any one): Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Zone Settings Write, Zone Settings Read, Workers Routes Write, Workers Routes Read.
+ *
+ * OAuth scopes (any one): `workers-routes.read`, `zone-settings.read`, `workers-scripts.content_read`, `workers-scripts.metadata_read`, `workers-routes.write`, `workers-scripts.edit`, `workers-scripts.admin`, `zone-settings.write`.
  */
 export declare const bulkGet: Operation<BulkGetRequest, BulkGetResult>;
 
@@ -34,5 +36,7 @@ export type GetResult = $ai_audit.RobotsRules;
  * `GET /zones/{zone_id}/ai-audit/robots`
  *
  * Token permissions (any one): Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Zone Settings Write, Zone Settings Read, Workers Routes Write, Workers Routes Read.
+ *
+ * OAuth scopes (any one): `workers-routes.read`, `zone-settings.read`, `workers-scripts.content_read`, `workers-scripts.metadata_read`, `workers-routes.write`, `workers-scripts.edit`, `workers-scripts.admin`, `zone-settings.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;

@@ -33,6 +33,8 @@ export type CreateResult = $zero_trust_gateway.Locations;
  * `POST /accounts/{account_id}/gateway/locations`
  *
  * Token permissions (any one): Cloudflare Zero Trust Secure DNS Locations Write, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams-secure.location`, `teams.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -50,6 +52,8 @@ export type DeleteResult = { [key: string]: unknown };
  * `DELETE /accounts/{account_id}/gateway/locations/{location_id}`
  *
  * Token permissions (any one): Cloudflare Zero Trust Secure DNS Locations Write, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams-secure.location`, `teams.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -68,6 +72,8 @@ export type GetResult = $zero_trust_gateway.Locations;
  * `GET /accounts/{account_id}/gateway/locations/{location_id}`
  *
  * Token permissions (any one): Cloudflare Zero Trust Secure DNS Locations Write, Zero Trust Read, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams-secure.location`, `teams.read`, `teams.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -122,6 +128,8 @@ export type ListResult = $zero_trust_gateway.Locations[];
  * `GET /accounts/{account_id}/gateway/locations`
  *
  * Token permissions (any one): Cloudflare Zero Trust Secure DNS Locations Write, Zero Trust Read, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams-secure.location`, `teams.read`, `teams.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;
 
@@ -157,5 +165,7 @@ export type UpdateResult = $zero_trust_gateway.Locations;
  * `PUT /accounts/{account_id}/gateway/locations/{location_id}`
  *
  * Token permissions (any one): Cloudflare Zero Trust Secure DNS Locations Write, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams-secure.location`, `teams.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

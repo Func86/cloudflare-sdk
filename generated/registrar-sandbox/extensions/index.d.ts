@@ -25,6 +25,8 @@ export type GetResult = $registrar_sandbox.ExtensionItem;
  * Throws an `ApiError` with status 304: Not Modified — client cache is current. Returned when the request includes an `If-None-Match` header matching the current ETag.
  *
  * Token permissions (any one): Registrar Sandbox Domains Read, Registrar Sandbox Domains Admin.
+ *
+ * OAuth scopes (any one): `registrar-sandbox-domains.read`, `registrar-sandbox-domains.admin`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -73,5 +75,7 @@ export type ListItem = RootItem<ListResult>;
  * Throws an `ApiError` with status 304: Not Modified — client cache is current. Returned when the request includes an `If-None-Match` header matching the current ETag.
  *
  * Token permissions (any one): Registrar Sandbox Domains Read, Registrar Sandbox Domains Admin.
+ *
+ * OAuth scopes (any one): `registrar-sandbox-domains.read`, `registrar-sandbox-domains.admin`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;

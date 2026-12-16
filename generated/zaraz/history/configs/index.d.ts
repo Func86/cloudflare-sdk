@@ -19,5 +19,7 @@ export type GetResult = { [key: string]: $zaraz.ZarazConfigRowBase & ({
  * `GET /zones/{zone_id}/settings/zaraz/history/configs`
  *
  * Token permissions (any one): Zaraz Edit, Zaraz Read, Zaraz Admin.
+ *
+ * OAuth scopes (any one): `zaraz.read`, `zaraz.edit`, `zaraz.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;

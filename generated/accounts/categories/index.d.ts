@@ -17,6 +17,8 @@ export type GetResult = $alexandria.Category;
  * `GET /accounts/{account_id}/resource-library/categories/{id}`
  *
  * Token permissions (any one): Zero Trust Read, Zero Trust Write, Resource Library Read, Resource Library Write.
+ *
+ * OAuth scopes (any one): `resource-library.read`, `resource-library.write`, `teams.read`, `teams.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -46,5 +48,7 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/resource-library/categories`
  *
  * Token permissions (any one): Zero Trust Read, Zero Trust Write, Resource Library Read, Resource Library Write.
+ *
+ * OAuth scopes (any one): `resource-library.read`, `resource-library.write`, `teams.read`, `teams.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;

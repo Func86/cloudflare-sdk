@@ -15,6 +15,8 @@ export type DeleteResult = $tls_certificates_and_hostnames.Fallbackorigin;
  * `DELETE /zones/{zone_id}/custom_hostnames/fallback_origin`
  *
  * Token permissions (any one): SSL and Certificates Write.
+ *
+ * OAuth scopes (any one): `ssl-and-certificates.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -32,6 +34,8 @@ export type GetResult = $tls_certificates_and_hostnames.Fallbackorigin;
  * `GET /zones/{zone_id}/custom_hostnames/fallback_origin`
  *
  * Token permissions (any one): SSL and Certificates Write, SSL and Certificates Read.
+ *
+ * OAuth scopes (any one): `ssl-and-certificates.read`, `ssl-and-certificates.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -52,5 +56,7 @@ export type UpdateResult = $tls_certificates_and_hostnames.Fallbackorigin;
  * `PUT /zones/{zone_id}/custom_hostnames/fallback_origin`
  *
  * Token permissions (any one): SSL and Certificates Write.
+ *
+ * OAuth scopes (any one): `ssl-and-certificates.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

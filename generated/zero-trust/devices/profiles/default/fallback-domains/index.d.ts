@@ -16,6 +16,8 @@ export type DeleteResult = $teams_devices.FallbackDomain[];
  * `DELETE /accounts/{account_id}/devices/policy/fallback_domains`
  *
  * Token permissions (any one): Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -51,5 +53,7 @@ export type UpdateResult = $teams_devices.FallbackDomain[];
  * `PUT /accounts/{account_id}/devices/policy/fallback_domains`
  *
  * Token permissions (any one): Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

@@ -20,5 +20,7 @@ export type CreateResult = $tunnel.TunnelToken;
  * `POST /accounts/{account_id}/cfd_tunnel/{tunnel_id}/management`
  *
  * Token permissions (any one): Cloudflare One Connectors Write, Cloudflare One Connector: cloudflared Write, Cloudflare Tunnel Write.
+ *
+ * OAuth scopes (any one): `teams-connector-cloudflared.write`, `teams-connectors.write`, `argotunnel.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;

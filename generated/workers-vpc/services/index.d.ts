@@ -17,6 +17,8 @@ export type CreateResult = $infra.ServiceConfig;
  *
  * Token permissions (any one): Connectivity Directory Admin.
  *
+ * OAuth scopes (any one): `connectivity-directory.admin`.
+ *
  * @beta
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
@@ -36,6 +38,8 @@ export type DeleteResult = void;
  *
  * Token permissions (any one): Connectivity Directory Admin.
  *
+ * OAuth scopes (any one): `connectivity-directory.admin`.
+ *
  * @beta
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
@@ -54,6 +58,8 @@ export type GetResult = $infra.ServiceConfig;
  * `GET /accounts/{account_id}/connectivity/directory/services/{service_id}`
  *
  * Token permissions (any one): Connectivity Directory Read, Connectivity Directory Bind, Connectivity Directory Admin.
+ *
+ * OAuth scopes (any one): `connectivity-directory.read`, `connectivity-directory.bind`, `connectivity-directory.admin`.
  *
  * @beta
  */
@@ -79,6 +85,8 @@ export type ListItem = RootItem<ListResult>;
  *
  * Token permissions (any one): Connectivity Directory Read, Connectivity Directory Bind, Connectivity Directory Admin.
  *
+ * OAuth scopes (any one): `connectivity-directory.read`, `connectivity-directory.bind`, `connectivity-directory.admin`.
+ *
  * @beta
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
@@ -97,6 +105,8 @@ export type UpdateResult = $infra.ServiceConfig;
  * `PUT /accounts/{account_id}/connectivity/directory/services/{service_id}`
  *
  * Token permissions (any one): Connectivity Directory Admin.
+ *
+ * OAuth scopes (any one): `connectivity-directory.admin`.
  *
  * @beta
  */

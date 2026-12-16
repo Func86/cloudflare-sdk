@@ -20,5 +20,7 @@ export type ValidateResult = $dlp.RegexValidationResult;
  * `POST /accounts/{account_id}/dlp/patterns/validate`
  *
  * Token permissions (any one): Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.write`.
  */
 export declare const validate: Operation<ValidateRequest, ValidateResult>;

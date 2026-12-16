@@ -25,6 +25,8 @@ export type EditResult = $speed.ImageResizingResponse;
  * `PATCH /zones/{zone_id}/settings/image_resizing`
  *
  * Token permissions (any one): Zone Settings Write, Workers Routes Write.
+ *
+ * OAuth scopes (any one): `workers-routes.write`, `zone-settings.write`.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 
@@ -41,5 +43,7 @@ export type GetResult = $speed.ImageResizingResponse;
  * `GET /zones/{zone_id}/settings/image_resizing`
  *
  * Token permissions (any one): Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Zone Settings Write, Zone Settings Read, Workers Routes Write, Workers Routes Read.
+ *
+ * OAuth scopes (any one): `workers-routes.read`, `zone-settings.read`, `workers-scripts.content_read`, `workers-scripts.metadata_read`, `workers-routes.write`, `workers-scripts.edit`, `workers-scripts.admin`, `zone-settings.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;

@@ -15,5 +15,7 @@ export type GetResult = $teams_devices.OverrideCodes;
  * `GET /accounts/{account_id}/devices/registrations/{registration_id}/override_codes`
  *
  * Token permissions (any one): Zero Trust Read, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.read`, `teams.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;

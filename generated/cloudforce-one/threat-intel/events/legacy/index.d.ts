@@ -23,6 +23,8 @@ export type DeleteResult = number;
  *
  * Token permissions (any one): Cloudforce One Write.
  *
+ * OAuth scopes (any one): `cloudforce-one.write`.
+ *
  * @deprecated Use DELETE /events/datasets/{dataset_id}/events before 2026-11-28.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
@@ -74,6 +76,8 @@ export type GetResult = {
  *
  * Token permissions (any one): Cloudforce One Write, Cloudforce One Read.
  *
+ * OAuth scopes (any one): `cloudforce-one.read`, `cloudforce-one.write`.
+ *
  * @deprecated
  */
 export declare const get: Operation<GetRequest, GetResult>;
@@ -94,5 +98,7 @@ export type GraphqlResult = {
  * `POST /accounts/{account_id}/cloudforce-one/v2/events/graphql`
  *
  * Token permissions (any one): Cloudforce One Write, Cloudforce One Read.
+ *
+ * OAuth scopes (any one): `cloudforce-one.read`, `cloudforce-one.write`.
  */
 export declare const graphql: Operation<GraphqlRequest, GraphqlResult>;

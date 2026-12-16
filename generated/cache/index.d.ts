@@ -52,6 +52,8 @@ export type InvalidateResult = {
  * `POST /zones/{zone_id}/invalidate_cache`
  *
  * Token permissions (any one): Cache Purge.
+ *
+ * OAuth scopes (any one): `cache.purge`.
  */
 export declare const invalidate: Operation<InvalidateRequest, InvalidateResult>;
 
@@ -81,6 +83,8 @@ export type InvalidateEnvironmentResult = {
  * `POST /zones/{zone_id}/environments/{environment_id}/invalidate_cache`
  *
  * Token permissions (any one): Cache Purge.
+ *
+ * OAuth scopes (any one): `cache.purge`.
  */
 export declare const invalidateEnvironment: Operation<InvalidateEnvironmentRequest, InvalidateEnvironmentResult>;
 
@@ -120,6 +124,8 @@ export type PurgeResult = {
  * `POST /zones/{zone_id}/purge_cache`
  *
  * Token permissions (any one): Cache Purge.
+ *
+ * OAuth scopes (any one): `cache.purge`.
  */
 export declare const purge: Operation<PurgeRequest, PurgeResult>;
 
@@ -149,5 +155,7 @@ export type PurgeEnvironmentResult = {
  * `POST /zones/{zone_id}/environments/{environment_id}/purge_cache`
  *
  * Token permissions (any one): Cache Purge.
+ *
+ * OAuth scopes (any one): `cache.purge`.
  */
 export declare const purgeEnvironment: Operation<PurgeEnvironmentRequest, PurgeEnvironmentResult>;

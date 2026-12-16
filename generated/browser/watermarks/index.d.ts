@@ -62,6 +62,8 @@ export type CreateResult = {
  *
  * Token permissions (any one): Zero Trust Write.
  *
+ * OAuth scopes (any one): `teams.write`.
+ *
  * @beta
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
@@ -84,6 +86,8 @@ export type DeleteResult = {
  * `DELETE /accounts/{account_id}/browser-isolation/watermarks/{watermarkId}`
  *
  * Token permissions (any one): Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.write`.
  *
  * @beta
  */
@@ -140,6 +144,8 @@ export type GetResult = {
  *
  * Token permissions (any one): Zero Trust Read, Zero Trust Write.
  *
+ * OAuth scopes (any one): `teams.read`, `teams.write`.
+ *
  * @beta
  */
 export declare const get: Operation<GetRequest, GetResult>;
@@ -191,6 +197,8 @@ export type ListResult = ({
  * `GET /accounts/{account_id}/browser-isolation/watermarks`
  *
  * Token permissions (any one): Zero Trust Read, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.read`, `teams.write`.
  *
  * @beta
  */
@@ -260,6 +268,8 @@ export type ReplaceResult = {
  * `PUT /accounts/{account_id}/browser-isolation/watermarks/{watermarkId}`
  *
  * Token permissions (any one): Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.write`.
  *
  * @beta
  */

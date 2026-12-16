@@ -24,6 +24,8 @@ export type AddResult = {
  * `POST /accounts/{account_id}/cloudforce-one/v2/threat-signals/articles/{article_id}/tags`
  *
  * Token permissions (any one): Cloudforce One Write.
+ *
+ * OAuth scopes (any one): `cloudforce-one.write`.
  */
 export declare const add: Operation<AddRequest, AddResult>;
 
@@ -50,6 +52,8 @@ export type GenerateResult = {
  * `POST /accounts/{account_id}/cloudforce-one/v2/threat-signals/articles/{article_id}/tag`
  *
  * Token permissions (any one): Cloudforce One Write.
+ *
+ * OAuth scopes (any one): `cloudforce-one.write`.
  */
 export declare const generate: Operation<GenerateRequest, GenerateResult>;
 
@@ -74,5 +78,7 @@ export type RemoveResult = {
  * `DELETE /accounts/{account_id}/cloudforce-one/v2/threat-signals/articles/{article_id}/tags/{tag_id}`
  *
  * Token permissions (any one): Cloudforce One Write.
+ *
+ * OAuth scopes (any one): `cloudforce-one.write`.
  */
 export declare const remove: Operation<RemoveRequest, RemoveResult>;

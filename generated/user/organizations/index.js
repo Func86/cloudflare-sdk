@@ -2,4 +2,4 @@
 const delete_ = {"method":"DELETE","route":"/user/organizations/{organization_id}","envelope":false};
 export { delete_ as delete };
 export const get = {"method":"GET","route":"/user/organizations/{organization_id}"};
-export const list = {"method":"GET","route":"/user/organizations","query":["name","page","per_page","order","direction","match","status"],"page":{"kind":"page"}};
+export const list = {"method":"GET","route":"/user/organizations","query":["name","page","per_page","order","direction","match","status"],"page":{"kind":"page"},"oauthScopes":["memberships.read","memberships.write"]};

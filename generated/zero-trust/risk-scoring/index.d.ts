@@ -39,6 +39,8 @@ export type GetItem = ItemOf<GetResult, "events">;
  * `GET /accounts/{account_id}/zt_risk_scoring/{user_id}`
  *
  * Token permissions (any one): Zero Trust: PII Read.
+ *
+ * OAuth scopes (any one): `teams-pii.read`.
  */
 export declare const get: PagedOperation<GetRequest, GetResult, GetItem>;
 
@@ -58,5 +60,7 @@ export type ResetResult = $risk_scoring.Empty;
  * `POST /accounts/{account_id}/zt_risk_scoring/{user_id}/reset`
  *
  * Token permissions (any one): Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.write`.
  */
 export declare const reset: Operation<ResetRequest, ResetResult>;

@@ -16,6 +16,8 @@ export type CreateResult = $iam.ScimGroup;
  * `POST /accounts/{account_id}/scim/v2/Groups`
  *
  * Token permissions (any one): SCIM Provisioning, Account Settings Write.
+ *
+ * OAuth scopes (any one): `scim-provisioning.write`, `account-settings.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -34,6 +36,8 @@ export type DeleteResult = void;
  * `DELETE /accounts/{account_id}/scim/v2/Groups/{group_id}`
  *
  * Token permissions (any one): SCIM Provisioning, Account Settings Write.
+ *
+ * OAuth scopes (any one): `scim-provisioning.write`, `account-settings.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -54,6 +58,8 @@ export type EditResult = $iam.ScimGroup;
  * `PATCH /accounts/{account_id}/scim/v2/Groups/{group_id}`
  *
  * Token permissions (any one): SCIM Provisioning, Account Settings Write.
+ *
+ * OAuth scopes (any one): `scim-provisioning.write`, `account-settings.write`.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 
@@ -72,6 +78,8 @@ export type GetResult = $iam.ScimGroup;
  * `GET /accounts/{account_id}/scim/v2/Groups/{group_id}`
  *
  * Token permissions (any one): SCIM Provisioning, Account Settings Write, Account Settings Read.
+ *
+ * OAuth scopes (any one): `scim-provisioning.write`, `account-settings.read`, `account-settings.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -94,6 +102,8 @@ export type ListResult = $iam.ScimGroupListResponse;
  * `GET /accounts/{account_id}/scim/v2/Groups`
  *
  * Token permissions (any one): SCIM Provisioning, Account Settings Write, Account Settings Read.
+ *
+ * OAuth scopes (any one): `scim-provisioning.write`, `account-settings.read`, `account-settings.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;
 
@@ -113,5 +123,7 @@ export type UpdateResult = $iam.ScimGroup;
  * `PUT /accounts/{account_id}/scim/v2/Groups/{group_id}`
  *
  * Token permissions (any one): SCIM Provisioning, Account Settings Write.
+ *
+ * OAuth scopes (any one): `scim-provisioning.write`, `account-settings.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

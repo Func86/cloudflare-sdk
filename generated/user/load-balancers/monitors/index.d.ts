@@ -16,6 +16,8 @@ export type CreateResult = $load_balancing.Monitor;
  * `POST /user/load_balancers/monitors`
  *
  * Token permissions (any one): Load Balancing: Monitors and Pools Write.
+ *
+ * OAuth scopes (any one): `load-balancing-monitors-and-pools.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -33,6 +35,8 @@ export type DeleteResult = {
  * `DELETE /user/load_balancers/monitors/{monitor_id}`
  *
  * Token permissions (any one): Load Balancing: Monitors and Pools Write.
+ *
+ * OAuth scopes (any one): `load-balancing-monitors-and-pools.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -50,6 +54,8 @@ export type EditResult = $load_balancing.Monitor;
  * `PATCH /user/load_balancers/monitors/{monitor_id}`
  *
  * Token permissions (any one): Load Balancing: Monitors and Pools Write.
+ *
+ * OAuth scopes (any one): `load-balancing-monitors-and-pools.write`.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 
@@ -65,6 +71,8 @@ export type GetResult = $load_balancing.Monitor;
  * `GET /user/load_balancers/monitors/{monitor_id}`
  *
  * Token permissions (any one): Load Balancing: Monitors and Pools Write, Load Balancing: Monitors and Pools Read.
+ *
+ * OAuth scopes (any one): `load-balancing-monitors-and-pools.read`, `load-balancing-monitors-and-pools.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -78,6 +86,8 @@ export type ListResult = $load_balancing.Monitor[];
  * `GET /user/load_balancers/monitors`
  *
  * Token permissions (any one): Load Balancing: Monitors and Pools Write, Load Balancing: Monitors and Pools Read.
+ *
+ * OAuth scopes (any one): `load-balancing-monitors-and-pools.read`, `load-balancing-monitors-and-pools.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;
 
@@ -94,5 +104,7 @@ export type UpdateResult = $load_balancing.Monitor;
  * `PUT /user/load_balancers/monitors/{monitor_id}`
  *
  * Token permissions (any one): Load Balancing: Monitors and Pools Write.
+ *
+ * OAuth scopes (any one): `load-balancing-monitors-and-pools.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

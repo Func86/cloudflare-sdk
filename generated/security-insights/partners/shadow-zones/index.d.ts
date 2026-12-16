@@ -32,6 +32,8 @@ export type ListItem = ItemOf<ListResult, "items">;
  *
  * Token permissions (any one): Account Security Insights Partner Integrations Write, Account Security Insights Partner Integrations Read.
  *
+ * OAuth scopes (any one): `account-security-center-partner-integrations.read`, `account-security-center-partner-integrations.write`.
+ *
  * @beta
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;

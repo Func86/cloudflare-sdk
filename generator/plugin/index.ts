@@ -8,8 +8,10 @@
  */
 import type { File, Forge, Group, Model, Type } from '@cloudflare/forge/plugin';
 import { afterAccountOrZone } from '../../src/routes.ts';
+import { isList } from '../../src/scopes.ts';
 import { namingProblems } from './names.ts';
 import {
+	type AccessList,
 	alternativesOf,
 	bodyAlternative,
 	fieldNames,
@@ -74,7 +76,15 @@ function operationLiteral(operation: ResolvedOperation): Record<string, unknown>
 		...(accept ? { accept } : {}),
 		...(operation.dryRun ? { dryRun: true } : {}),
 		...(page ? { page } : {}),
+		...(operation.oauthScopes ? { oauthScopes: operation.oauthScopes } : {}),
 	};
+}
+
+/** A paragraph for a list of permissions or scopes, or one each for an account and a zone. */
+function accessDoc(title: string, list: AccessList | undefined, print = (name: string): string => name): string[] {
+	const line = (on: string, names: readonly string[] | undefined): string[] =>
+		names === undefined ? [] : ['', `${title}${on} (any one): ${names.map(print).join(', ')}.`];
+	return list === undefined || isList(list) ? line('', list) : [...line(' on an account', list.account), ...line(' on a zone', list.zone)];
 }
 
 function operationDoc(operation: ResolvedOperation): string {
@@ -100,10 +110,9 @@ function operationDoc(operation: ResolvedOperation): string {
 	for (const { status, description } of operation.throws3xx) {
 		lines.push('', `Throws an \`ApiError\` with status ${status}${description ? `: ${description}` : '.'}`);
 	}
-	for (const { scope, names } of operation.permissions) {
-		const on = scope === undefined ? '' : scope === 'account' ? ' on an account' : ' on a zone';
-		lines.push('', `Token permissions${on} (any one): ${names.join(', ')}.`);
-	}
+	lines.push(...accessDoc('Token permissions', operation.permissions));
+	// Scopes are sent as written, so they're code.
+	lines.push(...accessDoc('OAuth scopes', operation.oauthScopes, (name) => `\`${name}\``));
 	if (operation.availability === 'beta' || operation.availability === 'alpha') {
 		lines.push('', `@${operation.availability}`);
 	}

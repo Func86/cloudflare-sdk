@@ -32,6 +32,8 @@ export type CreateResult = {
  *
  * Token permissions (any one): Workers Admin, Workers Scripts Write.
  *
+ * OAuth scopes (any one): `workers-scripts.write`, `workers-scripts.admin`.
+ *
  * @beta
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
@@ -53,6 +55,8 @@ export type DeleteResult = {
  * `DELETE /accounts/{account_id}/workflows/concurrency/{key_id}`
  *
  * Token permissions (any one): Workers Admin, Individual Workers Admin, Workers Scripts Write.
+ *
+ * OAuth scopes (any one): `workers-scripts.write`, `workers-scripts.admin`.
  *
  * @beta
  */
@@ -88,6 +92,8 @@ export type EditResult = {
  *
  * Token permissions (any one): Workers Editor, Workers Admin, Individual Workers Editor, Individual Workers Admin, Workers Scripts Write.
  *
+ * OAuth scopes (any one): `workers-scripts.write`, `workers-scripts.edit`, `workers-scripts.admin`.
+ *
  * @beta
  */
 export declare const edit: Operation<EditRequest, EditResult>;
@@ -122,6 +128,8 @@ export type GetResult = {
  *
  * Token permissions (any one): Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Individual Workers Metadata Read-Only, Individual Workers Editor, Individual Workers Content Read-Only, Individual Workers Admin, Workers Tail Read, Workers Scripts Write, Workers Scripts Read.
  *
+ * OAuth scopes (any one): `workers-tail.read`, `workers-scripts.read`, `workers-scripts.write`, `workers-scripts.content_read`, `workers-scripts.metadata_read`, `workers-scripts.edit`, `workers-scripts.admin`.
+ *
  * @beta
  */
 export declare const get: Operation<GetRequest, GetResult>;
@@ -151,6 +159,8 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/workflows/concurrency`
  *
  * Token permissions (any one): Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Individual Workers Metadata Read-Only, Individual Workers Editor, Individual Workers Content Read-Only, Individual Workers Admin, Workers Tail Read, Workers Scripts Write, Workers Scripts Read.
+ *
+ * OAuth scopes (any one): `workers-tail.read`, `workers-scripts.read`, `workers-scripts.write`, `workers-scripts.content_read`, `workers-scripts.metadata_read`, `workers-scripts.edit`, `workers-scripts.admin`.
  *
  * @beta
  */

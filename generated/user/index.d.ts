@@ -67,6 +67,8 @@ export type EditResult = {
  * `PATCH /user`
  *
  * Token permissions (any one): User Details Write.
+ *
+ * OAuth scopes (any one): `user-details.write`.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 
@@ -110,5 +112,7 @@ export type GetResult = {
  * `GET /user`
  *
  * Token permissions (any one): User Details Write, User Details Read.
+ *
+ * OAuth scopes (any one): `user-details.read`, `user-details.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;

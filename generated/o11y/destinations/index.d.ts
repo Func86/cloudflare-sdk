@@ -41,6 +41,8 @@ export type CreateResult = {
  * `POST /accounts/{account_id}/workers/observability/destinations`
  *
  * Token permissions (any one): Observability Write, Workers Observability Write.
+ *
+ * OAuth scopes (any one): `workers-observability.write`, `observability.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -74,6 +76,8 @@ export type DeleteResult = {
  * `DELETE /accounts/{account_id}/workers/observability/destinations/{slug}`
  *
  * Token permissions (any one): Observability Write, Workers Observability Write.
+ *
+ * OAuth scopes (any one): `workers-observability.write`, `observability.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -109,6 +113,8 @@ export type GetResult = {
  * `GET /accounts/{account_id}/workers/observability/destinations/{slug}`
  *
  * Token permissions (any one): Observability Write, Observability Read, Workers Metadata Read-Only, Workers Observability Write, Workers Observability Read.
+ *
+ * OAuth scopes (any one): `workers-observability.read`, `workers-observability.write`, `observability.read`, `observability.write`, `workers-scripts.metadata_read`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -146,6 +152,8 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/workers/observability/destinations`
  *
  * Token permissions (any one): Observability Write, Observability Read, Workers Metadata Read-Only, Workers Observability Write, Workers Observability Read.
+ *
+ * OAuth scopes (any one): `workers-observability.read`, `workers-observability.write`, `observability.read`, `observability.write`, `workers-scripts.metadata_read`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
 
@@ -188,5 +196,7 @@ export type UpdateResult = {
  * `PATCH /accounts/{account_id}/workers/observability/destinations/{slug}`
  *
  * Token permissions (any one): Observability Write, Workers Observability Write.
+ *
+ * OAuth scopes (any one): `workers-observability.write`, `observability.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

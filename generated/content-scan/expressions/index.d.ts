@@ -20,6 +20,8 @@ export type CreateResult = $wad_public.CustomScan[];
  * `POST /zones/{zone_id}/content-upload-scan/payloads`
  *
  * Token permissions (any one): Zone WAF Write, Account WAF Write.
+ *
+ * OAuth scopes (any one): `zone-waf.write`, `account-waf.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -38,6 +40,8 @@ export type DeleteResult = $wad_public.CustomScan[];
  * `DELETE /zones/{zone_id}/content-upload-scan/payloads/{expression_id}`
  *
  * Token permissions (any one): Zone WAF Write, Account WAF Write.
+ *
+ * OAuth scopes (any one): `zone-waf.write`, `account-waf.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -55,6 +59,8 @@ export type ListResult = $wad_public.CustomScan[];
  * `GET /zones/{zone_id}/content-upload-scan/payloads`
  *
  * Token permissions (any one): Zone WAF Write, Zone WAF Read, Account WAF Write, Account WAF Read.
+ *
+ * OAuth scopes (any one): `zone-waf.read`, `account-waf.read`, `zone-waf.write`, `account-waf.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;
 
@@ -78,5 +84,7 @@ export type UpdateResult = $wad_public.CustomScan[];
  * `PATCH /zones/{zone_id}/content-upload-scan/payloads/{expression_id}`
  *
  * Token permissions (any one): Zone WAF Write, Account WAF Write.
+ *
+ * OAuth scopes (any one): `zone-waf.write`, `account-waf.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

@@ -20,6 +20,8 @@ export type GenerateResult = $email_security.MessagePreview;
  *
  * Token permissions (any one): Cloud Email Security: Write.
  *
+ * OAuth scopes (any one): `cloud-email-security.write`.
+ *
  * @beta
  */
 export declare const generate: Operation<GenerateRequest, GenerateResult>;
@@ -39,6 +41,8 @@ export type GetResult = $email_security.MessagePreview;
  * `GET /accounts/{account_id}/email-security/investigate/{investigate_id}/preview`
  *
  * Token permissions (any one): Cloud Email Security: Write, Cloud Email Security: Read.
+ *
+ * OAuth scopes (any one): `cloud-email-security.read`, `cloud-email-security.write`.
  *
  * @beta
  */

@@ -15,6 +15,8 @@ export type EditResult = $cache.AutoOriginTlsKexResult;
  * `PATCH /zones/{zone_id}/settings/auto_origin_tls_kex`
  *
  * Token permissions (any one): Zone Settings Write, Workers Routes Write, SSL and Certificates Write.
+ *
+ * OAuth scopes (any one): `ssl-and-certificates.write`, `workers-routes.write`, `zone-settings.write`.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 
@@ -30,5 +32,7 @@ export type GetResult = $cache.AutoOriginTlsKexResult;
  * `GET /zones/{zone_id}/settings/auto_origin_tls_kex`
  *
  * Token permissions (any one): Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Zone Settings Write, Zone Settings Read, Workers Routes Write, Workers Routes Read, SSL and Certificates Write, SSL and Certificates Read.
+ *
+ * OAuth scopes (any one): `ssl-and-certificates.read`, `workers-routes.read`, `zone-settings.read`, `ssl-and-certificates.write`, `workers-scripts.content_read`, `workers-scripts.metadata_read`, `workers-routes.write`, `workers-scripts.edit`, `workers-scripts.admin`, `zone-settings.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;

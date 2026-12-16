@@ -15,6 +15,8 @@ export type GetResult = $dlp.DataTagCategoryTemplate;
  * `GET /accounts/{account_id}/dlp/data_tag_category_templates/{template_id}`
  *
  * Token permissions (any one): Zero Trust Read, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.read`, `teams.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -30,5 +32,7 @@ export type ListResult = $dlp.DataTagCategoryTemplateArray;
  * `GET /accounts/{account_id}/dlp/data_tag_category_templates`
  *
  * Token permissions (any one): Zero Trust Read, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.read`, `teams.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;

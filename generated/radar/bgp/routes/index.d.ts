@@ -54,6 +54,8 @@ export type AsesResult = {
  * `GET /radar/bgp/routes/ases`
  *
  * Token permissions (any one): User Details Write, User Details Read.
+ *
+ * OAuth scopes (any one): `user-details.read`, `user-details.write`.
  */
 export declare const ases: Operation<AsesRequest, AsesResult>;
 
@@ -89,6 +91,8 @@ export type MoasResult = {
  * `GET /radar/bgp/routes/moas`
  *
  * Token permissions (any one): User Details Write, User Details Read.
+ *
+ * OAuth scopes (any one): `user-details.read`, `user-details.write`.
  */
 export declare const moas: Operation<MoasRequest, MoasResult>;
 
@@ -124,6 +128,8 @@ export type Pfx2asResult = {
  * `GET /radar/bgp/routes/pfx2as`
  *
  * Token permissions (any one): User Details Write, User Details Read.
+ *
+ * OAuth scopes (any one): `user-details.read`, `user-details.write`.
  */
 export declare const pfx2as: Operation<Pfx2asRequest, Pfx2asResult>;
 
@@ -202,6 +208,8 @@ export type RealtimeResult = {
  * `GET /radar/bgp/routes/realtime`
  *
  * Token permissions (any one): User Details Write, User Details Read.
+ *
+ * OAuth scopes (any one): `user-details.read`, `user-details.write`.
  */
 export declare const realtime: Operation<RealtimeRequest, RealtimeResult>;
 
@@ -248,5 +256,7 @@ export type StatsResult = {
  * `GET /radar/bgp/routes/stats`
  *
  * Token permissions (any one): User Details Write, User Details Read.
+ *
+ * OAuth scopes (any one): `user-details.read`, `user-details.write`.
  */
 export declare const stats: Operation<StatsRequest, StatsResult>;

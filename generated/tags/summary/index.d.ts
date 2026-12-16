@@ -18,6 +18,8 @@ export type GetItem = RootItem<GetResult>;
  *
  * Token permissions (any one): Tag Write, Tag Read.
  *
+ * OAuth scopes (any one): `tag.read`, `tag.write`.
+ *
  * @beta
  */
 export declare const get: PagedOperation<GetRequest, GetResult, GetItem>;

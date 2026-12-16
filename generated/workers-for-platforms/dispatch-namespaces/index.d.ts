@@ -22,6 +22,8 @@ export type CreateResult = $workers.NamespaceResponse;
  * `POST /accounts/{account_id}/workers/dispatch/namespaces`
  *
  * Token permissions (any one): Workers Scripts Write, Workers Admin, Workers Editor.
+ *
+ * OAuth scopes (any one): `workers-scripts.write`, `workers-scripts.edit`, `workers-scripts.admin`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -40,6 +42,8 @@ export type DeleteResult = null;
  * `DELETE /accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}`
  *
  * Token permissions (any one): Workers Scripts Write, Workers Admin, Workers Namespace Admin.
+ *
+ * OAuth scopes (any one): `workers-scripts.write`, `workers-scripts.admin`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -65,6 +69,8 @@ export type EditResult = $workers.NamespaceResponse;
  * `PATCH /accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}`
  *
  * Token permissions (any one): Workers Scripts Write, Workers Admin, Workers Editor, Workers Namespace Admin.
+ *
+ * OAuth scopes (any one): `workers-scripts.write`, `workers-scripts.edit`, `workers-scripts.admin`.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 
@@ -83,6 +89,8 @@ export type GetResult = $workers.NamespaceResponse;
  * `GET /accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}`
  *
  * Token permissions (any one): Workers Tail Read, Workers Scripts Write, Workers Scripts Read, Workers Admin, Workers Editor, Workers Content Read-Only, Workers Metadata Read-Only, Workers Namespace Admin.
+ *
+ * OAuth scopes (any one): `workers-tail.read`, `workers-scripts.read`, `workers-scripts.write`, `workers-scripts.content_read`, `workers-scripts.metadata_read`, `workers-scripts.edit`, `workers-scripts.admin`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -99,6 +107,8 @@ export type ListResult = $workers.NamespaceResponse[];
  * `GET /accounts/{account_id}/workers/dispatch/namespaces`
  *
  * Token permissions (any one): Workers Tail Read, Workers Scripts Write, Workers Scripts Read, Workers Admin, Workers Editor, Workers Content Read-Only, Workers Metadata Read-Only.
+ *
+ * OAuth scopes (any one): `workers-tail.read`, `workers-scripts.read`, `workers-scripts.write`, `workers-scripts.content_read`, `workers-scripts.metadata_read`, `workers-scripts.edit`, `workers-scripts.admin`.
  */
 export declare const list: Operation<ListRequest, ListResult>;
 
@@ -123,5 +133,7 @@ export type UpdateResult = $workers.NamespaceResponse;
  * `PUT /accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}`
  *
  * Token permissions (any one): Workers Scripts Write, Workers Admin, Workers Editor, Workers Namespace Admin.
+ *
+ * OAuth scopes (any one): `workers-scripts.write`, `workers-scripts.edit`, `workers-scripts.admin`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

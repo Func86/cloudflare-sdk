@@ -19,6 +19,8 @@ export type GetResult = $cache_settings.ResultObject & ($cache_settings.OriginPo
  *
  * Token permissions (any one): Zone Settings Write, Zone Settings Read, Zone Read, Zone Write.
  *
+ * OAuth scopes (any one): `zone.read`, `zone.write`, `zone-settings.read`, `zone-settings.write`.
+ *
  * @deprecated Origin post-quantum encryption selection is now handled automatically by Auto-Origin TLS KEX (`/zones/{zone_id}/settings/auto_origin_tls_kex`) combined with Origin TLS Compliance Modes (`/zones/{zone_id}/settings/origin_tls_compliance_modes`). As that rollout proceeds, the manual `origin_post_quantum_encryption` setting becomes ineffective and the endpoint will be removed on 2026-07-19.
  */
 export declare const get: Operation<GetRequest, GetResult>;
@@ -43,6 +45,8 @@ export type UpdateResult = $cache_settings.ResultObject & ($cache_settings.Origi
  * `PUT /zones/{zone_id}/cache/origin_post_quantum_encryption`
  *
  * Token permissions (any one): Zone Settings Write, Zone Write.
+ *
+ * OAuth scopes (any one): `zone.write`, `zone-settings.write`.
  *
  * @deprecated Origin post-quantum encryption selection is now handled automatically by Auto-Origin TLS KEX (`/zones/{zone_id}/settings/auto_origin_tls_kex`) combined with Origin TLS Compliance Modes (`/zones/{zone_id}/settings/origin_tls_compliance_modes`). As that rollout proceeds, the manual `origin_post_quantum_encryption` setting becomes ineffective and the endpoint will be removed on 2026-07-19.
  */

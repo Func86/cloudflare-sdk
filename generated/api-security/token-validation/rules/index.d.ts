@@ -15,6 +15,8 @@ export type BulkCreateResult = $api_shield.Rule[];
  * `POST /zones/{zone_id}/token_validation/rules/bulk`
  *
  * Token permissions (any one): Account API Gateway, Domain API Gateway.
+ *
+ * OAuth scopes (any one): `api-gateway.write`, `account-api-gateway.write`.
  */
 export declare const bulkCreate: Operation<BulkCreateRequest, BulkCreateResult>;
 
@@ -34,6 +36,8 @@ export type BulkEditResult = $api_shield.Rule[];
  * `PATCH /zones/{zone_id}/token_validation/rules/bulk`
  *
  * Token permissions (any one): Account API Gateway, Domain API Gateway.
+ *
+ * OAuth scopes (any one): `api-gateway.write`, `account-api-gateway.write`.
  */
 export declare const bulkEdit: Operation<BulkEditRequest, BulkEditResult>;
 
@@ -50,6 +54,8 @@ export type CreateResult = $api_shield.Rule;
  * `POST /zones/{zone_id}/token_validation/rules`
  *
  * Token permissions (any one): Account API Gateway, Domain API Gateway.
+ *
+ * OAuth scopes (any one): `api-gateway.write`, `account-api-gateway.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -67,6 +73,8 @@ export type DeleteResult = { [key: string]: unknown };
  * `DELETE /zones/{zone_id}/token_validation/rules/{rule_id}`
  *
  * Token permissions (any one): Account API Gateway, Domain API Gateway.
+ *
+ * OAuth scopes (any one): `api-gateway.write`, `account-api-gateway.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -86,6 +94,8 @@ export type EditResult = $api_shield.Rule;
  * `PATCH /zones/{zone_id}/token_validation/rules/{rule_id}`
  *
  * Token permissions (any one): Account API Gateway, Domain API Gateway.
+ *
+ * OAuth scopes (any one): `api-gateway.write`, `account-api-gateway.write`.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 
@@ -103,6 +113,8 @@ export type GetResult = $api_shield.Rule;
  * `GET /zones/{zone_id}/token_validation/rules/{rule_id}`
  *
  * Token permissions (any one): Account API Gateway, Account API Gateway Read, Domain API Gateway, Domain API Gateway Read.
+ *
+ * OAuth scopes (any one): `api-gateway.read`, `api-gateway.write`, `account-api-gateway.read`, `account-api-gateway.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -137,6 +149,8 @@ export type ListItem = RootItem<ListResult>;
  * `GET /zones/{zone_id}/token_validation/rules`
  *
  * Token permissions (any one): Account API Gateway, Account API Gateway Read, Domain API Gateway, Domain API Gateway Read.
+ *
+ * OAuth scopes (any one): `api-gateway.read`, `api-gateway.write`, `account-api-gateway.read`, `account-api-gateway.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
 
@@ -196,5 +210,7 @@ export type PreviewResult = {
  * `POST /zones/{zone_id}/token_validation/rules/preview`
  *
  * Token permissions (any one): Account API Gateway, Account API Gateway Read, Domain API Gateway, Domain API Gateway Read.
+ *
+ * OAuth scopes (any one): `api-gateway.read`, `api-gateway.write`, `account-api-gateway.read`, `account-api-gateway.write`.
  */
 export declare const preview: Operation<PreviewRequest, PreviewResult>;

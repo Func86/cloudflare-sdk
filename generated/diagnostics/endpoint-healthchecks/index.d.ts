@@ -16,6 +16,8 @@ export type CreateResult = $magic_transit.EndpointHealthCheckResponse;
  * `POST /accounts/{account_id}/diagnostics/endpoint-healthchecks`
  *
  * Token permissions (any one): Magic Transit Write.
+ *
+ * OAuth scopes (any one): `magic-transit.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -34,6 +36,8 @@ export type DeleteResult = $magic_transit.ApiResponseCommon;
  * `DELETE /accounts/{account_id}/diagnostics/endpoint-healthchecks/{id}`
  *
  * Token permissions (any one): Magic Transit Write.
+ *
+ * OAuth scopes (any one): `magic-transit.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -53,6 +57,8 @@ export type GetResult = $magic_transit.EndpointHealthCheckResponse;
  * `GET /accounts/{account_id}/diagnostics/endpoint-healthchecks/{id}`
  *
  * Token permissions (any one): Magic Transit Write.
+ *
+ * OAuth scopes (any one): `magic-transit.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -69,6 +75,8 @@ export type ListResult = $magic_transit.EndpointHealthCheckResponse[];
  * `GET /accounts/{account_id}/diagnostics/endpoint-healthchecks`
  *
  * Token permissions (any one): Magic Transit Write.
+ *
+ * OAuth scopes (any one): `magic-transit.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;
 
@@ -88,5 +96,7 @@ export type UpdateResult = $magic_transit.EndpointHealthCheckResponse;
  * `PUT /accounts/{account_id}/diagnostics/endpoint-healthchecks/{id}`
  *
  * Token permissions (any one): Magic Transit Write.
+ *
+ * OAuth scopes (any one): `magic-transit.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

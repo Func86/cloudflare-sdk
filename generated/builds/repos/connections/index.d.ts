@@ -17,6 +17,8 @@ export type DeleteResult = { [key: string]: unknown } | { [key: string]: unknown
  * `DELETE /accounts/{account_id}/builds/repos/connections/{repo_connection_uuid}`
  *
  * Token permissions (any one): Workers CI Write.
+ *
+ * OAuth scopes (any one): `workers-ci.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -35,5 +37,7 @@ export type ReplaceResult = $builds.UpsertRepoConnectionResponse;
  * `PUT /accounts/{account_id}/builds/repos/connections`
  *
  * Token permissions (any one): Workers CI Write.
+ *
+ * OAuth scopes (any one): `workers-ci.write`.
  */
 export declare const replace: Operation<ReplaceRequest, ReplaceResult>;

@@ -17,6 +17,8 @@ export type DeleteResult = $workers.ApiResponseCommon;
  * `DELETE /accounts/{account_id}/workers/domains/{domain_id}`
  *
  * Token permissions (any one): Workers Admin, Workers Scripts Write.
+ *
+ * OAuth scopes (any one): `workers-scripts.write`, `workers-scripts.admin`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -36,6 +38,8 @@ export type GetResult = $workers.Domain;
  * `GET /accounts/{account_id}/workers/domains/{domain_id}`
  *
  * Token permissions (any one): Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Workers Scripts Write, Workers Scripts Read.
+ *
+ * OAuth scopes (any one): `workers-scripts.read`, `workers-scripts.write`, `workers-scripts.content_read`, `workers-scripts.metadata_read`, `workers-scripts.edit`, `workers-scripts.admin`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -66,6 +70,8 @@ export type ListResult = $workers.Domain[];
  * `GET /accounts/{account_id}/workers/domains`
  *
  * Token permissions (any one): Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Workers Scripts Write, Workers Scripts Read.
+ *
+ * OAuth scopes (any one): `workers-scripts.read`, `workers-scripts.write`, `workers-scripts.content_read`, `workers-scripts.metadata_read`, `workers-scripts.edit`, `workers-scripts.admin`.
  */
 export declare const list: Operation<ListRequest, ListResult>;
 
@@ -88,5 +94,7 @@ export type UpdateResult = $workers.Domain;
  * `PUT /accounts/{account_id}/workers/domains`
  *
  * Token permissions (any one): Workers Editor, Workers Admin, Workers Scripts Write.
+ *
+ * OAuth scopes (any one): `workers-scripts.write`, `workers-scripts.edit`, `workers-scripts.admin`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

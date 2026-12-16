@@ -39,6 +39,8 @@ export type GetItem = RootItem<GetResult>;
  *
  * Token permissions (any one): Artifacts Read.
  *
+ * OAuth scopes (any one): `artifacts.read`, `artifacts.write`, `ai-search.index`.
+ *
  * @beta
  */
 export declare const get: PagedOperation<GetRequest, GetResult, GetItem>;

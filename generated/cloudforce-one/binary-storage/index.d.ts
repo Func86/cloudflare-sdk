@@ -24,5 +24,7 @@ export type CreateResult = {
  * `POST /accounts/{account_id}/cloudforce-one/binary`
  *
  * Token permissions (any one): Cloudforce One Write.
+ *
+ * OAuth scopes (any one): `cloudforce-one.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;

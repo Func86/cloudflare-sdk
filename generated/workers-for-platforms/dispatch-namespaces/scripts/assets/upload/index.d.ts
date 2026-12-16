@@ -25,5 +25,7 @@ export type CreateSessionResult = {
  * `POST /accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}/scripts/{script_name}/assets-upload-session`
  *
  * Token permissions (any one): Workers Scripts Write, Workers Admin, Workers Namespace Admin, Workers Namespace Editor.
+ *
+ * OAuth scopes (any one): `workers-scripts.write`, `workers-scripts.admin`.
  */
 export declare const createSession: Operation<CreateSessionRequest, CreateSessionResult>;

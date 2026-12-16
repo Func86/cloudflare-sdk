@@ -18,6 +18,8 @@ export type EditResult = $email_auth.DmarcReportResponse;
  * `PATCH /zones/{zone_id}/email/auth/dmarc-reports`
  *
  * Token permissions (any one): Email Security DMARC Reports Write, Zone Settings Write.
+ *
+ * OAuth scopes (any one): `email-security-dmarcreports.write`, `zone-settings.write`.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 
@@ -35,5 +37,7 @@ export type GetResult = $email_auth.DmarcReportResponse;
  * `GET /zones/{zone_id}/email/auth/dmarc-reports`
  *
  * Token permissions (any one): Email Security DMARC Reports Write, Email Security DMARC Reports Read, Zone Settings Write, Zone Settings Read.
+ *
+ * OAuth scopes (any one): `email-security-dmarcreports.read`, `email-security-dmarcreports.write`, `zone-settings.read`, `zone-settings.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;

@@ -12,5 +12,7 @@ export type CreateResult = $magic_visibility_mnm.MnmVpcFlowsToken;
  * `POST /accounts/{account_id}/mnm/vpc-flows/token`
  *
  * Token permissions (any one): Magic Network Monitoring Admin.
+ *
+ * OAuth scopes (any one): `fbm.admin`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;

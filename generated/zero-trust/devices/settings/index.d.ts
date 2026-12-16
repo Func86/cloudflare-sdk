@@ -14,6 +14,8 @@ export type DeleteResult = $teams_devices.ZeroTrustAccountDeviceSettings;
  * `DELETE /accounts/{account_id}/devices/settings`
  *
  * Token permissions (any one): Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -44,5 +46,7 @@ export type UpdateResult = $teams_devices.ZeroTrustAccountDeviceSettings;
  * `PATCH /accounts/{account_id}/devices/settings`
  *
  * Token permissions (any one): Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

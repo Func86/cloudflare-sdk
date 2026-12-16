@@ -17,6 +17,8 @@ export type CreateResult = $email_security.ImpersonationRegistry;
  *
  * Token permissions (any one): Cloud Email Security: Write.
  *
+ * OAuth scopes (any one): `cloud-email-security.write`.
+ *
  * @beta
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
@@ -36,6 +38,8 @@ export type DeleteResult = $email_security.DeletedImpersonationRegistry;
  * `DELETE /accounts/{account_id}/email-security/settings/impersonation_registry/{impersonation_registry_id}`
  *
  * Token permissions (any one): Cloud Email Security: Write.
+ *
+ * OAuth scopes (any one): `cloud-email-security.write`.
  *
  * @beta
  */
@@ -59,6 +63,8 @@ export type EditResult = $email_security.ImpersonationRegistry;
  *
  * Token permissions (any one): Cloud Email Security: Write.
  *
+ * OAuth scopes (any one): `cloud-email-security.write`.
+ *
  * @beta
  */
 export declare const edit: Operation<EditRequest, EditResult>;
@@ -78,6 +84,8 @@ export type GetResult = $email_security.ImpersonationRegistry;
  * `GET /accounts/{account_id}/email-security/settings/impersonation_registry/{impersonation_registry_id}`
  *
  * Token permissions (any one): Cloud Email Security: Write, Cloud Email Security: Read.
+ *
+ * OAuth scopes (any one): `cloud-email-security.read`, `cloud-email-security.write`.
  *
  * @beta
  */
@@ -108,6 +116,8 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/email-security/settings/impersonation_registry`
  *
  * Token permissions (any one): Cloud Email Security: Write, Cloud Email Security: Read.
+ *
+ * OAuth scopes (any one): `cloud-email-security.read`, `cloud-email-security.write`.
  *
  * @beta
  */

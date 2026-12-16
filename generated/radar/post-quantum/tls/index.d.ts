@@ -31,5 +31,7 @@ export type SupportResult = {
  * `GET /radar/post_quantum/tls/support`
  *
  * Token permissions (any one): User Details Write, User Details Read.
+ *
+ * OAuth scopes (any one): `user-details.read`, `user-details.write`.
  */
 export declare const support: Operation<SupportRequest, SupportResult>;

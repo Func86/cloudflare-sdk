@@ -19,6 +19,8 @@ export type GetResult = $email_security.DomainVerificationInfo;
  *
  * Token permissions (any one): Cloud Email Security: Write, Cloud Email Security: Read.
  *
+ * OAuth scopes (any one): `cloud-email-security.read`, `cloud-email-security.write`.
+ *
  * @beta
  */
 export declare const get: Operation<GetRequest, GetResult>;

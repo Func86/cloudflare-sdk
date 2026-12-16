@@ -17,6 +17,8 @@ export type CreateResult = $access.Tag;
  * `POST /accounts/{account_id}/access/tags`
  *
  * Token permissions (any one): Access: Tags Write, Zero Trust Write, Access: Apps and Policies Write.
+ *
+ * OAuth scopes (any one): `access-tag.write`, `access.write`, `teams.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -36,6 +38,8 @@ export type DeleteResult = {
  * `DELETE /accounts/{account_id}/access/tags/{tag_name}`
  *
  * Token permissions (any one): Access: Tags Write, Zero Trust Write, Access: Apps and Policies Write.
+ *
+ * OAuth scopes (any one): `access-tag.write`, `access.write`, `teams.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -53,6 +57,8 @@ export type GetResult = $access.Tag;
  * `GET /accounts/{account_id}/access/tags/{tag_name}`
  *
  * Token permissions (any one): Access: Tags Write, Access: Tags Read, Zero Trust Read, Zero Trust Write, Access: Apps and Policies Write, Access: Apps and Policies Read.
+ *
+ * OAuth scopes (any one): `access-tag.read`, `access-tag.write`, `access.read`, `access.write`, `teams.read`, `teams.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -72,6 +78,8 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/access/tags`
  *
  * Token permissions (any one): Access: Tags Write, Access: Tags Read, Zero Trust Read, Zero Trust Write, Access: Apps and Policies Write, Access: Apps and Policies Read.
+ *
+ * OAuth scopes (any one): `access-tag.read`, `access-tag.write`, `access.read`, `access.write`, `teams.read`, `teams.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
 
@@ -89,5 +97,7 @@ export type UpdateResult = $access.Tag;
  * `PUT /accounts/{account_id}/access/tags/{tag_name}`
  *
  * Token permissions (any one): Access: Tags Write, Zero Trust Write, Access: Apps and Policies Write.
+ *
+ * OAuth scopes (any one): `access-tag.write`, `access.write`, `teams.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

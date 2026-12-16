@@ -29,6 +29,8 @@ export type CreateResult = {
  * `POST /accounts/{account_id}/ai/finetunes`
  *
  * Token permissions (any one): AI Search Index Engine, Auto Rag Write Run Engine, Workers AI Write.
+ *
+ * OAuth scopes (any one): `ai.write`, `ai-search.index`, `rag.run`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -48,6 +50,8 @@ export type DeleteResult = {
  * `DELETE /accounts/{account_id}/ai/finetunes/{finetune_id}`
  *
  * Token permissions (any one): AI Search Index Engine, Auto Rag Write Run Engine, Workers AI Write.
+ *
+ * OAuth scopes (any one): `ai.write`, `ai-search.index`, `rag.run`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -71,5 +75,7 @@ export type ListResult = {
  * `GET /accounts/{account_id}/ai/finetunes`
  *
  * Token permissions (any one): Workers AI Metadata Read, AI Search Index Engine, Auto Rag Write Run Engine, Workers AI Write, Workers AI Read.
+ *
+ * OAuth scopes (any one): `workers_ai.metadata_read`, `ai.read`, `ai.write`, `ai-search.index`, `rag.run`.
  */
 export declare const list: Operation<ListRequest, ListResult>;

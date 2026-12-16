@@ -19,6 +19,8 @@ export type GetResult = $precursor.PrecursorConfig;
  *
  * Token permissions (any one): Precursor Write, Precursor Read.
  *
+ * OAuth scopes (any one): `precursor.read`, `precursor.write`.
+ *
  * @beta
  */
 export declare const get: Operation<GetRequest, GetResult>;
@@ -55,6 +57,8 @@ export type UpdateResult = $precursor.PrecursorConfig;
  * `PUT /zones/{zone_id}/precursor`
  *
  * Token permissions (any one): Precursor Write.
+ *
+ * OAuth scopes (any one): `precursor.write`.
  *
  * @beta
  */

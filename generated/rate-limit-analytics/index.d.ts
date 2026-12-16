@@ -33,6 +33,8 @@ export type GetResult = $rlanalytics.RateLimitAnalytics;
  *
  * Token permissions (any one): Observability Write, Observability Read, Analytics Read.
  *
+ * OAuth scopes (any one): `analytics.read`, `observability.read`, `observability.write`.
+ *
  * @deprecated
  */
 export declare const get: Operation<GetRequest, GetResult>;

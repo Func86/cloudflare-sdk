@@ -22,5 +22,7 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/gateway/lists/{list_id}/items`
  *
  * Token permissions (any one): Zero Trust Read, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.read`, `teams.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;

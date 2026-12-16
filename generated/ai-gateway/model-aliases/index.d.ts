@@ -40,6 +40,8 @@ export type CreateResult = {
  *
  * Token permissions (any one): AI Search Index Engine, Auto Rag Write Run Engine, AI Gateway Write.
  *
+ * OAuth scopes (any one): `aig.write`, `ai-search.index`, `rag.run`.
+ *
  * @beta
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
@@ -72,6 +74,8 @@ export type DeleteResult = {
  * `DELETE /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/model_aliases/{id}`
  *
  * Token permissions (any one): AI Search Index Engine, Auto Rag Write Run Engine, AI Gateway Write.
+ *
+ * OAuth scopes (any one): `aig.write`, `ai-search.index`, `rag.run`.
  *
  * @beta
  */
@@ -107,6 +111,8 @@ export type GetResult = {
  *
  * Token permissions (any one): AI Gateway Metadata Read, AI Search Index Engine, Auto Rag Write Run Engine, AI Gateway Write, AI Gateway Read.
  *
+ * OAuth scopes (any one): `aig.metadata_read`, `aig.read`, `aig.write`, `ai-search.index`, `rag.run`.
+ *
  * @beta
  */
 export declare const get: Operation<GetRequest, GetResult>;
@@ -141,6 +147,8 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/model_aliases`
  *
  * Token permissions (any one): AI Gateway Metadata Read, AI Search Index Engine, Auto Rag Write Run Engine, AI Gateway Write, AI Gateway Read.
+ *
+ * OAuth scopes (any one): `aig.metadata_read`, `aig.read`, `aig.write`, `ai-search.index`, `rag.run`.
  *
  * @beta
  */
@@ -185,6 +193,8 @@ export type UpdateResult = {
  * `PUT /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/model_aliases/{id}`
  *
  * Token permissions (any one): AI Search Index Engine, Auto Rag Write Run Engine, AI Gateway Write.
+ *
+ * OAuth scopes (any one): `aig.write`, `ai-search.index`, `rag.run`.
  *
  * @beta
  */

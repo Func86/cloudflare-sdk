@@ -23,6 +23,8 @@ export type CreateResult = $cloudforce_one_port_scan_api.ScanConfig;
  * `POST /accounts/{account_id}/cloudforce-one/scans/config`
  *
  * Token permissions (any one): Cloudforce One Write.
+ *
+ * OAuth scopes (any one): `cloudforce-one.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -41,6 +43,8 @@ export type DeleteResult = { [key: string]: unknown };
  * `DELETE /accounts/{account_id}/cloudforce-one/scans/config/{config_id}`
  *
  * Token permissions (any one): Cloudforce One Write.
+ *
+ * OAuth scopes (any one): `cloudforce-one.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -68,6 +72,8 @@ export type EditResult = $cloudforce_one_port_scan_api.ScanConfig;
  * `PATCH /accounts/{account_id}/cloudforce-one/scans/config/{config_id}`
  *
  * Token permissions (any one): Cloudforce One Write.
+ *
+ * OAuth scopes (any one): `cloudforce-one.write`.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 
@@ -84,5 +90,7 @@ export type ListResult = $cloudforce_one_port_scan_api.ScanConfig[];
  * `GET /accounts/{account_id}/cloudforce-one/scans/config`
  *
  * Token permissions (any one): Cloudforce One Write, Cloudforce One Read.
+ *
+ * OAuth scopes (any one): `cloudforce-one.read`, `cloudforce-one.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;

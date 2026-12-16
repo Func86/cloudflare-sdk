@@ -22,6 +22,8 @@ export type ClearResult = $cache_settings.CacheReserveClear & {
  * `POST /zones/{zone_id}/cache/cache_reserve_clear`
  *
  * Token permissions (any one): Zone Settings Write, Zone Write.
+ *
+ * OAuth scopes (any one): `zone.write`, `zone-settings.write`.
  */
 export declare const clear: Operation<ClearRequest, ClearResult>;
 
@@ -45,6 +47,8 @@ export type EditResult = $cache_settings.ResultObject & ($cache_settings.CacheRe
  * `PATCH /zones/{zone_id}/cache/cache_reserve`
  *
  * Token permissions (any one): Zone Settings Write, Zone Write.
+ *
+ * OAuth scopes (any one): `zone.write`, `zone-settings.write`.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 
@@ -64,6 +68,8 @@ export type GetResult = $cache_settings.ResultObject & ($cache_settings.CacheRes
  * `GET /zones/{zone_id}/cache/cache_reserve`
  *
  * Token permissions (any one): Zone Settings Write, Zone Settings Read, Zone Read, Zone Write.
+ *
+ * OAuth scopes (any one): `zone.read`, `zone.write`, `zone-settings.read`, `zone-settings.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -87,5 +93,7 @@ export type StatusResult = $cache_settings.CacheReserveClear & {
  * `GET /zones/{zone_id}/cache/cache_reserve_clear`
  *
  * Token permissions (any one): Zone Settings Write, Zone Settings Read, Zone Read, Zone Write.
+ *
+ * OAuth scopes (any one): `zone.read`, `zone.write`, `zone-settings.read`, `zone-settings.write`.
  */
 export declare const status: Operation<StatusRequest, StatusResult>;

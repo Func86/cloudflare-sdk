@@ -16,5 +16,7 @@ export type PurgeResult = { [key: string]: unknown } | { [key: string]: unknown 
  * `POST /accounts/{account_id}/builds/triggers/{trigger_uuid}/purge_build_cache`
  *
  * Token permissions (any one): Workers CI Write.
+ *
+ * OAuth scopes (any one): `workers-ci.write`.
  */
 export declare const purge: Operation<PurgeRequest, PurgeResult>;

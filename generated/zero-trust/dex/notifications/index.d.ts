@@ -18,6 +18,8 @@ export type CreateResult = $digital_experience_monitoring.ClientNotification;
  *
  * Token permissions (any one): Cloudflare DEX Write.
  *
+ * OAuth scopes (any one): `teams-dex.write`.
+ *
  * @beta
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
@@ -50,6 +52,8 @@ export type ListItem = ItemOf<ListResult, "notifications">;
  * `GET /accounts/{account_id}/dex/notifications`
  *
  * Token permissions (any one): Cloudflare DEX Write, Cloudflare DEX Read, Zero Trust Report, Zero Trust Read.
+ *
+ * OAuth scopes (any one): `teams-dex.read`, `teams-dex.write`, `teams.report`, `teams.read`.
  *
  * @beta
  */

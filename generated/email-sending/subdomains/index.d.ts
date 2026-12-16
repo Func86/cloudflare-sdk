@@ -18,6 +18,8 @@ export type CreateResult = $email.SendingSubdomain;
  * `POST /zones/{zone_id}/email/sending/subdomains`
  *
  * Token permissions (any one): Email Sending Write.
+ *
+ * OAuth scopes (any one): `email-sending.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -36,6 +38,8 @@ export type DeleteResult = $email.ApiResponseSingle;
  * `DELETE /zones/{zone_id}/email/sending/subdomains/{subdomain_id}`
  *
  * Token permissions (any one): Email Sending Write.
+ *
+ * OAuth scopes (any one): `email-sending.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -55,6 +59,8 @@ export type GetResult = $email.SendingSubdomain;
  * `GET /zones/{zone_id}/email/sending/subdomains/{subdomain_id}`
  *
  * Token permissions (any one): Email Sending Write, Email Sending Read.
+ *
+ * OAuth scopes (any one): `email-sending.read`, `email-sending.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -71,6 +77,8 @@ export type ListResult = $email.SendingSubdomain[];
  * `GET /zones/{zone_id}/email/sending/subdomains`
  *
  * Token permissions (any one): Email Sending Write, Email Sending Read.
+ *
+ * OAuth scopes (any one): `email-sending.read`, `email-sending.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;
 
@@ -93,6 +101,8 @@ export type PreviewResult = {
  * `POST /zones/{zone_id}/email/sending/subdomains/preview`
  *
  * Token permissions (any one): Email Sending Write, Email Sending Read.
+ *
+ * OAuth scopes (any one): `email-sending.read`, `email-sending.write`.
  */
 export declare const preview: Operation<PreviewRequest, PreviewResult>;
 
@@ -112,5 +122,7 @@ export type UpdateResult = $email.SendingSubdomain;
  * `PATCH /zones/{zone_id}/email/sending/subdomains/{subdomain_id}`
  *
  * Token permissions (any one): Email Sending Write.
+ *
+ * OAuth scopes (any one): `email-sending.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

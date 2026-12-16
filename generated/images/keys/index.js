@@ -2,4 +2,4 @@
 export const create = {"method":"PUT","route":"/accounts/{account_id}/images/v1/keys/{signing_key_name}"};
 const delete_ = {"method":"DELETE","route":"/accounts/{account_id}/images/v1/keys/{signing_key_name}"};
 export { delete_ as delete };
-export const list = {"method":"GET","route":"/accounts/{account_id}/images/v1/keys"};
+export const list = {"method":"GET","route":"/accounts/{account_id}/images/v1/keys","oauthScopes":["images.metadata_read","images.read","images.write"]};

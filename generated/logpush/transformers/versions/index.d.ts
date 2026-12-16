@@ -19,5 +19,7 @@ export type ListResult = $logpush.TransformerVersion[];
  * `GET /accounts/{account_id}/logpush/transformers/{transformer_id}/versions`
  *
  * Token permissions (any one): Logs Write.
+ *
+ * OAuth scopes (any one): `account-logs.read`, `observability.read`, `account-logs.write`, `observability.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;

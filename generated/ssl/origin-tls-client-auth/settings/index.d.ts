@@ -18,6 +18,8 @@ export type GetResult = {
  * `GET /zones/{zone_id}/origin_tls_client_auth/settings`
  *
  * Token permissions (any one): SSL and Certificates Write, SSL and Certificates Read.
+ *
+ * OAuth scopes (any one): `ssl-and-certificates.read`, `ssl-and-certificates.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -41,5 +43,7 @@ export type UpdateResult = {
  * `PUT /zones/{zone_id}/origin_tls_client_auth/settings`
  *
  * Token permissions (any one): SSL and Certificates Write.
+ *
+ * OAuth scopes (any one): `ssl-and-certificates.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

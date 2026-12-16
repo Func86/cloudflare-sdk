@@ -17,6 +17,8 @@ export type GetResult = $tunnel.Subnet;
  * `GET /accounts/{account_id}/zerotrust/subnets/initial_resolved_ip/{address_family}`
  *
  * Token permissions (any one): Cloudflare One Networks Write, Cloudflare One Networks Read.
+ *
+ * OAuth scopes (any one): `teams-networks.read`, `teams-networks.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -44,5 +46,7 @@ export type ReplaceResult = $tunnel.Subnet;
  * `PUT /accounts/{account_id}/zerotrust/subnets/initial_resolved_ip/{address_family}`
  *
  * Token permissions (any one): Cloudflare One Networks Write.
+ *
+ * OAuth scopes (any one): `teams-networks.write`.
  */
 export declare const replace: Operation<ReplaceRequest, ReplaceResult>;

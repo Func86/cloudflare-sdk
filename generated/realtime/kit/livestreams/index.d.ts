@@ -31,6 +31,8 @@ export type GetResult = {
  *
  * Token permissions (any one): Realtime Read, Realtime Admin, Realtime.
  *
+ * OAuth scopes (any one): `realtime.read`, `realtime.write`, `realtime.admin`.
+ *
  * @beta
  */
 export declare const get: Operation<GetRequest, GetResult>;
@@ -68,6 +70,8 @@ export type ListResult = {
  * `GET /accounts/{account_id}/realtime/kit/{app_id}/livestreams`
  *
  * Token permissions (any one): Realtime Read, Realtime Admin, Realtime.
+ *
+ * OAuth scopes (any one): `realtime.read`, `realtime.write`, `realtime.admin`.
  *
  * @beta
  */
@@ -118,6 +122,8 @@ export type StartResult = {
  *
  * Token permissions (any one): Realtime Admin, Realtime.
  *
+ * OAuth scopes (any one): `realtime.write`, `realtime.admin`.
+ *
  * @beta
  */
 export declare const start: Operation<StartRequest, StartResult>;
@@ -144,6 +150,8 @@ export type StopResult = {
  * `POST /accounts/{account_id}/realtime/kit/{app_id}/meetings/{meeting_id}/active-livestream/stop`
  *
  * Token permissions (any one): Realtime Admin, Realtime.
+ *
+ * OAuth scopes (any one): `realtime.write`, `realtime.admin`.
  *
  * @beta
  */

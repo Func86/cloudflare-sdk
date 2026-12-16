@@ -15,6 +15,8 @@ export type GetResult = $reports.AccountIndustrySingleResponse;
  * `GET /accounts/{account_id}/reporting/industry`
  *
  * Token permissions (any one): #reports:read.
+ *
+ * OAuth scopes (any one): `reports-application-security-report.read`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 

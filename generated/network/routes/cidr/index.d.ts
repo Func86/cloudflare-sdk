@@ -25,6 +25,8 @@ export type CreateResult = $tunnel.Route;
  * `POST /accounts/{account_id}/teamnet/routes`
  *
  * Token permissions (any one): Cloudflare One Networks Write, Cloudflare Tunnel Write.
+ *
+ * OAuth scopes (any one): `teams-networks.write`, `argotunnel.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -43,6 +45,8 @@ export type DeleteResult = $tunnel.Route;
  * `DELETE /accounts/{account_id}/teamnet/routes/{route_id}`
  *
  * Token permissions (any one): Cloudflare One Networks Write, Cloudflare Tunnel Write.
+ *
+ * OAuth scopes (any one): `teams-networks.write`, `argotunnel.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -72,6 +76,8 @@ export type EditResult = $tunnel.Route;
  * `PATCH /accounts/{account_id}/teamnet/routes/{route_id}`
  *
  * Token permissions (any one): Cloudflare One Networks Write, Cloudflare Tunnel Write.
+ *
+ * OAuth scopes (any one): `teams-networks.write`, `argotunnel.write`.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 
@@ -90,6 +96,8 @@ export type GetResult = $tunnel.Route;
  * `GET /accounts/{account_id}/teamnet/routes/{route_id}`
  *
  * Token permissions (any one): Cloudflare One Networks Write, Cloudflare One Networks Read, Cloudflare Tunnel Write, Cloudflare Tunnel Read.
+ *
+ * OAuth scopes (any one): `teams-networks.read`, `argotunnel.read`, `teams-networks.write`, `argotunnel.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -129,5 +137,7 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/teamnet/routes`
  *
  * Token permissions (any one): Cloudflare One Networks Write, Cloudflare One Networks Read, Cloudflare Tunnel Write, Cloudflare Tunnel Read.
+ *
+ * OAuth scopes (any one): `teams-networks.read`, `argotunnel.read`, `teams-networks.write`, `argotunnel.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;

@@ -34,6 +34,8 @@ export type CreateResult = {
  * `POST /zones/{zone_id}/secondary_dns/incoming`
  *
  * Token permissions (any one): Zone Settings Write, Zone Write, DNS Write.
+ *
+ * OAuth scopes (any one): `zone.write`, `dns.write`, `zone-settings.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -51,6 +53,8 @@ export type DeleteResult = {
  * `DELETE /zones/{zone_id}/secondary_dns/incoming`
  *
  * Token permissions (any one): Zone Settings Write, Zone Write, DNS Write.
+ *
+ * OAuth scopes (any one): `zone.write`, `dns.write`, `zone-settings.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -86,6 +90,8 @@ export type GetResult = {
  * `GET /zones/{zone_id}/secondary_dns/incoming`
  *
  * Token permissions (any one): Zone Settings Write, Zone Settings Read, DNS Read, Zone Write, DNS Write.
+ *
+ * OAuth scopes (any one): `dns.read`, `zone.write`, `dns.write`, `zone-settings.read`, `zone-settings.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -121,5 +127,7 @@ export type UpdateResult = {
  * `PUT /zones/{zone_id}/secondary_dns/incoming`
  *
  * Token permissions (any one): Zone Settings Write, Zone Write, DNS Write.
+ *
+ * OAuth scopes (any one): `zone.write`, `dns.write`, `zone-settings.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

@@ -22,5 +22,7 @@ export type ListItem = ItemOf<ListResult, "resources">;
  * `GET /accounts/{account_id}/load_balancers/search`
  *
  * Token permissions (any one): Load Balancing: Monitors and Pools Write, Load Balancing: Monitors and Pools Read.
+ *
+ * OAuth scopes (any one): `load-balancing-monitors-and-pools.read`, `load-balancing-monitors-and-pools.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;

@@ -17,6 +17,8 @@ export type CreateResult = $logcontrol.CmbConfig | null;
  *
  * Token permissions (any one): Observability Write, Logs Write.
  *
+ * OAuth scopes (any one): `account-logs.write`, `observability.write`.
+ *
  * @deprecated
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
@@ -34,6 +36,8 @@ export type DeleteResult = null;
  * `DELETE /accounts/{account_id}/logs/control/cmb/config`
  *
  * Token permissions (any one): Observability Write, Logs Write.
+ *
+ * OAuth scopes (any one): `account-logs.write`, `observability.write`.
  *
  * @deprecated
  */
@@ -53,6 +57,8 @@ export type GetResult = $logcontrol.CmbConfig | null;
  * `GET /accounts/{account_id}/logs/control/cmb/config`
  *
  * Token permissions (any one): Observability Write, Observability Read, Logs Write, Logs Read.
+ *
+ * OAuth scopes (any one): `account-logs.read`, `observability.read`, `account-logs.write`, `observability.write`.
  *
  * @deprecated
  */

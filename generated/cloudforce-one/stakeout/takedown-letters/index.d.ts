@@ -41,6 +41,8 @@ export type CreateResult = {
  * `POST /accounts/{account_id}/cloudforce-one/v2/brand-protection/takedown-notices/{notice_id}/letters`
  *
  * Token permissions (any one): Cloudforce One Write, Intel Write.
+ *
+ * OAuth scopes (any one): `intel.write`, `cloudforce-one.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -61,6 +63,8 @@ export type DeleteResult = {
  * `DELETE /accounts/{account_id}/cloudforce-one/v2/brand-protection/takedown-notices/{notice_id}/letters/{letter_id}`
  *
  * Token permissions (any one): Cloudforce One Write, Intel Write.
+ *
+ * OAuth scopes (any one): `intel.write`, `cloudforce-one.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -117,6 +121,8 @@ export type GenerateResult = {
  * `POST /accounts/{account_id}/cloudforce-one/v2/brand-protection/letter/generate`
  *
  * Token permissions (any one): Cloudforce One Write, Intel Write.
+ *
+ * OAuth scopes (any one): `intel.write`, `cloudforce-one.write`.
  */
 export declare const generate: Operation<GenerateRequest, GenerateResult>;
 
@@ -141,6 +147,8 @@ export type GetResult = {
  * `GET /accounts/{account_id}/cloudforce-one/v2/brand-protection/takedown-notices/{notice_id}/letters/{letter_id}`
  *
  * Token permissions (any one): Cloudforce One Write, Cloudforce One Read, Intel Write, Intel Read.
+ *
+ * OAuth scopes (any one): `intel.read`, `cloudforce-one.read`, `intel.write`, `cloudforce-one.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -158,6 +166,8 @@ export type GetPdfResult = Uint8Array;
  * `GET /accounts/{account_id}/cloudforce-one/v2/brand-protection/takedown-notices/{notice_id}/letters/{letter_id}/pdf`
  *
  * Token permissions (any one): Cloudforce One Write, Cloudforce One Read, Intel Write, Intel Read.
+ *
+ * OAuth scopes (any one): `intel.read`, `cloudforce-one.read`, `intel.write`, `cloudforce-one.write`.
  */
 export declare const getPdf: Operation<GetPdfRequest, GetPdfResult>;
 
@@ -182,5 +192,7 @@ export type ListResult = {
  * `GET /accounts/{account_id}/cloudforce-one/v2/brand-protection/takedown-notices/{notice_id}/letters`
  *
  * Token permissions (any one): Cloudforce One Write, Cloudforce One Read, Intel Write, Intel Read.
+ *
+ * OAuth scopes (any one): `intel.read`, `cloudforce-one.read`, `intel.write`, `cloudforce-one.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;

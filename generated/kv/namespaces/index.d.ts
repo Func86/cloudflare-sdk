@@ -16,6 +16,8 @@ export type CreateResult = $workers_kv.Namespace;
  * `POST /accounts/{account_id}/storage/kv/namespaces`
  *
  * Token permissions (any one): Workers KV Storage Write.
+ *
+ * OAuth scopes (any one): `workers-kv-storage.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -34,6 +36,8 @@ export type DeleteResult = { [key: string]: unknown } | null;
  * `DELETE /accounts/{account_id}/storage/kv/namespaces/{namespace_id}`
  *
  * Token permissions (any one): Workers KV Storage Write.
+ *
+ * OAuth scopes (any one): `workers-kv-storage.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -53,6 +57,8 @@ export type GetResult = $workers_kv.Namespace;
  * `GET /accounts/{account_id}/storage/kv/namespaces/{namespace_id}`
  *
  * Token permissions (any one): Workers KV Storage Metadata Read, Workers KV Storage Write, Workers KV Storage Read.
+ *
+ * OAuth scopes (any one): `workers-kv-storage.metadata_read`, `workers-kv-storage.read`, `workers-kv-storage.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -78,6 +84,8 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/storage/kv/namespaces`
  *
  * Token permissions (any one): Workers KV Storage Metadata Read, Workers KV Storage Write, Workers KV Storage Read.
+ *
+ * OAuth scopes (any one): `workers-kv-storage.metadata_read`, `workers-kv-storage.read`, `workers-kv-storage.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
 
@@ -97,5 +105,7 @@ export type UpdateResult = $workers_kv.Namespace;
  * `PUT /accounts/{account_id}/storage/kv/namespaces/{namespace_id}`
  *
  * Token permissions (any one): Workers KV Storage Write.
+ *
+ * OAuth scopes (any one): `workers-kv-storage.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

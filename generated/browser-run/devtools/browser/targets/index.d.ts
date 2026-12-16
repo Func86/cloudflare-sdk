@@ -21,6 +21,8 @@ export type ActivateResult = {
  * `GET /accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/json/activate/{target_id}`
  *
  * Token permissions (any one): AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
+ *
+ * OAuth scopes (any one): `browser-rendering.write`, `ai-search.index`, `rag.run`.
  */
 export declare const activate: Operation<ActivateRequest, ActivateResult>;
 
@@ -44,6 +46,8 @@ export type CloseResult = {
  * `GET /accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/json/close/{target_id}`
  *
  * Token permissions (any one): AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
+ *
+ * OAuth scopes (any one): `browser-rendering.write`, `ai-search.index`, `rag.run`.
  */
 export declare const close: Operation<CloseRequest, CloseResult>;
 
@@ -113,6 +117,8 @@ export type GetResult = {
  * `GET /accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/json/list/{target_id}`
  *
  * Token permissions (any one): AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
+ *
+ * OAuth scopes (any one): `browser-rendering.write`, `ai-search.index`, `rag.run`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -148,5 +154,7 @@ export type ListResult = {
  * `GET /accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/json/list`
  *
  * Token permissions (any one): AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
+ *
+ * OAuth scopes (any one): `browser-rendering.write`, `ai-search.index`, `rag.run`.
  */
 export declare const list: Operation<ListRequest, ListResult>;

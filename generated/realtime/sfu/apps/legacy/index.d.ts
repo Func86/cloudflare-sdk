@@ -17,6 +17,8 @@ export type CreateResult = $calls.AppWithSecret;
  *
  * Token permissions (any one): Realtime Admin, Realtime, Calls Write.
  *
+ * OAuth scopes (any one): `calls.write`, `realtime.write`, `realtime.admin`.
+ *
  * @deprecated
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
@@ -36,6 +38,8 @@ export type DeleteResult = $calls.App;
  * `DELETE /accounts/{account_id}/calls/apps/{app_id}`
  *
  * Token permissions (any one): Realtime Admin, Realtime, Calls Write.
+ *
+ * OAuth scopes (any one): `calls.write`, `realtime.write`, `realtime.admin`.
  *
  * @deprecated
  */
@@ -58,6 +62,8 @@ export type GetResult = $calls.App;
  *
  * Token permissions (any one): Realtime Read, Realtime Admin, Realtime, Calls Write, Calls Read.
  *
+ * OAuth scopes (any one): `calls.read`, `realtime.read`, `calls.write`, `realtime.write`, `realtime.admin`.
+ *
  * @deprecated
  */
 export declare const get: Operation<GetRequest, GetResult>;
@@ -75,6 +81,8 @@ export type ListResult = $calls.App[];
  * `GET /accounts/{account_id}/calls/apps`
  *
  * Token permissions (any one): Realtime Read, Realtime Admin, Realtime, Calls Write, Calls Read.
+ *
+ * OAuth scopes (any one): `calls.read`, `realtime.read`, `calls.write`, `realtime.write`, `realtime.admin`.
  *
  * @deprecated
  */
@@ -96,6 +104,8 @@ export type UpdateResult = $calls.App;
  * `PUT /accounts/{account_id}/calls/apps/{app_id}`
  *
  * Token permissions (any one): Realtime Admin, Realtime, Calls Write.
+ *
+ * OAuth scopes (any one): `calls.write`, `realtime.write`, `realtime.admin`.
  *
  * @deprecated
  */

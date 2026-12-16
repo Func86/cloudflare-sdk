@@ -16,6 +16,8 @@ export type CreateResult = $wad_public.CustomDetection;
  * `POST /zones/{zone_id}/leaked-credential-checks/detections`
  *
  * Token permissions (any one): Zone WAF Write, Account WAF Write.
+ *
+ * OAuth scopes (any one): `zone-waf.write`, `account-waf.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -34,6 +36,8 @@ export type DeleteResult = { [key: string]: unknown } | { [key: string]: unknown
  * `DELETE /zones/{zone_id}/leaked-credential-checks/detections/{detection_id}`
  *
  * Token permissions (any one): Zone WAF Write, Account WAF Write.
+ *
+ * OAuth scopes (any one): `zone-waf.write`, `account-waf.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -53,6 +57,8 @@ export type GetResult = $wad_public.CustomDetection;
  * `GET /zones/{zone_id}/leaked-credential-checks/detections/{detection_id}`
  *
  * Token permissions (any one): Zone WAF Write, Zone WAF Read, Account WAF Write, Account WAF Read.
+ *
+ * OAuth scopes (any one): `zone-waf.read`, `account-waf.read`, `zone-waf.write`, `account-waf.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -69,6 +75,8 @@ export type ListResult = $wad_public.CustomDetection[];
  * `GET /zones/{zone_id}/leaked-credential-checks/detections`
  *
  * Token permissions (any one): Zone WAF Write, Zone WAF Read, Account WAF Write, Account WAF Read.
+ *
+ * OAuth scopes (any one): `zone-waf.read`, `account-waf.read`, `zone-waf.write`, `account-waf.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;
 
@@ -88,5 +96,7 @@ export type UpdateResult = $wad_public.CustomDetection;
  * `PUT /zones/{zone_id}/leaked-credential-checks/detections/{detection_id}`
  *
  * Token permissions (any one): Zone WAF Write, Account WAF Write.
+ *
+ * OAuth scopes (any one): `zone-waf.write`, `account-waf.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

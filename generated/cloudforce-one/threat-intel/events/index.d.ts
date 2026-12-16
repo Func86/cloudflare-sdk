@@ -51,6 +51,8 @@ export type AggregateResult = {
  * `GET /accounts/{account_id}/cloudforce-one/events/aggregate`
  *
  * Token permissions (any one): Cloudforce One Write, Cloudforce One Read.
+ *
+ * OAuth scopes (any one): `cloudforce-one.read`, `cloudforce-one.write`.
  */
 export declare const aggregate: Operation<AggregateRequest, AggregateResult>;
 
@@ -129,6 +131,8 @@ export type BulkCreateResult = {
  * `POST /accounts/{account_id}/cloudforce-one/events/create/bulk`
  *
  * Token permissions (any one): Cloudforce One Write, Cloudforce One Read.
+ *
+ * OAuth scopes (any one): `cloudforce-one.read`, `cloudforce-one.write`.
  */
 export declare const bulkCreate: Operation<BulkCreateRequest, BulkCreateResult>;
 
@@ -149,6 +153,8 @@ export type BulkDeleteResult = number;
  * `DELETE /accounts/{account_id}/cloudforce-one/events/datasets/{dataset_id}/events`
  *
  * Token permissions (any one): Cloudforce One Write.
+ *
+ * OAuth scopes (any one): `cloudforce-one.write`.
  */
 export declare const bulkDelete: Operation<BulkDeleteRequest, BulkDeleteResult>;
 
@@ -198,6 +204,8 @@ export type BulkEditResult = {
  * `PATCH /accounts/{account_id}/cloudforce-one/events/update/bulk`
  *
  * Token permissions (any one): Cloudforce One Write.
+ *
+ * OAuth scopes (any one): `cloudforce-one.write`.
  */
 export declare const bulkEdit: Operation<BulkEditRequest, BulkEditResult>;
 
@@ -236,6 +244,8 @@ export type CopyResult = {
  * `POST /accounts/{account_id}/cloudforce-one/events/dataset/{dataset_id}/copy`
  *
  * Token permissions (any one): Cloudforce One Write, Cloudforce One Read.
+ *
+ * OAuth scopes (any one): `cloudforce-one.read`, `cloudforce-one.write`.
  */
 export declare const copy: Operation<CopyRequest, CopyResult>;
 
@@ -320,6 +330,8 @@ export type CreateResult = {
  * `POST /accounts/{account_id}/cloudforce-one/events/create`
  *
  * Token permissions (any one): Cloudforce One Write, Cloudforce One Read.
+ *
+ * OAuth scopes (any one): `cloudforce-one.read`, `cloudforce-one.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -389,6 +401,8 @@ export type EditResult = {
  * `PATCH /accounts/{account_id}/cloudforce-one/events/{event_id}`
  *
  * Token permissions (any one): Cloudforce One Write.
+ *
+ * OAuth scopes (any one): `cloudforce-one.write`.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 
@@ -439,6 +453,8 @@ export type GetResult = {
  * `GET /accounts/{account_id}/cloudforce-one/events/dataset/{dataset_id}/events/{event_id}`
  *
  * Token permissions (any one): Cloudforce One Write, Cloudforce One Read.
+ *
+ * OAuth scopes (any one): `cloudforce-one.read`, `cloudforce-one.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -458,6 +474,8 @@ export type GraphqlResult = {
  * `POST /accounts/{account_id}/cloudforce-one/events/graphql`
  *
  * Token permissions (any one): Cloudforce One Write, Cloudforce One Read.
+ *
+ * OAuth scopes (any one): `cloudforce-one.read`, `cloudforce-one.write`.
  */
 export declare const graphql: Operation<GraphqlRequest, GraphqlResult>;
 
@@ -578,6 +596,8 @@ export type ListResult = {
  * `GET /accounts/{account_id}/cloudforce-one/events`
  *
  * Token permissions (any one): Cloudforce One Write, Cloudforce One Read.
+ *
+ * OAuth scopes (any one): `cloudforce-one.read`, `cloudforce-one.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;
 
@@ -623,6 +643,8 @@ export type MoveResult = {
  * `POST /accounts/{account_id}/cloudforce-one/events/dataset/{dataset_id}/move`
  *
  * Token permissions (any one): Cloudforce One Write, Cloudforce One Read.
+ *
+ * OAuth scopes (any one): `cloudforce-one.read`, `cloudforce-one.write`.
  */
 export declare const move: Operation<MoveRequest, MoveResult>;
 
@@ -692,6 +714,8 @@ export type ReplaceResult = {
  * `POST /accounts/{account_id}/cloudforce-one/events/{event_id}`
  *
  * Token permissions (any one): Cloudforce One Write, Cloudforce One Read.
+ *
+ * OAuth scopes (any one): `cloudforce-one.read`, `cloudforce-one.write`.
  */
 export declare const replace: Operation<ReplaceRequest, ReplaceResult>;
 
@@ -813,5 +837,7 @@ export type SearchResult = {
  * `POST /accounts/{account_id}/cloudforce-one/events`
  *
  * Token permissions (any one): Cloudforce One Write, Cloudforce One Read.
+ *
+ * OAuth scopes (any one): `cloudforce-one.read`, `cloudforce-one.write`.
  */
 export declare const search: Operation<SearchRequest, SearchResult>;

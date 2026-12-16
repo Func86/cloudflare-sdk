@@ -17,6 +17,8 @@ export type BulkDeleteResult = $teams_devices.EmptyBody;
  * `DELETE /accounts/{account_id}/devices/registrations`
  *
  * Token permissions (any one): Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.write`.
  */
 export declare const bulkDelete: Operation<BulkDeleteRequest, BulkDeleteResult>;
 
@@ -33,6 +35,8 @@ export type DeleteResult = $teams_devices.EmptyBody;
  * `DELETE /accounts/{account_id}/devices/registrations/{registration_id}`
  *
  * Token permissions (any one): Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };

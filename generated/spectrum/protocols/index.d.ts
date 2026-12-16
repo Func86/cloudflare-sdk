@@ -15,5 +15,7 @@ export type ListResult = $spectrum_config.AppProtocol[];
  * `GET /zones/{zone_id}/spectrum/protocols`
  *
  * Token permissions (any one): Zone Settings Write, Zone Settings Read.
+ *
+ * OAuth scopes (any one): `zone-settings.read`, `zone-settings.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;

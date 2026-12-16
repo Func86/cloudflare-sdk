@@ -17,6 +17,8 @@ export type BulkEditResult = ($zones._0rtt | $zones.AdvancedDdos | $zones.CacheR
  *
  * Token permissions (any one): Zone Settings Write, Workers Routes Write.
  *
+ * OAuth scopes (any one): `workers-routes.write`, `zone-settings.write`.
+ *
  * @deprecated This endpoint is deprecated. Zone settings should instead be managed individually.
  */
 export declare const bulkEdit: Operation<BulkEditRequest, BulkEditResult>;
@@ -37,6 +39,8 @@ export type EditResult = $zones.Setting;
  * `PATCH /zones/{zone_id}/settings/{setting_id}`
  *
  * Token permissions (any one): Zone Settings Write, Workers Routes Write.
+ *
+ * OAuth scopes (any one): `workers-routes.write`, `zone-settings.write`.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 
@@ -55,6 +59,8 @@ export type GetResult = $zones.Setting;
  * `GET /zones/{zone_id}/settings/{setting_id}`
  *
  * Token permissions (any one): Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Zone Settings Write, Zone Settings Read, Workers Routes Write, Workers Routes Read.
+ *
+ * OAuth scopes (any one): `workers-routes.read`, `zone-settings.read`, `workers-scripts.content_read`, `workers-scripts.metadata_read`, `workers-routes.write`, `workers-scripts.edit`, `workers-scripts.admin`, `zone-settings.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -71,6 +77,8 @@ export type ListResult = ($zones._0rtt | $zones.AdvancedDdos | $zones.CacheRules
  * `GET /zones/{zone_id}/settings`
  *
  * Token permissions (any one): Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Zone Settings Write, Zone Settings Read, Workers Routes Write, Workers Routes Read.
+ *
+ * OAuth scopes (any one): `workers-routes.read`, `zone-settings.read`, `workers-scripts.content_read`, `workers-scripts.metadata_read`, `workers-routes.write`, `workers-scripts.edit`, `workers-scripts.admin`, `zone-settings.write`.
  *
  * @deprecated This endpoint is deprecated. Zone settings should instead be managed individually.
  */

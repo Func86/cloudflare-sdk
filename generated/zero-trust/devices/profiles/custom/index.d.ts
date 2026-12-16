@@ -96,6 +96,8 @@ export type CreateResult = $teams_devices.DeviceSettingsPolicy;
  * `POST /accounts/{account_id}/devices/policy`
  *
  * Token permissions (any one): Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -112,6 +114,8 @@ export type DeleteResult = $teams_devices.DeviceSettingsPolicy[];
  * `DELETE /accounts/{account_id}/devices/policy/{policy_id}`
  *
  * Token permissions (any one): Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -144,6 +148,8 @@ export type ListResult = $teams_devices.DeviceSettingsPolicy[];
  * `GET /accounts/{account_id}/devices/policies`
  *
  * Token permissions (any one): Zero Trust Read, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.read`, `teams.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;
 
@@ -238,5 +244,7 @@ export type UpdateResult = $teams_devices.DeviceSettingsPolicy;
  * `PATCH /accounts/{account_id}/devices/policy/{policy_id}`
  *
  * Token permissions (any one): Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

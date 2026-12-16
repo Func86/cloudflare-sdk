@@ -17,5 +17,7 @@ export type GetResult = $builds.LatestBuildsResponse;
  * `GET /accounts/{account_id}/builds/builds/latest`
  *
  * Token permissions (any one): Workers Metadata Read-Only, Workers CI Write, Workers CI Read.
+ *
+ * OAuth scopes (any one): `workers-ci.read`, `workers-ci.write`, `workers-scripts.metadata_read`.
  */
 export declare const get: Operation<GetRequest, GetResult>;

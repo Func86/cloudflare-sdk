@@ -35,6 +35,8 @@ export type GetResult = $zone_analytics_api.Dashboard;
  *
  * Token permissions (any one): Analytics Read.
  *
+ * OAuth scopes (any one): `analytics.read`.
+ *
  * @deprecated Please use the new GraphQL Analytics API instead: https://developers.cloudflare.com/analytics/graphql-api/. It provides equivalent data and more features, including the ability to select only the metrics you need. Migration guide: https://developers.cloudflare.com/analytics/migration-guides/zone-analytics/.
  */
 export declare const get: Operation<GetRequest, GetResult>;

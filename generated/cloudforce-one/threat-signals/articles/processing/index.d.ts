@@ -62,6 +62,8 @@ export type GetResult = {
  *
  * Token permissions (any one): Cloudforce One Write, Cloudforce One Read.
  *
+ * OAuth scopes (any one): `cloudforce-one.read`, `cloudforce-one.write`.
+ *
  * @beta
  */
 export declare const get: Operation<GetRequest, GetResult>;

@@ -17,5 +17,7 @@ export type GetResult = $mq.QueueMetrics | ReadableStream<Uint8Array>;
  * `GET /accounts/{account_id}/queues/{queue_id}/metrics`
  *
  * Token permissions (any one): Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Queues Metadata Read, Queues Write, Queues Read, Workers Scripts Write, Workers Scripts Read.
+ *
+ * OAuth scopes (any one): `queues.metadata_read`, `queues.read`, `queues.write`, `workers-scripts.read`, `workers-scripts.write`, `workers-scripts.content_read`, `workers-scripts.metadata_read`, `workers-scripts.edit`, `workers-scripts.admin`.
  */
 export declare const get: Operation<GetRequest, GetResult>;

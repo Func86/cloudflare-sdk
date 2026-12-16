@@ -82,5 +82,7 @@ export type GenerateResult = {
  * `POST /accounts/{account_id}/cloudforce-one/v2/priority-intelligence/filters/generate`
  *
  * Token permissions (any one): Cloudforce One Write.
+ *
+ * OAuth scopes (any one): `cloudforce-one.write`.
  */
 export declare const generate: Operation<GenerateRequest, GenerateResult>;

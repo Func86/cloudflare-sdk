@@ -16,6 +16,8 @@ export type GetResult = $bot_management.BotFightModeConfig | $bot_management.Sbf
  * `GET /zones/{zone_id}/bot_management`
  *
  * Token permissions (any one): Bot Management Write, Bot Management Read.
+ *
+ * OAuth scopes (any one): `bot-management.read`, `bot-management.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -79,5 +81,7 @@ export type UpdateResult = $bot_management.BotFightModeConfig | $bot_management.
  * `PUT /zones/{zone_id}/bot_management`
  *
  * Token permissions (any one): Bot Management Write.
+ *
+ * OAuth scopes (any one): `bot-management.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

@@ -19,6 +19,8 @@ export type DeleteResult = void;
  * `DELETE /accounts/{account_id}/cloudforce-one/v2/priority-intelligence/{priority_id}`
  *
  * Token permissions (any one): Cloudforce One Write.
+ *
+ * OAuth scopes (any one): `cloudforce-one.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };

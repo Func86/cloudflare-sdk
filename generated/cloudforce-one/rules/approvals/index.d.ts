@@ -17,6 +17,8 @@ export type CancelResult = $cloudforce_one.SuccessResponse;
  * `POST /accounts/{account_id}/cloudforce-one/rules/approvals/{id}/cancel`
  *
  * Token permissions (any one): Cloudforce One Write.
+ *
+ * OAuth scopes (any one): `cloudforce-one.write`.
  */
 export declare const cancel: Operation<CancelRequest, CancelResult>;
 
@@ -35,6 +37,8 @@ export type GetResult = $cloudforce_one.RuleApprovalDetailResponse;
  * `GET /accounts/{account_id}/cloudforce-one/rules/approvals/{id}`
  *
  * Token permissions (any one): Cloudforce One Write, Cloudforce One Read.
+ *
+ * OAuth scopes (any one): `cloudforce-one.read`, `cloudforce-one.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -63,6 +67,8 @@ export type ListResult = $cloudforce_one.RuleApprovalsListResponse;
  * `GET /accounts/{account_id}/cloudforce-one/rules/approvals`
  *
  * Token permissions (any one): Cloudforce One Write, Cloudforce One Read.
+ *
+ * OAuth scopes (any one): `cloudforce-one.read`, `cloudforce-one.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;
 
@@ -82,5 +88,7 @@ export type ResubmitResult = $cloudforce_one.ResubmitApprovalResponse;
  * `POST /accounts/{account_id}/cloudforce-one/rules/approvals/{id}/resubmit`
  *
  * Token permissions (any one): Cloudforce One Write.
+ *
+ * OAuth scopes (any one): `cloudforce-one.write`.
  */
 export declare const resubmit: Operation<ResubmitRequest, ResubmitResult>;

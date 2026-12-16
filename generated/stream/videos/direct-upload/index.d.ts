@@ -26,5 +26,7 @@ export type CreateResult = {
  * `POST /accounts/{account_id}/stream/direct_upload`
  *
  * Token permissions (any one): Stream Write.
+ *
+ * OAuth scopes (any one): `stream.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;

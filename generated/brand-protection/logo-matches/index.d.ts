@@ -46,5 +46,7 @@ export type GetResult = {
  * `GET /accounts/{account_id}/cloudforce-one/v2/brand-protection/logo/matches`
  *
  * Token permissions (any one): Cloudforce One Write, Cloudforce One Read, Intel Write, Intel Read.
+ *
+ * OAuth scopes (any one): `intel.read`, `cloudforce-one.read`, `intel.write`, `cloudforce-one.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;

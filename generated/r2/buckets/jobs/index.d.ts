@@ -45,6 +45,8 @@ export type CreateResult = $r2.R2BucketJob;
  * `POST /accounts/{account_id}/r2/buckets/{bucket_name}/jobs`
  *
  * Token permissions (any one): Auto Rag Write Run Engine, Workers R2 Storage Write.
+ *
+ * OAuth scopes (any one): `workers-r2.write`, `rag.run`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 

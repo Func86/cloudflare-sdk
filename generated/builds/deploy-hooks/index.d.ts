@@ -55,6 +55,8 @@ export type GetResult = $builds.DeployHookResponse;
  * `GET /accounts/{account_id}/builds/workers/{script_name}/deploy_hooks/{deploy_hook_uuid}`
  *
  * Token permissions (any one): Workers CI Write.
+ *
+ * OAuth scopes (any one): `workers-ci.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -73,6 +75,8 @@ export type ListResult = $builds.DetailedDeployHookResponse[];
  * `GET /accounts/{account_id}/builds/workers/{script_name}/deploy_hooks`
  *
  * Token permissions (any one): Workers CI Write.
+ *
+ * OAuth scopes (any one): `workers-ci.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;
 

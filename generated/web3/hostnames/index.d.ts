@@ -17,6 +17,8 @@ export type CreateResult = $web3.Web3Hostname;
  * `POST /zones/{zone_id}/web3/hostnames`
  *
  * Token permissions (any one): Web3 Hostnames Write.
+ *
+ * OAuth scopes (any one): `web3-hostnames.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -38,6 +40,8 @@ export type DeleteResult = {
  * `DELETE /zones/{zone_id}/web3/hostnames/{identifier}`
  *
  * Token permissions (any one): Web3 Hostnames Write.
+ *
+ * OAuth scopes (any one): `web3-hostnames.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -58,6 +62,8 @@ export type EditResult = $web3.Web3Hostname;
  * `PATCH /zones/{zone_id}/web3/hostnames/{identifier}`
  *
  * Token permissions (any one): Web3 Hostnames Write.
+ *
+ * OAuth scopes (any one): `web3-hostnames.write`.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 
@@ -76,6 +82,8 @@ export type GetResult = $web3.Web3Hostname;
  * `GET /zones/{zone_id}/web3/hostnames/{identifier}`
  *
  * Token permissions (any one): Web3 Hostnames Write, Web3 Hostnames Read.
+ *
+ * OAuth scopes (any one): `web3-hostnames.read`, `web3-hostnames.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -92,5 +100,7 @@ export type ListResult = $web3.Web3Hostname[];
  * `GET /zones/{zone_id}/web3/hostnames`
  *
  * Token permissions (any one): Web3 Hostnames Write, Web3 Hostnames Read.
+ *
+ * OAuth scopes (any one): `web3-hostnames.read`, `web3-hostnames.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;

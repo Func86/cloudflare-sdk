@@ -21,6 +21,8 @@ export type CreateResult = $custom_indicator_feeds.IndicatorFeedItem;
  * `POST /accounts/{account_id}/intel/indicator-feeds`
  *
  * Token permissions (any one): Intel Write.
+ *
+ * OAuth scopes (any one): `intel.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -39,6 +41,8 @@ export type DataResult = string;
  * `GET /accounts/{account_id}/intel/indicator-feeds/{feed_id}/data`
  *
  * Token permissions (any one): Intel Write, Intel Read.
+ *
+ * OAuth scopes (any one): `intel.read`, `intel.write`.
  */
 export declare const data: Operation<DataRequest, DataResult>;
 
@@ -57,6 +61,8 @@ export type GetResult = $custom_indicator_feeds.IndicatorFeedMetadata;
  * `GET /accounts/{account_id}/intel/indicator-feeds/{feed_id}`
  *
  * Token permissions (any one): Intel Write, Intel Read.
+ *
+ * OAuth scopes (any one): `intel.read`, `intel.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -73,6 +79,8 @@ export type ListResult = $custom_indicator_feeds.IndicatorFeedItem[];
  * `GET /accounts/{account_id}/intel/indicator-feeds`
  *
  * Token permissions (any one): Intel Write, Intel Read.
+ *
+ * OAuth scopes (any one): `intel.read`, `intel.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;
 

@@ -16,6 +16,8 @@ export type CreateResult = $kamino.EnvironmentsResult;
  * `POST /zones/{zone_id}/environments`
  *
  * Token permissions (any one): Zone Versioning Write.
+ *
+ * OAuth scopes (any one): `zone-versioning.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -34,6 +36,8 @@ export type DeleteResult = $kamino.EnvironmentsResult;
  * `DELETE /zones/{zone_id}/environments/{environment_id}`
  *
  * Token permissions (any one): Zone Versioning Write.
+ *
+ * OAuth scopes (any one): `zone-versioning.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -52,6 +56,8 @@ export type EditResult = $kamino.EnvironmentsResult;
  * `PATCH /zones/{zone_id}/environments`
  *
  * Token permissions (any one): Zone Versioning Write.
+ *
+ * OAuth scopes (any one): `zone-versioning.write`.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 
@@ -68,6 +74,8 @@ export type ListResult = $kamino.EnvironmentsResult;
  * `GET /zones/{zone_id}/environments`
  *
  * Token permissions (any one): Zone Versioning Write, Zone Versioning Read.
+ *
+ * OAuth scopes (any one): `zone-versioning.read`, `zone-versioning.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;
 
@@ -86,6 +94,8 @@ export type RollbackResult = $kamino.EnvironmentsResult;
  * `POST /zones/{zone_id}/environments/{environment_id}/rollback`
  *
  * Token permissions (any one): Zone Versioning Write.
+ *
+ * OAuth scopes (any one): `zone-versioning.write`.
  */
 export declare const rollback: Operation<RollbackRequest, RollbackResult>;
 
@@ -103,5 +113,7 @@ export type UpdateResult = $kamino.EnvironmentsResult;
  * `PUT /zones/{zone_id}/environments`
  *
  * Token permissions (any one): Zone Versioning Write.
+ *
+ * OAuth scopes (any one): `zone-versioning.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

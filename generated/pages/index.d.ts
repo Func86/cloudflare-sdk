@@ -87,6 +87,8 @@ export type CreateResult = $pages.Project;
  * `POST /accounts/{account_id}/pages/projects`
  *
  * Token permissions (any one): Pages Write.
+ *
+ * OAuth scopes (any one): `page.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -105,6 +107,8 @@ export type DeleteResult = { [key: string]: unknown } | null;
  * `DELETE /accounts/{account_id}/pages/projects/{project_name}`
  *
  * Token permissions (any one): Pages Write.
+ *
+ * OAuth scopes (any one): `page.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -189,6 +193,8 @@ export type EditResult = $pages.Project;
  * `PATCH /accounts/{account_id}/pages/projects/{project_name}`
  *
  * Token permissions (any one): Pages Write.
+ *
+ * OAuth scopes (any one): `page.write`.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 
@@ -207,6 +213,8 @@ export type GetResult = $pages.Project;
  * `GET /accounts/{account_id}/pages/projects/{project_name}`
  *
  * Token permissions (any one): Pages Metadata Read, Pages Read, Pages Write.
+ *
+ * OAuth scopes (any one): `pages.metadata_read`, `page.read`, `page.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -228,5 +236,7 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/pages/projects`
  *
  * Token permissions (any one): Pages Metadata Read, Pages Read, Pages Write.
+ *
+ * OAuth scopes (any one): `pages.metadata_read`, `page.read`, `page.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;

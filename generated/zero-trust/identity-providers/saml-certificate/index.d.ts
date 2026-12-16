@@ -26,5 +26,7 @@ export type CreateResult = $access.SamlCertificateSet;
  * `POST /accounts/{account_id}/access/identity_providers/{identity_provider_id}/saml_certificate`
  *
  * Token permissions (any one): Access: Identity Providers Write, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write.
+ *
+ * OAuth scopes (any one): `access-idp.write`, `access-acct.write`, `teams.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;

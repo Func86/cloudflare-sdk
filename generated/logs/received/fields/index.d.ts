@@ -15,5 +15,7 @@ export type GetResult = $logshare.FieldsResponse;
  * `GET /zones/{zone_id}/logs/received/fields`
  *
  * Token permissions (any one): Observability Write, Observability Read, Logs Write, Logs Read.
+ *
+ * OAuth scopes (any one): `logs.read`, `observability.read`, `logs.write`, `observability.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;

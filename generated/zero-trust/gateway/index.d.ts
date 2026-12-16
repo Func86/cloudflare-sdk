@@ -36,6 +36,8 @@ export type CreateResult = {
  * `POST /accounts/{account_id}/gateway`
  *
  * Token permissions (any one): Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -59,5 +61,7 @@ export type ListResult = {
  * `GET /accounts/{account_id}/gateway`
  *
  * Token permissions (any one): Zero Trust Read, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.read`, `teams.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;

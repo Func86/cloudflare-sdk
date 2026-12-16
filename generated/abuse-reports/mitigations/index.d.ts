@@ -36,6 +36,8 @@ export type ListItem = ItemOf<ListResult, "mitigations">;
  * `GET /accounts/{account_id}/abuse-reports/{report_id}/mitigations`
  *
  * Token permissions (any one): Trust and Safety Write, Trust and Safety Read.
+ *
+ * OAuth scopes (any one): `trust-and-safety.read`, `trust-and-safety.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
 
@@ -58,5 +60,7 @@ export type ReviewResult = $abuse_reports.MitigationListItem[];
  * `POST /accounts/{account_id}/abuse-reports/{report_id}/mitigations/appeal`
  *
  * Token permissions (any one): Trust and Safety Write.
+ *
+ * OAuth scopes (any one): `trust-and-safety.write`.
  */
 export declare const review: Operation<ReviewRequest, ReviewResult>;

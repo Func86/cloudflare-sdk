@@ -24,6 +24,8 @@ export type CreateResult = $workers.Subdomain;
  *
  * Token permissions (any one): Workers Scripts Write, Workers Admin, Workers Editor, Individual Workers Admin, Individual Workers Editor.
  *
+ * OAuth scopes (any one): `workers-scripts.write`, `workers-scripts.edit`, `workers-scripts.admin`.
+ *
  * @deprecated
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
@@ -43,6 +45,8 @@ export type DeleteResult = $workers.Subdomain;
  * `DELETE /accounts/{account_id}/workers/scripts/{script_name}/subdomain`
  *
  * Token permissions (any one): Workers Scripts Write, Workers Admin, Workers Editor, Individual Workers Admin, Individual Workers Editor.
+ *
+ * OAuth scopes (any one): `workers-scripts.write`, `workers-scripts.edit`, `workers-scripts.admin`.
  *
  * @deprecated
  */
@@ -64,6 +68,8 @@ export type GetResult = $workers.Subdomain;
  * `GET /accounts/{account_id}/workers/scripts/{script_name}/subdomain`
  *
  * Token permissions (any one): Workers Tail Read, Workers Scripts Write, Workers Scripts Read, Workers Admin, Workers Editor, Workers Content Read-Only, Workers Metadata Read-Only, Individual Workers Admin, Individual Workers Editor, Individual Workers Content Read-Only, Individual Workers Metadata Read-Only.
+ *
+ * OAuth scopes (any one): `workers-tail.read`, `workers-scripts.read`, `workers-scripts.write`, `workers-scripts.content_read`, `workers-scripts.metadata_read`, `workers-scripts.edit`, `workers-scripts.admin`.
  *
  * @deprecated
  */

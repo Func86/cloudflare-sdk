@@ -24,6 +24,8 @@ export type CreateResult = $flagship.App;
  *
  * Token permissions (any one): Flagship Write.
  *
+ * OAuth scopes (any one): `flagship.write`.
+ *
  * @beta
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
@@ -43,6 +45,8 @@ export type DeleteResult = $flagship.DeleteAppResult;
  * `DELETE /accounts/{account_id}/flagship/apps/{app_id}`
  *
  * Token permissions (any one): Flagship Write.
+ *
+ * OAuth scopes (any one): `flagship.write`.
  *
  * @beta
  */
@@ -65,6 +69,8 @@ export type GetResult = $flagship.App;
  *
  * Token permissions (any one): Flagship Read, Flagship Write.
  *
+ * OAuth scopes (any one): `flagship.read`, `flagship.write`.
+ *
  * @beta
  */
 export declare const get: Operation<GetRequest, GetResult>;
@@ -82,6 +88,8 @@ export type ListResult = $flagship.App[];
  * `GET /accounts/{account_id}/flagship/apps`
  *
  * Token permissions (any one): Flagship Read, Flagship Write.
+ *
+ * OAuth scopes (any one): `flagship.read`, `flagship.write`.
  *
  * @beta
  */
@@ -106,6 +114,8 @@ export type UpdateResult = $flagship.App;
  * `PUT /accounts/{account_id}/flagship/apps/{app_id}`
  *
  * Token permissions (any one): Flagship Write.
+ *
+ * OAuth scopes (any one): `flagship.write`.
  *
  * @beta
  */

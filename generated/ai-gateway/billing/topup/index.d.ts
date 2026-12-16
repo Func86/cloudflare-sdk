@@ -22,6 +22,8 @@ export type CreateResult = $aig_billing.CreateTopupResult;
  * `POST /accounts/{account_id}/ai-gateway/billing/topup`
  *
  * Token permissions (any one): Billing Write.
+ *
+ * OAuth scopes (any one): `aig.write`, `ai-search.index`, `rag.run`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -38,6 +40,8 @@ export type GetEligibilityResult = $aig_billing.GetTopupEligibilityV2Result;
  * `GET /accounts/{account_id}/ai-gateway/billing/topup/eligibility`
  *
  * Token permissions (any one): Billing Write, Billing Read.
+ *
+ * OAuth scopes (any one): `aig.metadata_read`, `aig.read`, `aig.write`, `ai-search.index`, `rag.run`.
  */
 export declare const getEligibility: Operation<GetEligibilityRequest, GetEligibilityResult>;
 
@@ -58,5 +62,7 @@ export type StatusResult = $aig_billing.TopupStatusResult;
  * `POST /accounts/{account_id}/ai-gateway/billing/topup/status`
  *
  * Token permissions (any one): AI Search Index Engine, Auto Rag Write Run Engine, AI Gateway Write.
+ *
+ * OAuth scopes (any one): `aig.write`, `ai-search.index`, `rag.run`.
  */
 export declare const status: Operation<StatusRequest, StatusResult>;

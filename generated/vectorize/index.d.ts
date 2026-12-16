@@ -18,6 +18,8 @@ export type CreateResult = $vectorize.CreateIndexResponse;
  * `POST /accounts/{account_id}/vectorize/v2/indexes`
  *
  * Token permissions (any one): Auto Rag Write Run Engine, Vectorize Write.
+ *
+ * OAuth scopes (any one): `vectorize.write`, `rag.run`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -35,6 +37,8 @@ export type DeleteResult = { [key: string]: unknown } | null;
  * `DELETE /accounts/{account_id}/vectorize/v2/indexes/{index_name}`
  *
  * Token permissions (any one): Auto Rag Write Run Engine, Vectorize Write.
+ *
+ * OAuth scopes (any one): `vectorize.write`, `rag.run`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -53,6 +57,8 @@ export type GetResult = $vectorize.CreateIndexResponse;
  * `GET /accounts/{account_id}/vectorize/v2/indexes/{index_name}`
  *
  * Token permissions (any one): Auto Rag Write Run Engine, Vectorize Write, Vectorize Read.
+ *
+ * OAuth scopes (any one): `vectorize.read`, `vectorize.write`, `rag.run`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -70,6 +76,8 @@ export type InfoResult = $vectorize.IndexInfoResponse;
  * `GET /accounts/{account_id}/vectorize/v2/indexes/{index_name}/info`
  *
  * Token permissions (any one): Auto Rag Write Run Engine, Vectorize Write, Vectorize Read.
+ *
+ * OAuth scopes (any one): `vectorize.read`, `vectorize.write`, `rag.run`.
  */
 export declare const info: Operation<InfoRequest, InfoResult>;
 
@@ -86,5 +94,7 @@ export type ListResult = $vectorize.CreateIndexResponse[];
  * `GET /accounts/{account_id}/vectorize/v2/indexes`
  *
  * Token permissions (any one): Auto Rag Write Run Engine, Vectorize Write, Vectorize Read.
+ *
+ * OAuth scopes (any one): `vectorize.read`, `vectorize.write`, `rag.run`.
  */
 export declare const list: Operation<ListRequest, ListResult>;

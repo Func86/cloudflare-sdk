@@ -24,6 +24,8 @@ export type DeleteResult = void;
  * `POST /accounts/{account_id}/basin-catalog/{bucket_name}/delete`
  *
  * Token permissions (any one): Workers R2 Data Catalog Write.
+ *
+ * OAuth scopes (any one): `r2-catalog.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -45,6 +47,8 @@ export type DisableResult = void;
  * `POST /accounts/{account_id}/basin-catalog/{bucket_name}/disable`
  *
  * Token permissions (any one): Workers R2 Data Catalog Write.
+ *
+ * OAuth scopes (any one): `r2-catalog.write`.
  */
 export declare const disable: Operation<DisableRequest, DisableResult>;
 
@@ -66,6 +70,8 @@ export type EnableResult = $r2_data_catalog.CatalogActivationResponse;
  * `POST /accounts/{account_id}/basin-catalog/{bucket_name}/enable`
  *
  * Token permissions (any one): Workers R2 Data Catalog Write.
+ *
+ * OAuth scopes (any one): `r2-catalog.write`.
  */
 export declare const enable: Operation<EnableRequest, EnableResult>;
 
@@ -85,6 +91,8 @@ export type GetResult = $r2_data_catalog.Catalog;
  * `GET /accounts/{account_id}/basin-catalog/{bucket_name}`
  *
  * Token permissions (any one): Workers R2 SQL Read, Workers R2 Data Catalog Write, Workers R2 Data Catalog Read.
+ *
+ * OAuth scopes (any one): `r2-catalog-sql.read`, `r2-catalog.read`, `r2-catalog.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -103,5 +111,7 @@ export type ListResult = $r2_data_catalog.CatalogList;
  * `GET /accounts/{account_id}/basin-catalog`
  *
  * Token permissions (any one): Workers R2 SQL Read, Workers R2 Data Catalog Write, Workers R2 Data Catalog Read.
+ *
+ * OAuth scopes (any one): `r2-catalog-sql.read`, `r2-catalog.read`, `r2-catalog.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;

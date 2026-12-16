@@ -23,6 +23,8 @@ export type CreateResult = $api_shield.TokenConfiguration;
  * `POST /zones/{zone_id}/token_validation/config`
  *
  * Token permissions (any one): Account API Gateway, Domain API Gateway.
+ *
+ * OAuth scopes (any one): `api-gateway.write`, `account-api-gateway.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -42,6 +44,8 @@ export type DeleteResult = {
  * `DELETE /zones/{zone_id}/token_validation/config/{config_id}`
  *
  * Token permissions (any one): Account API Gateway, Domain API Gateway.
+ *
+ * OAuth scopes (any one): `api-gateway.write`, `account-api-gateway.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -70,6 +74,8 @@ export type EditResult = {
  * `PATCH /zones/{zone_id}/token_validation/config/{config_id}`
  *
  * Token permissions (any one): Account API Gateway, Domain API Gateway.
+ *
+ * OAuth scopes (any one): `api-gateway.write`, `account-api-gateway.write`.
  */
 export declare const edit: Operation<EditRequest, EditResult>;
 
@@ -87,6 +93,8 @@ export type GetResult = $api_shield.TokenConfiguration;
  * `GET /zones/{zone_id}/token_validation/config/{config_id}`
  *
  * Token permissions (any one): Account API Gateway, Account API Gateway Read, Domain API Gateway, Domain API Gateway Read.
+ *
+ * OAuth scopes (any one): `api-gateway.read`, `api-gateway.write`, `account-api-gateway.read`, `account-api-gateway.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -107,5 +115,7 @@ export type ListItem = RootItem<ListResult>;
  * `GET /zones/{zone_id}/token_validation/config`
  *
  * Token permissions (any one): Account API Gateway, Account API Gateway Read, Domain API Gateway, Domain API Gateway Read.
+ *
+ * OAuth scopes (any one): `api-gateway.read`, `api-gateway.write`, `account-api-gateway.read`, `account-api-gateway.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;

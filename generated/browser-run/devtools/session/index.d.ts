@@ -39,6 +39,8 @@ export type GetResult = {
  * `GET /accounts/{account_id}/browser-rendering/devtools/session/{session_id}`
  *
  * Token permissions (any one): AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
+ *
+ * OAuth scopes (any one): `browser-rendering.write`, `ai-search.index`, `rag.run`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -80,5 +82,7 @@ export type ListResult = {
  * `GET /accounts/{account_id}/browser-rendering/devtools/session`
  *
  * Token permissions (any one): AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write, Browser Run Read.
+ *
+ * OAuth scopes (any one): `browser-rendering.read`, `browser-rendering.write`, `ai-search.index`, `rag.run`.
  */
 export declare const list: Operation<ListRequest, ListResult>;

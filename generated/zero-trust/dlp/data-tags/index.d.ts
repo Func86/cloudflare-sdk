@@ -17,6 +17,8 @@ export type CreateResult = $dlp.DataTag;
  * `POST /accounts/{account_id}/dlp/data_tag_categories/{category_id}/data_tags`
  *
  * Token permissions (any one): Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -34,6 +36,8 @@ export type DeleteResult = $dlp.Empty;
  * `DELETE /accounts/{account_id}/dlp/data_tag_categories/{category_id}/data_tags/{tag_id}`
  *
  * Token permissions (any one): Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -52,6 +56,8 @@ export type GetResult = $dlp.DataTag;
  * `GET /accounts/{account_id}/dlp/data_tag_categories/{category_id}/data_tags/{tag_id}`
  *
  * Token permissions (any one): Zero Trust Read, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.read`, `teams.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -68,6 +74,8 @@ export type ListResult = $dlp.DataTagArray;
  * `GET /accounts/{account_id}/dlp/data_tag_categories/{category_id}/data_tags`
  *
  * Token permissions (any one): Zero Trust Read, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.read`, `teams.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;
 
@@ -87,5 +95,7 @@ export type UpdateResult = $dlp.DataTag;
  * `PUT /accounts/{account_id}/dlp/data_tag_categories/{category_id}/data_tags/{tag_id}`
  *
  * Token permissions (any one): Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

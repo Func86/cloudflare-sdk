@@ -42,6 +42,8 @@ export type CreateResult = $flagship.Flag;
  *
  * Token permissions (any one): Flagship Write.
  *
+ * OAuth scopes (any one): `flagship.write`.
+ *
  * @beta
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
@@ -63,6 +65,8 @@ export type DeleteResult = $flagship.DeleteFlagResult;
  * `DELETE /accounts/{account_id}/flagship/apps/{app_id}/flags/{flag_key}`
  *
  * Token permissions (any one): Flagship Write.
+ *
+ * OAuth scopes (any one): `flagship.write`.
  *
  * @beta
  */
@@ -91,6 +95,8 @@ export type EvaluateResult = $flagship.EvaluationResult;
  *
  * Token permissions (any one): Flagship Read, Flagship Write, Flagship Evaluate.
  *
+ * OAuth scopes (any one): `flagship.evaluate`, `flagship.read`, `flagship.write`.
+ *
  * @beta
  */
 export declare const evaluate: Operation<EvaluateRequest, EvaluateResult>;
@@ -112,6 +118,8 @@ export type GetResult = $flagship.Flag;
  * `GET /accounts/{account_id}/flagship/apps/{app_id}/flags/{flag_key}`
  *
  * Token permissions (any one): Flagship Read, Flagship Write.
+ *
+ * OAuth scopes (any one): `flagship.read`, `flagship.write`.
  *
  * @beta
  */
@@ -137,6 +145,8 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/flagship/apps/{app_id}/flags`
  *
  * Token permissions (any one): Flagship Read, Flagship Write.
+ *
+ * OAuth scopes (any one): `flagship.read`, `flagship.write`.
  *
  * @beta
  */
@@ -171,6 +181,8 @@ export type PatchResult = $flagship.Flag;
  * `PATCH /accounts/{account_id}/flagship/apps/{app_id}/flags/{flag_key}`
  *
  * Token permissions (any one): Flagship Write.
+ *
+ * OAuth scopes (any one): `flagship.write`.
  *
  * @beta
  */
@@ -216,6 +228,8 @@ export type UpdateResult = $flagship.Flag;
  * `PUT /accounts/{account_id}/flagship/apps/{app_id}/flags/{flag_key}`
  *
  * Token permissions (any one): Flagship Write.
+ *
+ * OAuth scopes (any one): `flagship.write`.
  *
  * @beta
  */

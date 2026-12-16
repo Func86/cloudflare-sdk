@@ -17,6 +17,8 @@ export type BulkDeleteResult = $vectorize.IndexDeleteVectorsByIdV2Response;
  * `POST /accounts/{account_id}/vectorize/v2/indexes/{index_name}/delete_by_ids`
  *
  * Token permissions (any one): Auto Rag Write Run Engine, Vectorize Write.
+ *
+ * OAuth scopes (any one): `vectorize.write`, `rag.run`.
  */
 export declare const bulkDelete: Operation<BulkDeleteRequest, BulkDeleteResult>;
 
@@ -35,6 +37,8 @@ export type BulkGetResult = $vectorize.IndexGetVectorsByIdResponse;
  * `POST /accounts/{account_id}/vectorize/v2/indexes/{index_name}/get_by_ids`
  *
  * Token permissions (any one): Auto Rag Write Run Engine, Vectorize Write, Vectorize Read.
+ *
+ * OAuth scopes (any one): `vectorize.read`, `vectorize.write`, `rag.run`.
  */
 export declare const bulkGet: Operation<BulkGetRequest, BulkGetResult>;
 
@@ -55,6 +59,8 @@ export type InsertResult = $vectorize.IndexInsertV2Response;
  * `POST /accounts/{account_id}/vectorize/v2/indexes/{index_name}/insert`
  *
  * Token permissions (any one): Auto Rag Write Run Engine, Vectorize Write.
+ *
+ * OAuth scopes (any one): `vectorize.write`, `rag.run`.
  */
 export declare const insert: Operation<InsertRequest, InsertResult>;
 
@@ -76,6 +82,8 @@ export type ListResult = $vectorize.IndexListVectorsResponse;
  * `GET /accounts/{account_id}/vectorize/v2/indexes/{index_name}/list`
  *
  * Token permissions (any one): Auto Rag Write Run Engine, Vectorize Write, Vectorize Read.
+ *
+ * OAuth scopes (any one): `vectorize.read`, `vectorize.write`, `rag.run`.
  */
 export declare const list: Operation<ListRequest, ListResult>;
 
@@ -94,6 +102,8 @@ export type QueryResult = $vectorize.IndexQueryV2Response;
  * `POST /accounts/{account_id}/vectorize/v2/indexes/{index_name}/query`
  *
  * Token permissions (any one): Auto Rag Write Run Engine, Vectorize Write, Vectorize Read.
+ *
+ * OAuth scopes (any one): `vectorize.read`, `vectorize.write`, `rag.run`.
  */
 export declare const query: Operation<QueryRequest, QueryResult>;
 
@@ -114,5 +124,7 @@ export type UpsertResult = $vectorize.IndexUpsertV2Response;
  * `POST /accounts/{account_id}/vectorize/v2/indexes/{index_name}/upsert`
  *
  * Token permissions (any one): Auto Rag Write Run Engine, Vectorize Write.
+ *
+ * OAuth scopes (any one): `vectorize.write`, `rag.run`.
  */
 export declare const upsert: Operation<UpsertRequest, UpsertResult>;

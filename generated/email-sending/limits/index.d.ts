@@ -15,5 +15,7 @@ export type GetResult = $email.SendingLimitsProperties;
  * `GET /accounts/{account_id}/email/sending/limits`
  *
  * Token permissions (any one): Email Sending Write, Email Sending Read.
+ *
+ * OAuth scopes (any one): `email-sending.read`, `email-sending.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;

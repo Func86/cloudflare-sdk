@@ -29,5 +29,7 @@ export type GetResult = $digital_experience_monitoring.TracerouteDetailsResponse
  * `GET /accounts/{account_id}/dex/traceroute-tests/{test_id}`
  *
  * Token permissions (any one): Cloudflare DEX Write, Cloudflare DEX Read, Zero Trust Report, Zero Trust Read.
+ *
+ * OAuth scopes (any one): `teams-dex.read`, `teams-dex.write`, `teams.report`, `teams.read`.
  */
 export declare const get: Operation<GetRequest, GetResult>;

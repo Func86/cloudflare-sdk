@@ -25,5 +25,7 @@ export type GetResult = unknown;
  * `GET /accounts/{account_id}/logs/retrieve`
  *
  * Token permissions (any one): Observability Write, Observability Read, Logs Write, Logs Read.
+ *
+ * OAuth scopes (any one): `account-logs.read`, `observability.read`, `account-logs.write`, `observability.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;

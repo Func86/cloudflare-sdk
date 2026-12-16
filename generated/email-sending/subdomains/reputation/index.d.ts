@@ -19,5 +19,7 @@ export type GetComplaintsResult = $email.SendingSubdomainReputationComplaints;
  * `GET /zones/{zone_id}/email/sending/subdomains/{subdomain_id}/reputation/complaints`
  *
  * Token permissions (any one): Email Sending Write, Email Sending Read.
+ *
+ * OAuth scopes (any one): `email-sending.read`, `email-sending.write`.
  */
 export declare const getComplaints: Operation<GetComplaintsRequest, GetComplaintsResult>;

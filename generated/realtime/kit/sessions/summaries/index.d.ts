@@ -22,6 +22,8 @@ export type ExportResult = {
  *
  * Token permissions (any one): Realtime Read, Realtime Admin, Realtime.
  *
+ * OAuth scopes (any one): `realtime.read`, `realtime.write`, `realtime.admin`.
+ *
  * @beta
  */
 declare const export_: Operation<ExportRequest, ExportResult>;
@@ -49,6 +51,8 @@ export type GenerateResult = {
  * `POST /accounts/{account_id}/realtime/kit/{app_id}/sessions/{session_id}/summary`
  *
  * Token permissions (any one): Realtime Admin, Realtime.
+ *
+ * OAuth scopes (any one): `realtime.write`, `realtime.admin`.
  *
  * @beta
  */

@@ -55,6 +55,8 @@ export type KeysResult = ({
  * `POST /accounts/{account_id}/workers/observability/telemetry/keys`
  *
  * Token permissions (any one): Observability Write, Observability Read, Workers Metadata Read-Only, Workers Observability Write, Workers Observability Read.
+ *
+ * OAuth scopes (any one): `workers-observability.read`, `workers-observability.write`, `observability.read`, `observability.write`, `workers-scripts.metadata_read`.
  */
 export declare const keys: Operation<KeysRequest, KeysResult>;
 
@@ -177,6 +179,8 @@ export type QueryResult = $workers_observability.QueryResults;
  * `POST /accounts/{account_id}/workers/observability/telemetry/query`
  *
  * Token permissions (any one): Observability Write, Observability Read, Workers Metadata Read-Only, Workers Observability Write, Workers Observability Read.
+ *
+ * OAuth scopes (any one): `workers-observability.read`, `workers-observability.write`, `observability.read`, `observability.write`, `workers-scripts.metadata_read`.
  */
 export declare const query: Operation<QueryRequest, QueryResult>;
 
@@ -228,5 +232,7 @@ export type ValuesResult = ({
  * `POST /accounts/{account_id}/workers/observability/telemetry/values`
  *
  * Token permissions (any one): Observability Write, Observability Read, Workers Metadata Read-Only, Workers Observability Write, Workers Observability Read.
+ *
+ * OAuth scopes (any one): `workers-observability.read`, `workers-observability.write`, `observability.read`, `observability.write`, `workers-scripts.metadata_read`.
  */
 export declare const values: Operation<ValuesRequest, ValuesResult>;

@@ -16,6 +16,8 @@ export type SignatureResult = $hyperdrive.HyperdriveDatabaseSignatureResponse;
  *
  * Token permissions (any one): Hyperdrive PlanetScale Setup, Billing Write.
  *
+ * OAuth scopes (any one): `hyperdrive-planetscale.setup`.
+ *
  * @beta
  */
 export declare const signature: Operation<SignatureRequest, SignatureResult>;

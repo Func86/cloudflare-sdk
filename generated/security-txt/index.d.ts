@@ -15,6 +15,8 @@ export type DeleteResult = $security_center.ApiResponseSingle;
  * `DELETE /zones/{zone_id}/security-center/securitytxt`
  *
  * Token permissions (any one): Zone Settings Write.
+ *
+ * OAuth scopes (any one): `zone-settings.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -32,6 +34,8 @@ export type GetResult = $security_center.SecurityTxt;
  * `GET /zones/{zone_id}/security-center/securitytxt`
  *
  * Token permissions (any one): Zone Settings Write, Zone Settings Read.
+ *
+ * OAuth scopes (any one): `zone-settings.read`, `zone-settings.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -49,5 +53,7 @@ export type UpdateResult = $security_center.ExternalApiResponseSingleNoTerraform
  * `PUT /zones/{zone_id}/security-center/securitytxt`
  *
  * Token permissions (any one): Zone Settings Write.
+ *
+ * OAuth scopes (any one): `zone-settings.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

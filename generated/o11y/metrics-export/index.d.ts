@@ -20,6 +20,8 @@ export type ListResult = ({
  * `GET /accounts/{account_id}/workers/observability/metricsexport`
  *
  * Token permissions (any one): Observability Write, Observability Read, Workers Metadata Read-Only, Workers Observability Write, Workers Observability Read.
+ *
+ * OAuth scopes (any one): `workers-observability.read`, `workers-observability.write`, `observability.read`, `observability.write`, `workers-scripts.metadata_read`.
  */
 export declare const list: Operation<ListRequest, ListResult>;
 
@@ -53,5 +55,7 @@ export type UpsertResult = ({
  * `POST /accounts/{account_id}/workers/observability/metricsexport`
  *
  * Token permissions (any one): Observability Write, Workers Observability Write.
+ *
+ * OAuth scopes (any one): `workers-observability.write`, `observability.write`.
  */
 export declare const upsert: Operation<UpsertRequest, UpsertResult>;

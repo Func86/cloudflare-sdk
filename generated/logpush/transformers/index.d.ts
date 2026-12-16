@@ -18,6 +18,8 @@ export type CreateResult = $logpush.Transformer;
  * `POST /accounts/{account_id}/logpush/transformers`
  *
  * Token permissions (any one): Logs Write.
+ *
+ * OAuth scopes (any one): `account-logs.write`, `observability.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -39,6 +41,8 @@ export type DeleteResult = {
  * `DELETE /accounts/{account_id}/logpush/transformers/{transformer_id}`
  *
  * Token permissions (any one): Logs Write.
+ *
+ * OAuth scopes (any one): `account-logs.write`, `observability.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -58,6 +62,8 @@ export type GetResult = $logpush.Transformer;
  * `GET /accounts/{account_id}/logpush/transformers/{transformer_id}`
  *
  * Token permissions (any one): Logs Write.
+ *
+ * OAuth scopes (any one): `account-logs.read`, `observability.read`, `account-logs.write`, `observability.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -74,6 +80,8 @@ export type ListResult = $logpush.Transformer[];
  * `GET /accounts/{account_id}/logpush/transformers`
  *
  * Token permissions (any one): Logs Write.
+ *
+ * OAuth scopes (any one): `account-logs.read`, `observability.read`, `account-logs.write`, `observability.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;
 
@@ -91,6 +99,8 @@ export type PreviewResult = { [key: string]: unknown }[] | null;
  * `POST /accounts/{account_id}/logpush/transformers/preview`
  *
  * Token permissions (any one): Logs Write.
+ *
+ * OAuth scopes (any one): `account-logs.write`, `observability.write`.
  */
 export declare const preview: Operation<PreviewRequest, PreviewResult>;
 
@@ -110,5 +120,7 @@ export type UpdateResult = $logpush.Transformer;
  * `PUT /accounts/{account_id}/logpush/transformers/{transformer_id}`
  *
  * Token permissions (any one): Logs Write.
+ *
+ * OAuth scopes (any one): `account-logs.write`, `observability.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

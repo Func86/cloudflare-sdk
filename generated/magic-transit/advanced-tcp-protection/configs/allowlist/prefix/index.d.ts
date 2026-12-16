@@ -17,6 +17,8 @@ export type DeleteResult = $advanced_ddos_protection.ApiResponseCommon;
  * `DELETE /accounts/{account_id}/magic/advanced_tcp_protection/configs/allowlist/{prefix_id}`
  *
  * Token permissions (any one): DDoS Protection Write.
+ *
+ * OAuth scopes (any one): `ddos-protection.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -36,6 +38,8 @@ export type GetResult = $advanced_ddos_protection.InfraPrefix;
  * `GET /accounts/{account_id}/magic/advanced_tcp_protection/configs/allowlist/{prefix_id}`
  *
  * Token permissions (any one): DDoS Protection Write, DDoS Protection Read.
+ *
+ * OAuth scopes (any one): `ddos-protection.read`, `ddos-protection.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -56,5 +60,7 @@ export type UpdateResult = $advanced_ddos_protection.InfraPrefix;
  * `PATCH /accounts/{account_id}/magic/advanced_tcp_protection/configs/allowlist/{prefix_id}`
  *
  * Token permissions (any one): DDoS Protection Write.
+ *
+ * OAuth scopes (any one): `ddos-protection.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

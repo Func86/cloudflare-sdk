@@ -42,6 +42,8 @@ export type DatabasesResult = $d1.InsightsDatabaseUsage[];
  *
  * Token permissions (any one): D1 Metadata Read, AI Search Index Engine, D1 Read, D1 Write.
  *
+ * OAuth scopes (any one): `d1.metadata_read`, `d1.read`, `d1.write`, `ai-search.index`.
+ *
  * @beta
  */
 export declare const databases: Operation<DatabasesRequest, DatabasesResult>;
@@ -83,6 +85,8 @@ export type QueriesResult = $d1.InsightsQueryUsage[];
  *
  * Token permissions (any one): D1 Metadata Read, AI Search Index Engine, D1 Read, D1 Write.
  *
+ * OAuth scopes (any one): `d1.metadata_read`, `d1.read`, `d1.write`, `ai-search.index`.
+ *
  * @beta
  */
 export declare const queries: Operation<QueriesRequest, QueriesResult>;
@@ -122,6 +126,8 @@ export type RecommendationsItem = ItemOf<RecommendationsResult, "recommendations
  * `GET /accounts/{account_id}/d1/insights/recommendations`
  *
  * Token permissions (any one): D1 Metadata Read, AI Search Index Engine, D1 Read, D1 Write.
+ *
+ * OAuth scopes (any one): `d1.metadata_read`, `d1.read`, `d1.write`, `ai-search.index`.
  *
  * @beta
  */

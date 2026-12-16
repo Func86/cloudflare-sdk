@@ -24,6 +24,8 @@ export type FixResult = {
  * `POST /zones/{zone_id}/email/sending/subdomains/{subdomain_id}/dns`
  *
  * Token permissions (any one): Email Sending Write.
+ *
+ * OAuth scopes (any one): `email-sending.write`.
  */
 export declare const fix: Operation<FixRequest, FixResult>;
 
@@ -42,6 +44,8 @@ export type GetResult = $email.DnsRecord[];
  * `GET /zones/{zone_id}/email/sending/subdomains/{subdomain_id}/dns`
  *
  * Token permissions (any one): Email Sending Write, Email Sending Read.
+ *
+ * OAuth scopes (any one): `email-sending.read`, `email-sending.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -67,5 +71,7 @@ export type StatusResult = {
  * `GET /zones/{zone_id}/email/sending/subdomains/{subdomain_id}/dns/status`
  *
  * Token permissions (any one): Email Sending Write, Email Sending Read.
+ *
+ * OAuth scopes (any one): `email-sending.read`, `email-sending.write`.
  */
 export declare const status: Operation<StatusRequest, StatusResult>;

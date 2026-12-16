@@ -15,6 +15,8 @@ export type ListResult = $zero_trust_gateway.ApplicationsReviewStatusResponseCon
  * `GET /accounts/{account_id}/gateway/apps/review_status`
  *
  * Token permissions (any one): Zero Trust Read, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.read`, `teams.write`.
  */
 export declare const list: Operation<ListRequest, ListResult>;
 
@@ -39,5 +41,7 @@ export type UpdateResult = $zero_trust_gateway.ApplicationsReviewStatusResponseC
  * `PUT /accounts/{account_id}/gateway/apps/review_status`
  *
  * Token permissions (any one): Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

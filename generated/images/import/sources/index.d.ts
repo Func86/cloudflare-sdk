@@ -24,6 +24,8 @@ export type CheckResult = {
  * `GET /accounts/{account_id}/images/v2/sourcingkit/sources/{source_id}/connectivity`
  *
  * Token permissions (any one): Images Metadata Read, Images Read, Images Write.
+ *
+ * OAuth scopes (any one): `images.metadata_read`, `images.read`, `images.write`.
  */
 export declare const check: Operation<CheckRequest, CheckResult>;
 
@@ -41,6 +43,8 @@ export type CreateResult = $images.SourcingkitSource;
  * `POST /accounts/{account_id}/images/v2/sourcingkit/sources`
  *
  * Token permissions (any one): Images Write.
+ *
+ * OAuth scopes (any one): `images.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -59,6 +63,8 @@ export type DeleteResult = { [key: string]: unknown };
  * `DELETE /accounts/{account_id}/images/v2/sourcingkit/sources/{source_id}`
  *
  * Token permissions (any one): Images Write.
+ *
+ * OAuth scopes (any one): `images.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -78,6 +84,8 @@ export type GetResult = $images.SourcingkitSource;
  * `GET /accounts/{account_id}/images/v2/sourcingkit/sources/{source_id}`
  *
  * Token permissions (any one): Images Metadata Read, Images Read, Images Write.
+ *
+ * OAuth scopes (any one): `images.metadata_read`, `images.read`, `images.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -103,6 +111,8 @@ export type ListItem = ItemOf<ListResult, "sources">;
  * `GET /accounts/{account_id}/images/v2/sourcingkit/sources`
  *
  * Token permissions (any one): Images Metadata Read, Images Read, Images Write.
+ *
+ * OAuth scopes (any one): `images.metadata_read`, `images.read`, `images.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
 
@@ -127,6 +137,8 @@ export type PreCheckResult = {
  * `POST /accounts/{account_id}/images/v2/sourcingkit/sources/connectivity-precheck`
  *
  * Token permissions (any one): Images Write.
+ *
+ * OAuth scopes (any one): `images.write`.
  */
 export declare const preCheck: Operation<PreCheckRequest, PreCheckResult>;
 
@@ -146,5 +158,7 @@ export type UpdateResult = $images.SourcingkitSource;
  * `PATCH /accounts/{account_id}/images/v2/sourcingkit/sources/{source_id}`
  *
  * Token permissions (any one): Images Write.
+ *
+ * OAuth scopes (any one): `images.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

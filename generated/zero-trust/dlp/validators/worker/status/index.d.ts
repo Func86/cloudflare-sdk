@@ -17,5 +17,7 @@ export type GetResult = $dlp.WorkerValidatorStatus;
  * `GET /accounts/{account_id}/dlp/validators/worker/{validator_id}/status`
  *
  * Token permissions (any one): Zero Trust Read, Zero Trust Write.
+ *
+ * OAuth scopes (any one): `teams.read`, `teams.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;

@@ -23,6 +23,8 @@ export type GetResult = {
  *
  * Token permissions (any one): Account Security Insights Partner Integrations Write, Account Security Insights Partner Integrations Read.
  *
+ * OAuth scopes (any one): `account-security-center-partner-integrations.read`, `account-security-center-partner-integrations.write`.
+ *
  * @beta
  */
 export declare const get: Operation<GetRequest, GetResult>;
@@ -45,6 +47,8 @@ export type UpdateResult = $security_center.PartnerSettings;
  * `POST /accounts/{account_id}/security-center/partners/{partner}/settings`
  *
  * Token permissions (any one): Account Security Insights Partner Integrations Write.
+ *
+ * OAuth scopes (any one): `account-security-center-partner-integrations.write`.
  *
  * @beta
  */

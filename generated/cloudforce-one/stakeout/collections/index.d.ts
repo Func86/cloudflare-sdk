@@ -68,6 +68,8 @@ export type CreateResult = {
  * `POST /accounts/{account_id}/cloudforce-one/v2/collections`
  *
  * Token permissions (any one): Cloudforce One Write.
+ *
+ * OAuth scopes (any one): `cloudforce-one.write`.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -90,6 +92,8 @@ export type DeleteResult = {
  * `DELETE /accounts/{account_id}/cloudforce-one/v2/collections/{collection_id}`
  *
  * Token permissions (any one): Cloudforce One Write.
+ *
+ * OAuth scopes (any one): `cloudforce-one.write`.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -113,6 +117,8 @@ export type ExportResult = string;
  * `GET /accounts/{account_id}/cloudforce-one/v2/collections/{collection_id}/export`
  *
  * Token permissions (any one): Cloudforce One Write, Cloudforce One Read.
+ *
+ * OAuth scopes (any one): `cloudforce-one.read`, `cloudforce-one.write`.
  */
 declare const export_: Operation<ExportRequest, ExportResult>;
 export { export_ as export };
@@ -149,6 +155,8 @@ export type GetResult = {
  * `GET /accounts/{account_id}/cloudforce-one/v2/collections/{collection_id}`
  *
  * Token permissions (any one): Cloudforce One Write, Cloudforce One Read.
+ *
+ * OAuth scopes (any one): `cloudforce-one.read`, `cloudforce-one.write`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -179,6 +187,8 @@ export type ListItem = RootItem<ListResult>;
  * `GET /accounts/{account_id}/cloudforce-one/v2/collections`
  *
  * Token permissions (any one): Cloudforce One Write, Cloudforce One Read.
+ *
+ * OAuth scopes (any one): `cloudforce-one.read`, `cloudforce-one.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
 
@@ -217,5 +227,7 @@ export type UpdateResult = {
  * `PATCH /accounts/{account_id}/cloudforce-one/v2/collections/{collection_id}`
  *
  * Token permissions (any one): Cloudforce One Write.
+ *
+ * OAuth scopes (any one): `cloudforce-one.write`.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

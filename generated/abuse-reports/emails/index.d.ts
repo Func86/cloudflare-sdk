@@ -24,6 +24,8 @@ export type ListItem = ItemOf<ListResult, "emails">;
  * `GET /accounts/{account_id}/abuse-reports/{report_id}/emails`
  *
  * Token permissions (any one): Trust and Safety Write, Trust and Safety Read.
+ *
+ * OAuth scopes (any one): `trust-and-safety.read`, `trust-and-safety.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
 
@@ -49,5 +51,7 @@ export type ListSubmittedItem = ItemOf<ListSubmittedResult, "emails">;
  * `GET /accounts/{account_id}/abuse-reports/submitted/{report_id}/emails`
  *
  * Token permissions (any one): Trust and Safety Write, Trust and Safety Read.
+ *
+ * OAuth scopes (any one): `trust-and-safety.read`, `trust-and-safety.write`.
  */
 export declare const listSubmitted: PagedOperation<ListSubmittedRequest, ListSubmittedResult, ListSubmittedItem>;
