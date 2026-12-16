@@ -39,6 +39,7 @@ export type CreateRequest = {
 		"functions-filepath-routing-config.json"?: Blob | string;
 		/**
 		 * JSON-encoded object mapping deployment file paths to their uploaded content hashes.
+		 * Each hash must be the 32-character lowercase hexadecimal key the file was uploaded with.
 		 * Required for Direct Upload deployments. Maximum 20,000 entries.
 		 */
 		manifest?: string;

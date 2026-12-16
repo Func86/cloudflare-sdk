@@ -270,6 +270,34 @@ function tagAccessApplication(verb: 'delete' | 'get'): SpecPatch {
 	};
 }
 
+/** A device profile's lists, with their response models, and the verbs that answer `null` for an empty one. */
+const DEVICE_LISTS: readonly (readonly [list: string, model: string, verbs: readonly ('get' | 'put')[]])[] = [
+	['exclude', 'teams-devices_split_tunnel_response_collection', ['get', 'put']],
+	['include', 'teams-devices_split_tunnel_include_response_collection', ['get', 'put']],
+	['fallback_domains', 'teams-devices_fallback_domain_response_collection', ['get']],
+];
+
+/** Lets one operation's list be `null`, as the others that share its response model answer an array. */
+function deviceListNullable(profile: 'default' | 'custom', list: string, verb: 'get' | 'put', model: string): SpecPatch {
+	const path = `/accounts/{account_id}/devices/policy${profile === 'custom' ? '/{policy_id}' : ''}/${list}`;
+	const branchesOf = (doc: OpenApiDocument): Schema[] => (doc.components['schemas']?.[model]?.['allOf'] ?? []) as Schema[];
+	const listOf = (branches: readonly Schema[]): Schema | undefined =>
+		branches.map((branch) => branch['properties']?.['result'] as Schema | undefined).find((result) => result?.['type'] === 'array' && result['nullable'] !== true);
+	return {
+		id: `devices-${profile}-${list.replaceAll('_', '-')}-${verb}-null-list`,
+		evidence:
+			"A custom profile's empty exclude, include and fallback lists each came back from their GET as `result: null` on the playground account, 2026-12-16, as they did from the PUT that emptied exclude or include, and the default profile's empty include list from its GET. The default profile's other lists weren't emptied, and are taken to answer as a custom one's do. The fallback PUT answered `[]`, and a DELETE the default list.",
+		pointer: `${operationPointer(path, verb)}/responses/200/content/application~1json/schema`,
+		applies: (node, doc) => node['$ref'] === `#/components/schemas/${model}` && listOf(branchesOf(doc)) !== undefined,
+		apply: (node, doc) => {
+			const branches = structuredClone(branchesOf(doc));
+			listOf(branches)!['nullable'] = true;
+			delete node['$ref'];
+			node['allOf'] = branches;
+		},
+	};
+}
+
 export const SPEC_PATCHES: readonly SpecPatch[] = [
 	{
 		id: 'abuse-reports-list-null-reports',
@@ -298,6 +326,25 @@ export const SPEC_PATCHES: readonly SpecPatch[] = [
 			const schema = node['requestBody']['content']['application/json']['schema'] as Schema;
 			schema['oneOf'] = schema['anyOf'];
 			delete schema['anyOf'];
+			node[EXCLUSIVE_BODY] = true;
+		},
+	},
+	{
+		id: 'ai-gateway-provider-update-role-or-key',
+		evidence:
+			'Updating a provider that holds a key with no body, `{}`, or an `aws_role`, alone or beside a `secret`, got 400, 7001, on the playground account, 2026-12-16. One that holds a role wasn\'t tried, as the account can\'t have one: the description gives it the `aws_role`, and says the `secret` is for a key.',
+		pointer: operationPointer('/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/provider_configs/{id}', 'put'),
+		applies: (node) => {
+			const schema = node['requestBody']?.['content']?.['application/json']?.['schema'] as Schema | undefined;
+			return (
+				node[EXCLUSIVE_BODY] === undefined &&
+				schema?.['required'] === undefined &&
+				schema?.['properties']?.['secret'] !== undefined &&
+				schema['properties']['aws_role'] !== undefined
+			);
+		},
+		apply: (node) => {
+			splitByField(node['requestBody']['content']['application/json']['schema'] as Schema, ['secret', 'aws_role']);
 			node[EXCLUSIVE_BODY] = true;
 		},
 	},
@@ -387,6 +434,16 @@ export const SPEC_PATCHES: readonly SpecPatch[] = [
 		},
 	},
 	{
+		id: 'cloudforce-one-multipart-part-body-required',
+		evidence:
+			'Its description says "Send the raw bytes of one part as the request body", and the spec requires the body of each other operation that takes a raw one. Not called, 2026-12-16.',
+		pointer: `${operationPointer('/accounts/{account_id}/cloudforce-one/v2/requests/{project_type}/{request_id}/assets/multipart/parts/{part_number}', 'put')}/requestBody`,
+		applies: (node) => node['required'] === undefined && node['content']?.['application/octet-stream'] !== undefined,
+		apply: (node) => {
+			node['required'] = true;
+		},
+	},
+	{
 		id: 'logpush-job-undeclared-fields',
 		evidence:
 			'GET /accounts/{id}/logpush/jobs returned filter (a string), logstream (a boolean) and time_created (a string) on each job, none of them declared, 2026-11-07. The request bodies declare filter.',
@@ -442,6 +499,9 @@ export const SPEC_PATCHES: readonly SpecPatch[] = [
 			// An unknown key is dropped, so neither member takes one.
 			apply: (node) => splitByField(node, ['address', 'host']),
 		}),
+	),
+	...DEVICE_LISTS.flatMap(([list, model, verbs]) =>
+		(['default', 'custom'] as const).flatMap((profile) => verbs.map((verb) => deviceListNullable(profile, list, verb, model))),
 	),
 	...(['delete', 'get'] as const).flatMap((verb) => [tagAccessApplication(verb), tagZoneTypes(verb)]),
 	{
@@ -991,6 +1051,17 @@ export const REQUEST_VARIANTS: Readonly<Record<string, RequestVariants>> = byKey
 			['page'],
 			['cursor'],
 		),
+	],
+	[
+		'GET /accounts/{account_id}/workers/durable_objects/namespaces/{id}/export',
+		{
+			evidence:
+				'Neither an ID nor a name, a name without its jurisdiction, and bookmark beside timestamp each got 400, "Bad request", on the playground account, 2026-12-16. An ID answered 200 with any name and jurisdiction beside it, which it ignored, and so did a name with its jurisdiction, each with a bookmark, a timestamp or neither.',
+			variants: ['bookmark', 'timestamp'].flatMap((asOf) => [
+				{ takes: ['durable_object_id', 'durable_object_name', 'jurisdiction', asOf], requires: ['durable_object_id'] },
+				{ takes: ['durable_object_name', 'jurisdiction', asOf], requires: ['durable_object_name', 'jurisdiction'] },
+			]),
+		},
 	],
 	...[
 		'/radar/annotations',

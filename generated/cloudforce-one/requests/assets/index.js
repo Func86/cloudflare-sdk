@@ -7,3 +7,4 @@ export const get = {"method":"GET","route":"/accounts/{account_id}/cloudforce-on
 export const list = {"method":"GET","route":"/accounts/{account_id}/cloudforce-one/v2/requests/{project_type}/{request_id}/assets/list","envelope":false};
 export const update = {"method":"PUT","route":"/accounts/{account_id}/cloudforce-one/requests/{request_id}/asset/{asset_id}","body":"json"};
 export const upload = {"method":"POST","route":"/accounts/{account_id}/cloudforce-one/v2/requests/{project_type}/{request_id}/assets/upload","body":"form","envelope":false};
+export * as multipart from "./multipart/index.js";

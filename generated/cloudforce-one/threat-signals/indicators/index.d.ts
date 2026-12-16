@@ -7,6 +7,8 @@ export type ListRequest = {
 	feed_id?: string;
 	/** Article UUID filter. Omit to include indicators from every article. */
 	article_id?: string;
+	/** Exact indicator value filter, for example `evil.example` or a full URL. Unlike `search`, it matches the whole value only. */
+	value?: string;
 	/** NFC-normalized and trimmed, case-insensitive literal substring search of indicator values. Requires 3–500 Unicode code points; the upper code-point bound is described here because OpenAPI string length cannot precisely express it without imposing UTF-16 semantics. */
 	search?: string;
 	/** Number of indicators per cursor page, from 1 to 100. Defaults to 20. */
@@ -15,7 +17,7 @@ export type ListRequest = {
 	sort?: string;
 	/** When true on the first page, count matching indicators and return an exact total. Defaults to false; cursor pages do not recalculate totals. */
 	include_total?: boolean;
-	/** Opaque cursor from the previous response's `pagination.cursor`. When provided, page size, ordering, and filters come from the cursor. Sending `per_page`, `sort`, `include_total`, `feed_id`, `article_id`, or `search` alongside it returns a 400 `CursorFilterConflictError`. */
+	/** Opaque cursor from the previous response's `pagination.cursor`. When provided, page size, ordering, and filters come from the cursor. Sending `per_page`, `sort`, `include_total`, `feed_id`, `article_id`, `value`, or `search` alongside it returns a 400 `CursorFilterConflictError`. */
 	cursor?: string;
 };
 export type ListResult = {
@@ -24,9 +26,16 @@ export type ListResult = {
 		article_title: string | null;
 		/** Threat Events dataset identifier for navigating from this indicator. Null when the account feeds dataset mapping is unavailable. */
 		dataset_id: string | null;
+		/** Beta. The Threat Event that carried this indicator for this article, and when. Null when none did or it is not recorded. */
+		event: {
+			id: string;
+			published_at: string;
+		} | null;
 		feed_display_name: string | null;
 		feed_id: string;
 		id: string;
+		/** Beta. When this article first mentioned the indicator; reprocessing keeps it. Null when not recorded. */
+		observed_at: string | null;
 		type: string;
 		value: string;
 	})[];

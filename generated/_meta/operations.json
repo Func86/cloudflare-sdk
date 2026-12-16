@@ -3358,6 +3358,7 @@
   "route": "/accounts/{account_id}/browser-rendering/crawl/{job_id}/records/{record_id}/{format}",
   "response": "json",
   "alternatives": [
+   "bytes",
    "text"
   ]
  },
@@ -4263,6 +4264,34 @@
   "route": "/accounts/{account_id}/cloudforce-one/v2/requests/{project_type}/{request_id}/assets/upload",
   "response": "json",
   "body": "form"
+ },
+ {
+  "id": "cloudforce-one.requests.assets.multipart.complete",
+  "method": "POST",
+  "route": "/accounts/{account_id}/cloudforce-one/v2/requests/{project_type}/{request_id}/assets/multipart/complete",
+  "response": "envelope",
+  "body": "json"
+ },
+ {
+  "id": "cloudforce-one.requests.assets.multipart.create",
+  "method": "POST",
+  "route": "/accounts/{account_id}/cloudforce-one/v2/requests/{project_type}/{request_id}/assets/multipart",
+  "response": "envelope",
+  "body": "json"
+ },
+ {
+  "id": "cloudforce-one.requests.assets.multipart.delete",
+  "method": "POST",
+  "route": "/accounts/{account_id}/cloudforce-one/v2/requests/{project_type}/{request_id}/assets/multipart/abort",
+  "response": "envelope",
+  "body": "json"
+ },
+ {
+  "id": "cloudforce-one.requests.assets.multipart.upload",
+  "method": "PUT",
+  "route": "/accounts/{account_id}/cloudforce-one/v2/requests/{project_type}/{request_id}/assets/multipart/parts/{part_number}",
+  "response": "envelope",
+  "body": "raw"
  },
  {
   "id": "cloudforce-one.requests.constants.get",
@@ -20821,7 +20850,10 @@
   "id": "zero-trust.devices.profiles.custom.excludes.get",
   "method": "GET",
   "route": "/accounts/{account_id}/devices/policy/{policy_id}/exclude",
-  "response": "envelope"
+  "response": "envelope",
+  "page": {
+   "kind": "page"
+  }
  },
  {
   "id": "zero-trust.devices.profiles.custom.excludes.update",
@@ -20840,7 +20872,10 @@
   "id": "zero-trust.devices.profiles.custom.fallback-domains.get",
   "method": "GET",
   "route": "/accounts/{account_id}/devices/policy/{policy_id}/fallback_domains",
-  "response": "envelope"
+  "response": "envelope",
+  "page": {
+   "kind": "page"
+  }
  },
  {
   "id": "zero-trust.devices.profiles.custom.fallback-domains.update",
@@ -20853,7 +20888,10 @@
   "id": "zero-trust.devices.profiles.custom.includes.get",
   "method": "GET",
   "route": "/accounts/{account_id}/devices/policy/{policy_id}/include",
-  "response": "envelope"
+  "response": "envelope",
+  "page": {
+   "kind": "page"
+  }
  },
  {
   "id": "zero-trust.devices.profiles.custom.includes.update",
@@ -20898,7 +20936,10 @@
   "id": "zero-trust.devices.profiles.default.excludes.get",
   "method": "GET",
   "route": "/accounts/{account_id}/devices/policy/exclude",
-  "response": "envelope"
+  "response": "envelope",
+  "page": {
+   "kind": "page"
+  }
  },
  {
   "id": "zero-trust.devices.profiles.default.excludes.update",
@@ -20917,7 +20958,10 @@
   "id": "zero-trust.devices.profiles.default.fallback-domains.get",
   "method": "GET",
   "route": "/accounts/{account_id}/devices/policy/fallback_domains",
-  "response": "envelope"
+  "response": "envelope",
+  "page": {
+   "kind": "page"
+  }
  },
  {
   "id": "zero-trust.devices.profiles.default.fallback-domains.update",
@@ -20930,7 +20974,10 @@
   "id": "zero-trust.devices.profiles.default.includes.get",
   "method": "GET",
   "route": "/accounts/{account_id}/devices/policy/include",
-  "response": "envelope"
+  "response": "envelope",
+  "page": {
+   "kind": "page"
+  }
  },
  {
   "id": "zero-trust.devices.profiles.default.includes.update",

@@ -12,8 +12,16 @@ import type { CreateResult as ScriptResult, ExecuteResult as SessionScriptResult
 import { get as getRawFile } from '@libreflare/cloudflare-sdk/artifacts/namespaces/repos/raw';
 import { replace as replaceBrowserWatermark } from '@libreflare/cloudflare-sdk/browser/watermarks';
 import { get as getCrawlRecord } from '@libreflare/cloudflare-sdk/browser-run/crawl/records';
+import * as customExcludes from '@libreflare/cloudflare-sdk/zero-trust/devices/profiles/custom/excludes';
+import type * as customFallbackDomains from '@libreflare/cloudflare-sdk/zero-trust/devices/profiles/custom/fallback-domains';
+import type * as customIncludes from '@libreflare/cloudflare-sdk/zero-trust/devices/profiles/custom/includes';
+import type * as defaultExcludes from '@libreflare/cloudflare-sdk/zero-trust/devices/profiles/default/excludes';
+import type * as defaultFallbackDomains from '@libreflare/cloudflare-sdk/zero-trust/devices/profiles/default/fallback-domains';
+import type * as defaultIncludes from '@libreflare/cloudflare-sdk/zero-trust/devices/profiles/default/includes';
+import type { UploadRequest as PartRequest } from '@libreflare/cloudflare-sdk/cloudforce-one/requests/assets/multipart';
+import type { ExportRequest } from '@libreflare/cloudflare-sdk/durable-objects/namespaces';
 import { create as createQueue } from '@libreflare/cloudflare-sdk/queues';
-import type { CreateRequest as ProviderRequest } from '@libreflare/cloudflare-sdk/ai-gateway/gateways/providers';
+import type { CreateRequest as ProviderRequest, UpdateRequest as ProviderUpdateRequest } from '@libreflare/cloudflare-sdk/ai-gateway/gateways/providers';
 import { screenshot } from '@libreflare/cloudflare-sdk/browser-run/quick-action';
 import type { CrawlJsonValue } from '@libreflare/cloudflare-sdk/types/brapi';
 import { recommendations } from '@libreflare/cloudflare-sdk/d1/insights';
@@ -47,7 +55,7 @@ import type { Operation as ApiShieldOperation } from '@libreflare/cloudflare-sdk
 import type { Project } from '@libreflare/cloudflare-sdk/types/pages';
 import type { Deployment, DeploymentInput, VersionInput, VersionPatchInput } from '@libreflare/cloudflare-sdk/types/workers';
 import type { TempAccessCredsRequest } from '@libreflare/cloudflare-sdk/types/r2';
-import type { SplitTunnelIncludeRequest, SplitTunnelRequest } from '@libreflare/cloudflare-sdk/types/teams-devices';
+import type { SplitTunnel, SplitTunnelIncludeRequest, SplitTunnelRequest } from '@libreflare/cloudflare-sdk/types/teams-devices';
 import type { CreateBuildRequest } from '@libreflare/cloudflare-sdk/types/builds';
 import type { EmailBuilder } from '@libreflare/cloudflare-sdk/types/email-sending';
 import type { AppConfigAddSingleRequest } from '@libreflare/cloudflare-sdk/types/magic';
@@ -184,14 +192,21 @@ export async function checks(): Promise<void> {
 	if (shot instanceof Uint8Array) {
 		void shot.byteLength;
 	}
-	// A spec patch gives a crawl record's JSON the types it's parsed to, beside its text formats.
+	// A spec patch gives a crawl record's JSON the types it's parsed to, beside its text and binary formats.
 	const record = await cf.send(getCrawlRecord, { account_id: 'a', job_id: 'j', record_id: 1, format: 'json' });
-	assertType<Equal<typeof record, { [key: string]: CrawlJsonValue } | CrawlJsonValue[] | string>>();
+	assertType<Equal<typeof record, { [key: string]: CrawlJsonValue } | CrawlJsonValue[] | Uint8Array | string>>();
 	const raw = await cf.send(getRawFile, { account_id: 'a', namespace: 'n', name: 'r', ref: 'main', path: 'dir/file' });
 	assertType<Equal<typeof raw, Uint8Array>>();
 	// Its items are still those of its JSON, although it can also answer in CSV.
 	for await (const host of cf.paginate(listShadowHosts, { zone_id: 'z', partner: 'riskrecon' })) {
 		assertType<Equal<[typeof host] extends [never] ? true : false, false>>();
+	}
+
+	// A spec patch lets a device profile's list be `null`, as the API sends an empty one. Its items are still the array's.
+	const excluded = await cf.send(customExcludes.get, { account_id: 'a', policy_id: 'p' });
+	assertType<Equal<typeof excluded, SplitTunnel[] | null>>();
+	for await (const entry of cf.paginate(customExcludes.get, { account_id: 'a', policy_id: 'p' })) {
+		assertType<Equal<typeof entry, SplitTunnel>>();
 	}
 
 	// A form beside JSON is a FormData, and an operation with no form doesn't take one.
@@ -441,6 +456,50 @@ export const providerByRole: ProviderRequest['body'] = { ...bedrock, aws_role };
 export const providerByKey: ProviderRequest['body'] = { ...bedrock, secret: 'k' };
 // @ts-expect-error Both.
 export const providerByBoth: ProviderRequest['body'] = { ...bedrock, aws_role, secret: 'k' };
+export const rotatedKey: ProviderUpdateRequest['body'] = { secret: 'k' };
+export const trackedRole: ProviderUpdateRequest['body'] = { aws_role: { identity_tracking: false } };
+// @ts-expect-error Neither.
+export const noUpdate: ProviderUpdateRequest['body'] = {};
+// @ts-expect-error Both.
+export const bothUpdates: ProviderUpdateRequest['body'] = { secret: 'k', aws_role: { identity_tracking: false } };
+// @ts-expect-error No body.
+export const bodilessUpdate: ProviderUpdateRequest = { account_id: 'a', gateway_id: 'g', id: 'i' };
+
+// A device profile's lists are `null` only from the operations the API sends it from, as DEVICE_LISTS in generator/patches.ts says.
+type Nulls<Results> = { [Name in keyof Results]: null extends Results[Name] ? true : false };
+type ExcludeNulls = { get: true; update: true; delete: false };
+type IncludeNulls = { get: true; update: true };
+type FallbackNulls = { get: true; update: false; delete: false };
+assertType<Equal<Nulls<{ get: defaultExcludes.GetResult; update: defaultExcludes.UpdateResult; delete: defaultExcludes.DeleteResult }>, ExcludeNulls>>();
+assertType<Equal<Nulls<{ get: customExcludes.GetResult; update: customExcludes.UpdateResult; delete: customExcludes.DeleteResult }>, ExcludeNulls>>();
+assertType<Equal<Nulls<{ get: defaultIncludes.GetResult; update: defaultIncludes.UpdateResult }>, IncludeNulls>>();
+assertType<Equal<Nulls<{ get: customIncludes.GetResult; update: customIncludes.UpdateResult }>, IncludeNulls>>();
+assertType<
+	Equal<Nulls<{ get: defaultFallbackDomains.GetResult; update: defaultFallbackDomains.UpdateResult; delete: defaultFallbackDomains.DeleteResult }>, FallbackNulls>
+>();
+assertType<
+	Equal<Nulls<{ get: customFallbackDomains.GetResult; update: customFallbackDomains.UpdateResult; delete: customFallbackDomains.DeleteResult }>, FallbackNulls>
+>();
+
+// An export takes an object's ID, or its name and jurisdiction, and is as of a bookmark or a time. The API refuses a name
+// alone, and both a bookmark and a time, but ignores a name or jurisdiction beside an ID.
+const namespace = { account_id: 'a', id: 'n' };
+const durableObject = { ...namespace, durable_object_id: 'o' };
+const bookmark = '00000000-00000004-00005143-f4a0663fea563db3615b6557e0ae150e';
+export const exportNow: ExportRequest = durableObject;
+export const exportAtBookmark: ExportRequest = { ...durableObject, bookmark };
+export const exportAtTime: ExportRequest = { ...durableObject, timestamp: '2026-12-16T00:00:00Z' };
+// @ts-expect-error Both.
+export const exportAtBoth: ExportRequest = { ...durableObject, bookmark, timestamp: '2026-12-16T00:00:00Z' };
+export const exportByName: ExportRequest = { ...namespace, durable_object_name: 'o', jurisdiction: 'none', bookmark };
+export const exportByIdAndName: ExportRequest = { ...durableObject, durable_object_name: 'o' };
+// @ts-expect-error A name without its jurisdiction.
+export const exportByNameAlone: ExportRequest = { ...namespace, durable_object_name: 'o' };
+// @ts-expect-error No object.
+export const exportOfNothing: ExportRequest = namespace;
+
+// @ts-expect-error A part needs its bytes.
+export const emptyPart: PartRequest = { account_id: 'a', project_type: 'demo', request_id: 'r', part_number: 1, key: 'k', upload_id: 'u' };
 
 // Temporary R2 credentials take a permission or a list of actions, and the API refuses neither or both.
 const credentials = { bucket: 'b', parentAccessKeyId: 'k', ttlSeconds: 60 };

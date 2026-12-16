@@ -8,18 +8,50 @@ export type ExportRequest = {
 	account_id: string;
 	/** ID of the namespace. */
 	id: string;
+} & ({
 	/** The Durable Object's ID. Required unless durable_object_name is given. */
-	durable_object_id?: string;
+	durable_object_id: string;
 	/** The name the Durable Object's ID was derived from. */
 	durable_object_name?: string;
 	/** The jurisdiction of a Durable Object selected by name. */
 	jurisdiction?: "fedramp" | "eu" | "none";
-};
+	/** Export as of this point-in-time recovery bookmark, from getCurrentBookmark() or getBookmarkForTime(). The bookmark must be at most 30 days old. Do not use with timestamp. */
+	bookmark?: string;
+	timestamp?: never;
+} | {
+	/** The name the Durable Object's ID was derived from. */
+	durable_object_name: string;
+	/** The jurisdiction of a Durable Object selected by name. */
+	jurisdiction: "fedramp" | "eu" | "none";
+	/** Export as of this point-in-time recovery bookmark, from getCurrentBookmark() or getBookmarkForTime(). The bookmark must be at most 30 days old. Do not use with timestamp. */
+	bookmark?: string;
+	durable_object_id?: never;
+	timestamp?: never;
+} | {
+	/** The Durable Object's ID. Required unless durable_object_name is given. */
+	durable_object_id: string;
+	/** The name the Durable Object's ID was derived from. */
+	durable_object_name?: string;
+	/** The jurisdiction of a Durable Object selected by name. */
+	jurisdiction?: "fedramp" | "eu" | "none";
+	/** Export the newest state in durable storage at or before this time (RFC 3339). The time must be at most 30 days ago. Do not use with bookmark. */
+	timestamp?: string;
+	bookmark?: never;
+} | {
+	/** The name the Durable Object's ID was derived from. */
+	durable_object_name: string;
+	/** The jurisdiction of a Durable Object selected by name. */
+	jurisdiction: "fedramp" | "eu" | "none";
+	/** Export the newest state in durable storage at or before this time (RFC 3339). The time must be at most 30 days ago. Do not use with bookmark. */
+	timestamp?: string;
+	durable_object_id?: never;
+	bookmark?: never;
+});
 export type ExportResult = Uint8Array;
 /**
  * Export a Durable Object's SQLite database
  *
- * Downloads a SQLite-backed Durable Object's database as a zip of main.sqlite and main.sqlite-wal, as of its last write to durable storage. If the export could not read all of the object's history, it holds the last state it could read and an INCOMPLETE.txt. Select the object by ID, or by name and jurisdiction.
+ * Downloads a SQLite-backed Durable Object's database as a zip of main.sqlite and main.sqlite-wal, as of its last write to durable storage, or as of a bookmark or a time. If the export could not read all of the object's history, it holds the last state it could read and an INCOMPLETE.txt. Select the object by ID, or by name and jurisdiction.
  *
  * `GET /accounts/{account_id}/workers/durable_objects/namespaces/{id}/export`
  *

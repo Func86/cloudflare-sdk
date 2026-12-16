@@ -14,8 +14,11 @@ const VERB_METHODS: ReadonlyMap<string, readonly string[]> = new Map([
 	['update', ['PUT', 'PATCH', 'POST']],
 	['edit', ['PATCH', 'PUT', 'POST']],
 ]);
-/** Last route segments that name that verb, as an RPC-style route does, such as `POST …/bulk/delete`. */
-const VERB_SEGMENTS: ReadonlyMap<string, readonly string[]> = new Map([['delete', ['delete', 'remove']]]);
+/**
+ * How a route that names that verb ends, as an RPC-style one does, such as `POST …/bulk/delete`. Aborting a multipart
+ * upload deletes it, though aborting a job doesn't.
+ */
+const VERB_ENDINGS: ReadonlyMap<string, readonly string[]> = new Map([['delete', ['delete', 'remove', 'multipart/abort']]]);
 /** Verbs that read, which a POST can do when its body says what to read, as a search or a bulk get does. */
 const READS = new Set(['get', 'list']);
 
@@ -27,9 +30,9 @@ export function namingProblems(
 ): string[] {
 	const problems: string[] = [];
 	const verb = method.split('-').at(-1)!;
-	const segment = operation.route.split('/').filter((part) => part !== '' && !part.startsWith('{')).at(-1);
+	const words = `/${operation.route.split('/').filter((part) => part !== '' && !part.startsWith('{')).join('/')}`;
 	const allowed = VERB_METHODS.get(verb);
-	const rpc = (VERB_SEGMENTS.get(verb) ?? [verb]).includes(segment ?? '');
+	const rpc = (VERB_ENDINGS.get(verb) ?? [verb]).some((ending) => words.endsWith(`/${ending}`));
 	const readByPost = READS.has(verb) && operation.method === 'POST' && operation.body !== undefined;
 	// A bulk method's body lists what it acts on, so a POST can carry any verb, as a bulk delete does.
 	const bulkByPost = method.startsWith('bulk-') && operation.method === 'POST' && operation.body !== undefined;

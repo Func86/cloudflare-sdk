@@ -1229,6 +1229,8 @@ export type SetConfigRule = Rule & ({
 		response_body_buffering?: "none" | "standard";
 		/** Whether to enable Rocket Loader. */
 		rocket_loader?: boolean;
+		/** Whether to enable Search for Agents. Does not provision or link an AI Search instance. Configure an AI Search instance for the hostname separately. */
+		search_for_agents?: boolean;
 		/** The Security Level to configure. */
 		security_level?: "off" | "essentially_off" | "low" | "medium" | "high" | "under_attack";
 		/** Whether to enable Server-Side Excludes. */
@@ -1295,6 +1297,8 @@ export type SetConfigRuleInput = RuleInput & ({
 		response_body_buffering?: "none" | "standard";
 		/** Whether to enable Rocket Loader. */
 		rocket_loader?: boolean;
+		/** Whether to enable Search for Agents. Does not provision or link an AI Search instance. Configure an AI Search instance for the hostname separately. */
+		search_for_agents?: boolean;
 		/** The Security Level to configure. */
 		security_level?: "off" | "essentially_off" | "low" | "medium" | "high" | "under_attack";
 		/** Whether to enable Server-Side Excludes. */

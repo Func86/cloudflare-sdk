@@ -261,7 +261,7 @@ function reportRequired(diff: string): string[] {
 	];
 }
 
-const EXCLUDES = /mutually exclusive|cannot be used with|together/i;
+const EXCLUDES = /mutually exclusive|(?:cannot|can't|not) be (?:used|combined)|do not use with|incompatible with|alongside|together|at most one of|no other .{0,40} (?:may|can) be used/i;
 
 /** New or changed query parameter descriptions that may say parameters exclude or require each other. */
 function reportExclusions(before: OpenApiDocument, after: OpenApiDocument): string[] {

@@ -188,9 +188,13 @@ test('a name that says another verb, an account group on an account-or-zone rout
 	// An RPC-style route names its verb, and a route for accounts only can have an account group.
 	assert.deepEqual(namingProblems(['kv', 'bulk'], 'delete', at('POST', '/accounts/{a}/storage/kv/namespaces/{n}/bulk/delete')), []);
 	assert.deepEqual(namingProblems(['intel', 'permissions'], 'delete', at('PUT', '/accounts/{a}/intel/permissions/remove')), []);
+	assert.deepEqual(namingProblems(['assets', 'multipart'], 'delete', at('POST', '/accounts/{a}/assets/multipart/abort', false, json)), []);
 	assert.deepEqual(namingProblems(['dns', 'account-settings'], 'get', at('GET', '/accounts/{a}/dns_settings')), []);
 	assert.deepEqual(namingProblems(['logpush', 'jobs'], 'list', at('GET', `${aoz}/logpush/jobs`, true)), []);
 	assert.deepEqual(namingProblems(['rulesets', 'rules'], 'edit', at('PATCH', `${aoz}/rulesets/{r}/rules/{id}`, true)), []);
+	assert.deepEqual(namingProblems(['super-slurper', 'jobs'], 'delete', at('PUT', '/accounts/{a}/slurper/jobs/{j}/abort')), [
+		'its name says a verb its HTTP method does not do',
+	]);
 	// A read by POST whose body says what to read, as a search or a bulk get does.
 	assert.deepEqual(namingProblems(['ai-audit', 'robots'], 'bulk-get', at('POST', '/zones/{z}/ai-audit/robots/bulk', false, json)), []);
 	assert.deepEqual(namingProblems(['cloudforce-one', 'requests'], 'list', at('POST', '/accounts/{a}/cloudforce-one/requests', false, json)), []);

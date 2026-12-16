@@ -12,3 +12,12 @@
   `pay-per-use.publishers.list` and `pay-per-use.enabled-publishers.list` at `result.cursor`. Letting `next` point
   into `result` too, in the runtime and in the inference, would page them. Raised in review on 2026-12-08, on spec
   `8cca8c91`.
+- **Show the OAuth scopes an operation takes.** Doc comments list its API token permissions, from `x-api-token-group`,
+  but not its OAuth scopes, which the spec lists as `x-forge-oauth-scopes`, such as `logs.write` and
+  `observability.write` for a zone's `logpush.jobs.list`. 2,930 of the 3,415 generated operations list their own. 130 of
+  the 134 that take an account or a zone have them only on the copies for one account and one zone, where 95 differ by
+  scope, as `account-logs.write` and `logs.write` do, so `permissionsOfCopies` in `generator/prepare.ts` would carry
+  them over as it does token permissions. Aliases need the key in `OPERATION_EXTENSIONS`. The other 355 list none, and
+  should show nothing rather than that none is needed. That any one scope is enough is read from lists such as
+  `dns.read` and `dns.write` on a GET, so check it live before the comment says so. Asked for on 2026-12-16, on spec
+  `135328df`.

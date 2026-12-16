@@ -451,7 +451,7 @@ export type Aud2 = string;
 
 /** Azure AD */
 export type AzureAD = IdentityProvider & ({
-	config?: GenericOauthConfig & CustomClaimsSupport & ({
+	config?: GenericOauthConfig & OidcScopesSupport & CustomClaimsSupport & ({
 		/** Should Cloudflare try to load authentication contexts from your account */
 		conditional_access_enabled?: boolean;
 		/** Your Azure directory uuid */
@@ -465,7 +465,7 @@ export type AzureAD = IdentityProvider & ({
 
 /** Azure AD */
 export type AzureADInput = IdentityProviderInput & ({
-	config?: GenericOauthConfig & CustomClaimsSupport & ({
+	config?: GenericOauthConfig & OidcScopesSupport & CustomClaimsSupport & ({
 		/** Should Cloudflare try to load authentication contexts from your account */
 		conditional_access_enabled?: boolean;
 		/** Your Azure directory uuid */
@@ -481,6 +481,8 @@ export type AzureADInput = IdentityProviderInput & ({
 export type BookmarkProps = {
 	/** Displays the application in the App Launcher. */
 	app_launcher_visible?: AppLauncherVisible;
+	/** The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account. */
+	assertion_alg?: AssertionAlg;
 	/** The URL or domain of the bookmark. */
 	domain?: string;
 	/** The image URL for the logo shown in the App Launcher dashboard. */
@@ -494,7 +496,7 @@ export type BookmarkProps = {
 
 /** Centrify */
 export type Centrify = IdentityProvider & ({
-	config?: GenericOauthConfig & CustomClaimsSupport & {
+	config?: GenericOauthConfig & OidcScopesSupport & CustomClaimsSupport & {
 		/** Your centrify account url */
 		centrify_account?: string;
 		/** Your centrify app id */
@@ -504,7 +506,7 @@ export type Centrify = IdentityProvider & ({
 
 /** Centrify */
 export type CentrifyInput = IdentityProviderInput & ({
-	config?: GenericOauthConfig & CustomClaimsSupport & {
+	config?: GenericOauthConfig & OidcScopesSupport & CustomClaimsSupport & {
 		/** Your centrify account url */
 		centrify_account?: string;
 		/** Your centrify app id */
@@ -765,7 +767,7 @@ export type Oidc = IdentityProvider & ({
 		certs_url?: string;
 		/** Enable Proof Key for Code Exchange (PKCE) */
 		pkce_enabled?: boolean;
-		/** OAuth scopes */
+		/** OAuth scopes. If omitted or empty, defaults to openid, email, and profile. If the list includes openid, it is stored exactly as sent, so email and profile may be removed. If the list does not include openid, openid, email, and profile are added. Removing email requires the identity provider to still return an email claim in the id_token, or email_claim_name to be set. */
 		scopes?: string[];
 		/** The token_endpoint URL of your IdP. Updates that change its origin (scheme, host, or port) require client_secret in the request. Path-only changes do not require client_secret. */
 		token_url?: string;
@@ -781,7 +783,7 @@ export type OidcInput = IdentityProviderInput & ({
 		certs_url?: string;
 		/** Enable Proof Key for Code Exchange (PKCE) */
 		pkce_enabled?: boolean;
-		/** OAuth scopes */
+		/** OAuth scopes. If omitted or empty, defaults to openid, email, and profile. If the list includes openid, it is stored exactly as sent, so email and profile may be removed. If the list does not include openid, openid, email, and profile are added. Removing email requires the identity provider to still return an email claim in the id_token, or email_claim_name to be set. */
 		scopes?: string[];
 		/** The token_endpoint URL of your IdP. Updates that change its origin (scheme, host, or port) require client_secret in the request. Path-only changes do not require client_secret. */
 		token_url?: string;
@@ -948,6 +950,8 @@ export type Identifier = string;
 
 /** Infrastructure Application */
 export type InfraProps = ({
+	/** The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account. */
+	assertion_alg?: AssertionAlg;
 	/** Configures multi-factor authentication (MFA) settings for infrastructure applications. */
 	mfa_config?: InfraMfaConfig;
 	/** The name of the application. */
@@ -1029,6 +1033,8 @@ export type McpProps = {
 	allow_authenticate_via_warp?: AllowAuthenticateViaWarp2;
 	/** The identity providers your users can select when connecting to this application. Defaults to all IdPs configured in your account. */
 	allowed_idps?: AllowedIdps;
+	/** The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account. */
+	assertion_alg?: AssertionAlg;
 	/** When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps. */
 	auto_redirect_to_identity?: AutoRedirectToIdentity2;
 	/** The custom error message shown to a user when they are denied access to the application. */
@@ -1068,6 +1074,8 @@ export type McpPortalProps = {
 	allow_authenticate_via_warp?: AllowAuthenticateViaWarp2;
 	/** The identity providers your users can select when connecting to this application. Defaults to all IdPs configured in your account. */
 	allowed_idps?: AllowedIdps;
+	/** The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account. */
+	assertion_alg?: AssertionAlg;
 	/** When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps. */
 	auto_redirect_to_identity?: AutoRedirectToIdentity2;
 	/** The custom error message shown to a user when they are denied access to the application. */
@@ -1289,7 +1297,7 @@ export type OidcSaasApp = {
 
 /** Okta */
 export type Okta = IdentityProvider & ({
-	config?: GenericOauthConfig & CustomClaimsSupport & {
+	config?: GenericOauthConfig & OidcScopesSupport & CustomClaimsSupport & {
 		/** Your okta authorization server id */
 		authorization_server_id?: string;
 		/** Your okta account url */
@@ -1299,7 +1307,7 @@ export type Okta = IdentityProvider & ({
 
 /** Okta */
 export type OktaInput = IdentityProviderInput & ({
-	config?: GenericOauthConfig & CustomClaimsSupport & {
+	config?: GenericOauthConfig & OidcScopesSupport & CustomClaimsSupport & {
 		/** Your okta authorization server id */
 		authorization_server_id?: string;
 		/** Your okta account url */
@@ -1325,7 +1333,7 @@ export type OnetimepinInput = IdentityProviderInput & {
 
 /** OneLogin */
 export type Onelogin = IdentityProvider & ({
-	config?: GenericOauthConfig & CustomClaimsSupport & {
+	config?: GenericOauthConfig & OidcScopesSupport & CustomClaimsSupport & {
 		/** Your OneLogin account url */
 		onelogin_account?: string;
 	};
@@ -1333,7 +1341,7 @@ export type Onelogin = IdentityProvider & ({
 
 /** OneLogin */
 export type OneloginInput = IdentityProviderInput & ({
-	config?: GenericOauthConfig & CustomClaimsSupport & {
+	config?: GenericOauthConfig & OidcScopesSupport & CustomClaimsSupport & {
 		/** Your OneLogin account url */
 		onelogin_account?: string;
 	};
@@ -1361,7 +1369,7 @@ export type PasskeysInput = IdentityProviderInput & {
 
 /** PingOne */
 export type Pingone = IdentityProvider & ({
-	config?: GenericOauthConfig & CustomClaimsSupport & {
+	config?: GenericOauthConfig & OidcScopesSupport & CustomClaimsSupport & {
 		/** Your PingOne environment identifier */
 		ping_env_id?: string;
 	};
@@ -1369,7 +1377,7 @@ export type Pingone = IdentityProvider & ({
 
 /** PingOne */
 export type PingoneInput = IdentityProviderInput & ({
-	config?: GenericOauthConfig & CustomClaimsSupport & {
+	config?: GenericOauthConfig & OidcScopesSupport & CustomClaimsSupport & {
 		/** Your PingOne environment identifier */
 		ping_env_id?: string;
 	};
@@ -1475,6 +1483,8 @@ export type SaasProps = {
 	allowed_idps?: AllowedIdps;
 	/** Displays the application in the App Launcher. */
 	app_launcher_visible?: AppLauncherVisible;
+	/** The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account. */
+	assertion_alg?: AssertionAlg;
 	/** When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps. */
 	auto_redirect_to_identity?: AutoRedirectToIdentity2;
 	/** The custom pages that will be displayed when applicable for this application */
@@ -1508,6 +1518,8 @@ export type SelfHostedProps = {
 	allowed_idps?: AllowedIdps;
 	/** Displays the application in the App Launcher. */
 	app_launcher_visible?: AppLauncherVisible;
+	/** The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account. */
+	assertion_alg?: AssertionAlg;
 	/** When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps. */
 	auto_redirect_to_identity?: AutoRedirectToIdentity2;
 	cors_headers?: CorsHeaders;
@@ -1660,6 +1672,9 @@ export type PolicyResolutionAccountId = string;
 
 /** The action Access will take if a user matches this policy. Infrastructure application policies can only use the Allow action. */
 export type Decision = "allow" | "deny" | "non_identity" | "bypass";
+
+/** The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account. */
+export type AssertionAlg = "RS256" | "ML-DSA-44";
 
 /** The amount of time a user seat is inactive before it expires. When the user seat exceeds the set time of inactivity, the user is removed as an active seat and no longer counts against your Teams seat count.  Minimum value for this setting is 1 month (730h). Must be in the format `300ms` or `2h45m`. Valid time units are: `ns`, `us` (or `µs`), `ms`, `s`, `m`, `h`. */
 export type UserSeatExpirationInactiveTime = string;
@@ -2393,6 +2408,8 @@ export type EndUserWorkerDestination = {
 export type FeatureAppProps = {
 	/** The identity providers your users can select when connecting to this application. Defaults to all IdPs configured in your account. */
 	allowed_idps?: AllowedIdps;
+	/** The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account. */
+	assertion_alg?: AssertionAlg;
 	/** When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps. */
 	auto_redirect_to_identity?: AutoRedirectToIdentity2;
 	/** The custom URL a user is redirected to when they are denied access to the application when failing identity-based rules. */
@@ -2676,6 +2693,11 @@ export type LoginDesign = {
 	logo_path?: string;
 	/** The text color on your login page. */
 	text_color?: string;
+};
+
+export type OidcScopesSupport = {
+	/** OAuth scopes to request. If omitted or empty, Cloudflare requests the default scopes for this identity provider. If set, the list must include openid and is used exactly as sent, so email and profile may be removed. Removing email requires the identity provider to still return an email claim in the id_token, or email_claim_name to be set. */
+	scopes?: string[];
 };
 
 export type Organizations = {

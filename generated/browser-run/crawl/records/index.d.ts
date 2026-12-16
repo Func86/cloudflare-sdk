@@ -10,9 +10,9 @@ export type GetRequest = {
 	/** Crawl record ID. */
 	record_id: number | string;
 	/** Crawl output format to download. */
-	format: "html" | "markdown" | "json";
+	format: "html" | "markdown" | "json" | "links" | "screenshot" | "pdf" | "scrape" | "accessibilityTree";
 };
-export type GetResult = { [key: string]: $brapi.CrawlJsonValue } | $brapi.CrawlJsonValue[] | string;
+export type GetResult = { [key: string]: $brapi.CrawlJsonValue } | $brapi.CrawlJsonValue[] | Uint8Array | string;
 /**
  * Get crawl record asset.
  *

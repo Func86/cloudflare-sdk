@@ -47,6 +47,26 @@ test('each paginated operation names the array the API really sends', () => {
 	assert.deepEqual(pageOf('workers.legacy.scripts.versions.list'), { kind: 'page', items: 'items' });
 });
 
+test("a device profile's whole list, which the API sends without a page, is walked once", async () => {
+	for (const profile of ['default', 'custom']) {
+		for (const list of ['excludes', 'includes', 'fallback-domains']) {
+			assert.deepEqual(pageOf(`zero-trust.devices.profiles.${profile}.${list}.get`), { kind: 'page' });
+		}
+	}
+	const { get } = (await import('../generated/zero-trust/devices/profiles/custom/excludes/index.js')) as unknown as {
+		get: PagedOperation<Record<string, unknown>, unknown, unknown>;
+	};
+	// As sent live: the page size is the list's own, though a page asked for by number has 30.
+	const entries = Array.from({ length: 35 }, (_, index) => ({ address: `192.0.2.${index}/32` }));
+	const { cf, urls } = client(() => Response.json({ success: true, errors: [], result: entries, result_info: { page: 1, per_page: 35, count: 35, total_count: 35 } }));
+	const walked: unknown[] = [];
+	for await (const entry of cf.paginate(get, { account_id: 'a', policy_id: 'p' })) {
+		walked.push(entry);
+	}
+	assert.deepEqual(walked, entries);
+	assert.equal(urls.length, 1);
+});
+
 test('an override names an array that is further down than the shape is read', () => {
 	assert.deepEqual(pageOf('d1.insights.recommendations'), {
 		kind: 'cursor',
@@ -418,8 +438,8 @@ test('a screenshot comes back byte for byte', async () => {
 	assert.deepEqual(accepts, ['*/*']);
 });
 
-test('a crawl record is parsed as JSON or read as text, by its content type', async () => {
-	assert.deepEqual(byId.get('browser-run.crawl.records.get')?.alternatives, ['text']);
+test('a crawl record is parsed as JSON, or read as text or bytes, by its content type', async () => {
+	assert.deepEqual(byId.get('browser-run.crawl.records.get')?.alternatives, ['bytes', 'text']);
 	const { get } = (await import('../generated/browser-run/crawl/records/index.js')) as unknown as {
 		get: Operation<Record<string, unknown>, unknown>;
 	};
@@ -434,6 +454,10 @@ test('a crawl record is parsed as JSON or read as text, by its content type', as
 	// An extraction that gives no object or array comes as text, even where it reads as JSON.
 	const bare = client(() => new Response('1', { headers: { 'content-type': 'text/plain; charset=utf-8' } }));
 	assert.equal(await bare.cf.send(get, { ...request, format: 'json' }), '1');
+	const pdf = new Uint8Array([0x25, 0x50, 0x44, 0x46, 0xff]);
+	const binary = client(() => new Response(pdf, { headers: { 'content-type': 'application/pdf' } }));
+	assert.deepEqual(await binary.cf.send(get, { ...request, format: 'pdf' }), pdf);
+	assert.deepEqual(binary.accepts, ['*/*']);
 });
 
 test('a result beside other data is part of a bare response, and a lone result is still an envelope', async () => {

@@ -21,6 +21,10 @@ export type CreateRequest = {
 			allowedDomainSets?: string[];
 			/** Hostname patterns, max 50. Supports exact hosts (example.com) or a single * wildcard anywhere. Prefer *.example.com (subdomain wildcard) over *example.com (prefix wildcard) to avoid matching overbroad lookalikes like evilexample.com. */
 			allowedDomains?: string[];
+			/** Max 4 entries, same format as allowedDomainSets. Every hostname they list is blocked, as if it were in deniedDomains. */
+			deniedDomainSets?: string[];
+			/** Hostname patterns to block, max 50, same syntax as allowedDomains. Takes precedence over allowedDomains and allowedDomainSets. On its own, every other hostname stays allowed, and WebRTC UDP traffic is not blocked: only allowedDomains turns off non-proxied UDP. An entry may not also appear in allowedDomains. */
+			deniedDomains?: string[];
 		};
 	};
 };

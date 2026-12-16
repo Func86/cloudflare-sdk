@@ -60,9 +60,13 @@ export type CreateRequest = {
 		crawlPurposes?: ("search" | "ai-input" | "ai-train")[];
 		/** Maximum number of levels deep the crawler will traverse from the starting URL. */
 		depth?: number;
+		/** CSS selectors to extract when `formats` includes `scrape`. */
+		elements?: {
+			selector: string;
+		}[];
 		emulateMediaType?: string;
-		/** Formats to return. Default is `html`. */
-		formats?: ("html" | "markdown" | "json")[];
+		/** Formats to return. Default is `html`. `links` returns the links found on the page that the crawler can follow. Browser captures (screenshot, pdf, scrape, accessibilityTree) require `render`. */
+		formats?: ("html" | "markdown" | "json" | "links" | "screenshot" | "pdf" | "scrape" | "accessibilityTree")[];
 		/** Check [options](https://pptr.dev/api/puppeteer.gotooptions). */
 		gotoOptions?: {
 			referer?: string;
@@ -70,6 +74,7 @@ export type CreateRequest = {
 			timeout?: number;
 			waitUntil?: ("load" | "domcontentloaded" | "networkidle0" | "networkidle2")[] | "load" | "domcontentloaded" | "networkidle0" | "networkidle2";
 		};
+		interestingOnly?: boolean;
 		/** Options for JSON extraction. */
 		jsonOptions?: {
 			/** Optional list of custom AI models to use for the request. The models will be tried in the order provided, and in case a model returns an error, the next one will be used as fallback. */
@@ -103,12 +108,70 @@ export type CreateRequest = {
 			/** Include links to subdomains in the crawl job. This option is ignored if includeExternalLinks is true. */
 			includeSubdomains?: boolean;
 		};
+		pdfOptions?: {
+			/** Whether to show the header and footer. */
+			displayHeaderFooter?: boolean;
+			/** HTML template for the print footer. */
+			footerTemplate?: string;
+			/** Paper format. Takes priority over width and height if set. */
+			format?: "letter" | "legal" | "tabloid" | "ledger" | "a0" | "a1" | "a2" | "a3" | "a4" | "a5" | "a6";
+			/** HTML template for the print header. */
+			headerTemplate?: string;
+			/** Sets the height of paper. Can be a number or string with unit. */
+			height?: string | number;
+			/** Whether to print in landscape orientation. */
+			landscape?: boolean;
+			/** Set the PDF margins. Useful when setting header and footer. */
+			margin?: {
+				bottom?: string | number;
+				left?: string | number;
+				right?: string | number;
+				top?: string | number;
+			};
+			/** Hides default white background and allows generating pdfs with transparency. */
+			omitBackground?: boolean;
+			/** Generate document outline. */
+			outline?: boolean;
+			/** Paper ranges to print, e.g. '1-5, 8, 11-13'. */
+			pageRanges?: string;
+			/** Give CSS @page size priority over other size declarations. */
+			preferCSSPageSize?: boolean;
+			/** Set to true to print background graphics. */
+			printBackground?: boolean;
+			/** Scales the rendering of the web page. Amount must be between 0.1 and 2. */
+			scale?: number;
+			/** Generate tagged (accessible) PDF. */
+			tagged?: boolean;
+			/** Timeout in milliseconds. */
+			timeout?: number;
+			/** Sets the width of paper. Can be a number or string with unit. */
+			width?: string | number;
+		};
 		/** Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'. */
 		rejectRequestPattern?: string[];
 		/** Block undesired requests that match the provided resource types, eg. 'image' or 'script'. */
 		rejectResourceTypes?: ("document" | "stylesheet" | "image" | "media" | "font" | "script" | "texttrack" | "xhr" | "fetch" | "prefetch" | "eventsource" | "websocket" | "manifest" | "signedexchange" | "ping" | "cspviolationreport" | "preflight" | "other")[];
 		/** Whether to render the page or fetch static content. True by default. */
 		render?: true;
+		root?: string;
+		screenshotOptions?: {
+			captureBeyondViewport?: boolean;
+			clip?: {
+				height: number;
+				scale?: number;
+				width: number;
+				x: number;
+				y: number;
+			};
+			fromSurface?: boolean;
+			fullPage?: boolean;
+			omitBackground?: boolean;
+			optimizeForSpeed?: boolean;
+			quality?: number;
+			type?: "png" | "jpeg" | "webp";
+		};
+		scrollPage?: boolean;
+		selector?: string;
 		setExtraHTTPHeaders?: { [key: string]: string };
 		setJavaScriptEnabled?: boolean;
 		/** Source of links to crawl. 'sitemaps' - only crawl URLs from sitemaps, 'links' - only crawl URLs scraped from pages, 'all' - crawl both sitemap and scraped links (default). */
@@ -140,8 +203,8 @@ export type CreateRequest = {
 		crawlPurposes?: ("search" | "ai-input" | "ai-train")[];
 		/** Maximum number of levels deep the crawler will traverse from the starting URL. */
 		depth?: number;
-		/** Formats to return. Default is `html`. */
-		formats?: ("html" | "markdown" | "json")[];
+		/** Formats to return. Default is `html`. `links` returns the links found on the page that the crawler can follow. */
+		formats?: ("html" | "markdown" | "json" | "links")[];
 		/** Options for JSON extraction. */
 		jsonOptions?: {
 			/** Optional list of custom AI models to use for the request. The models will be tried in the order provided, and in case a model returns an error, the next one will be used as fallback. */
@@ -244,12 +307,15 @@ export type GetResult = {
 	id: string;
 	/** List of crawl job records. */
 	records: ({
+		accessibilityTree?: $brapi.SerializedAXNode | null;
 		/** HTML content of the crawled URL. Null if unreadable or too large to inline. */
 		html?: string | null;
 		/** Record ID within the crawl job. */
 		id: number;
 		/** JSON of the content of the crawled URL, or the raw text if it is not an object or array. Null if unreadable or too large to inline. */
 		json?: { [key: string]: $brapi.CrawlJsonValue } | $brapi.CrawlJsonValue[] | string | null;
+		/** Links found on the page that the crawler can follow. Null if unreadable or too large to inline. */
+		links?: string[] | null;
 		/** Markdown of the content of the crawled URL. Null if unreadable or too large to inline. */
 		markdown?: string | null;
 		/** Absent for urls that never reached a fetch. */
@@ -275,6 +341,36 @@ export type GetResult = {
 		};
 		/** Result of processing the URL. Absent for older records. */
 		outcome?: "success" | "robots_disallowed" | "crawl_purpose_disallowed" | "content_use_disallowed" | "connection_error" | "timeout" | "browser_unavailable" | "format_generation_error" | "unsupported_content_type" | "unclassified_error" | "page_error" | "too_large";
+		/** PDF asset metadata; fetch the binary from GET /crawl/{job_id}/records/{record_id}/pdf. Null if unreadable. */
+		pdf?: {
+			/** MIME type of the stored asset. */
+			contentType: string;
+			/** Size of the stored asset in bytes. */
+			size: number;
+		} | null;
+		/** Elements matched by the requested selectors. */
+		scrape?: {
+			results: {
+				attributes: {
+					name: string;
+					value: string;
+				}[];
+				height?: number;
+				html: string;
+				left: number;
+				text?: string;
+				top: number;
+				width?: number;
+			}[];
+			selector: string;
+		}[] | null;
+		/** Screenshot asset metadata; fetch the binary from GET /crawl/{job_id}/records/{record_id}/screenshot. Null if unreadable. */
+		screenshot?: {
+			/** MIME type of the stored asset. */
+			contentType: string;
+			/** Size of the stored asset in bytes. */
+			size: number;
+		} | null;
 		/** Current status of the crawled URL. */
 		status: "queued" | "errored" | "completed" | "disallowed" | "skipped" | "cancelled";
 		/** Crawled URL. */
