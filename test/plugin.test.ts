@@ -404,7 +404,14 @@ test("request variants print as a union that gives each the others' parameters a
 });
 
 test('a declared 3xx that fetch passes on is noted, and a redirect it follows or a range is not', () => {
-	const response = (status: string, description = '') => ({ status, description, contents: [], json: undefined });
+	const response = (status: string, description = '') => ({
+		status,
+		description,
+		contents: [],
+		json: undefined,
+		extensions: [],
+		extension: () => undefined,
+	});
 	// Sorted by status, as Forge gives them.
 	const errors = [
 		response('300'),

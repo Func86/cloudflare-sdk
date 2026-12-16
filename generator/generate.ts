@@ -35,7 +35,7 @@ async function runForge(document: string, plugin: string, out: string): Promise<
 	const normalize = spawn(process.execPath, [forgeBin, 'normalize', '--leave-old-extensions', '-'], {
 		stdio: ['pipe', 'pipe', 'inherit'],
 	});
-	const forge = spawn(process.execPath, [forgeBin, 'generate', '-', '--target', `wasm://${plugin}`, '--out', out], {
+	const forge = spawn(process.execPath, [forgeBin, 'generate', '--input', '-', '--target', `wasm://${plugin}`, '--out', out], {
 		stdio: ['pipe', 'inherit', 'inherit'],
 	});
 	let transferError: unknown;

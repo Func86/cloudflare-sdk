@@ -520,7 +520,8 @@ Expect to write patches.
   identical across 29,917 fields, and each of the 17 others is explained.
 - Forge 0.3.0 against 0.2.0 on spec `2b2a4d86`, with TypeScript's checker: every type both export is the same, and the
   7 models 0.3.0 writes in place are no longer exported.
-- Forge 0.4.0 against 0.3.0 on spec `9a5e4d44`: the output is the same, byte for byte.
+- Forge 0.4.0 against 0.3.0 on spec `9a5e4d44`: the output is the same, byte for byte. So is that of 0.5.0 against 0.4.0
+  on spec `bc71a698`.
 - cloudflare/api-schemas at `2b2a4d86`, given the merged routes and names of Forge's release of it, generates the same
   3,312 operations as that release. Types differ where the release cut a recursive type short, dropped an `enum: [""]`,
   or wrote a model in place.
@@ -580,7 +581,7 @@ Expect to write patches.
 
 ## Forge dependencies
 
-Forge is early. Its plugin interface is pre-1.0 (WIT 0.5.0), and it says breaking changes will bump the minor version.
+Forge is early. Its plugin interface is pre-1.0 (WIT 0.6.0), and it says breaking changes will bump the minor version.
 Pinning an exact version means nothing moves until the pin does, and a change in the spec's extensions reaches this code
 through `forge normalize`. Aliases replace the name they rename, so the output has `o11y.agents.traces` and not
 `observability.agents.traces`, as cf does.
