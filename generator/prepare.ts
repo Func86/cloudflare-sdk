@@ -13,9 +13,11 @@ import {
 	type OperationRename,
 	PAGINATION_OVERRIDES,
 	REQUEST_VARIANTS,
+	SPEC_PATCHES,
+	type SpecPatch,
 	UNNAMED_OPERATIONS,
 } from './patches.ts';
-import { ACCESS_LISTS, LITERAL_SLASHES, OPERATION_EXTENSIONS, type OpenApiDocument, type Schema, Spec } from './spec.ts';
+import { ACCESS_LISTS, LITERAL_SLASHES, OPERATION_EXTENSIONS, type OpenApiDocument, pointerParts, type Schema, Spec } from './spec.ts';
 
 const HTTP_METHODS = ['get', 'put', 'post', 'delete', 'patch', 'head', 'options', 'trace'] as const;
 const SDK_AUDIENCE = 'sdk';
@@ -899,12 +901,67 @@ export function checkRequestVariants(doc: OpenApiDocument, keys: readonly string
 	}
 }
 
+/**
+ * Stops generation when a patch is for an operation that isn't generated, or a component that no
+ * generated one uses. When a route or a model is replaced, the old one can stay in the document
+ * with its defect, so the patch still applies there, and the new one goes without it. A patch of a
+ * path item, or of what its operations share, needs one of them generated. One whose pointer names
+ * no component, as it adds or reads several, isn't checked. Run it after `selectOperations`.
+ */
+export function checkPatches(doc: OpenApiDocument, patches: readonly Pick<SpecPatch, 'id' | 'pointer'>[] = SPEC_PATCHES): void {
+	const used = componentsUsed(doc);
+	const stale = patches.filter(({ pointer }) => {
+		const [root, first = '', second] = pointerParts(pointer);
+		if (root === 'components') {
+			return second !== undefined && !used.has(`${first}/${second}`);
+		}
+		// Any other key, such as the `parameters` they share, is the path item's.
+		const own = HTTP_METHODS.find((verb) => verb === second);
+		return (own === undefined ? HTTP_METHODS : [own]).every((verb) => !isGenerated(doc.paths[first]?.[verb]));
+	});
+	if (stale.length > 0) {
+		throw new Error(
+			`These spec patches are for operations that aren't generated, or components that no generated one uses, so check where the spec has each now, and move or remove it: ${stale.map(({ id, pointer }) => `${id} (${pointerParts(pointer).slice(1, 3).join(' ')})`).join(', ')}`,
+		);
+	}
+}
+
+/** The components that generated operations use, through others too, each as `schemas/Name`. */
+function componentsUsed(doc: OpenApiDocument): ReadonlySet<string> {
+	const used = new Set<string>();
+	const queue: unknown[] = Object.values<Schema>(doc.paths).flatMap((pathItem) => {
+		const generated = HTTP_METHODS.map((verb): unknown => pathItem[verb]).filter((operation) => isGenerated(operation as Schema | undefined));
+		return generated.length > 0 ? [pathItem['parameters'], ...generated] : [];
+	});
+	const collect = (node: unknown): void => {
+		// A `$ref`, or an entry of a discriminator's mapping.
+		if (typeof node === 'string' && node.startsWith('#/components/')) {
+			const [, kind = '', name = ''] = pointerParts(node);
+			if (!used.has(`${kind}/${name}`)) {
+				used.add(`${kind}/${name}`);
+				queue.push(doc.components[kind]?.[name]);
+			}
+		} else if (typeof node === 'object' && node !== null) {
+			Object.values(node).forEach(collect);
+		}
+	};
+	// It grows as components are found.
+	for (const node of queue) {
+		collect(node);
+	}
+	return used;
+}
+
+/** Whether an operation is generated, once `selectOperations` has run. */
+function isGenerated(operation: Schema | undefined): boolean {
+	return operation !== undefined && operation['x-fern-ignore'] !== true;
+}
+
 /** The keys, as `METHOD /path`, of operations that aren't generated. */
 function ungenerated(doc: OpenApiDocument, keys: readonly string[]): string[] {
 	return keys.filter((key) => {
 		const [method = '', route = ''] = key.split(' ');
-		const operation: Schema | undefined = doc.paths[route]?.[method.toLowerCase()];
-		return !operation || operation['x-fern-ignore'] === true;
+		return !isGenerated(doc.paths[route]?.[method.toLowerCase()]);
 	});
 }
 
@@ -960,6 +1017,7 @@ export function prepare(doc: OpenApiDocument): Prepared {
 	foldNativeKeys(doc);
 	applyPatches(doc);
 	const skipped = selectOperations(doc);
+	checkPatches(doc);
 	checkPaginationOverrides(doc);
 	checkDryRuns(doc);
 	checkRequestVariants(doc);

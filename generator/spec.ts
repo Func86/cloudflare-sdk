@@ -49,11 +49,18 @@ export const OPERATION_EXTENSIONS = [
 	'x-stainless-deprecation-message',
 ] as const;
 
+/** The parts of a JSON pointer, as `#/a/b` or `/a/b`. */
+export function pointerParts(pointer: string): string[] {
+	return pointer
+		.replace(/^#?\//, '')
+		.split('/')
+		.map((part) => part.replaceAll('~1', '/').replaceAll('~0', '~'));
+}
+
 /** Reads the node at a JSON pointer, as `#/a/b` or `/a/b`. */
 export function pointerGet(doc: unknown, pointer: string): unknown {
 	let current = doc;
-	for (const raw of pointer.replace(/^#?\//, '').split('/')) {
-		const part = raw.replaceAll('~1', '/').replaceAll('~0', '~');
+	for (const part of pointerParts(pointer)) {
 		if (typeof current !== 'object' || current === null) {
 			return undefined;
 		}

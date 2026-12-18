@@ -297,27 +297,29 @@ of a bump stays by hand: the CHANGELOG, the patches and notes the changes touch,
 - **A numeric path parameter takes a number or its text.** Other path parameters are strings, whatever model names them,
   but the 61 declared as integers or numbers, such as a Logpush `job_id`, also take the number the API sends as the ID.
   Text keeps an int64 above 2^53, or a decimal such as a Magic connector event's timestamp, exact.
-- **Spec patches expire.** A patch whose defect has gone stops generation, so an upstream fix retires it. So does a
-  pagination override whose operation is gone, now states its own pagination, or no longer has the page parameter, the
-  array or a cursor it names. So does a `REQUEST_VARIANTS` entry whose operation isn't generated, or that names a
-  parameter it doesn't take, leaves out one it requires, or limits an enum to a value or model it doesn't have; that
-  gives a body that isn't one of the body's alternatives, or one beside an exclusive body; or whose scopes or bodies
-  only some variants have, or that scopes one side only. Besides those described elsewhere, patches require each ruleset
-  rule's `action`, which the API rejects a rule without and the spec names as the discriminator, apart from an update
-  that only moves a rule, by its `position` with no field of a rule beside it; take each rule's `action_parameters` from
-  its action alone, as the API refuses any other key; give a header of a `block` rule's `response` or a `serve_error`
-  rule one of `value` and `expression`, and an AI Gateway provider, or an update of one, an `aws_role` or a key, as the
-  API refuses both; require the body of a Cloudforce One upload's part; let a ruleset's `rules` be absent, as an empty
-  ruleset leaves them out, and a device profile's Split Tunnel and Local Domain Fallback lists be `null` where the API
-  sends an empty one so; let `accounts.applications.list` take several `filter`s, as the API reads a repeated one; say
-  that Builds keys builds by the version ID asked for; let a Browser Run script's result hold nested arrays; type the
-  JSON of a crawl or batch record as the object or array it's parsed to; let a Worker's Google Cloud credential have no
-  `service_account` or `scopes`, unless it has a `subject` to act as; make an Access target in a request have an `ip`,
-  unless it's a `hostname` target, which has none; add the 3 fields a Logpush job has undeclared and stop a listed job
-  from being `null`; require the `notificationUrl` of Stream's webhook body, which takes it or the `notification_url`
-  that the spec hides from SDKs; give a patch of a Worker's latest version a body of its own, whose `env` entries can be
-  `null` to remove one binding, as creating a version shares the body; require the `If-Match` that replacing a Browser
-  Isolation watermark needs; let the tags route take a zone's resource types and body, and an Access policy's
+- **Spec patches expire.** A patch whose defect has gone stops generation, so an upstream fix retires it. So does one
+  for an operation that isn't generated, or a model that no generated one uses, as when the spec moves a route and
+  leaves the defect at the old one, where the patch would still apply. So does a pagination override whose operation is
+  gone, now states its own pagination, or no longer has the page parameter, the array or a cursor it names. So does a
+  `REQUEST_VARIANTS` entry whose operation isn't generated, or that names a parameter it doesn't take, leaves out one it
+  requires, or limits an enum to a value or model it doesn't have; that gives a body that isn't one of the body's
+  alternatives, or one beside an exclusive body; or whose scopes or bodies only some variants have, or that scopes one
+  side only. Besides those described elsewhere, patches require each ruleset rule's `action`, which the API rejects a
+  rule without and the spec names as the discriminator, apart from an update that only moves a rule, by its `position`
+  with no field of a rule beside it; take each rule's `action_parameters` from its action alone, as the API refuses any
+  other key; give a header of a `block` rule's `response` or a `serve_error` rule one of `value` and `expression`, and
+  an AI Gateway provider, or an update of one, an `aws_role` or a key, as the API refuses both; require the body of a
+  Cloudforce One upload's part; let a ruleset's `rules` be absent, as an empty ruleset leaves them out, and a device
+  profile's Split Tunnel and Local Domain Fallback lists be `null` where the API sends an empty one so; let
+  `accounts.applications.list` take several `filter`s, as the API reads a repeated one; say that Builds keys builds by
+  the version ID asked for; let a Browser Run script's result hold nested arrays; type the JSON of a crawl or batch
+  record as the object or array it's parsed to; let a Worker's Google Cloud credential have no `service_account` or
+  `scopes`, unless it has a `subject` to act as; make an Access target in a request have an `ip`, unless it's a
+  `hostname` target, which has none; add the 3 fields a Logpush job has undeclared and stop a listed job from being
+  `null`; require the `notificationUrl` of Stream's webhook body, which takes it or the `notification_url` that the spec
+  hides from SDKs; give a patch of a Worker's latest version a body of its own, whose `env` entries can be `null` to
+  remove one binding, as creating a version shares the body; require the `If-Match` that replacing a Browser Isolation
+  watermark needs; let the tags route take a zone's resource types and body, and an Access policy's
   `access_application_id`; let only the GET of a Worker's Image Transformations setting be `null`, for a Worker with
   none of its own, as a PUT answers the setting it stored; make temporary R2 credentials take exactly one of
   `permission` and `actions`, and a device profile's Split Tunnel entry one of `address` and `host`, as the API refuses

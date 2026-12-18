@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import {
 	checkDryRuns,
 	checkPaginationOverrides,
+	checkPatches,
 	checkRequestVariants,
 	foldNativeKeys,
 	giveAliasesExtensions,
@@ -924,6 +925,36 @@ test('a string described as a comma-separated list becomes a list, joined with c
 	const listed = make('Comma-separated list.');
 	joinCommaLists(listed, { 'GET /builds': ['ids'] });
 	assert.throws(() => joinCommaLists(listed, { 'GET /builds': ['ids'] }), stale);
+});
+
+test('a patch for an operation that is not generated, or a component none uses, stops generation', () => {
+	const schema = (name: string): Schema => ({ $ref: `#/components/schemas/${name}` });
+	const doc = document({
+		'/new/{id}': { get: op({ responses: { '200': { $ref: '#/components/responses/One' } } }) },
+		// The old route stays, hidden, with its own model.
+		'/old/{id}': { get: hidden({ requestBody: schema('Old') }) },
+		'/some': { get: op(), put: hidden() },
+	});
+	doc.components = {
+		responses: { One: { content: { 'application/json': { schema: schema('Pet') } } } },
+		schemas: {
+			Pet: { oneOf: [], discriminator: { propertyName: 'kind', mapping: { cat: '#/components/schemas/Cat' } } },
+			// A model can have itself.
+			Cat: { properties: { kittens: { type: 'array', items: schema('Cat') } } },
+			Old: { properties: { inner: schema('Inner') } },
+			Inner: {},
+		},
+	};
+	const at = (...pointers: string[]) => pointers.map((pointer) => ({ id: pointer, pointer }));
+	checkPatches(
+		doc,
+		at('/paths/~1new~1{id}/get/responses/200', '/paths/~1new~1{id}/parameters/0', '/paths/~1some', '/components/responses/One', '/components/schemas/Pet', '/components/schemas/Cat/properties', '/components/schemas'),
+	);
+	const stale = at('/paths/~1old~1{id}/get/requestBody', '/paths/~1old~1{id}', '/paths/~1old~1{id}/parameters/0', '/paths/~1some/put', '/paths/~1gone/get', '/components/schemas/Old', '/components/schemas/Inner');
+	for (const patch of stale) {
+		assert.throws(() => checkPatches(doc, [patch]), /aren't generated, or components that no generated one uses/, patch.pointer);
+	}
+	assert.throws(() => checkPatches(doc, [{ id: 'moved', pointer: '/paths/~1old~1{id}/get' }]), /: moved \(\/old\/\{id\} get\)$/);
 });
 
 test('a dry run or request variants that are not generated stop generation, and so does a key given twice', () => {
