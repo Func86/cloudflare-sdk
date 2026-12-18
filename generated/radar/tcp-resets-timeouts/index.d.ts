@@ -75,9 +75,9 @@ export type SummaryResult = {
  *
  * `GET /radar/tcp_resets_timeouts/summary`
  *
- * Token permissions (any one): User Details Write, User Details Read.
+ * Token permissions (any one): Radar Read.
  *
- * OAuth scopes (any one): `user-details.read`, `user-details.write`.
+ * OAuth scopes (any one): `radar.read`.
  */
 export declare const summary: Operation<SummaryRequest, SummaryResult>;
 
@@ -155,8 +155,8 @@ export type TimeseriesGroupsResult = {
  *
  * `GET /radar/tcp_resets_timeouts/timeseries_groups`
  *
- * Token permissions (any one): User Details Write, User Details Read.
+ * Token permissions (any one): Radar Read.
  *
- * OAuth scopes (any one): `user-details.read`, `user-details.write`.
+ * OAuth scopes (any one): `radar.read`.
  */
 export declare const timeseriesGroups: Operation<TimeseriesGroupsRequest, TimeseriesGroupsResult>;

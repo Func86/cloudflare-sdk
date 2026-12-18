@@ -39,11 +39,7 @@ export type CreateResult = {
  *
  * Acquires a browser and returns its session ID and websocket URL. Optionally accepts a JSON body with session guardrails to restrict outbound HTTP/S traffic.
  *
- * `POST /accounts/{account_id}/browser-rendering/devtools/browser`
- *
- * Token permissions (any one): AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
- *
- * OAuth scopes (any one): `browser-rendering.write`, `ai-search.index`, `rag.run`.
+ * `POST /accounts/{account_id}/browser-run/devtools/browser`
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -61,11 +57,7 @@ export type DeleteResult = {
  *
  * Closes an existing browser session.
  *
- * `DELETE /accounts/{account_id}/browser-rendering/devtools/browser/{session_id}`
- *
- * Token permissions (any one): AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
- *
- * OAuth scopes (any one): `browser-rendering.write`, `ai-search.index`, `rag.run`.
+ * `DELETE /accounts/{account_id}/browser-run/devtools/browser/{session_id}`
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -105,11 +97,7 @@ export type ProtocolResult = {
  *
  * Returns the complete Chrome DevTools Protocol schema including all domains, commands, events, and types. This schema describes the entire CDP API surface.
  *
- * `GET /accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/json/protocol`
- *
- * Token permissions (any one): AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
- *
- * OAuth scopes (any one): `browser-rendering.write`, `ai-search.index`, `rag.run`.
+ * `GET /accounts/{account_id}/browser-run/devtools/browser/{session_id}/json/protocol`
  */
 export declare const protocol: Operation<ProtocolRequest, ProtocolResult>;
 
@@ -136,10 +124,6 @@ export type VersionResult = {
 /**
  * Get browser version metadata.
  *
- * `GET /accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/json/version`
- *
- * Token permissions (any one): AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
- *
- * OAuth scopes (any one): `browser-rendering.write`, `ai-search.index`, `rag.run`.
+ * `GET /accounts/{account_id}/browser-run/devtools/browser/{session_id}/json/version`
  */
 export declare const version: Operation<VersionRequest, VersionResult>;

@@ -115,7 +115,7 @@ export type CreateResult = {
 	/** Route outbound MCP traffic through Zero Trust Secure Web Gateway. */
 	secure_web_gateway?: boolean;
 	servers: ({
-		/** Safe subset of auth_credentials surfaced to the dashboard. Includes auth_mode (dcr|manual), has_client_secret, client_secret_version, and the OAuth endpoints + client_id for manual servers. Never includes the secret value. */
+		/** OAuth configuration summary. Server details include the saved public client ID for DCR and CIMD registrations. Manual OAuth configurations can also include endpoint URLs and secret status. */
 		auth_config_summary?: {
 			auth_mode?: "dcr" | "manual";
 			client_secret_version?: number;
@@ -138,6 +138,8 @@ export type CreateResult = {
 		auth_type: "oauth" | "bearer" | "unauthenticated";
 		/** Whether administrative authentication is required before capabilities can be synced. Manual OAuth is user-managed and has no administrative authentication flow. */
 		authentication_status?: "not_required" | "required" | "connected" | "stale" | "manual";
+		/** Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to automatic. */
+		automatic_xaa_enabled?: boolean;
 		created_at?: string;
 		created_by?: string;
 		/** Hide this server's tools and prompts by default. To expose specific capabilities, set enabled: true for them in updated_tools or updated_prompts. */
@@ -206,6 +208,12 @@ export type CreateResult = {
 			/** Availability set on the MCP server. Absent when the server does not set it. */
 			server_enabled?: boolean;
 		}[];
+		/** Time of the last successful XAA discovery for this registration. */
+		xaa_last_checked_at?: string | null;
+		/** Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for automatic or on update to preserve the setting. */
+		xaa_mode?: "automatic" | "allow_unadvertised" | "off";
+		/** Whether the authorization server advertises Cross App Access (XAA) support. */
+		xaa_support?: "unknown" | "advertised" | "not_advertised";
 	})[];
 };
 /**
@@ -297,7 +305,7 @@ export type ListResult = ({
 	/** Route outbound MCP traffic through Zero Trust Secure Web Gateway. */
 	secure_web_gateway?: boolean;
 	servers: ({
-		/** Safe subset of auth_credentials surfaced to the dashboard. Includes auth_mode (dcr|manual), has_client_secret, client_secret_version, and the OAuth endpoints + client_id for manual servers. Never includes the secret value. */
+		/** OAuth configuration summary. Server details include the saved public client ID for DCR and CIMD registrations. Manual OAuth configurations can also include endpoint URLs and secret status. */
 		auth_config_summary?: {
 			auth_mode?: "dcr" | "manual";
 			client_secret_version?: number;
@@ -320,6 +328,8 @@ export type ListResult = ({
 		auth_type: "oauth" | "bearer" | "unauthenticated";
 		/** Whether administrative authentication is required before capabilities can be synced. Manual OAuth is user-managed and has no administrative authentication flow. */
 		authentication_status?: "not_required" | "required" | "connected" | "stale" | "manual";
+		/** Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to automatic. */
+		automatic_xaa_enabled?: boolean;
 		created_at?: string;
 		created_by?: string;
 		/** Hide this server's tools and prompts by default. To expose specific capabilities, set enabled: true for them in updated_tools or updated_prompts. */
@@ -388,6 +398,12 @@ export type ListResult = ({
 			/** Availability set on the MCP server. Absent when the server does not set it. */
 			server_enabled?: boolean;
 		}[];
+		/** Time of the last successful XAA discovery for this registration. */
+		xaa_last_checked_at?: string | null;
+		/** Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for automatic or on update to preserve the setting. */
+		xaa_mode?: "automatic" | "allow_unadvertised" | "off";
+		/** Whether the authorization server advertises Cross App Access (XAA) support. */
+		xaa_support?: "unknown" | "advertised" | "not_advertised";
 	})[];
 })[];
 export type ListItem = RootItem<ListResult>;
@@ -434,7 +450,7 @@ export type ReadResult = {
 	/** Route outbound MCP traffic through Zero Trust Secure Web Gateway. */
 	secure_web_gateway?: boolean;
 	servers: ({
-		/** Safe subset of auth_credentials surfaced to the dashboard. Includes auth_mode (dcr|manual), has_client_secret, client_secret_version, and the OAuth endpoints + client_id for manual servers. Never includes the secret value. */
+		/** OAuth configuration summary. Server details include the saved public client ID for DCR and CIMD registrations. Manual OAuth configurations can also include endpoint URLs and secret status. */
 		auth_config_summary?: {
 			auth_mode?: "dcr" | "manual";
 			client_secret_version?: number;
@@ -457,6 +473,8 @@ export type ReadResult = {
 		auth_type: "oauth" | "bearer" | "unauthenticated";
 		/** Whether administrative authentication is required before capabilities can be synced. Manual OAuth is user-managed and has no administrative authentication flow. */
 		authentication_status?: "not_required" | "required" | "connected" | "stale" | "manual";
+		/** Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to automatic. */
+		automatic_xaa_enabled?: boolean;
 		created_at?: string;
 		created_by?: string;
 		/** Hide this server's tools and prompts by default. To expose specific capabilities, set enabled: true for them in updated_tools or updated_prompts. */
@@ -525,6 +543,12 @@ export type ReadResult = {
 			/** Availability set on the MCP server. Absent when the server does not set it. */
 			server_enabled?: boolean;
 		}[];
+		/** Time of the last successful XAA discovery for this registration. */
+		xaa_last_checked_at?: string | null;
+		/** Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for automatic or on update to preserve the setting. */
+		xaa_mode?: "automatic" | "allow_unadvertised" | "off";
+		/** Whether the authorization server advertises Cross App Access (XAA) support. */
+		xaa_support?: "unknown" | "advertised" | "not_advertised";
 	})[];
 };
 /**
@@ -683,7 +707,7 @@ export type UpdateResult = {
 	/** Route outbound MCP traffic through Zero Trust Secure Web Gateway. */
 	secure_web_gateway?: boolean;
 	servers: ({
-		/** Safe subset of auth_credentials surfaced to the dashboard. Includes auth_mode (dcr|manual), has_client_secret, client_secret_version, and the OAuth endpoints + client_id for manual servers. Never includes the secret value. */
+		/** OAuth configuration summary. Server details include the saved public client ID for DCR and CIMD registrations. Manual OAuth configurations can also include endpoint URLs and secret status. */
 		auth_config_summary?: {
 			auth_mode?: "dcr" | "manual";
 			client_secret_version?: number;
@@ -706,6 +730,8 @@ export type UpdateResult = {
 		auth_type: "oauth" | "bearer" | "unauthenticated";
 		/** Whether administrative authentication is required before capabilities can be synced. Manual OAuth is user-managed and has no administrative authentication flow. */
 		authentication_status?: "not_required" | "required" | "connected" | "stale" | "manual";
+		/** Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to automatic. */
+		automatic_xaa_enabled?: boolean;
 		created_at?: string;
 		created_by?: string;
 		/** Hide this server's tools and prompts by default. To expose specific capabilities, set enabled: true for them in updated_tools or updated_prompts. */
@@ -774,6 +800,12 @@ export type UpdateResult = {
 			/** Availability set on the MCP server. Absent when the server does not set it. */
 			server_enabled?: boolean;
 		}[];
+		/** Time of the last successful XAA discovery for this registration. */
+		xaa_last_checked_at?: string | null;
+		/** Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for automatic or on update to preserve the setting. */
+		xaa_mode?: "automatic" | "allow_unadvertised" | "off";
+		/** Whether the authorization server advertises Cross App Access (XAA) support. */
+		xaa_support?: "unknown" | "advertised" | "not_advertised";
 	})[];
 };
 /**

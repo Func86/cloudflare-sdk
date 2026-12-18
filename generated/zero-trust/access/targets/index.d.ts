@@ -5,22 +5,7 @@ import type * as $infra from "../../../_types/infra.js";
 export type BulkCreateRequest = {
 	/** Account identifier */
 	account_id: string;
-	body: ({
-		/**
-		 * A non-unique field that refers to a target. Case insensitive, maximum
-		 * length of 255 characters, supports the use of special characters dash
-		 * and period, does not support spaces, and must start and end with an
-		 * alphanumeric character.
-		 */
-		hostname: string;
-		/** The IPv4/IPv6 address that identifies where to reach a target */
-		ip: $infra.IPInfo;
-		/**
-		 * Optional tags to associate with the target. Keys and values are
-		 * user-defined strings.
-		 */
-		tags?: { [key: string]: string } | null;
-	})[];
+	body: $infra.TargetRequest[];
 };
 export type BulkCreateResult = $infra.TargetArray;
 /**
@@ -56,22 +41,7 @@ export declare const bulkReplaceTags: Operation<BulkReplaceTagsRequest, BulkRepl
 export type CreateRequest = {
 	/** Account identifier */
 	account_id: string;
-	body: {
-		/**
-		 * A non-unique field that refers to a target. Case insensitive, maximum
-		 * length of 255 characters, supports the use of special characters dash
-		 * and period, does not support spaces, and must start and end with an
-		 * alphanumeric character.
-		 */
-		hostname: string;
-		/** The IPv4/IPv6 address that identifies where to reach a target */
-		ip: $infra.IPInfo;
-		/**
-		 * Optional tags to associate with the target. Keys and values are
-		 * user-defined strings.
-		 */
-		tags?: { [key: string]: string } | null;
-	};
+	body: $infra.TargetRequest;
 };
 export type CreateResult = $infra.Target;
 /**
@@ -191,6 +161,16 @@ export type ListRequest = {
 	 * Key and value must both be non-empty; `tag=:value` and `tag=key:` return 400.
 	 */
 	tag?: string[];
+	/** Filters by target type: `ip`, `hostname`, or `all` (the default). */
+	target_type?: "ip" | "hostname" | "all" | null;
+	/**
+	 * Filters for targets whose hostname is this name or one of its
+	 * subdomains, on label boundaries (`acme.com` matches `acme.com` and
+	 * `ssh.acme.com`, not `notacme.com`). Matches the hostnames of hostname
+	 * targets and the hostname labels of IP targets; combine it with
+	 * `target_type=hostname` to list only hostname targets.
+	 */
+	hostname_suffix?: string | null;
 	/** Current page in the response */
 	page?: number;
 	/** Max amount of entries returned per page */
@@ -221,22 +201,7 @@ export type UpdateRequest = {
 	account_id: string;
 	/** Target identifier */
 	target_id: string;
-	body: {
-		/**
-		 * A non-unique field that refers to a target. Case insensitive, maximum
-		 * length of 255 characters, supports the use of special characters dash
-		 * and period, does not support spaces, and must start and end with an
-		 * alphanumeric character.
-		 */
-		hostname: string;
-		/** The IPv4/IPv6 address that identifies where to reach a target */
-		ip: $infra.IPInfo;
-		/**
-		 * Optional tags to associate with the target. Keys and values are
-		 * user-defined strings.
-		 */
-		tags?: { [key: string]: string } | null;
-	};
+	body: $infra.TargetRequest;
 };
 export type UpdateResult = $infra.Target;
 /**

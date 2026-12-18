@@ -42,8 +42,8 @@ export type PrefixesResult = {
  *
  * `GET /radar/bgp/top/prefixes`
  *
- * Token permissions (any one): User Details Write, User Details Read.
+ * Token permissions (any one): Radar Read.
  *
- * OAuth scopes (any one): `user-details.read`, `user-details.write`.
+ * OAuth scopes (any one): `radar.read`.
  */
 export declare const prefixes: Operation<PrefixesRequest, PrefixesResult>;

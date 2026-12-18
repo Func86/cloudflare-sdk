@@ -26,52 +26,11 @@ export type BatchTenantNodesInputBody = {
 	updates: TenantNodeBatchUpdate[];
 };
 
-export type BundleCategory = {
-	children?: BundleCategory[];
-	definitions: BundleDefinition[];
-	description?: string;
-	id: string;
-	key: string;
-	kind: string;
-	legacy_id?: number;
-	metadata?: { [key: string]: JSONValue };
-	name: string;
-};
-
-export type BundleDefinition = {
-	id: string;
-	metadata?: { [key: string]: JSONValue };
-	name?: string;
-	spec: { [key: string]: JSONValue };
-};
-
-export type BundleGroup = {
-	description?: string;
-	id: string;
-	kind: string;
-	legacy_id?: number;
-	member_ids: string[];
-	metadata?: { [key: string]: JSONValue };
-	name: string;
-	scope: BundleScope;
-};
-
-export type BundleScope = {
-	id: string;
-	kind: string;
-};
-
 export type CategoryApplication = {
 	/** Stable application key used by version routes */
 	key: string;
 	/** Application name */
 	name: string;
-};
-
-export type CategoryBundle = {
-	format: "v1";
-	groups?: BundleGroup[];
-	root: BundleCategory;
 };
 
 export type CategoryName = {
@@ -95,7 +54,8 @@ export type CategoryNameVariant = {
 };
 
 export type CategoryVersion = {
-	bundle: CategoryBundle;
+	/** Immutable category bundle. */
+	bundle: { [key: string]: unknown };
 	bundle_format: "v1";
 	bundle_hash: string;
 	category_count: number;

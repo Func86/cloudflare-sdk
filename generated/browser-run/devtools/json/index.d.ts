@@ -30,10 +30,6 @@ export type GetResult = {
  *
  * Returns a list of all debuggable targets including tabs, pages, service workers, and other browser contexts.
  *
- * `GET /accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/json`
- *
- * Token permissions (any one): AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
- *
- * OAuth scopes (any one): `browser-rendering.write`, `ai-search.index`, `rag.run`.
+ * `GET /accounts/{account_id}/browser-run/devtools/browser/{session_id}/json`
  */
 export declare const get: Operation<GetRequest, GetResult>;

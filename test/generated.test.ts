@@ -24,7 +24,7 @@ interface Entry {
 		param?: string;
 		next?: string;
 		cursors?: { param: string; next: string; excludes?: string[] }[];
-		offsetWins?: true;
+		offsetWins?: true | 'nonzero';
 		excludes?: string[];
 	};
 	aliasOf?: string;
@@ -78,6 +78,7 @@ test('an override names an array that is further down than the shape is read', (
 });
 
 test('an override names the one array that is paged beside others', () => {
+	assert.deepEqual(pageOf('zero-trust.access.policies.usage.get'), { kind: 'page', items: 'apps' });
 	assert.deepEqual(pageOf('pay-per-use.publisher.balance.get'), { kind: 'cursor', items: 'statements', param: 'cursor', next: 'cursor' });
 });
 
@@ -122,9 +123,30 @@ test('an offset moves on only where the spec says it wins over the page number',
 	]) {
 		assert.deepEqual(pageOf(id), { kind: 'page', offsetWins: true }, id);
 	}
+	// Where only a nonzero one does, as the API showed for monitors.
+	for (const id of [
+		'load-balancers.account.list',
+		'load-balancers.monitor-groups.list',
+		'load-balancers.monitors.list',
+		'load-balancers.pools.list',
+		'user.load-balancers.monitors.list',
+		'user.load-balancers.pools.list',
+	]) {
+		assert.deepEqual(pageOf(id), { kind: 'page', offsetWins: 'nonzero' }, id);
+	}
 	// "Offset the results." says nothing of the page number.
 	assert.deepEqual(pageOf('ssl.client-certificates.list'), { kind: 'page' });
 	assert.deepEqual(pageOf('acm.custom-trust-store.list'), { kind: 'page' });
+});
+
+test('a page token is read from where each result_info declares it', () => {
+	for (const policy of ['default-deny', 'enforce-twofactor']) {
+		for (const list of ['accounts', 'exclusions']) {
+			const id = `organization-policies.${policy}.${list}.list`;
+			assert.deepEqual(pageOf(id), { kind: 'cursor', items: 'accounts', param: 'page_token', next: 'cursor' }, id);
+		}
+	}
+	assert.deepEqual(pageOf('organizations.list'), { kind: 'cursor', param: 'page_token', next: 'next_page_token' });
 });
 
 test('x-fern-pagination is read where the spec states it', () => {
@@ -451,11 +473,14 @@ test('a screenshot comes back byte for byte', async () => {
 	assert.deepEqual(accepts, ['*/*']);
 });
 
-test('a crawl record is parsed as JSON, or read as text or bytes, by its content type', async () => {
+test('a crawl or batch record is parsed as JSON, or read as text or bytes, by its content type', async () => {
+	// A batch's is read as a crawl's is.
+	const batch = (await import('../generated/browser-run/batch/records/index.js')) as unknown as { get: Operation };
+	const crawl = (await import('../generated/browser-run/crawl/records/index.js')) as unknown as { get: Operation<Record<string, unknown>, unknown> };
+	assert.equal(batch.get.data, true);
+	assert.deepEqual({ ...batch.get, route: crawl.get.route }, crawl.get);
 	assert.deepEqual(byId.get('browser-run.crawl.records.get')?.alternatives, ['bytes', 'text']);
-	const { get } = (await import('../generated/browser-run/crawl/records/index.js')) as unknown as {
-		get: Operation<Record<string, unknown>, unknown>;
-	};
+	const { get } = crawl;
 	const request = { account_id: 'a', job_id: 'j', record_id: 1 };
 	// A key named as the envelope's is still the page's own data.
 	for (const page of [{ result: ['x'] }, { success: false, reason: 'Not a shop.' }]) {

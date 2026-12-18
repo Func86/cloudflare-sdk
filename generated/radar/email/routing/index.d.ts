@@ -74,9 +74,9 @@ export type SummaryResult = {
  *
  * `GET /radar/email/routing/summary/{dimension}`
  *
- * Token permissions (any one): User Details Write, User Details Read.
+ * Token permissions (any one): Radar Read.
  *
- * OAuth scopes (any one): `user-details.read`, `user-details.write`.
+ * OAuth scopes (any one): `radar.read`.
  */
 export declare const summary: Operation<SummaryRequest, SummaryResult>;
 
@@ -160,8 +160,8 @@ export type TimeseriesGroupsResult = {
  *
  * `GET /radar/email/routing/timeseries_groups/{dimension}`
  *
- * Token permissions (any one): User Details Write, User Details Read.
+ * Token permissions (any one): Radar Read.
  *
- * OAuth scopes (any one): `user-details.read`, `user-details.write`.
+ * OAuth scopes (any one): `radar.read`.
  */
 export declare const timeseriesGroups: Operation<TimeseriesGroupsRequest, TimeseriesGroupsResult>;

@@ -153,20 +153,10 @@ export type ConfigureDmarcReportsRequest = {
 export type DmarcReportResponse = {
 	/** List of approved sending sources (omitted when empty) */
 	approved_sources?: ApprovedSourceResponse[];
-	/**
-	 * Deprecated, use created_at
-	 * @deprecated
-	 */
-	created?: string;
 	/** Creation timestamp */
 	created_at?: string;
 	/** Whether DMARC reports are enabled */
 	enabled?: boolean;
-	/**
-	 * Deprecated, use modified_at
-	 * @deprecated
-	 */
-	modified?: string;
 	/** Last modification timestamp */
 	modified_at?: string;
 	/** Live DNS records for the zone, grouped by type */
@@ -177,11 +167,6 @@ export type DmarcReportResponse = {
 	skip_wizard?: boolean;
 	/** DMARC configuration status. The API omits this field when DMARC is correctly configured. If the zone lacks a DMARC TXT record of its own, the API resolves _dmarc.{zone} recursively and evaluates whatever that lookup returns. A CNAME at _dmarc.{zone} that points to a valid DMARC record is therefore healthy; the cname-on-dmarc-record value means the CNAME resolves to no DMARC record at all. */
 	status?: DmarcStatus;
-	/**
-	 * Use `zone_id` instead
-	 * @deprecated
-	 */
-	tag?: string;
 	/** Zone identifier */
 	zone_id?: string;
 };

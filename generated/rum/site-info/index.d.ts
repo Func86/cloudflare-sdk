@@ -68,9 +68,9 @@ export declare const get: Operation<GetRequest, GetResult>;
 export type ListRequest = {
 	/** Identifier. */
 	account_id: string;
-	/** Number of items to return per page of results. */
+	/** Number of items to return per page of results. Missing, invalid, or zero values fall back to the default of 10. */
 	per_page?: $rum.PerPage;
-	/** Current page within the paginated list of results. */
+	/** Current page within the paginated list of results. Missing, invalid, or zero values fall back to the default of 1. */
 	page?: $rum.Page;
 	/** The property used to sort the list of results. */
 	order_by?: $rum.OrderBy;

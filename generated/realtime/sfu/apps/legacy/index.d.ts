@@ -88,6 +88,29 @@ export type ListResult = $calls.App[];
  */
 export declare const list: Operation<ListRequest, ListResult>;
 
+export type RotateSecretRequest = {
+	/** The account identifier tag. */
+	account_id: string;
+	/** A Cloudflare-generated unique identifier for a item. */
+	app_id: string;
+};
+export type RotateSecretResult = {
+	/** A Cloudflare-generated unique identifier for a item. */
+	id: $calls.Identifier;
+	/** Bearer token */
+	secret: $calls.Secret;
+};
+/**
+ * Rotate an SFU app secret (deprecated endpoint)
+ *
+ * Deprecated. Use `POST /accounts/{account_id}/realtime/sfu_apps/{app_id}/secrets/rotate` instead.
+ *
+ * `POST /accounts/{account_id}/calls/apps/{app_id}/secrets/rotate`
+ *
+ * @deprecated
+ */
+export declare const rotateSecret: Operation<RotateSecretRequest, RotateSecretResult>;
+
 export type UpdateRequest = {
 	/** The account identifier tag. */
 	account_id: string;

@@ -65,6 +65,27 @@ export type ListResult = $calls.App[];
  */
 export declare const list: Operation<ListRequest, ListResult>;
 
+export type RotateSecretRequest = {
+	/** The account identifier tag. */
+	account_id: string;
+	/** A Cloudflare-generated unique identifier for a item. */
+	app_id: string;
+};
+export type RotateSecretResult = {
+	/** A Cloudflare-generated unique identifier for a item. */
+	id: $calls.Identifier;
+	/** Bearer token */
+	secret: $calls.Secret;
+};
+/**
+ * Rotate an SFU app secret
+ *
+ * Issues a new secret without changing the app ID. Store the returned secret securely; it cannot be retrieved later. The previous secret remains valid for up to seven days. Rotating again replaces that previous secret, so do not automatically retry this request.
+ *
+ * `POST /accounts/{account_id}/realtime/sfu_apps/{app_id}/secrets/rotate`
+ */
+export declare const rotateSecret: Operation<RotateSecretRequest, RotateSecretResult>;
+
 export type UpdateRequest = {
 	/** The account identifier tag. */
 	account_id: string;

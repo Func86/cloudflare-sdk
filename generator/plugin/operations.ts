@@ -17,13 +17,23 @@ const RUNTIME_HEADERS = new Set(['authorization', 'content-length']);
 /**
  * What an `offset` of a list paged by number says when it wins over the page number, as those of
  * the mTLS and origin TLS certificate lists do. Others, such as client certificates', say only
- * "Offset the results.", so `paginate` moves their page number on.
+ * "Offset the results.", so `paginate` moves their page number on. Load balancers' say that only a
+ * nonzero one wins.
  */
 const OFFSET_WINS = /takes precedence over page/i;
+
+/** Whether an `offset` described so wins over the page number, or only a nonzero one does. */
+export function offsetWins(description: string): true | 'nonzero' | undefined {
+	if (!OFFSET_WINS.test(description)) {
+		return undefined;
+	}
+	return /\bnon-?zero\b/i.test(description) ? 'nonzero' : true;
+}
+
 /** Query parameters that take a cursor, and where each kind's next cursor may be in `result_info`. */
 const CURSOR_PARAMS: Readonly<Record<string, readonly string[]>> = {
 	cursor: ['cursor', 'cursors.after', 'next_cursor'],
-	page_token: ['next_page_token'],
+	page_token: ['next_page_token', 'cursor'],
 	after: ['cursors.after', 'cursor'],
 };
 /** The redirects `fetch` follows, as the runtime leaves `redirect` at `follow`, so a caller never gets one. */
@@ -636,8 +646,8 @@ function resolvePagination(
 	}
 	if (query.has('page')) {
 		const offset = params.find((param) => param.in === 'query' && param.name === 'offset');
-		const offsetWins = offset !== undefined && OFFSET_WINS.test(offset.description);
-		return { kind: 'page', ...items, ...(offsetWins ? { offsetWins: true } : {}) };
+		const wins = offsetWins(offset?.description ?? '');
+		return { kind: 'page', ...items, ...(wins === undefined ? {} : { offsetWins: wins }) };
 	}
 	return { kind: 'offset', ...items };
 }
@@ -822,7 +832,7 @@ export function withExcludes(key: string, page: Pagination, variants: readonly R
 	if (variants === undefined) {
 		return page;
 	}
-	if (page.kind === 'page' && page.offsetWins === true && excludedBy(variants, 'offset') !== undefined) {
+	if (page.kind === 'page' && page.offsetWins !== undefined && excludedBy(variants, 'offset') !== undefined) {
 		throw new Error(
 			`The request variants of ${key} say what offset excludes, which paginate doesn't refuse where offset takes precedence over page, so make paginate check them, or remove them from REQUEST_VARIANTS`,
 		);

@@ -30,8 +30,9 @@ function select(
 	exclusions: Parameters<typeof selectOperations>[1] = {},
 	renames: Parameters<typeof selectOperations>[2] = {},
 	unnamed: Parameters<typeof selectOperations>[3] = {},
+	aliases: Parameters<typeof selectOperations>[4] = {},
 ): Record<string, number> {
-	return selectOperations(doc, exclusions, renames, unnamed);
+	return selectOperations(doc, exclusions, renames, unnamed, aliases);
 }
 
 test('a hidden operation is included unless it is deprecated or excluded', () => {
@@ -187,6 +188,38 @@ test("Forge's own keys move onto the Fern keys, and stop generation where the tw
 		'/c': { get: { 'x-fern-sdk-group-name': ['a.b', 'c'], 'x-forge-group-name': 'a.b.c' } },
 	});
 	assert.throws(() => foldNativeKeys(clash), /GET \/a x-forge-method-name, POST \/a x-forge-skip, GET \/c x-forge-group-name$/);
+});
+
+test('a hidden operation under an aliased route is left out for the same one under the original', () => {
+	const aliases = { '/new': '/old' };
+	const body = { requestBody: { content: { 'application/json': { schema: { type: 'object' } } } } };
+	const noResponse = { responses: { '201': { description: 'Created.' } } };
+	const doc = document({
+		'/old': { get: op(), post: op(noResponse) },
+		'/old/{id}': { put: op(body), delete: hidden() },
+		// Named apart, as the spec names an alias, and described in other words.
+		'/new': { get: hidden({ 'x-fern-sdk-method-name': 'm-alias', description: 'The same.' }), post: hidden(noResponse) },
+		'/new/{id}': { put: hidden(body), delete: hidden() },
+		'/newer': { get: hidden() },
+	});
+	assert.deepEqual(select(doc, {}, {}, {}, aliases), { 'aliased route': 3, 'no response schema': 2 });
+	assert.equal(doc.paths['/new']?.['get']?.['x-fern-ignore'], true);
+	assert.equal(doc.paths['/old/{id}']?.['delete']?.['x-fern-ignore'], undefined);
+	assert.equal(doc.paths['/newer']?.['get']?.['x-fern-ignore'], undefined);
+	// One that takes something else, or whose original isn't generated, may be the only way to make that call.
+	const apart = document({
+		'/old': { get: op(), put: op(), delete: hidden({ deprecated: true }), patch: op({ 'x-forge-oauth-scopes': ['a.read'] }) },
+		'/new': { get: hidden(), put: hidden(body), post: hidden(), delete: hidden(), patch: hidden({ 'x-forge-oauth-scopes': ['b.read'] }) },
+	});
+	assert.throws(() => select(apart, {}, {}, {}, aliases), /check whether each should be: PUT \/new, POST \/new, DELETE \/new, PATCH \/new$/);
+	// The same permissions in another order are no difference, and one on another host is left out for that.
+	const alike = document({
+		'/old': { get: op({ 'x-api-token-group': ['A', 'B'] }), put: op() },
+		'/new': { get: hidden({ 'x-api-token-group': ['B', 'A'] }), put: hidden({ servers: [{ url: 'https://data.example.com' }] }) },
+	});
+	assert.deepEqual(select(alike, {}, {}, {}, aliases), { 'aliased route': 1, 'other server': 1 });
+	// An alias the spec shows isn't left out, so its entry is stale.
+	assert.throws(() => select(document({ '/old': { get: op() }, '/new': { get: op() } }), {}, {}, {}, aliases), /no hidden operation left out.*\/new$/);
 });
 
 test('an operation for another audience is removed, and one for the SDK is kept', () => {
@@ -712,6 +745,37 @@ test('the profile patch takes both IDs or neither, as a schema too', () => {
 	assert.equal(matched('actor_id'), 0);
 	assert.equal(matched('namespace_id'), 0);
 	assert.equal(patch.applies(body, doc), false);
+	// What else the spec says of the body stays.
+	const more: Schema = { ...structuredClone(body), type: 'object', properties: { actor_id: string, namespace_id: string }, required: [], anyOf: [{ required: ['x'] }] };
+	delete more['oneOf'];
+	patch.apply(more, doc);
+	assert.deepEqual(more['anyOf'], [{ required: ['x'] }]);
+});
+
+test('the request target is one model only while its three bodies say the same', () => {
+	const patch = SPEC_PATCHES.find(({ id }) => id === 'access-target-request')!;
+	const target = (): Schema => ({
+		type: 'object',
+		properties: { hostname: { type: 'string' }, ip: { type: 'object' }, target_type: { type: 'string', enum: ['ip', 'hostname'] } },
+		required: ['hostname'],
+	});
+	const request = (schema: Schema): Schema => op({ requestBody: { content: { 'application/json': { schema } } } });
+	const targets = (create: Schema, bulk: Schema, update: Schema): OpenApiDocument =>
+		document({
+			'/accounts/{account_id}/infrastructure/targets': { post: request(create) },
+			'/accounts/{account_id}/infrastructure/targets/batch': { put: request({ type: 'array', items: bulk }) },
+			'/accounts/{account_id}/infrastructure/targets/{target_id}': { put: request(update) },
+		});
+	const applies = (...bodies: [Schema, Schema, Schema]): boolean => patch.applies({}, targets(...bodies));
+	// The bulk body has its keys in another order.
+	const reordered = Object.fromEntries(Object.entries(target()).reverse());
+	assert.equal(applies(target(), reordered, target()), true);
+	const noted = target();
+	noted['properties']['note'] = { type: 'string' };
+	assert.equal(applies(noted, target(), target()), false);
+	assert.equal(applies(target(), noted, target()), false);
+	assert.equal(applies(target(), target(), noted), false);
+	assert.equal(applies(noted, noted, noted), true);
 });
 
 test('an alias gets the extensions of its operation that the plugin reads, and keeps its own', () => {

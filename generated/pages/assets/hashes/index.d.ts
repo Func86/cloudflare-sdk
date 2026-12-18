@@ -5,7 +5,7 @@ import type * as $pages from "../../../_types/pages.js";
 export type CheckRequest = {
 	body: $pages.PagesAssetsCheckMissingRequest;
 };
-export type CheckResult = string[];
+export type CheckResult = $pages.PagesAssetId[];
 /**
  * Check missing assets
  *

@@ -114,12 +114,11 @@ export type PPUOperatorUsageStatsPublisher = {
 	usage_count: number;
 };
 
-/** The operator configuration as write responses return it. Requests cannot set cf_verified. */
+/** The operator configuration as write responses return it. Only Cloudflare sets enabled and cf_verified. */
 export type PPUOperatorConfigurationStatus = {
 	/** Whether Cloudflare has verified the operator. Set by Cloudflare only. */
 	cf_verified: boolean;
-	/** Default price of one use in microcents. 1 USD = 100,000,000 microcents. Null until the buyer sets one. */
-	default_price_usd_microcents: number | null;
+	/** Whether Cloudflare has enabled the operator. Set by Cloudflare only. */
 	enabled: boolean;
 	name: string;
 };
@@ -212,22 +211,6 @@ export type DaricZoneCanBeEnabledUpdate = {
 	id: string;
 };
 
-export type EnabledDomain = {
-	domain: string;
-	/** Earlier non-null exclusive expiration from the accepted price agreement and publisher zone lifecycles, or null when neither expires */
-	license_expires_at: string | null;
-	/** Whether the selected accepted price agreement is currently active or retained after expiration */
-	license_status: "active" | "expired";
-	/** Price of one use under the selected accepted agreement, in microcents. For an active license this is the price currently in effect; for an expired license it is the last accepted price. */
-	price_usd_microcents: number;
-};
-
-export type EnabledDomainsResult = {
-	/** Opaque, account-bound cursor for the next page. It expires after one hour and is null on the final page. */
-	cursor: string | null;
-	domains: EnabledDomain[];
-};
-
 export type EnabledPublisher = {
 	/** Identifier of the selected accepted deal. */
 	deal_id: string;
@@ -288,10 +271,6 @@ export type PPUDeals = {
 };
 
 export type PPUOperatorConfiguration = {
-	/** Default price of one use in microcents. 1 USD = 100,000,000 microcents. Must be a multiple of 100 ($0.000001) between $0.001 and $9,999.999. Optional: when omitted or null the operator has no default price, and one it had is cleared. */
-	default_price_usd_microcents?: number | null;
-	/** Optional: when omitted or null the operator is disabled. */
-	enabled?: boolean | null;
 	name: string;
 };
 
@@ -300,8 +279,7 @@ export type PPUOperatorConfigurationResult = {
 	billing_method: "manual" | "stripe";
 	/** Whether Cloudflare has verified the operator. Set by Cloudflare only. */
 	cf_verified: boolean;
-	/** Default price of one use in microcents. 1 USD = 100,000,000 microcents. Null until the buyer sets one. */
-	default_price_usd_microcents: number | null;
+	/** Whether Cloudflare has enabled the operator. Set by Cloudflare only. */
 	enabled: boolean;
 	/** Stable pay-per-use buyer identifier, which deals and the publisher's usage stats name. */
 	id: string;
@@ -309,34 +287,7 @@ export type PPUOperatorConfigurationResult = {
 };
 
 export type PPUOperatorConfigurationUpdate = {
-	/** Default price of one use in microcents. 1 USD = 100,000,000 microcents. Must be a multiple of 100 ($0.000001) between $0.001 and $9,999.999. */
-	default_price_usd_microcents?: number;
-	enabled?: boolean;
-	name?: string;
-};
-
-export type PPUOperatorPrice = {
-	/** Accepted price active at the current time. */
-	current_price?: PPUPrice;
-	/** The operator's default price of one use in microcents. */
-	default_price_usd_microcents: number;
 	name: string;
-	/** Stable pay-per-use operator identifier. */
-	operator_id: string;
-	/** Price proposal awaiting operator acceptance. */
-	proposed_price?: PPUPrice;
-	/** Accepted replacement with a future effective_at. */
-	scheduled_price?: PPUPrice;
-};
-
-export type PPUOperatorPrices = {
-	operators: PPUOperatorPrice[];
-};
-
-export type PPUOperatorProposalActionRequest = {
-	action: "accept" | "reject";
-	/** Pending pay-per-use price id returned in the operator proposal queue. */
-	price_id: number;
 };
 
 export type PPUOperatorUsageStats = {
@@ -377,30 +328,6 @@ export type PPUOperatorUsageStatsTotals = {
 	unit_count: number;
 	/** Number of reported usage events in the resolved range, across every publisher. An event counts once, however many units it reports. */
 	usage_count: number;
-};
-
-export type PPUPrice = {
-	created_at: string;
-	/** The first accepted price is effective from the start of the current UTC day. A replacement becomes effective at the start of the next UTC day. */
-	effective_at?: string | null;
-	/** The exclusive per-agreement expiration timestamp. Publisher opt-out schedules it for the start of the next UTC month. When an active price is replaced, the previous price expires at the start of the next UTC day as the replacement becomes effective. Zone-wide grace is represented by the zone configuration expires_at instead. */
-	expires_at?: string | null;
-	/** Price of one use in microcents. 1 USD = 100,000,000 microcents. */
-	price_usd_microcents: number;
-	status: "proposed" | "accepted" | "rejected";
-};
-
-export type PPUProposal = {
-	created_at: string;
-	/** Use this value to accept or reject this specific pending proposal. */
-	price_id: number;
-	/** Proposed price of one use in microcents. */
-	price_usd_microcents: number;
-	zone_name?: string | null;
-};
-
-export type PPUProposals = {
-	proposals: PPUProposal[];
 };
 
 export type PPUPublisherBalance = {
@@ -448,39 +375,27 @@ export type PPUPublisherBalanceStatement = {
 	gross_usd_microcents: number;
 	/** Complete UTC month in YYYY-MM form. */
 	month: string;
-	/** Publisher's share for the month, after the Cloudflare take rate that applied to the usage. A deal with no rate gives the publisher the full gross; zone usage keeps the 30% cut. */
+	/** Publisher's share for the month, after the Cloudflare take rate that applied to the usage. A deal with no rate gives the publisher the full gross. */
 	net_usd_microcents: number;
 	/** Identifier of the active payout containing this statement, or null when it has not entered a payout. */
 	payout_id: string | null;
 };
 
 export type PPUPublisherConfiguration = {
+	/** Plain-text description shown in the buyer catalog, or null when it is not set. */
+	description: string | null;
 	/** The publisher's display name. */
 	display_name: string;
+	/** The domains the publisher covers, sorted. Cloudflare manages this coverage for the publisher. */
+	domains: string[];
 	/** Whether Pay Per Use is enabled for the publisher. */
 	enabled: boolean;
 	/** Stable pay-per-use publisher identifier, which deals and usage reports name. */
 	id: string;
-};
-
-export type PPUPublisherPriceAcceptDefaultRequest = {
-	action: "accept_default";
-};
-
-export type PPUPublisherPriceActionRequest = PPUPublisherPriceProposeRequest | PPUPublisherPriceWithdrawRequest | PPUPublisherPriceAcceptDefaultRequest | PPUPublisherPriceResumeRequest;
-
-export type PPUPublisherPriceProposeRequest = {
-	action: "propose";
-	/** Price of one use in microcents. Must be a multiple of 100 ($0.000001) between $0.001 and $9,999.999. */
-	price_usd_microcents: number;
-};
-
-export type PPUPublisherPriceResumeRequest = {
-	action: "resume";
-};
-
-export type PPUPublisherPriceWithdrawRequest = {
-	action: "withdraw";
+	/** Sorted labels that classify the publisher, such as its category and topics. */
+	labels: PPUDealLabel[];
+	/** Ordered non-binding prices shown to buyers. */
+	suggested_prices: PPUPublisherSuggestedPrice[];
 };
 
 export type PPUPublisherSuggestedPricing = {
@@ -534,95 +449,6 @@ export type PPUPublisherUsageStatsPrice = PPUOperatorUsageStatsTotals & {
 	deal_id: string;
 	/** Labels that describe what the price agreement charges for. */
 	labels: string[];
-};
-
-export type PPUUsageStats = {
-	/** Range-wide usage and gross value totals for the current buyer page, ordered by buyer name and operator ID. */
-	buyers: PPUUsageStatsBuyer[];
-	/** Sparse time-series data for buyers on the current page. */
-	data: PPUUsageStatsDataPoint[];
-	/** UTC aggregation interval selected from the requested range duration. */
-	interval: "hour" | "day";
-	/** Time the latest included usage-report rollup run finished, or null before the first run completes. */
-	last_updated_at: string | null;
-	/** Inclusive beginning of the resolved range after UTC interval alignment. */
-	since: string;
-	totals: PPUUsageStatsTotals;
-	/** Exclusive end of the resolved range after UTC interval alignment. */
-	until: string;
-};
-
-export type PPUUsageStatsBuyer = {
-	/** Stable identifier for the buyer. */
-	operator_id: string;
-	operator_name: string;
-	/** Full gross value attributed to this buyer over the resolved range before the publisher revenue share. */
-	total_price_usd_microcents: number;
-	/** Number of units attributed to this buyer over the resolved range. */
-	unit_count: number;
-	/** Number of reported usage events attributed to this buyer over the resolved range. An event counts once, however many units it reports. */
-	usage_count: number;
-};
-
-export type PPUUsageStatsDataPoint = {
-	/** Stable identifier for the buyer represented by this data point. */
-	operator_id: string;
-	operator_name: string;
-	/** Inclusive start of the UTC hour or day represented by this data point. */
-	period_start: string;
-	/** Full gross value of this data point in USD microcents before the publisher revenue share. */
-	total_price_usd_microcents: number;
-	/** Number of units represented by this data point. */
-	unit_count: number;
-	usage_count: number;
-};
-
-export type PPUUsageStatsTotals = {
-	/** Full gross value of reported usage in USD microcents before the publisher revenue share. 1 USD = 100,000,000 microcents. */
-	total_price_usd_microcents: number;
-	/** Number of units reported by those usage events. A zone usage event contributes one unit. */
-	unit_count: number;
-	/** Number of reported usage events in the selected window. An event counts once, however many units it reports. */
-	usage_count: number;
-};
-
-export type PPUZoneCanBeEnabled = {
-	can_be_enabled: boolean;
-	/** The start of the current disabled period after an enabled zone is disabled directly or by eligibility revocation. Null before the first disabled period and while enabled. Restoring eligibility alone does not clear it. */
-	disabled_at: string | null;
-	enabled: boolean;
-	/** The exclusive end of the zone-level grace period. Existing agreements remain usable until this time while the zone is disabled. Null while enabled or when a disabled zone has no grace period. */
-	expires_at: string | null;
-	id: string;
-	/** When this zone was classified for local-only, non-billable settlement. Null for billable or unconfigured zones. Immutable. */
-	non_billable_since: string | null;
-};
-
-export type PPUZoneCanBeEnabledUpdate = {
-	can_be_enabled?: boolean;
-	id: string;
-};
-
-export type PPUZoneConfiguration = {
-	can_be_enabled: boolean;
-	/** The start of the current disabled period after an enabled zone is disabled directly or by eligibility revocation. Null before the first disabled period and while enabled. Restoring eligibility alone does not clear it. */
-	disabled_at: string | null;
-	enabled: boolean;
-	/** The exclusive end of the zone-level grace period. Existing agreements remain usable until this time while the zone is disabled. Null while enabled or when a disabled zone has no grace period. */
-	expires_at: string | null;
-};
-
-export type PPUZoneConfigurationResult = PPUZoneConfiguration & ({
-	/** When this zone was classified for local-only, non-billable settlement. Null for billable or unconfigured zones. Immutable. */
-	non_billable_since: string | null;
-});
-
-export type PPUZoneConfigurationUpdate = {
-	enabled?: boolean;
-};
-
-export type PPUZonesCanBeEnabledPayload = {
-	zones: PPUZoneCanBeEnabledUpdate[];
 };
 
 export type ResultInfo = {

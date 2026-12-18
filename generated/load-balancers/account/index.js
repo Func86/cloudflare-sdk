@@ -4,6 +4,6 @@ const delete_ = {"method":"DELETE","route":"/{account_or_zone}/{account_or_zone_
 export { delete_ as delete };
 export const edit = {"method":"PATCH","route":"/{account_or_zone}/{account_or_zone_id}/load_balancers/{load_balancer_id}","accountOrZone":true,"body":"json","oauthScopes":{"account":["load-balancers-account.write"],"zone":["load-balancers.write"]}};
 export const get = {"method":"GET","route":"/{account_or_zone}/{account_or_zone_id}/load_balancers/{load_balancer_id}","accountOrZone":true,"oauthScopes":{"account":["load-balancers-account.read","load-balancers-account.write"],"zone":["load-balancers.read","load-balancers.write"]}};
-export const list = {"method":"GET","route":"/{account_or_zone}/{account_or_zone_id}/load_balancers","accountOrZone":true,"oauthScopes":{"account":["load-balancers-account.read","load-balancers-account.write"],"zone":["load-balancers.read","load-balancers.write"]}};
+export const list = {"method":"GET","route":"/{account_or_zone}/{account_or_zone_id}/load_balancers","accountOrZone":true,"query":["page","per_page","limit","offset"],"page":{"kind":"page","offsetWins":"nonzero"},"oauthScopes":{"account":["load-balancers-account.read","load-balancers-account.write"],"zone":["load-balancers.read","load-balancers.write"]}};
 export const update = {"method":"PUT","route":"/{account_or_zone}/{account_or_zone_id}/load_balancers/{load_balancer_id}","accountOrZone":true,"body":"json","oauthScopes":{"account":["load-balancers-account.write"],"zone":["load-balancers.write"]}};
 export * as usage from "./usage/index.js";

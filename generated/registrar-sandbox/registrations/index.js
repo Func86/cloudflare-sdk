@@ -7,3 +7,4 @@ export const getUpdateStatus = {"method":"GET","route":"/accounts/{account_id}/r
 export const list = {"method":"GET","route":"/accounts/{account_id}/registrar-sandbox/registrations","query":["cursor","per_page","direction","sort_by"],"page":{"kind":"cursor","param":"cursor","next":"cursor"},"oauthScopes":["registrar-sandbox-domains.read","registrar-sandbox-domains.admin"]};
 export const search = {"method":"GET","route":"/accounts/{account_id}/registrar-sandbox/domain-search","query":["q","extensions","limit"],"joined":["extensions"],"oauthScopes":["registrar-sandbox-domains.read","registrar-sandbox-domains.admin"]};
 export const update = {"method":"PATCH","route":"/accounts/{account_id}/registrar-sandbox/registrations/{domain_name}","headers":["Prefer"],"body":"json","oauthScopes":["registrar-sandbox-domains.admin"]};
+export * as contacts from "./contacts/index.js";

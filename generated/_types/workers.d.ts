@@ -373,7 +373,7 @@ export type BindingKindK2 = {
 export type QueryValue = string | number | number[] | null;
 
 /** A binding to allow the Worker to communicate with resources. */
-export type BindingItem = BindingKindAi | BindingKindAiSearch | BindingKindAiSearchNamespace | BindingKindMessaging | BindingKindAnalyticsEngine | BindingKindArtifacts | BindingKindAssets | BindingKindBrowser | BindingKindD1 | BindingKindDataBlob | BindingKindDispatchNamespace | BindingKindDurableObjectNamespace | BindingKindHyperdrive | BindingKindInherit | BindingKindImages | BindingKindJson | BindingKindKvNamespace | BindingKindMedia | BindingKindMtlsCertificate | BindingKindPlainText | BindingKindPipelines | BindingKindK2 | BindingKindQueue | BindingKindRatelimit | BindingKindR2Bucket | BindingKindSecretText | BindingKindSendEmail | BindingKindService | BindingKindTextBlob | BindingKindVectorize | BindingKindVersionMetadata | BindingKindSecretsStoreSecret | BindingKindFlagship | BindingKindSecretKey | BindingKindWorkflow | BindingKindWasmModule | BindingKindVpcService | BindingKindVpcNetwork | BindingKindWorkerLoader;
+export type BindingItem = BindingKindAi | BindingKindAiSearch | BindingKindAiSearchNamespace | BindingKindMessaging | BindingKindAnalyticsEngine | BindingKindArtifacts | BindingKindAssets | BindingKindBrowser | BindingKindD1 | BindingKindDataBlob | BindingKindDispatchNamespace | BindingKindDurableObjectNamespace | BindingKindHyperdrive | BindingKindInherit | BindingKindImages | BindingKindJson | BindingKindKvNamespace | BindingKindMedia | BindingKindMtlsCertificate | BindingKindPlainText | BindingKindPipelines | BindingKindK2 | BindingKindQueue | BindingKindRatelimit | BindingKindR2Bucket | BindingKindSecretText | BindingKindSendEmail | BindingKindService | BindingKindTextBlob | BindingKindVectorize | BindingKindVersionMetadata | BindingKindSecretsStoreSecret | BindingKindFlagship | BindingKindSecretKey | BindingKindWorkflow | BindingKindWasmModule | BindingKindVpcService | BindingKindVpcNetwork | BindingKindWorkerLoader | BindingKindOidcToken | BindingKindFederatedCredential;
 
 /** A reference to a script that will consume logs from the attached Worker. */
 export type TailConsumersScript = {
@@ -423,6 +423,21 @@ export type PlacementTarget = {
 
 /** API Resource UUID tag. */
 export type Uuid = string;
+
+/** Assumes an AWS IAM role and signs the Worker's requests to AWS with SigV4. */
+export type BindingKindFederatedCredentialAws = {
+	audience?: FederatedCredentialAudience;
+	/** A JavaScript variable name for the binding. */
+	name: BindingName;
+	/** The provider the binding exchanges credentials with. */
+	provider: "aws";
+	/** The AWS region of the STS endpoint that the binding exchanges tokens with. */
+	region: string;
+	/** The IAM role to assume, in the `aws` partition. */
+	role_arn: string;
+	/** The kind of resource that the binding provides. */
+	type: FederatedCredentialType;
+};
 
 /** Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or one of region/hostname/host. */
 export type PlacementInfo = ({
@@ -763,6 +778,66 @@ export type NamespaceScriptResponse = {
 	script?: ScriptResponse;
 };
 
+/** Exchanges the Worker's OIDC identity for short-lived credentials at a cloud or AI provider, and authenticates the Worker's requests to that provider, so no long-lived key is stored. The `provider` field selects the variant, and each variant lists its provider's fields. */
+export type BindingKindFederatedCredential = BindingKindFederatedCredentialAws | BindingKindFederatedCredentialGcp | BindingKindFederatedCredentialAnthropic | BindingKindFederatedCredentialOpenai | BindingKindFederatedCredentialAzure;
+
+/** Exchanges the Worker's identity at Microsoft Entra ID, as a federated identity credential of an app registration, and sends the Worker's requests to Azure and Microsoft Graph with an access token. */
+export type BindingKindFederatedCredentialAzure = {
+	audience?: FederatedCredentialAudience;
+	/** The application (client) ID of the app registration, a GUID. */
+	client_id: string;
+	/** A JavaScript variable name for the binding. */
+	name: BindingName;
+	/** The provider the binding exchanges credentials with. */
+	provider: "azure";
+	/** The directory (tenant) ID of the Microsoft Entra tenant, a GUID. */
+	tenant_id: string;
+	/** The kind of resource that the binding provides. */
+	type: FederatedCredentialType;
+};
+
+/** Exchanges the Worker's identity at an OpenAI workload identity provider and sends the Worker's requests to the OpenAI API with an access token. */
+export type BindingKindFederatedCredentialOpenai = {
+	audience?: FederatedCredentialAudience;
+	/** The OpenAI workload identity provider that trusts the Worker's issuer. */
+	identity_provider_id: string;
+	/** A JavaScript variable name for the binding. */
+	name: BindingName;
+	/** The provider the binding exchanges credentials with. */
+	provider: "openai";
+	/** The OpenAI service account to get credentials for. */
+	service_account_id: string;
+	/** The kind of resource that the binding provides. */
+	type: FederatedCredentialType;
+};
+
+/** Exchanges the Worker's identity through Google Cloud Workload Identity Federation. With `target_url`, the binding sends a service account's ID token to that one Cloud Run service; otherwise it sends an access token to Google APIs. */
+export type BindingKindFederatedCredentialGcp = (BindingKindFederatedCredentialGcpAccessToken & {
+	target_url?: never;
+}) | (BindingKindFederatedCredentialGcpCloudRun & {
+	scopes?: never;
+	subject?: never;
+});
+
+/** Exchanges the Worker's identity under an Anthropic federation rule and sends the Worker's requests to the Claude API with an access token. */
+export type BindingKindFederatedCredentialAnthropic = {
+	audience?: FederatedCredentialAudience;
+	/** The federation rule to exchange tokens under, starting with `fdrl_`. */
+	federation_rule_id: string;
+	/** A JavaScript variable name for the binding. */
+	name: BindingName;
+	/** The Anthropic organization's UUID, in lowercase. */
+	organization_id: string;
+	/** The provider the binding exchanges credentials with. */
+	provider: "anthropic";
+	/** The service account the rule targets, starting with `svac_`. */
+	service_account_id?: string;
+	/** The kind of resource that the binding provides. */
+	type: FederatedCredentialType;
+	/** The workspace to get credentials for, starting with `wrkspc_`. Required when the rule covers several workspaces. */
+	workspace_id?: string;
+};
+
 /** Flag that enables or disables a specific feature in the Workers runtime. */
 export type CompatibilityFlag = string;
 
@@ -777,6 +852,20 @@ export type Etag = string;
 
 /** Identifier. */
 export type Identifier = string;
+
+/** Issues short-lived OpenID Connect tokens for the Worker's own identity, for one audience, through the binding's `getToken()` method. */
+export type BindingKindOidcToken = {
+	/** The JWS algorithm that signs the tokens. Without it, tokens are signed with `ES256`. Use `RS256` for verifiers, such as Microsoft Entra ID, that accept only RS256. */
+	alg?: "ES256" | "RS256";
+	/** The `aud` claim of every token the binding issues: 1 to 2048 printable ASCII characters, with no whitespace. */
+	audience: string;
+	/** A JavaScript variable name for the binding. */
+	name: BindingName;
+	/** The JWS `typ` header of the tokens. Without it, tokens carry `JWT`. With `oauth-wag+jwt`, each token is a Workload Authorization Grant for an OAuth authorization server, and `audience` must be that server's issuer identifier: an `https` URL with no query, fragment or userinfo. */
+	typ?: "JWT" | "oauth-wag+jwt";
+	/** The kind of resource that the binding provides. */
+	type: "oidc_token";
+};
 
 /** JSON Merge Patch (RFC 7396) request body for bulk secret changes. */
 export type SecretPatchRequest = {
@@ -1089,6 +1178,58 @@ export type NamespaceScriptAndVersionSettingsItemInput = {
 	usage_model?: UsageModel;
 };
 
+/** Sends a service account's ID token, with the service's URL as its audience, to one Cloud Run service, and to no other host. */
+export type BindingKindFederatedCredentialGcpCloudRun = {
+	audience?: FederatedCredentialAudience;
+	/** A JavaScript variable name for the binding. */
+	name: BindingName;
+	/** The provider the binding exchanges credentials with. */
+	provider: FederatedCredentialGcpProvider;
+	/** The email address of the service account whose ID token the service receives. */
+	service_account: string;
+	/** The URL of the Cloud Run service, such as `https://<service>-<project number>.<region>.run.app`, with no path, port or trailing slash. Use the service URL, not a tag URL. */
+	target_url: string;
+	/** The kind of resource that the binding provides. */
+	type: FederatedCredentialType;
+	/** The resource name of the workload identity pool provider that trusts the Worker's issuer. */
+	workload_identity_provider: FederatedCredentialGcpWorkloadIdentityProvider;
+};
+
+/** Sends the Worker's requests to Google APIs with an access token. Without `service_account`, the binding uses the federated token directly, as the workload identity pool principal. With `service_account`, it impersonates that service account; with `subject` too, it acts as that Google Workspace user through domain-wide delegation. */
+export type BindingKindFederatedCredentialGcpAccessToken = ({
+	audience?: FederatedCredentialAudience;
+	/** A JavaScript variable name for the binding. */
+	name: BindingName;
+	/** The provider the binding exchanges credentials with. */
+	provider: FederatedCredentialGcpProvider;
+	/** 1 to 20 OAuth scopes under `https://www.googleapis.com/auth/`. Without them, the binding asks for `https://www.googleapis.com/auth/cloud-platform`. Required with `subject`. */
+	scopes?: string[];
+	/** The email address of a service account to impersonate. */
+	service_account?: string;
+	/** The kind of resource that the binding provides. */
+	type: FederatedCredentialType;
+	/** The resource name of the workload identity pool provider that trusts the Worker's issuer. */
+	workload_identity_provider: FederatedCredentialGcpWorkloadIdentityProvider;
+} & {
+	subject?: never;
+}) | {
+	audience?: FederatedCredentialAudience;
+	/** A JavaScript variable name for the binding. */
+	name: BindingName;
+	/** The provider the binding exchanges credentials with. */
+	provider: FederatedCredentialGcpProvider;
+	/** 1 to 20 OAuth scopes under `https://www.googleapis.com/auth/`. Without them, the binding asks for `https://www.googleapis.com/auth/cloud-platform`. Required with `subject`. */
+	scopes: string[];
+	/** The email address of a service account to impersonate. */
+	service_account: string;
+	/** The kind of resource that the binding provides. */
+	type: FederatedCredentialType;
+	/** The resource name of the workload identity pool provider that trusts the Worker's issuer. */
+	workload_identity_provider: FederatedCredentialGcpWorkloadIdentityProvider;
+	/** The Google Workspace user to act as, through domain-wide delegation. Requires `service_account` and `scopes`. */
+	subject: string;
+};
+
 /** Status of [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). */
 export type PlacementStatus = "SUCCESS" | "UNSUPPORTED_APPLICATION" | "INSUFFICIENT_INVOCATIONS";
 
@@ -1098,8 +1239,20 @@ export type TagsKv = { [key: string]: string };
 /** Tags associated with the Worker. */
 export type Tags = Tag[] | null;
 
+/** The `aud` claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect. */
+export type FederatedCredentialAudience = string;
+
 /** The current number of scripts in this Dispatch Namespace. */
 export type ScriptCount = number;
+
+/** The kind of resource that the binding provides. */
+export type FederatedCredentialType = "federated_credential";
+
+/** The provider the binding exchanges credentials with. */
+export type FederatedCredentialGcpProvider = "gcp";
+
+/** The resource name of the workload identity pool provider that trusts the Worker's issuer. */
+export type FederatedCredentialGcpWorkloadIdentityProvider = string;
 
 /** The value to assign to the tag key. An empty string is valid. The complete UTF-8 encoded tag (the key plus `=` and the value when the value is non-empty) must not exceed 1024 bytes. */
 export type TagPatch = {

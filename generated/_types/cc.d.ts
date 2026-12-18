@@ -775,12 +775,14 @@ export type ApplicationHealthInstances = {
 	assigned: number;
 };
 
-/** Specifies the configuration for the image registry credential to create. Cloudflare requires both fields for managed registries. For external registries, Cloudflare ignores both fields, and the registry provider determines the returned credentials' permissions and lifetime. */
+/** Specifies the configuration for the image registry credential to create. Cloudflare requires `permissions` and `expiration_minutes` for managed registries. For external registries, Cloudflare ignores all fields, and the registry provider determines the returned credentials' permissions and lifetime. */
 export type ImageRegistryCredentialsConfiguration = {
 	/** The number of minutes Cloudflare managed registry credentials stay valid. Required for managed registries and must remain positive. Cloudflare ignores this value for external registries. */
 	expiration_minutes?: number;
 	/** The permissions for Cloudflare managed registry credentials. Required for managed registries. Cloudflare ignores this value for external registries. */
 	permissions?: ImageRegistryPermissions[];
+	/** A name for the workload that uses Cloudflare managed registry credentials, so that its credentials can be revoked together. Must be a single DNS label of at most 63 lowercase letters, digits, and hyphens. The `cf-` prefix is reserved. For external registries, Cloudflare validates the value and then ignores it. */
+	service?: string;
 };
 
 /** Specifies what permissions the credentials carry. */

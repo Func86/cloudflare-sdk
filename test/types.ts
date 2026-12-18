@@ -6,11 +6,15 @@ import { createClient, missingScopes, type AccountOrZone, type ApiError, type Cl
 import { createMockClient, withResultInfo } from '@libreflare/cloudflare-sdk/testing';
 import { get as getEntitlements } from '@libreflare/cloudflare-sdk/accounts/entitlements';
 import { list as listModels } from '@libreflare/cloudflare-sdk/ai/models';
+import type { ListRequest as AccountModelsRequest } from '@libreflare/cloudflare-sdk/ai-gateway/models';
+import type { ListRequest as CatalogModelsRequest } from '@libreflare/cloudflare-sdk/ai-gateway/catalog/models';
 import { create as createWatermark } from '@libreflare/cloudflare-sdk/stream/watermarks';
 import { replace as replaceWebhook } from '@libreflare/cloudflare-sdk/stream/webhooks';
 import type { CreateResult as ScriptResult, ExecuteResult as SessionScriptResult } from '@libreflare/cloudflare-sdk/browser-run/script';
 import { get as getRawFile } from '@libreflare/cloudflare-sdk/artifacts/namespaces/repos/raw';
 import { replace as replaceBrowserWatermark } from '@libreflare/cloudflare-sdk/browser/watermarks';
+import { replace as replaceLegacyWatermark } from '@libreflare/cloudflare-sdk/browser/watermarks/legacy';
+import { get as getBatchRecord } from '@libreflare/cloudflare-sdk/browser-run/batch/records';
 import { get as getCrawlRecord } from '@libreflare/cloudflare-sdk/browser-run/crawl/records';
 import * as customExcludes from '@libreflare/cloudflare-sdk/zero-trust/devices/profiles/custom/excludes';
 import type * as customFallbackDomains from '@libreflare/cloudflare-sdk/zero-trust/devices/profiles/custom/fallback-domains';
@@ -53,7 +57,13 @@ import type {
 import type { GetResult as ZarazConfigs } from '@libreflare/cloudflare-sdk/zaraz/history/configs';
 import type { Operation as ApiShieldOperation } from '@libreflare/cloudflare-sdk/types/api-shield';
 import type { Project } from '@libreflare/cloudflare-sdk/types/pages';
-import type { Deployment, DeploymentInput, VersionInput, VersionPatchInput } from '@libreflare/cloudflare-sdk/types/workers';
+import type {
+	BindingKindFederatedCredentialGcp,
+	Deployment,
+	DeploymentInput,
+	VersionInput,
+	VersionPatchInput,
+} from '@libreflare/cloudflare-sdk/types/workers';
 import type { TempAccessCredsRequest } from '@libreflare/cloudflare-sdk/types/r2';
 import type { SplitTunnel, SplitTunnelIncludeRequest, SplitTunnelRequest } from '@libreflare/cloudflare-sdk/types/teams-devices';
 import type { CreateBuildRequest } from '@libreflare/cloudflare-sdk/types/builds';
@@ -69,6 +79,8 @@ import type {
 	GetRequest as GetTagsRequest,
 	UpdateRequest as UpdateTagsRequest,
 } from '@libreflare/cloudflare-sdk/tags/resources';
+import type { BulkCreateRequest as TargetsRequest, CreateRequest as TargetRequest, UpdateRequest as TargetUpdate } from '@libreflare/cloudflare-sdk/zero-trust/access/targets';
+import type { ListRequest as SuggestionsRequest } from '@libreflare/cloudflare-sdk/tags/suggestions';
 import type { AccountResourceType } from '@libreflare/cloudflare-sdk/types/resource-tagging';
 import { list as listAnnotations, type ListRequest as AnnotationsRequest } from '@libreflare/cloudflare-sdk/radar/annotations';
 import type { ListRequest as CvesRequest } from '@libreflare/cloudflare-sdk/radar/cves';
@@ -201,6 +213,8 @@ export async function checks(): Promise<void> {
 	// A spec patch gives a crawl record's JSON the types it's parsed to, beside its text and binary formats.
 	const record = await cf.send(getCrawlRecord, { account_id: 'a', job_id: 'j', record_id: 1, format: 'json' });
 	assertType<Equal<typeof record, { [key: string]: CrawlJsonValue } | CrawlJsonValue[] | Uint8Array | string>>();
+	const batched = await cf.send(getBatchRecord, { account_id: 'a', job_id: 'j', record_id: 0, format: 'json' });
+	assertType<Equal<typeof batched, typeof record>>();
 	const raw = await cf.send(getRawFile, { account_id: 'a', namespace: 'n', name: 'r', ref: 'main', path: 'dir/file' });
 	assertType<Equal<typeof raw, Uint8Array>>();
 	// Its items are still those of its JSON, although it can also answer in CSV.
@@ -291,6 +305,8 @@ export async function requiredBodies(): Promise<void> {
 	await cf.send(replaceBrowserWatermark, { ...watermark, 'If-Match': 'etag' });
 	// @ts-expect-error A spec patch requires the header the API asks for.
 	await cf.send(replaceBrowserWatermark, watermark);
+	// @ts-expect-error At the deprecated route too.
+	await cf.send(replaceLegacyWatermark, watermark);
 }
 
 // A `nullable` in one `allOf` branch: a Pages project with no deployment has none.
@@ -564,6 +580,33 @@ export const removeBinding: VersionPatchInput = { env: { OLD: null, NEW: { type:
 // @ts-expect-error Only a patch removes a binding.
 export const newWithout: VersionInput = { env: { OLD: null } };
 
+// A Google Cloud credential needs a service account and scopes only to act as a user.
+const gcp = { type: 'federated_credential', provider: 'gcp', name: 'GCP', workload_identity_provider: 'projects/1/…' } as const;
+const acting = { service_account: 'sa@p.iam.gserviceaccount.com', scopes: ['https://www.googleapis.com/auth/drive'] };
+export const gcpPool: BindingKindFederatedCredentialGcp = gcp;
+export const gcpImpersonating: BindingKindFederatedCredentialGcp = { ...gcp, service_account: acting.service_account };
+export const gcpActing: BindingKindFederatedCredentialGcp = { ...gcp, ...acting, subject: 'user@example.com' };
+export const gcpCloudRun: BindingKindFederatedCredentialGcp = { ...gcp, service_account: acting.service_account, target_url: 'https://s.run.app' };
+// @ts-expect-error A user to act as, without the scopes.
+export const gcpNoScopes: BindingKindFederatedCredentialGcp = { ...gcp, service_account: acting.service_account, subject: 'user@example.com' };
+const cloudRun = { service_account: acting.service_account, target_url: 'https://s.run.app' };
+// @ts-expect-error A Cloud Run service's token is for no user.
+export const gcpRunSubject: BindingKindFederatedCredentialGcp = { ...gcp, ...cloudRun, subject: 'user@example.com' };
+// @ts-expect-error Nor for any scopes.
+export const gcpRunScopes: BindingKindFederatedCredentialGcp = { ...gcp, ...cloudRun, scopes: acting.scopes };
+
+// An Access target has an `ip`, unless it's one by hostname, which has none.
+const targetIp = { ipv4: { ip_addr: '192.0.2.1' } };
+export const ipTarget: TargetRequest['body'] = { hostname: 'srv', ip: targetIp };
+export const typedIpTarget: TargetUpdate['body'] = { hostname: 'srv', target_type: 'ip', ip: targetIp };
+export const targets: TargetsRequest['body'] = [{ hostname: 'srv', ip: targetIp }, { hostname: 'srv.example.com', target_type: 'hostname' }];
+// @ts-expect-error The default type is an IP target, which needs its `ip`.
+export const noIpTarget: TargetRequest['body'] = { hostname: 'srv' };
+// @ts-expect-error A hostname target has none.
+export const hostnameWithIp: TargetUpdate['body'] = { hostname: 'srv.example.com', target_type: 'hostname', ip: targetIp };
+// @ts-expect-error In a bulk create too.
+export const noIpTargets: TargetsRequest['body'] = [{ hostname: 'srv' }];
+
 // Query parameters that exclude each other take one of them, or none.
 const zone = { zone_id: 'z' };
 export const byPage: DnsRecordsRequest = { ...zone, page: 2, per_page: 10 };
@@ -587,6 +630,21 @@ export const byNameAndEmail: ScimUsersRequest = { ...idp, name: 'n', email: 'e' 
 export const byId: ScimUsersRequest = { ...idp, cf_resource_id: ['x'] };
 // @ts-expect-error An ID lookup takes no other filter.
 export const idAndName: ScimUsersRequest = { ...idp, cf_resource_id: ['x'], name: 'n' };
+
+// A model list takes the modality or its legacy name, on an account or not.
+export const byModality: CatalogModelsRequest = { modality: 'text-generation', per_page: 10 };
+// @ts-expect-error Not both.
+export const modalityAndTask: CatalogModelsRequest = { modality: 'text-generation', task: 'Text Generation' };
+// @ts-expect-error Nor on an account.
+export const accountModalityAndTask: AccountModelsRequest = { account_id: 'a', modality: 'text-generation', task: 'Text Generation' };
+
+// Suggestions of a tag's values need its key, which those of keys don't take.
+export const keySuggestions: SuggestionsRequest = { account_id: 'a', kind: 'key', q: 'en' };
+export const valueSuggestions: SuggestionsRequest = { account_id: 'a', kind: 'value', key: 'env', q: 'pr' };
+// @ts-expect-error Values of no key.
+export const valuesWithoutKey: SuggestionsRequest = { account_id: 'a', kind: 'value', q: 'pr' };
+// @ts-expect-error Keys of a key.
+export const keysWithKey: SuggestionsRequest = { account_id: 'a', kind: 'key', key: 'env', q: 'en' };
 
 // Radar's dateStart and dateEnd go together, and not beside dateRange.
 export const relative: AnnotationsRequest = { dateRange: '7d' };

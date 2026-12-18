@@ -4,4 +4,5 @@ const delete_ = {"method":"DELETE","route":"/accounts/{account_id}/calls/apps/{a
 export { delete_ as delete };
 export const get = {"method":"GET","route":"/accounts/{account_id}/calls/apps/{app_id}","oauthScopes":["calls.read","realtime.read","calls.write","realtime.write","realtime.admin"]};
 export const list = {"method":"GET","route":"/accounts/{account_id}/calls/apps","oauthScopes":["calls.read","realtime.read","calls.write","realtime.write","realtime.admin"]};
+export const rotateSecret = {"method":"POST","route":"/accounts/{account_id}/calls/apps/{app_id}/secrets/rotate"};
 export const update = {"method":"PUT","route":"/accounts/{account_id}/calls/apps/{app_id}","body":"json","oauthScopes":["calls.write","realtime.write","realtime.admin"]};

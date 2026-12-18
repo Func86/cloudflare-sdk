@@ -7,3 +7,4 @@ export const list = {"method":"GET","route":"/accounts/{account_id}/one/integrat
 export const pause = {"method":"POST","route":"/accounts/{account_id}/one/integrations/{id}/pause","oauthScopes":["casb.write","teams.write"]};
 export const resume = {"method":"POST","route":"/accounts/{account_id}/one/integrations/{id}/resume","oauthScopes":["casb.write","teams.write"]};
 export const update = {"method":"PATCH","route":"/accounts/{account_id}/one/integrations/{id}","body":"json","oauthScopes":["casb.write","teams.write"]};
+export * as oauthApps from "./oauth-apps/index.js";

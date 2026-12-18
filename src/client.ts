@@ -21,9 +21,11 @@ export type Pagination =
 			cursors?: readonly ({ param: string; next: string } & Excludes)[];
 			/**
 			 * Whether an `offset` the request sets wins over the page number, as the spec says
-			 * of a few lists, so that the offset moves on instead.
+			 * of a few lists, so that the offset moves on instead. With `'nonzero'`, as for load
+			 * balancers, 0 doesn't win, and the offset moves on by the page size the API states,
+			 * as it has to be a multiple of it.
 			 */
-			offsetWins?: true;
+			offsetWins?: true | 'nonzero';
 	  } & Excludes)
 	| ({
 			kind: 'offset';
@@ -911,7 +913,10 @@ export function clientWith(transport: Transport): Client {
 		const cursor = cursorOf(pagination, request);
 		const byOffset =
 			pagination.kind === 'offset' ||
-			(pagination.kind === 'page' && pagination.offsetWins === true && typeof request['offset'] === 'number');
+			(pagination.kind === 'page' &&
+				pagination.offsetWins !== undefined &&
+				typeof request['offset'] === 'number' &&
+				(pagination.offsetWins === true || request['offset'] !== 0));
 		// A later page would send what it moves on beside a parameter the API refuses with it.
 		const moving = cursor ?? (pagination.kind === 'page' && byOffset ? undefined : pagination);
 		// The query leaves out a null as it does an absent field, though it sends an empty string.
@@ -973,7 +978,9 @@ export function clientWith(transport: Transport): Client {
 			yield* current.items;
 			seen += current.items.length;
 			if (byOffset) {
-				offset += current.items.length;
+				// A short page would otherwise leave an offset that load balancers refuse.
+				const size = pagination.kind === 'page' && pagination.offsetWins === 'nonzero' ? (info?.per_page ?? 0) : 0;
+				offset += Math.max(size, current.items.length);
 				if (typeof info?.total_count === 'number' && offset >= info.total_count) {
 					return;
 				}

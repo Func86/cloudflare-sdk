@@ -15,13 +15,17 @@ export type TableMetadata = { [key: string]: unknown };
 
 /**
  * Contains the optional request to enable a catalog. Send an empty body
- * to keep the defaults. If you include `credential`, the service checks
- * that the token can access the bucket, then stores it as the catalog's
- * maintenance credential, like the store credentials operation.
+ * to keep the defaults. Omitting `jurisdiction` means `default`. A
+ * `fedramp` catalog requires an account enabled for FedRAMP and, on
+ * first enable, a `credential`. If you include `credential`, the service
+ * checks that the token can access the bucket, then stores it as the
+ * catalog's maintenance credential, like the store credentials operation.
  */
 export type CatalogActivationRequest = {
 	/** Contains request to store catalog credentials. */
 	credential?: CatalogCredentialRequest;
+	/** Specifies the data-locality jurisdiction of the catalog. The first enable sets it, and it cannot change. Must match the jurisdiction of the R2 bucket. */
+	jurisdiction?: CatalogJurisdiction;
 };
 
 /**
@@ -130,8 +134,8 @@ export type Catalog = {
 	credential_status?: CredentialStatus | null;
 	/** Use this to uniquely identify the catalog. */
 	id: string;
-	/** Specifies the data-locality jurisdiction of the catalog. The first enable sets it, and it cannot change. Currently always `default`. */
-	jurisdiction?: string;
+	/** Specifies the data-locality jurisdiction of the catalog. The first enable sets it, and it cannot change. Must match the jurisdiction of the R2 bucket. */
+	jurisdiction?: CatalogJurisdiction;
 	/** Configures maintenance for the catalog. */
 	maintenance_config?: CatalogMaintenanceConfig | null;
 	/** Specifies the catalog name (generated from account and bucket name). */
@@ -293,6 +297,9 @@ export type TableIdentifier = {
 	 */
 	namespace: NamespaceIdentifier;
 };
+
+/** Specifies the data-locality jurisdiction of the catalog. The first enable sets it, and it cannot change. Must match the jurisdiction of the R2 bucket. */
+export type CatalogJurisdiction = "default" | "fedramp";
 
 /** Specifies the state of maintenance operations. */
 export type CatalogMaintenanceState = "enabled" | "disabled";

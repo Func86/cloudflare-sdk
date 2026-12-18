@@ -11,6 +11,8 @@ export type App = {
 
 export type BaseCondition = {
 	attribute: string;
+	/** Whether this condition compares strings case-sensitively. Defaults to true; flag responses always include it. When false, `equals`, `not_equals`, `contains`, `starts_with`, `ends_with`, `in`, `not_in`, `has`, and `not_has` lowercase both sides before comparing, but only when both the context value and the compared condition value are strings; numbers and booleans still compare exactly. Lowercasing uses locale-independent `toLowerCase()`, not full Unicode case folding (for example, `ß` does not match `SS`). Cannot be false for the ordering operators. */
+	case_sensitive?: boolean;
 	operator: "equals" | "not_equals" | "greater_than" | "less_than" | "greater_than_or_equals" | "less_than_or_equals" | "contains" | "starts_with" | "ends_with" | "in" | "not_in" | "has" | "not_has";
 	value: JsonValue;
 };

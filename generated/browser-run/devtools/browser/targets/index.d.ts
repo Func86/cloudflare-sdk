@@ -18,11 +18,7 @@ export type ActivateResult = {
  *
  * Activates (brings to front) a specific browser target by its ID.
  *
- * `GET /accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/json/activate/{target_id}`
- *
- * Token permissions (any one): AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
- *
- * OAuth scopes (any one): `browser-rendering.write`, `ai-search.index`, `rag.run`.
+ * `GET /accounts/{account_id}/browser-run/devtools/browser/{session_id}/json/activate/{target_id}`
  */
 export declare const activate: Operation<ActivateRequest, ActivateResult>;
 
@@ -43,11 +39,7 @@ export type CloseResult = {
  *
  * Closes a specific browser target (tab, page, etc.) by its ID. Returns 'Target is closing' on success or an error if the target is not found.
  *
- * `GET /accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/json/close/{target_id}`
- *
- * Token permissions (any one): AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
- *
- * OAuth scopes (any one): `browser-rendering.write`, `ai-search.index`, `rag.run`.
+ * `GET /accounts/{account_id}/browser-run/devtools/browser/{session_id}/json/close/{target_id}`
  */
 export declare const close: Operation<CloseRequest, CloseResult>;
 
@@ -81,7 +73,7 @@ export type CreateResult = {
  *
  * Opens a new tab in the browser. Optionally specify a URL to navigate to.
  *
- * `PUT /accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/json/new`
+ * `PUT /accounts/{account_id}/browser-run/devtools/browser/{session_id}/json/new`
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -114,11 +106,7 @@ export type GetResult = {
  *
  * Returns the debuggable target with the given ID.
  *
- * `GET /accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/json/list/{target_id}`
- *
- * Token permissions (any one): AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
- *
- * OAuth scopes (any one): `browser-rendering.write`, `ai-search.index`, `rag.run`.
+ * `GET /accounts/{account_id}/browser-run/devtools/browser/{session_id}/json/list/{target_id}`
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -151,10 +139,6 @@ export type ListResult = {
  *
  * Returns a list of all debuggable targets including tabs, pages, service workers, and other browser contexts.
  *
- * `GET /accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/json/list`
- *
- * Token permissions (any one): AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
- *
- * OAuth scopes (any one): `browser-rendering.write`, `ai-search.index`, `rag.run`.
+ * `GET /accounts/{account_id}/browser-run/devtools/browser/{session_id}/json/list`
  */
 export declare const list: Operation<ListRequest, ListResult>;

@@ -20,9 +20,9 @@ export type DownloadResult = {
  *
  * `POST /radar/datasets/download`
  *
- * Token permissions (any one): User Details Write, User Details Read.
+ * Token permissions (any one): Radar Read.
  *
- * OAuth scopes (any one): `user-details.read`, `user-details.write`.
+ * OAuth scopes (any one): `radar.read`.
  */
 export declare const download: Operation<DownloadRequest, DownloadResult>;
 
@@ -38,9 +38,9 @@ export type GetResult = string;
  *
  * `GET /radar/datasets/{alias}`
  *
- * Token permissions (any one): User Details Write, User Details Read.
+ * Token permissions (any one): Radar Read.
  *
- * OAuth scopes (any one): `user-details.read`, `user-details.write`.
+ * OAuth scopes (any one): `radar.read`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -74,8 +74,8 @@ export type ListItem = ItemOf<ListResult, "datasets">;
  *
  * `GET /radar/datasets`
  *
- * Token permissions (any one): User Details Write, User Details Read.
+ * Token permissions (any one): Radar Read.
  *
- * OAuth scopes (any one): `user-details.read`, `user-details.write`.
+ * OAuth scopes (any one): `radar.read`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;

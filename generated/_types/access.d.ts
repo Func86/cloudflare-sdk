@@ -674,6 +674,37 @@ export type MfaRequiredForAllApps = boolean;
 /** Determines whether to deny all requests to Cloudflare-protected resources that lack an associated Access application. If enabled, you must explicitly configure an Access application and policy to allow traffic to your Cloudflare-protected resources. For domains you want to be public across all subdomains, add the domain to the `deny_unmatched_requests_exempted_zone_names` array. */
 export type DenyUnmatchedRequests = boolean;
 
+/** Diagnostic information for one identity provider authentication attempt. */
+export type Session = {
+	/** Identifier for the authentication attempt. Matches the session `id`. */
+	attempt_id: string;
+	/** Whether the authentication attempt occurred in test or production. */
+	environment: Environment;
+	/** Unique identifier of the diagnostic session within the account. */
+	id: string;
+	/** UUID of the identity provider used for the attempt. */
+	idp_id: string;
+	/** Name of the identity provider. */
+	idp_name: string;
+	/** Time the authentication attempt was logged. */
+	logged_at: string;
+	/** Result of the authentication attempt. */
+	outcome: Outcome;
+	/**
+	 * Diagnostic details vary by provider. At every nesting depth, values of
+	 * fields matching client_secret, access_token, id_token, raw_token,
+	 * refresh_token, ssn, password, secret, credential or private_key after
+	 * name normalization are replaced with `[REDACTED]`.
+	 */
+	payload: { [key: string]: unknown };
+	/** Cloudflare Ray ID associated with the authentication attempt. */
+	ray_id?: string;
+	/** Email address of the user attempting to sign in, when available. */
+	user_email?: string;
+	/** Name of the user attempting to sign in, when available. */
+	user_name?: string;
+};
+
 /** Displays the application in the App Launcher. */
 export type AppLauncherVisible = boolean;
 
@@ -767,9 +798,11 @@ export type Oidc = IdentityProvider & ({
 		certs_url?: string;
 		/** Enable Proof Key for Code Exchange (PKCE) */
 		pkce_enabled?: boolean;
+		/** Use PKCE without client authentication. Set pkce_enabled to true and omit client_secret. */
+		public_client?: boolean;
 		/** OAuth scopes. If omitted or empty, defaults to openid, email, and profile. If the list includes openid, it is stored exactly as sent, so email and profile may be removed. If the list does not include openid, openid, email, and profile are added. Removing email requires the identity provider to still return an email claim in the id_token, or email_claim_name to be set. */
 		scopes?: string[];
-		/** The token_endpoint URL of your IdP. Updates that change its origin (scheme, host, or port) require client_secret in the request. Path-only changes do not require client_secret. */
+		/** The token_endpoint URL of your IdP. For confidential clients, updates that change its origin (scheme, host, or port) require client_secret in the request. Path-only changes do not require client_secret. */
 		token_url?: string;
 	};
 });
@@ -783,9 +816,11 @@ export type OidcInput = IdentityProviderInput & ({
 		certs_url?: string;
 		/** Enable Proof Key for Code Exchange (PKCE) */
 		pkce_enabled?: boolean;
+		/** Use PKCE without client authentication. Set pkce_enabled to true and omit client_secret. */
+		public_client?: boolean;
 		/** OAuth scopes. If omitted or empty, defaults to openid, email, and profile. If the list includes openid, it is stored exactly as sent, so email and profile may be removed. If the list does not include openid, openid, email, and profile are added. Removing email requires the identity provider to still return an email claim in the id_token, or email_claim_name to be set. */
 		scopes?: string[];
-		/** The token_endpoint URL of your IdP. Updates that change its origin (scheme, host, or port) require client_secret in the request. Path-only changes do not require client_secret. */
+		/** The token_endpoint URL of your IdP. For confidential clients, updates that change its origin (scheme, host, or port) require client_secret in the request. Path-only changes do not require client_secret. */
 		token_url?: string;
 	};
 });
@@ -1400,6 +1435,9 @@ export type PurposeJustificationRequired = boolean;
 
 /** Requires the user to request access from an administrator at the start of each session. */
 export type ApprovalRequired = boolean;
+
+/** Result of the authentication attempt. */
+export type Outcome = "success" | "failed" | "degraded";
 
 /** Returns a 401 status code when the request is blocked by a Service Auth policy. */
 export type ServiceAuth401Redirect = boolean;
@@ -2051,6 +2089,12 @@ export type GrantTrustToAllAccountsInOrg = boolean;
 /** Whether creation of end user applications is disabled for this organization. */
 export type DisableEndUserAppCreation = boolean;
 
+/** Whether the account has post-quantum (ML-DSA-44) signing keys. Setting it to `true` provisions them, after which applications can set `assertion_alg`. The keys cannot be removed, so it cannot be set back to `false`. Post-quantum signing keys are currently in beta. */
+export type EnablePostQuantumKeys = boolean;
+
+/** Whether the authentication attempt occurred in test or production. */
+export type Environment = "test" | "prod";
+
 /** Whether the service token is enabled. A disabled service token cannot be used to authenticate; both its current and previous `client_secret` stop being accepted, but the token itself is preserved and can be re-enabled. A service token reported as leaked is disabled automatically and cannot be re-enabled until its secret is rotated; attempting to do so returns a 409. Defaults to enabled when omitted on create. */
 export type Enabled = boolean;
 
@@ -2676,6 +2720,8 @@ export type JitRequestLogDetail = JitRequestLog & {
 export type KeyConfig = {
 	/** The number of days until the next key rotation. */
 	days_until_next_rotation?: DaysUntilNextRotation;
+	/** Whether the account has post-quantum (ML-DSA-44) signing keys. Setting it to `true` provisions them, after which applications can set `assertion_alg`. The keys cannot be removed, so it cannot be set back to `false`. Post-quantum signing keys are currently in beta. */
+	enable_post_quantum_keys?: EnablePostQuantumKeys;
 	/** The number of days between key rotations. */
 	key_rotation_interval_days?: KeyRotationIntervalDays;
 	/** The timestamp of the previous key rotation. */

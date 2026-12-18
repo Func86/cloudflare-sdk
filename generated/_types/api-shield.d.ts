@@ -7,6 +7,29 @@
 export type LabelSource = "user" | "managed";
 
 /**
+ * A claim in a JWT whose value identifies the session. Cloudflare reads the token from each
+ * source in order, removing a prefix such as `Bearer `, and uses the claim from the first
+ * token that has it.
+ */
+export type SessionIdentifierClaimField = {
+	/**
+	 * The claim's path as an RFC 9535 JSONPath, up to 128 bytes. It must point to one value,
+	 * using only names of up to 32 characters and array indexes. `$.exp`, `$.iat`, `$.jti`
+	 * and `$.nbf` aren't allowed, since they change with every token. The path is returned
+	 * in dot notation where possible, so `$['user']['id']` comes back as `$.user.id`.
+	 */
+	claim: string;
+	/**
+	 * The headers and cookies the token can come in, in the order they're tried. You can
+	 * send up to 4. A claim set up with Token Configurations shows all of their sources,
+	 * which can be more than 4.
+	 */
+	sources: SessionIdentifierSource[];
+	/** The value comes from a claim of a JWT. */
+	type: "jwt_claim";
+};
+
+/**
  * Details how `selector` interacted with an operation:
  *   - `included` operations are included by `selector` and will be covered by the Token Validation Rule
  *   - `excluded` operations are excluded by `selector` and will not be covered by the Token Validation Rule
@@ -82,6 +105,28 @@ export type Rule = {
 	selector: Selector;
 	/** A human-readable name for the rule. */
 	title: Title2;
+};
+
+/** A header or cookie that a JWT can come in. */
+export type SessionIdentifierSource = {
+	/**
+	 * The header or cookie name, up to 128 bytes. Header names are case-insensitive and
+	 * are returned in lowercase. Cookie names must follow RFC 6265.
+	 */
+	name: string;
+	/** Whether the token comes in a header or a cookie. */
+	type: "header" | "cookie";
+};
+
+/** A header or cookie whose value identifies the session. */
+export type SessionIdentifierNamedField = {
+	/**
+	 * The header or cookie name, up to 128 bytes. Header names are case-insensitive and
+	 * are returned in lowercase. Cookie names must follow RFC 6265.
+	 */
+	name: string;
+	/** Whether the value comes from a header or a cookie. */
+	type: "header" | "cookie";
 };
 
 /** A human-readable description that gives more details than `title`. */
@@ -283,6 +328,12 @@ export type Endpoint = string;
 
 /** The estimated number of requests covered by these calculations. */
 export type Requests = number;
+
+/** The fields whose values together identify a session, in order. */
+export type SessionIdentifier = {
+	/** The fields, in order. Empty when the zone has no session identifier. */
+	fields: SessionIdentifierField[];
+};
 
 /** The name of the label */
 export type LabelName = string;
@@ -761,6 +812,13 @@ export type SelectorExclude = {
 export type SelectorInclude = {
 	/** Included hostnames. */
 	host?: Host[];
+};
+
+export type SessionIdentifierField = SessionIdentifierNamedField | SessionIdentifierClaimField;
+
+export type SessionIdentifierUpdate = {
+	/** The fields to use, in order. Each header, cookie or claim can appear only once. */
+	fields: SessionIdentifierField[];
 };
 
 export type StandardOperation = BasicOperation & {

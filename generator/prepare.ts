@@ -4,6 +4,7 @@
  */
 import type { Pagination } from '../src/client.ts';
 import {
+	ALIASED_ROUTES,
 	applyPatches,
 	COMMA_LISTS,
 	DRY_RUNS,
@@ -165,9 +166,11 @@ const OPERATION_NAME = /^[^.\s]+(\.[^.\s]+)+$/;
 /**
  * Decides which operations Forge sees. One marked `x-fern-ignore` is generated
  * unless it's deprecated, listed in `exclusions`, or a copy, on one account or one zone,
- * of an operation that takes either, which stops generation if that one isn't generated;
- * one for other audiences isn't. A generated operation that takes either lists its copies'
- * token permissions and OAuth scopes, whether they're left out as copies or as deprecated.
+ * of an operation that takes either, which stops generation if that one isn't generated,
+ * or under a route that `aliases` gives as another's, which stops it too if the operation
+ * there isn't the same; one for other audiences isn't. A generated operation that takes
+ * either lists its copies' token permissions and OAuth scopes, whether they're left out as
+ * copies or as deprecated.
  * Nor is one served from another host, or one that doesn't describe its response,
  * until a spec patch or Cloudflare does, apart from a DELETE, whose caller doesn't
  * depend on the body, and a HEAD, which has none. One with no group or method name
@@ -183,6 +186,7 @@ export function selectOperations(
 	exclusions: Readonly<Record<string, string>> = EXCLUDED_IGNORED,
 	renames: Readonly<Record<string, OperationRename>> = OPERATION_RENAMES,
 	unnamed: Readonly<Record<string, string>> = UNNAMED_OPERATIONS,
+	aliases: Readonly<Record<string, string>> = ALIASED_ROUTES,
 ): Record<string, number> {
 	const malformed = Object.entries(renames).filter(([, { from, to }]) => !OPERATION_NAME.test(from) || !OPERATION_NAME.test(to));
 	if (malformed.length > 0) {
@@ -197,6 +201,7 @@ export function selectOperations(
 	const leftUnnamed = new Set<string>();
 	const unlisted: string[] = [];
 	const copies: { key: string; either: OperationAt }[] = [];
+	const aliased: { key: string; alias: string; at: OperationAt; original: OperationAt }[] = [];
 	const spec = new Spec(doc);
 	const accountOrZone = accountOrZoneOperations(doc);
 	// Before any copy is left out.
@@ -208,6 +213,7 @@ export function selectOperations(
 				continue;
 			}
 			const key = `${verb.toUpperCase()} ${route}`;
+			const undescribed = verb !== 'delete' && verb !== 'head' && lacksResponseSchema(spec, operation);
 			const audiences = operation['x-fern-audiences'];
 			if (Array.isArray(audiences) && !audiences.includes(SDK_AUDIENCE)) {
 				delete pathItem[verb];
@@ -234,6 +240,13 @@ export function selectOperations(
 					skip('account or zone');
 					continue;
 				}
+				const alias = Object.keys(aliases).find((start) => route === start || route.startsWith(`${start}/`));
+				// One that doesn't describe its response, or is on another host, is left out for that below.
+				if (alias !== undefined && !undescribed && !servedElsewhere(doc, pathItem, operation)) {
+					aliased.push({ key, alias, at: { route, verb }, original: { route: aliases[alias]! + route.slice(alias.length), verb } });
+					skip('aliased route');
+					continue;
+				}
 				delete operation['x-fern-ignore'];
 			}
 			if (servedElsewhere(doc, pathItem, operation)) {
@@ -241,7 +254,7 @@ export function selectOperations(
 				skip('other server');
 				continue;
 			}
-			if (verb !== 'delete' && verb !== 'head' && lacksResponseSchema(spec, operation)) {
+			if (undescribed) {
 				delete pathItem[verb];
 				skip('no response schema');
 				continue;
@@ -271,13 +284,24 @@ export function selectOperations(
 			}
 		}
 	}
-	const uncovered = copies.filter(({ either }) => {
-		const operation: Schema | undefined = doc.paths[either.route]?.[either.verb];
-		return operation === undefined || operation['x-fern-ignore'] === true;
-	});
+	const operationAt = ({ route, verb }: OperationAt): Schema | undefined => doc.paths[route]?.[verb];
+	const leftOut = (operation: Schema | undefined): boolean => operation === undefined || operation['x-fern-ignore'] === true;
+	const uncovered = copies.filter(({ either }) => leftOut(operationAt(either)));
 	if (uncovered.length > 0) {
 		throw new Error(
 			`These copies, on one account or one zone, are left out for the operation that takes either, but that one isn't generated, so check whether each should be: ${uncovered.map(({ key }) => key).join(', ')}`,
+		);
+	}
+	const unlike = aliased.filter(({ at, original }) => {
+		const [operation, other] = [operationAt(at), operationAt(original)];
+		// The spec lists the same permissions in any order.
+		const access = (of: Schema | undefined): unknown => Object.values(ACCESS_LISTS).map(({ listed }) => [...((of?.[listed] ?? []) as string[])].sort());
+		const call = (of: Schema | undefined): string => JSON.stringify([of?.['parameters'], of?.['requestBody'], of?.['responses'], access(of)]);
+		return leftOut(other) || call(operation) !== call(other);
+	});
+	if (unlike.length > 0) {
+		throw new Error(
+			`These are left out for the operation at the same place under the route that ALIASED_ROUTES gives, but that one isn't generated, or takes, answers or needs something else, so check whether each should be: ${unlike.map(({ key }) => key).join(', ')}`,
 		);
 	}
 	giveAccessOfCopies(doc, copied);
@@ -296,6 +320,7 @@ export function selectOperations(
 		applied,
 		'These are no longer left out as hidden, as the spec shows or removes them, or another rule leaves them out first.',
 	);
+	throwIfUnmatched(aliases, new Set(aliased.map(({ alias }) => alias)), 'These aliased routes have no hidden operation left out.');
 	throwIfUnmatched(renames, renamed, 'These renames no longer match a generated operation.');
 	return skipped;
 }

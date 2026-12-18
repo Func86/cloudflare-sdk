@@ -4,7 +4,7 @@ const delete_ = {"method":"DELETE","route":"/user/load_balancers/monitors/{monit
 export { delete_ as delete };
 export const edit = {"method":"PATCH","route":"/user/load_balancers/monitors/{monitor_id}","body":"json","oauthScopes":["load-balancing-monitors-and-pools.write"]};
 export const get = {"method":"GET","route":"/user/load_balancers/monitors/{monitor_id}","oauthScopes":["load-balancing-monitors-and-pools.read","load-balancing-monitors-and-pools.write"]};
-export const list = {"method":"GET","route":"/user/load_balancers/monitors","oauthScopes":["load-balancing-monitors-and-pools.read","load-balancing-monitors-and-pools.write"]};
+export const list = {"method":"GET","route":"/user/load_balancers/monitors","query":["page","per_page","limit","offset"],"page":{"kind":"page","offsetWins":"nonzero"},"oauthScopes":["load-balancing-monitors-and-pools.read","load-balancing-monitors-and-pools.write"]};
 export const update = {"method":"PUT","route":"/user/load_balancers/monitors/{monitor_id}","body":"json","oauthScopes":["load-balancing-monitors-and-pools.write"]};
 export * as preview from "./preview/index.js";
 export * as references from "./references/index.js";

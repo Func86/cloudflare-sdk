@@ -224,11 +224,11 @@ test('advances an offset by the items it has seen, to an empty page or the total
 });
 
 test('a list paged by number moves the offset on when the caller gives one, where the offset wins', async () => {
-	const operation = (offsetWins: boolean): PagedOperation<{ page?: number; per_page?: number; offset?: number }, number[], number> => ({
+	const operation = (offsetWins: true | 'nonzero' | undefined): PagedOperation<{ page?: number; per_page?: number; offset?: number }, number[], number> => ({
 		method: 'GET',
 		route: '/things',
 		query: ['page', 'per_page', 'offset'],
-		page: { kind: 'page', ...(offsetWins ? { offsetWins: true } : {}) },
+		page: { kind: 'page', ...(offsetWins ? { offsetWins } : {}) },
 	});
 	// Two a page. The offset wins over the page number, as the mTLS certificate lists say.
 	const { client, calls } = mock((url) => {
@@ -245,12 +245,31 @@ test('a list paged by number moves the offset on when the caller gives one, wher
 	assert.deepEqual(await collect(client.paginate(operation(true), { per_page: 2 })), [1, 2, 3, 4, 5]);
 	sent();
 	// Where the spec doesn't say the offset wins, the page number moves on, as before.
-	await collect(client.paginate(operation(false), { per_page: 2, offset: 1 }));
+	await collect(client.paginate(operation(undefined), { per_page: 2, offset: 1 }));
 	assert.deepEqual(sent(), [
 		['1', null],
 		['1', '2'],
 		['1', '3'],
 	]);
+	// Where only a nonzero offset wins, as for load balancers, the page number moves on beside 0.
+	assert.deepEqual(await collect(client.paginate(operation('nonzero'), { per_page: 2, offset: 1 })), [2, 3, 4, 5]);
+	sent();
+	const balancers = mock((url) => {
+		const offset = Number(url.searchParams.get('offset') ?? 0);
+		const start = offset === 0 ? (Number(url.searchParams.get('page') ?? 1) - 1) * 2 : offset;
+		return envelope([1, 2, 3, 4, 5].slice(start, start + 2), { per_page: 2, total_count: 5, total_pages: 3 });
+	});
+	assert.deepEqual(await collect(balancers.client.paginate(operation('nonzero'), { per_page: 2, offset: 0 })), [1, 2, 3, 4, 5]);
+	assert.deepEqual(await collect(balancers.client.paginate(operation('nonzero'), { per_page: 2, offset: 0, page: 2 })), [3, 4, 5]);
+	// A short page isn't the last by a total that counts what a filter leaves out, and the API
+	// refuses an offset that isn't a multiple of the page size.
+	const filtered = mock((url) => {
+		const offset = Number(url.searchParams.get('offset'));
+		assert.equal(offset % 2, 0);
+		return envelope([1, 2, 3, 4, 5].slice(offset, offset + 2), { per_page: 2, total_count: 9 });
+	});
+	assert.deepEqual(await collect(filtered.client.paginate(operation('nonzero'), { per_page: 2, offset: 2 })), [3, 4, 5]);
+	assert.deepEqual(filtered.calls.map((call) => call.url.searchParams.get('offset')), ['2', '4', '6']);
 });
 
 test('a list paged by number follows the cursor the caller sends instead, forward or back', async () => {

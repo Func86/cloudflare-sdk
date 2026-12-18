@@ -7,9 +7,8 @@
  */
 export type RegistrationContact = {
 	/**
-	 * Email address for the registrant. Used for domain-related
-	 * communications from the registry, including ownership verification
-	 * and renewal notices.
+	 * Email address for the contact. Used for domain-related communications,
+	 * such as ownership verification and renewal notices for the registrant.
 	 */
 	email: string;
 	/**
@@ -37,7 +36,7 @@ export type RegistrationContact = {
  * registration contacts.
  */
 export type RegistrationContactPostalInfo = {
-	/** Physical mailing address for the registrant contact. */
+	/** Physical mailing address for the contact. */
 	address: RegistrationContactAddress;
 	/** Full legal name of the contact, including all required name components for an individual or authorized representative. Some registries require a complete personal name that includes a family or last name where applicable. Provide the complete name in this single field, for example `Ada Lovelace`; do not send separate first-name or last-name fields. */
 	name: string;
@@ -173,6 +172,14 @@ export type Registration = {
 	status: "active" | "registration_pending" | "transfer_pending" | "expired" | "suspended" | "redemption_period" | "pending_delete";
 };
 
+/** Contacts by Role */
+export type RegistrationContactsByRolePatch = {
+	administrator?: RegistrationContactPatch;
+	billing?: RegistrationContactPatch;
+	registrant?: RegistrationContactPatch;
+	technical?: RegistrationContactPatch;
+};
+
 /** Describes a single authoritative domain availability result from the Check endpoint. Check results reflect current registry status; use them immediately before registration. */
 export type DomainCheckResult = {
 	/** The fully qualified domain name (FQDN) in punycode format for internationalized domain names (IDNs). */
@@ -247,7 +254,35 @@ export type ExtensionItem = {
 	transfer_schema: { [key: string]: unknown };
 };
 
-/** Physical mailing address for the registrant contact. */
+/** Partial Contact */
+export type RegistrationContactPatch = {
+	/** Email address for the contact. */
+	email?: string;
+	/** Fax number in international format (`+{country_code}.{number}`). Send `null` to clear it. */
+	fax?: string | null;
+	/** Phone number in international format (`+{country_code}.{number}`). */
+	phone?: string;
+	postal_info?: {
+		address?: {
+			/** City or locality name. */
+			city?: string;
+			/** Two-letter country code per ISO 3166-1 alpha-2. */
+			country_code?: string;
+			/** Postal or ZIP code. */
+			postal_code?: string;
+			/** State, province, or region. */
+			state?: string;
+			/** Complete street address, including any building or suite number. */
+			street?: string;
+		};
+		/** Full contact name as a single string. */
+		name?: string;
+		/** Organization or company name. Send `null` to clear it where the registry allows. */
+		organization?: string | null;
+	};
+};
+
+/** Physical mailing address for the contact. */
 export type RegistrationContactAddress = {
 	/** City or locality name. */
 	city: string;
@@ -261,13 +296,13 @@ export type RegistrationContactAddress = {
 	street: string;
 };
 
-/** Provides error details when a workflow reaches the `failed` state. The workflow type (registration, update, etc.) and underlying registry response determine the specific codes and messages. Workflow error codes differ from immediate HTTP error `errors[].code` values in non-2xx responses. Surface `error.message` to the user for context. */
+/** Provides error details when a workflow reaches the `failed` state, or `null` when there is no error. The workflow type (registration, update, etc.) and underlying registry response determine the specific codes and messages. Workflow error codes differ from immediate HTTP error `errors[].code` values in non-2xx responses. Surface `error.message` to the user for context. */
 export type WorkflowError = {
 	/** Machine-readable error code identifying the failure reason. */
 	code: string;
 	/** Human-readable explanation of the failure. May include registry-specific details. */
 	message: string;
-};
+} | null;
 
 /** Request body for checking domain availability. */
 export type DomainCheckRequest = {
@@ -293,7 +328,8 @@ export type WorkflowStatus = {
 	 */
 	context?: { [key: string]: unknown };
 	created_at: string;
-	error?: WorkflowError | null;
+	/** Provides error details when a workflow reaches the `failed` state, or `null` when there is no error. The workflow type (registration, update, etc.) and underlying registry response determine the specific codes and messages. Workflow error codes differ from immediate HTTP error `errors[].code` values in non-2xx responses. Surface `error.message` to the user for context. */
+	error?: WorkflowError;
 	links: WorkflowLinks;
 	/**
 	 * Describes the workflow lifecycle state.
@@ -301,7 +337,7 @@ export type WorkflowStatus = {
 	 * - `in_progress`: Processing started. Continue polling `links.self`.
 	 *   An internal deadline limits the duration of this state.
 	 * - `action_required`: The workflow pauses for user action. See
-	 *   `context.action` for details. Stop automated polling until the user
+	 *   `context` for details. Stop automated polling until the user
 	 *   completes the required action.
 	 * - `blocked`: A third party, such as the domain extension's registry or
 	 *   a losing registrar, prevents progress. Continue polling because the
@@ -331,6 +367,63 @@ export type PricingRegistration = PricingBase & {
 	 * costs more than renewals.
 	 */
 	renewal_cost: string;
+};
+
+export type RegistrationContactsResult = {
+	/** Contacts keyed by role. Roles without a stored contact are omitted. */
+	contacts: {
+		/**
+		 * Contact data for the domain registration. This information
+		 * is submitted to the domain registry and, depending on extension and
+		 * privacy settings, may appear in public WHOIS records.
+		 */
+		administrator?: RegistrationContact;
+		/**
+		 * Contact data for the domain registration. This information
+		 * is submitted to the domain registry and, depending on extension and
+		 * privacy settings, may appear in public WHOIS records.
+		 */
+		billing?: RegistrationContact;
+		/**
+		 * Contact data for the domain registration. This information
+		 * is submitted to the domain registry and, depending on extension and
+		 * privacy settings, may appear in public WHOIS records.
+		 */
+		registrant: RegistrationContact;
+		/**
+		 * Contact data for the domain registration. This information
+		 * is submitted to the domain registry and, depending on extension and
+		 * privacy settings, may appear in public WHOIS records.
+		 */
+		technical?: RegistrationContact;
+	};
+};
+
+export type RegistrationContactsUpdateContext = {
+	/** Email addresses that received a confirmation request. Present while approval is pending. */
+	confirmation_sent_to?: string[];
+	/** Deadline for all required approvals. Present while approval is pending. */
+	cor_expires_at?: string;
+	/** Whether this update requires Change of Registrant approval. */
+	cor_required: boolean;
+	/**
+	 * Approval status, when available. `pending` means at least one
+	 * recipient must still approve. `verified` means all required
+	 * recipients approved; check `result.state` for the update outcome.
+	 */
+	cor_status?: "pending" | "verified" | "failed" | "cancelled";
+	/**
+	 * Provides a fully qualified domain name (FQDN), including the extension
+	 * (e.g., `example.com`, `mybrand.app`). The domain name uniquely identifies
+	 * a registration. Cloudflare permits only one registration per domain, making
+	 * the domain name a natural idempotency key for registration requests.
+	 */
+	domain_name: DomainName;
+};
+
+export type RegistrationContactsUpdateRequest = {
+	/** One partial contact for all existing roles, or a map of partial contacts keyed by role. */
+	contacts: RegistrationContactPatch | RegistrationContactsByRolePatch;
 };
 
 export type RegistrationCreateRequest = {
@@ -388,7 +481,7 @@ export type RegistrationCreateRequest = {
 };
 
 export type WorkflowLinks = {
-	/** URL to the domain resource. */
+	/** URL to the resource affected by the workflow. */
 	resource?: string;
 	/** URL to this status resource. */
 	self: string;

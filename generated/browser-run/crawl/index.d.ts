@@ -108,6 +108,8 @@ export type CreateRequest = {
 			/** Include links to subdomains in the crawl job. This option is ignored if includeExternalLinks is true. */
 			includeSubdomains?: boolean;
 		};
+		/** Crawl a site on a Cloudflare zone that your account owns faster: the crawler ignores the robots.txt Crawl-delay and fetches several pages of the site at once, adapting to how the origin responds. Requests to that site identify as `CloudflareBrowserRenderingCrawler/1.0 (owned-zone; ...)`. robots.txt Allow/Disallow rules and Content-Signal still apply. The URL's hostname must be on an active zone owned by your account, or the request fails with 400. Links to sites on other zones are crawled normally. Default: false. */
+		ownedZoneCrawl?: boolean;
 		pdfOptions?: {
 			/** Whether to show the header and footer. */
 			displayHeaderFooter?: boolean;
@@ -238,6 +240,8 @@ export type CreateRequest = {
 			/** Include links to subdomains in the crawl job. This option is ignored if includeExternalLinks is true. */
 			includeSubdomains?: boolean;
 		};
+		/** Crawl a site on a Cloudflare zone that your account owns faster: the crawler ignores the robots.txt Crawl-delay and fetches several pages of the site at once, adapting to how the origin responds. Requests to that site identify as `CloudflareBrowserRenderingCrawler/1.0 (owned-zone; ...)`. robots.txt Allow/Disallow rules and Content-Signal still apply. The URL's hostname must be on an active zone owned by your account, or the request fails with 400. Links to sites on other zones are crawled normally. Default: false. */
+		ownedZoneCrawl?: boolean;
 		/** Whether to render the page or fetch static content. True by default. */
 		render: false;
 		/** Source of links to crawl. 'sitemaps' - only crawl URLs from sitemaps, 'links' - only crawl URLs scraped from pages, 'all' - crawl both sitemap and scraped links (default). */
@@ -252,11 +256,7 @@ export type CreateResult = string;
  *
  * Starts a crawl job for the provided URL and its children. Check available options like `gotoOptions` and `waitFor*` to control page load behaviour.
  *
- * `POST /accounts/{account_id}/browser-rendering/crawl`
- *
- * Token permissions (any one): AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
- *
- * OAuth scopes (any one): `browser-rendering.write`, `ai-search.index`, `rag.run`.
+ * `POST /accounts/{account_id}/browser-run/crawl`
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -277,11 +277,7 @@ export type DeleteResult = {
  *
  * Cancels an ongoing crawl job by setting its status to cancelled and stopping all queued URLs.
  *
- * `DELETE /accounts/{account_id}/browser-rendering/crawl/{job_id}`
- *
- * Token permissions (any one): AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
- *
- * OAuth scopes (any one): `browser-rendering.write`, `ai-search.index`, `rag.run`.
+ * `DELETE /accounts/{account_id}/browser-run/crawl/{job_id}`
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -401,10 +397,6 @@ export type GetResult = {
  *
  * Returns the result of a crawl job.
  *
- * `GET /accounts/{account_id}/browser-rendering/crawl/{job_id}`
- *
- * Token permissions (any one): AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write, Browser Run Read.
- *
- * OAuth scopes (any one): `browser-rendering.read`, `browser-rendering.write`, `ai-search.index`, `rag.run`.
+ * `GET /accounts/{account_id}/browser-run/crawl/{job_id}`
  */
 export declare const get: Operation<GetRequest, GetResult>;

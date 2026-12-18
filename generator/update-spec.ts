@@ -265,7 +265,7 @@ function reportRequired(diff: string): string[] {
 	];
 }
 
-const EXCLUDES = /mutually exclusive|(?:cannot|can't|not) be (?:used|combined)|do not use with|incompatible with|alongside|together|at most one of|no other .{0,40} (?:may|can) be used/i;
+const EXCLUDES = /mutually exclusive|(?:cannot|can't|not) be (?:used|combined)|do not (?:use|combine)\b.{0,12} with|must not be supplied|incompatible with|alongside|together|at most one of|no other .{0,40} (?:may|can) be used/i;
 
 /** New or changed query parameter descriptions that may say parameters exclude or require each other. */
 function reportExclusions(before: OpenApiDocument, after: OpenApiDocument): string[] {
@@ -459,6 +459,7 @@ const COUNTS: readonly { at: string; count: (state: State) => number | undefined
 	{ at: 'The spec marks # operations `x-fern-ignore`', count: (state) => countOperations(state.raw, isHidden) },
 	{ at: '| Deprecated | # |', count: (state) => skipped(state, 'deprecated') },
 	{ at: '| Copies, on one account or one zone, of an operation that takes either | # |', count: (state) => skipped(state, 'account or zone') },
+	{ at: "| Stream's, under `/media` | # |", count: (state) => skipped(state, 'aliased route') },
 	{ at: '| For Terraform alone | # |', count: (state) => skipped(state, 'other audience') },
 	{ at: '# operations, hidden or not, answer', count: (state) => skipped(state, 'no response schema') },
 	{ at: '`DELETE`s are the exception: #', count: (state) => countGenerated(state, ({ method, operation }, spec) => method === 'DELETE' && describesNoResponse(spec, operation)) },

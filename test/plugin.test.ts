@@ -7,6 +7,7 @@ import {
 	alternativesOf,
 	checkOverride,
 	flatFields,
+	offsetWins,
 	type Param,
 	readAccountOrZone,
 	readDryRun,
@@ -404,7 +405,18 @@ test("request variants print as a union that gives each the others' parameters a
 	// paginate checks no excludes for an offset that takes precedence over page.
 	const offsets = [{ takes: ['offset'] }, { takes: ['cursor'] }];
 	assert.deepEqual(withExcludes('GET /a', { kind: 'page' }, offsets), { kind: 'page' });
-	assert.throws(() => withExcludes('GET /a', { kind: 'page', offsetWins: true }, offsets), /GET \/a say what offset excludes/);
+	for (const wins of [true, 'nonzero'] as const) {
+		assert.throws(() => withExcludes('GET /a', { kind: 'page', offsetWins: wins }, offsets), /GET \/a say what offset excludes/);
+	}
+});
+
+test('an offset wins over the page number as its description says, 0 too or not', () => {
+	assert.equal(offsetWins('Defaults to 0. Takes precedence over page, including when offset is 0.'), true);
+	for (const value of ['nonzero value', 'non-zero value', 'nonzero offset']) {
+		assert.equal(offsetWins(`Must be zero or a multiple of the page size. A ${value} takes precedence over page.`), 'nonzero', value);
+	}
+	assert.equal(offsetWins('Offset the results.'), undefined);
+	assert.equal(offsetWins(''), undefined);
 });
 
 test('a declared 3xx that fetch passes on is noted, and a redirect it follows or a range is not', () => {

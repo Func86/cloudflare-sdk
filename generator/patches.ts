@@ -43,6 +43,15 @@ const R2_ONE_SELECTOR =
 const SPLIT_TUNNEL_ONE_TARGET =
 	'Split Tunnel entries with neither `address` nor `host`, or with both, got 400, 2049, "host and Address both cannot be empty" or "cannot be present", in the exclude and include lists of a probe device profile and in its own `exclude`, on the playground account, 2026-12-03. Either alone was stored, and an unknown key was dropped. The descriptions say only one.';
 
+const GCP_SUBJECT_NEEDS =
+	"A federated_credential binding for gcp was stored with neither `service_account` nor `scopes` on an undeployed version of a probe Worker on the playground account, 2026-12-18, while one with a `subject` got 400, 10077, until it had both. The spec says so in an `anyOf`, whose member for no subject is only a `not`. Forge drops that one, so every such binding would need both.";
+
+const GCP_TARGET_URL_ALONE =
+	"A federated_credential binding for gcp with a `target_url` got 400, 10077, with `subject`, `scopes` or both beside it, and was stored without them, on the playground account, 2026-12-18. The spec says so in each member's `not`.";
+
+const ACCESS_TARGET_KINDS =
+	"Creating, bulk creating and updating a probe target without `ip` got 400, 5102, \"missing field `ip`\", and creating a hostname target with one 400, 5102, \"ip must be absent on a hostname target\", on the playground account, 2026-12-18. A hostname target without one got 403, 5107, as the account doesn't have them. The description of `target_type` says the same of both.";
+
 const RESPONSE_HEADER_ONE_SOURCE =
 	'Dry runs of a block rule whose response had a header with neither `value` nor `expression`, or with both, got 400, 20322, "exactly one of value or expression must be set", on the playground zone, 2026-12-15. Either alone got past that, to the plan refusing a custom response. The spec says so in a `oneOf` beside the properties.';
 
@@ -81,6 +90,25 @@ function splitByField(node: Schema, fields: readonly string[]): void {
 		required: [...required, name],
 	}));
 	for (const key of ['type', 'properties', 'required', 'additionalProperties']) {
+		delete node[key];
+	}
+}
+
+/**
+ * Makes an object that takes all of `fields` or none a `oneOf` of a member for each, where the
+ * one with them also needs `needed`. A member has only its own fields, as for `splitByField`.
+ */
+function splitAllOrNone(node: Schema, fields: readonly string[], needed: readonly string[] = []): void {
+	const properties = Object.entries(node['properties'] as Record<string, Schema>);
+	const pick = (wanted: boolean): Record<string, Schema> =>
+		structuredClone(Object.fromEntries(properties.filter(([name]) => fields.includes(name) === wanted)));
+	const required = node['required'] as string[];
+	node['oneOf'] = [
+		// Without the `not`, a value with only some of the fields would match this member, and one with all of them both.
+		{ type: 'object', properties: pick(false), required, not: { anyOf: fields.map((name) => ({ required: [name] })) } },
+		{ type: 'object', properties: { ...pick(false), ...pick(true) }, required: [...required, ...needed, ...fields] },
+	];
+	for (const key of ['type', 'properties', 'required']) {
 		delete node[key];
 	}
 }
@@ -154,6 +182,98 @@ function scriptEventStream(id: string, path: string): SpecPatch {
 			node['text/event-stream'] = {
 				schema: { description: 'Server-sent events, from a script that returns them as a `Response`.', type: 'string' },
 			};
+		},
+	};
+}
+
+/** A crawl's or a batch's stored record, whose JSON body is an object or an array. */
+function browserRecordJson(id: string, path: string): SpecPatch {
+	return {
+		id,
+		evidence:
+			'Crawl records read as json on the playground account, 2026-12-15, came back as application/json where the extraction gave an object or an array, and as text/plain where it gave a number or a string, and a batch record as an object, 2026-12-18. The spec declares the JSON body a string too.',
+		pointer: `${operationPointer(path, 'get')}/responses/200/content/application~1json/schema`,
+		applies: (node, doc) => node['type'] === 'string' && doc.components['schemas']?.['brapi_CrawlJsonValue'] !== undefined,
+		apply: (node) => {
+			const value = { $ref: '#/components/schemas/brapi_CrawlJsonValue' };
+			delete node['type'];
+			node['anyOf'] = [
+				{ type: 'object', additionalProperties: value },
+				{ type: 'array', items: value },
+			];
+		},
+	};
+}
+
+/** The replacing of a Browser Isolation watermark, which needs its `etag`. */
+function watermarkIfMatch(id: string, path: string): SpecPatch {
+	return {
+		id,
+		evidence:
+			'A PUT of a probe watermark without If-Match got 428, 1105, "If-Match header is required for updates", on the playground account, at the old route on 2026-12-15 and the new one on 2026-12-18. With the watermark\'s `etag` it was stored, and with another it got 412, 1104. The spec declares no such header.',
+		pointer: operationPointer(path, 'put'),
+		applies: (node, doc) => {
+			const spec = new Spec(doc);
+			return (
+				Array.isArray(node['parameters']) &&
+				!(node['parameters'] as Schema[]).some((parameter) => String(spec.deref(parameter)['name']).toLowerCase() === 'if-match')
+			);
+		},
+		apply: (node) => {
+			(node['parameters'] as Schema[]).push({
+				name: 'If-Match',
+				in: 'header',
+				required: true,
+				description: "The watermark's `etag`, as it was last read or written. The API refuses another with a 412.",
+				schema: { type: 'string' },
+			});
+		},
+	};
+}
+
+const ACCESS_TARGETS = '/accounts/{account_id}/infrastructure/targets';
+const ACCESS_TARGET_REQUEST = 'infra_TargetRequest';
+
+/** Where an operation declares the body of one target. */
+const accessTargetBody = (path: string, verb: 'post' | 'put'): string =>
+	`${operationPointer(path, verb)}/requestBody/content/application~1json/schema`;
+
+/** Whether two schemas say the same, in whatever order each has its keys. `node:util` isn't there for the plugin, which loads this. */
+function sameSchema(a: unknown, b: unknown): boolean {
+	const sorted = (node: unknown): string =>
+		JSON.stringify(node, (_key, value: unknown) =>
+			typeof value === 'object' && value !== null && !Array.isArray(value)
+				? Object.fromEntries(Object.entries(value).sort(([one], [other]) => (one < other ? -1 : 1)))
+				: value,
+		);
+	return sorted(a) === sorted(b);
+}
+
+/** Whether a target's body lets any target have an `ip` or none. */
+const takesAnyTarget = (node: Schema | undefined): boolean =>
+	node?.['oneOf'] === undefined &&
+	node?.['properties']?.['ip'] !== undefined &&
+	node['required']?.join() === 'hostname' &&
+	node['properties']['target_type']?.['enum']?.join() === 'ip,hostname';
+
+const ACCESS_TARGET_BODIES = {
+	create: accessTargetBody(ACCESS_TARGETS, 'post'),
+	bulkCreate: `${accessTargetBody(`${ACCESS_TARGETS}/batch`, 'put')}/items`,
+	update: accessTargetBody(`${ACCESS_TARGETS}/{target_id}`, 'put'),
+};
+
+/** A request's target, as the model whose `ip` goes with its type. */
+function accessTarget(id: string, pointer: string): SpecPatch {
+	return {
+		id,
+		evidence: ACCESS_TARGET_KINDS,
+		pointer,
+		applies: (node) => takesAnyTarget(node),
+		apply: (node) => {
+			for (const key of Object.keys(node)) {
+				delete node[key];
+			}
+			node['$ref'] = `#/components/schemas/${ACCESS_TARGET_REQUEST}`;
 		},
 	};
 }
@@ -300,6 +420,34 @@ function deviceListNullable(profile: 'default' | 'custom', list: string, verb: '
 
 export const SPEC_PATCHES: readonly SpecPatch[] = [
 	{
+		id: 'access-target-request',
+		evidence: ACCESS_TARGET_KINDS,
+		pointer: '/components/schemas',
+		applies: (node, doc) => {
+			const create = pointerGet(doc, ACCESS_TARGET_BODIES.create) as Schema | undefined;
+			return (
+				node[ACCESS_TARGET_REQUEST] === undefined &&
+				takesAnyTarget(create) &&
+				// The one model is made from it, so a field that only another has would be lost.
+				[ACCESS_TARGET_BODIES.bulkCreate, ACCESS_TARGET_BODIES.update].every((pointer) => sameSchema(pointerGet(doc, pointer), create))
+			);
+		},
+		apply: (node, doc) => {
+			const { ip, target_type, ...shared } = (pointerGet(doc, ACCESS_TARGET_BODIES.create) as Schema)['properties'] as Record<string, Schema>;
+			const kind = (name: string): Schema => ({ ...structuredClone(target_type), enum: [name] });
+			node[ACCESS_TARGET_REQUEST] = {
+				description: 'A target to create, or to update one to: by its IP addresses, or by its hostname alone.',
+				oneOf: [
+					{ type: 'object', properties: { ...structuredClone(shared), ip, target_type: kind('ip') }, required: ['hostname', 'ip'] },
+					{ type: 'object', properties: { ...structuredClone(shared), target_type: kind('hostname') }, required: ['hostname', 'target_type'] },
+				],
+			};
+		},
+	},
+	accessTarget('access-target-create', ACCESS_TARGET_BODIES.create),
+	accessTarget('access-target-bulk-create', ACCESS_TARGET_BODIES.bulkCreate),
+	accessTarget('access-target-update', ACCESS_TARGET_BODIES.update),
+	{
 		id: 'abuse-reports-list-null-reports',
 		evidence:
 			'GET /accounts/{id}/abuse-reports?per_page=1 returned {"reports":null} for an account with no reports, 2026-11-07.',
@@ -382,47 +530,14 @@ export const SPEC_PATCHES: readonly SpecPatch[] = [
 			delete node['nullable'];
 		},
 	},
-	scriptNestedArrays('browser-run-script-create-nested-arrays', '/accounts/{account_id}/browser-rendering/script'),
-	scriptNestedArrays('browser-run-script-execute-nested-arrays', '/accounts/{account_id}/browser-rendering/script/{session_id}'),
-	scriptEventStream('browser-run-script-create-event-stream', '/accounts/{account_id}/browser-rendering/script'),
-	scriptEventStream('browser-run-script-execute-event-stream', '/accounts/{account_id}/browser-rendering/script/{session_id}'),
-	{
-		id: 'browser-run-crawl-record-json',
-		evidence:
-			'Crawl records read as json on the playground account, 2026-12-15, came back as application/json where the extraction gave an object or an array, and as text/plain where it gave a number or a string. The spec declares the JSON body a string too.',
-		pointer: `${operationPointer('/accounts/{account_id}/browser-rendering/crawl/{job_id}/records/{record_id}/{format}', 'get')}/responses/200/content/application~1json/schema`,
-		applies: (node, doc) => node['type'] === 'string' && doc.components['schemas']?.['brapi_CrawlJsonValue'] !== undefined,
-		apply: (node) => {
-			const value = { $ref: '#/components/schemas/brapi_CrawlJsonValue' };
-			delete node['type'];
-			node['anyOf'] = [
-				{ type: 'object', additionalProperties: value },
-				{ type: 'array', items: value },
-			];
-		},
-	},
-	{
-		id: 'browser-watermark-replace-if-match',
-		evidence:
-			'A PUT of a probe watermark without If-Match got 428, 1105, "If-Match header is required for updates", on the playground account, 2026-12-15. With the watermark\'s `etag` it was stored, and with another it got 412, 1104. The spec declares no such header.',
-		pointer: operationPointer('/accounts/{account_id}/browser-isolation/watermarks/{watermarkId}', 'put'),
-		applies: (node, doc) => {
-			const spec = new Spec(doc);
-			return (
-				Array.isArray(node['parameters']) &&
-				!(node['parameters'] as Schema[]).some((parameter) => String(spec.deref(parameter)['name']).toLowerCase() === 'if-match')
-			);
-		},
-		apply: (node) => {
-			(node['parameters'] as Schema[]).push({
-				name: 'If-Match',
-				in: 'header',
-				required: true,
-				description: "The watermark's `etag`, as it was last read or written. The API refuses another with a 412.",
-				schema: { type: 'string' },
-			});
-		},
-	},
+	scriptNestedArrays('browser-run-script-create-nested-arrays', '/accounts/{account_id}/browser-run/script'),
+	scriptNestedArrays('browser-run-script-execute-nested-arrays', '/accounts/{account_id}/browser-run/script/{session_id}'),
+	scriptEventStream('browser-run-script-create-event-stream', '/accounts/{account_id}/browser-run/script'),
+	scriptEventStream('browser-run-script-execute-event-stream', '/accounts/{account_id}/browser-run/script/{session_id}'),
+	browserRecordJson('browser-run-batch-record-json', '/accounts/{account_id}/browser-run/batch/{job_id}/records/{record_id}/{format}'),
+	browserRecordJson('browser-run-crawl-record-json', '/accounts/{account_id}/browser-run/crawl/{job_id}/records/{record_id}/{format}'),
+	watermarkIfMatch('browser-watermark-replace-if-match', '/accounts/{account_id}/browser/watermarks/{watermarkId}'),
+	watermarkIfMatch('browser-watermark-legacy-replace-if-match', '/accounts/{account_id}/browser-isolation/watermarks/{watermarkId}'),
 	{
 		id: 'builds-by-version-key',
 		evidence:
@@ -649,33 +764,34 @@ export const SPEC_PATCHES: readonly SpecPatch[] = [
 			node['properties']?.['actor_id'] !== undefined &&
 			node['properties']?.['namespace_id'] !== undefined &&
 			!['actor_id', 'namespace_id'].some((name) => node['required']?.includes(name)),
-		apply: (node) => {
-			const { actor_id, namespace_id, ...shared } = node['properties'] as Record<string, Schema>;
-			const required = node['required'] as string[];
-			node['oneOf'] = [
-				// Without the `not`, either ID alone would match this member, and both IDs both members.
-				{
-					type: 'object',
-					properties: structuredClone(shared),
-					required,
-					not: { anyOf: [{ required: ['actor_id'] }, { required: ['namespace_id'] }] },
-				},
-				{
-					type: 'object',
-					properties: { ...structuredClone(shared), actor_id, namespace_id },
-					required: [...required, 'actor_id', 'namespace_id'],
-				},
-			];
-			delete node['type'];
-			delete node['properties'];
-			delete node['required'];
-		},
+		apply: (node) => splitAllOrNone(node, ['actor_id', 'namespace_id']),
 	},
 	profileBodyExclusive('workers-version-profile-exclusive', '/accounts/{account_id}/workers/workers/{worker_id}/versions/{version_id}/profile'),
 	profileBodyExclusive(
 		'workers-preview-profile-exclusive',
 		'/accounts/{account_id}/workers/workers/{worker_id}/previews/{preview_id}/deployments/{deployment_id}/profile',
 	),
+	{
+		id: 'workers-gcp-credential-subject',
+		evidence: GCP_SUBJECT_NEEDS,
+		pointer: '/components/schemas/workers_binding_kind_federated_credential_gcp_access_token',
+		applies: (node) => {
+			const [without, acting, ...others] = (node['anyOf'] ?? []) as Schema[];
+			return (
+				others.length === 0 &&
+				Array.isArray(node['required']) &&
+				without?.['not']?.['required']?.join() === 'subject' &&
+				acting?.['required']?.join() === 'service_account,scopes' &&
+				node['properties']?.['subject'] !== undefined
+			);
+		},
+		apply: (node) => {
+			splitAllOrNone(node, ['subject'], ['service_account', 'scopes']);
+			// The members say what the `anyOf` did, and EXCLUSIVE_MODELS that none has a `target_url`.
+			delete node['anyOf'];
+			delete node['not'];
+		},
+	},
 	{
 		id: 'workers-version-patch-body',
 		evidence: VERSION_PATCH_NULL_ENV,
@@ -722,7 +838,7 @@ export function applyPatches(doc: OpenApiDocument): void {
  * Query parameters the spec declares as a string its description calls a list separated by
  * commas, in whatever words, by `METHOD /path`. Each becomes a list of strings, which the
  * runtime sends joined with commas. Another is added after reading its description, as some
- * of the 52 such strings aren't plain lists: Workers' `tags` takes `tag:yes` pairs, a `status`
+ * of the 54 such strings aren't plain lists: Workers' `tags` takes `tag:yes` pairs, a `status`
  * can be `all`, and Page Shield's `urls` takes URLs encoded beforehand. The runtime sends the
  * joining comma encoded, as `%2C`, which Builds splits: two version UUIDs so joined passed its
  * check of each UUID, and the same two with the text `%2C` between them failed it, on 2026-11-08.
@@ -741,11 +857,14 @@ export const COMMA_LISTS: Readonly<Record<string, readonly string[]>> = {
  * stops generation.
  */
 export const EXCLUSIVE_MODELS: Readonly<Record<string, string>> = {
-	// A patch makes each of these a oneOf, apart from the last.
+	// A patch makes each of these a oneOf, apart from the last two.
+	[ACCESS_TARGET_REQUEST]: ACCESS_TARGET_KINDS,
 	r2_temp_access_creds_request: R2_ONE_SELECTOR,
 	rulesets_ResponseHeader: RESPONSE_HEADER_ONE_SOURCE,
 	'teams-devices_split_tunnel_request': SPLIT_TUNNEL_ONE_TARGET,
 	'teams-devices_split_tunnel_include_request': SPLIT_TUNNEL_ONE_TARGET,
+	workers_binding_kind_federated_credential_gcp_access_token: GCP_SUBJECT_NEEDS,
+	workers_binding_kind_federated_credential_gcp: GCP_TARGET_URL_ALONE,
 	rulesets_RequestRule: `${RULE_ACTION_PARAMETERS} A managed_challenge rule saved with action_parameters {} on the playground zone, 2026-11-08, came back without the field, in the write's response and when read. So a rule whose action takes no parameters has none, sent or read, which action_parameters?: never says.`,
 };
 
@@ -780,6 +899,19 @@ export const EXCLUDED_IGNORED: Readonly<Record<string, string>> = {
 	'GET /accounts/{account_id}/cloudforce-one/requests/types': REPLACED_BY_V2,
 	'PUT /zones/{zone_id}/subscriptions': USE_SINGULAR_PATH,
 	'DELETE /zones/{zone_id}/subscriptions': USE_SINGULAR_PATH,
+};
+
+/**
+ * Routes that a product's operations can also be reached by, as `alias: original`, where each
+ * is the start of a path. The spec hides the alias's operations and names them apart, so one is
+ * left out for the operation at the same place under the original. Generation stops when that
+ * one isn't generated, or takes or answers something else, or needs other permissions, and when
+ * an alias has none left.
+ */
+export const ALIASED_ROUTES: Readonly<Record<string, string>> = {
+	// Named as Stream's with `-media-alias`. GET /media answered as GET /stream did on the
+	// playground account, 403, 10002, "Cloudflare Stream not enabled", 2026-12-18.
+	'/accounts/{account_id}/media': '/accounts/{account_id}/stream',
 };
 
 const COMPATIBLE_AI_API =
@@ -917,6 +1049,9 @@ export const OPERATION_RENAMES: Readonly<Record<string, OperationRename>> = byKe
  * pagination, or no longer has that array or a cursor stops generation.
  */
 export const PAGINATION_OVERRIDES: Readonly<Record<string, Pagination>> = {
+	// It pages the applications of the policy's account, beside the counts of other accounts, as its
+	// description says and the playground account's 3 did with per_page=1, 2026-12-18.
+	'GET /accounts/{account_id}/access/policies/{policy_id}/usage': { kind: 'page', items: 'apps' },
 	// Its array is two levels down. Not called: the route got 404 on the playground account, 2026-11-25.
 	'GET /accounts/{account_id}/d1/insights/recommendations': {
 		kind: 'cursor',
@@ -985,6 +1120,12 @@ const RADAR_CVE_DATES = exclusive(
 	['dateStart', 'dateEnd'],
 );
 
+const MODEL_KINDS = exclusive(
+	'GET /ai/catalog/models and /accounts/{id}/ai/models with modality beside task got 400, 7003, "Specify task or modality, not both", 2026-12-18, and both answered 200 to either alone. Each says not to combine it with the other.',
+	['modality'],
+	['task'],
+);
+
 const TAGGED_RESOURCES: RequestVariants = {
 	evidence: `${TAG_SCOPES} A worker version got 444 without its worker_id, as did the ID beside a worker or a zone.`,
 	variants: [
@@ -1036,6 +1177,7 @@ export const REQUEST_VARIANTS: Readonly<Record<string, RequestVariants>> = byKey
 		'GET /accounts/{account_id}/access/identity_providers/{identity_provider_id}/scim/users',
 		exclusive(SCIM_IDS('and with username, email and name'), ['cf_resource_id'], ['idp_resource_id'], ['username', 'email', 'name']),
 	],
+	['GET /accounts/{account_id}/ai/models', MODEL_KINDS],
 	[
 		'GET /accounts/{account_id}/dex/devices/{device_id}/isps',
 		exclusive(
@@ -1043,6 +1185,17 @@ export const REQUEST_VARIANTS: Readonly<Record<string, RequestVariants>> = byKey
 			['page'],
 			['cursor'],
 		),
+	],
+	[
+		'GET /accounts/{account_id}/tags/suggestions',
+		{
+			evidence:
+				'kind=value without a key got 400, 1036, "Invalid selected key for value suggestions", and kind=key with one 400, 1034, on the playground account, 2026-12-18. kind=value with a key, even an empty one, and kind=key alone answered 200.',
+			variants: [
+				{ takes: ['kind'], values: { kind: { only: ['key'] } } },
+				{ takes: ['kind', 'key'], requires: ['key'], values: { kind: { only: ['value'] } } },
+			],
+		},
 	],
 	[
 		'GET /accounts/{account_id}/workflows/{workflow_name}/instances',
@@ -1063,6 +1216,7 @@ export const REQUEST_VARIANTS: Readonly<Record<string, RequestVariants>> = byKey
 			]),
 		},
 	],
+	['GET /ai/catalog/models', MODEL_KINDS],
 	...[
 		'/radar/annotations',
 		'/radar/annotations/outages',

@@ -36,7 +36,8 @@ export type DeleteResult = $addressing.ApiResponseCommon;
 /**
  * Delete Service Binding
  *
- * Delete a Service Binding
+ * Delete an eligible CDN or Spectrum service binding. Some legacy bindings cannot be deleted through
+ * this endpoint. Contact Cloudflare Support to request manual deletion.
  *
  * `DELETE /accounts/{account_id}/addressing/prefixes/{prefix_id}/bindings/{binding_id}`
  *

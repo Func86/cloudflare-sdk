@@ -1229,8 +1229,6 @@ export type SetConfigRule = Rule & ({
 		response_body_buffering?: "none" | "standard";
 		/** Whether to enable Rocket Loader. */
 		rocket_loader?: boolean;
-		/** Whether to enable Search for Agents. Does not provision or link an AI Search instance. Configure an AI Search instance for the hostname separately. */
-		search_for_agents?: boolean;
 		/** The Security Level to configure. */
 		security_level?: "off" | "essentially_off" | "low" | "medium" | "high" | "under_attack";
 		/** Whether to enable Server-Side Excludes. */
@@ -1242,9 +1240,11 @@ export type SetConfigRule = Rule & ({
 		 * @deprecated
 		 */
 		sxg?: boolean;
+		/** Whether to use the WebMCP bridge's built-in default tool packs for matching requests, overriding any pack selection. Cannot be combined with webmcp_packs. Does not enable the WebMCP bridge itself. */
+		webmcp_default_packs?: true;
 		/** Whether to serve the WebMCP bridge script, which exposes the page's tools to browser AI agents. */
 		webmcp_enabled?: boolean;
-		/** Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself. */
+		/** Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs; unlike the zone setting, it does not restore the default packs. Use webmcp_default_packs to restore them. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself. */
 		webmcp_packs?: string[];
 	};
 	description?: string;
@@ -1297,8 +1297,6 @@ export type SetConfigRuleInput = RuleInput & ({
 		response_body_buffering?: "none" | "standard";
 		/** Whether to enable Rocket Loader. */
 		rocket_loader?: boolean;
-		/** Whether to enable Search for Agents. Does not provision or link an AI Search instance. Configure an AI Search instance for the hostname separately. */
-		search_for_agents?: boolean;
 		/** The Security Level to configure. */
 		security_level?: "off" | "essentially_off" | "low" | "medium" | "high" | "under_attack";
 		/** Whether to enable Server-Side Excludes. */
@@ -1310,9 +1308,11 @@ export type SetConfigRuleInput = RuleInput & ({
 		 * @deprecated
 		 */
 		sxg?: boolean;
+		/** Whether to use the WebMCP bridge's built-in default tool packs for matching requests, overriding any pack selection. Cannot be combined with webmcp_packs. Does not enable the WebMCP bridge itself. */
+		webmcp_default_packs?: true;
 		/** Whether to serve the WebMCP bridge script, which exposes the page's tools to browser AI agents. */
 		webmcp_enabled?: boolean;
-		/** Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself. */
+		/** Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs; unlike the zone setting, it does not restore the default packs. Use webmcp_default_packs to restore them. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself. */
 		webmcp_packs?: string[];
 	};
 	description?: string;

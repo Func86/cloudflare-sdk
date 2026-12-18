@@ -504,4 +504,11 @@ export type TagKeySummary = {
 	values: string[];
 };
 
+export type TagSuggestion = {
+	/** The full original tag key or value string. */
+	text: string;
+	/** Whether text is a tag key, or a value of the selected key. */
+	type: "key" | "value";
+};
+
 export type TaggedResourceObject = TaggedResourceObjectAccessApplication | TaggedResourceObjectAccessApplicationPolicy | TaggedResourceObjectAccessGroup | TaggedResourceObjectAccessServiceToken | TaggedResourceObjectAccount | TaggedResourceObjectAccountRuleset | TaggedResourceObjectAiGateway | TaggedResourceObjectAiSearchInstance | TaggedResourceObjectAiSearchNamespace | TaggedResourceObjectAlertingPolicy | TaggedResourceObjectAlertingWebhook | TaggedResourceObjectApiGatewayOperation | TaggedResourceObjectAppLibraryApplication | TaggedResourceObjectCloudflaredTunnel | TaggedResourceObjectCustomCertificate | TaggedResourceObjectCustomHostname | TaggedResourceObjectCwsDeployment | TaggedResourceObjectCwsPolicy | TaggedResourceObjectCwsPolicySet | TaggedResourceObjectCwsWorkload | TaggedResourceObjectD1Database | TaggedResourceObjectDevice | TaggedResourceObjectDnsRecord | TaggedResourceObjectDurableObjectNamespace | TaggedResourceObjectGatewayList | TaggedResourceObjectGatewayRule | TaggedResourceObjectHealthcheck | TaggedResourceObjectImage | TaggedResourceObjectInfrastructureTarget | TaggedResourceObjectKvNamespace | TaggedResourceObjectLoadBalancer | TaggedResourceObjectLoadBalancerMonitor | TaggedResourceObjectLoadBalancerPool | TaggedResourceObjectManagedClientCertificate | TaggedResourceObjectNamespaceWorker | TaggedResourceObjectPagesProject | TaggedResourceObjectQueue | TaggedResourceObjectR2Bucket | TaggedResourceObjectResourceShare | TaggedResourceObjectStreamLiveInput | TaggedResourceObjectStreamVideo | TaggedResourceObjectVectorizeIndex | TaggedResourceObjectWorker | TaggedResourceObjectWorkerRoute | TaggedResourceObjectWorkerVersion | TaggedResourceObjectZone | TaggedResourceObjectZoneRuleset;

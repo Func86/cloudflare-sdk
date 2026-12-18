@@ -7,7 +7,7 @@ export type DisableRequest = {
 	/** Defines an identifier. */
 	zone_id: string;
 };
-export type DisableResult = { [key: string]: unknown } | { [key: string]: unknown }[] | string | null;
+export type DisableResult = null;
 /**
  * Disable Content Scanning for a zone.
  *
@@ -25,7 +25,7 @@ export type EnableRequest = {
 	/** Defines an identifier. */
 	zone_id: string;
 };
-export type EnableResult = { [key: string]: unknown } | { [key: string]: unknown }[] | string | null;
+export type EnableResult = null;
 /**
  * Enable Content Scanning for a zone.
  *

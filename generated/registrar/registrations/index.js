@@ -10,3 +10,4 @@ export const search = {"method":"GET","route":"/accounts/{account_id}/registrar/
 export const transferCheck = {"method":"POST","route":"/accounts/{account_id}/registrar/domain-transfer-check","body":"json","oauthScopes":["registrar-domains.read","registrar-domains.admin"]};
 export const transferIn = {"method":"POST","route":"/accounts/{account_id}/registrar/registrations/{domain_name}/transfer-in","headers":["Prefer"],"body":"json"};
 export const update = {"method":"PATCH","route":"/accounts/{account_id}/registrar/registrations/{domain_name}","headers":["Prefer"],"body":"json","oauthScopes":["registrar-domains.admin"]};
+export * as contacts from "./contacts/index.js";

@@ -13,7 +13,7 @@ export type CreateRequest = {
 	/** Rendering backend for this script. Set to `kitesurf` to run it on Kitesurf (beta), which supports CDP only and rejects `keep_alive`, `lab` and `recording`. */
 	browser?: "kitesurf";
 	body: {
-		/** A sync or async function expression, not a function body. Its return value is the result, and a returned promise is awaited first. Puppeteer passes { page, browser, request }, Playwright passes { page, context, browser, request }, and CDP passes { send, on, off, sessionId, targetId, request }. */
+		/** A sync or async function expression, not a function body. Its return value is the result, and a returned promise is awaited first. Puppeteer passes { page, browser, request }, Playwright passes { page, context, browser, request }, and CDP passes { send, on, off, sessionId, targetId, request }. It cannot declare a top-level `console` of its own, because the runner provides one to capture its calls. */
 		code: string;
 		/** Library the script runs with. Defaults to raw CDP when omitted. */
 		library?: "playwright" | "puppeteer";
@@ -27,11 +27,7 @@ export type CreateResult = string | number | boolean | { [key: string]: unknown 
  *
  * Acquires a browser session and runs the provided code in it. The session stays open for reuse; close it with `DELETE /devtools/browser/:sessionId` or `browser.close()`, otherwise it ends at the idle timeout.
  *
- * `POST /accounts/{account_id}/browser-rendering/script`
- *
- * Token permissions (any one): AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
- *
- * OAuth scopes (any one): `browser-rendering.write`, `ai-search.index`, `rag.run`.
+ * `POST /accounts/{account_id}/browser-run/script`
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -41,7 +37,7 @@ export type ExecuteRequest = {
 	/** Browser session ID */
 	session_id: string;
 	body: {
-		/** A sync or async function expression, not a function body. Its return value is the result, and a returned promise is awaited first. Puppeteer passes { page, browser, request }, Playwright passes { page, context, browser, request }, and CDP passes { send, on, off, sessionId, targetId, request }. */
+		/** A sync or async function expression, not a function body. Its return value is the result, and a returned promise is awaited first. Puppeteer passes { page, browser, request }, Playwright passes { page, context, browser, request }, and CDP passes { send, on, off, sessionId, targetId, request }. It cannot declare a top-level `console` of its own, because the runner provides one to capture its calls. */
 		code: string;
 		/** Library the script runs with. Defaults to raw CDP when omitted. */
 		library?: "playwright" | "puppeteer";
@@ -57,10 +53,6 @@ export type ExecuteResult = string | number | boolean | { [key: string]: unknown
  *
  * Runs the provided code in an existing browser session. The session stays open; close it with `DELETE /devtools/browser/:sessionId` or `browser.close()`, otherwise it ends at the idle timeout.
  *
- * `POST /accounts/{account_id}/browser-rendering/script/{session_id}`
- *
- * Token permissions (any one): AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
- *
- * OAuth scopes (any one): `browser-rendering.write`, `ai-search.index`, `rag.run`.
+ * `POST /accounts/{account_id}/browser-run/script/{session_id}`
  */
 export declare const execute: Operation<ExecuteRequest, ExecuteResult>;

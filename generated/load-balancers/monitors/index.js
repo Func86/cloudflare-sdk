@@ -4,7 +4,7 @@ const delete_ = {"method":"DELETE","route":"/accounts/{account_id}/load_balancer
 export { delete_ as delete };
 export const edit = {"method":"PATCH","route":"/accounts/{account_id}/load_balancers/monitors/{monitor_id}","body":"json","oauthScopes":["load-balancing-monitors-and-pools.write"]};
 export const get = {"method":"GET","route":"/accounts/{account_id}/load_balancers/monitors/{monitor_id}","oauthScopes":["load-balancing-monitors-and-pools.read","load-balancing-monitors-and-pools.write"]};
-export const list = {"method":"GET","route":"/accounts/{account_id}/load_balancers/monitors","oauthScopes":["load-balancing-monitors-and-pools.read","load-balancing-monitors-and-pools.write"]};
+export const list = {"method":"GET","route":"/accounts/{account_id}/load_balancers/monitors","query":["page","per_page","limit","offset"],"page":{"kind":"page","offsetWins":"nonzero"},"oauthScopes":["load-balancing-monitors-and-pools.read","load-balancing-monitors-and-pools.write"]};
 export const update = {"method":"PUT","route":"/accounts/{account_id}/load_balancers/monitors/{monitor_id}","body":"json","oauthScopes":["load-balancing-monitors-and-pools.write"]};
 export * as previews from "./previews/index.js";
 export * as references from "./references/index.js";

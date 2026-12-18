@@ -108,11 +108,7 @@ export type AccessibilityTreeResult = {
  *
  * Returns the page's accessibility tree. Use `interestingOnly` to only return semantically meaningful nodes; use `root` to scope the tree to a CSS-selector-anchored subtree. Control page loading with `gotoOptions` and `waitFor*` options.
  *
- * `POST /accounts/{account_id}/browser-rendering/accessibilityTree`
- *
- * Token permissions (any one): AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
- *
- * OAuth scopes (any one): `browser-rendering.write`, `ai-search.index`, `rag.run`.
+ * `POST /accounts/{account_id}/browser-run/accessibilityTree`
  */
 export declare const accessibilityTree: Operation<AccessibilityTreeRequest, AccessibilityTreeResult>;
 
@@ -218,11 +214,7 @@ export type ContentResult = string;
  *
  * Fetches rendered HTML content from provided URL or HTML. Check available options like `gotoOptions` and `waitFor*` to control page load behaviour.
  *
- * `POST /accounts/{account_id}/browser-rendering/content`
- *
- * Token permissions (any one): AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
- *
- * OAuth scopes (any one): `browser-rendering.write`, `ai-search.index`, `rag.run`.
+ * `POST /accounts/{account_id}/browser-run/content`
  */
 export declare const content: Operation<ContentRequest, ContentResult>;
 
@@ -341,11 +333,7 @@ export type JsonResult = { [key: string]: { [key: string]: unknown } | null };
  *
  * Gets json from a webpage from a provided URL or HTML. Pass `prompt` or `schema` in the body. Control page loading with `gotoOptions` and `waitFor*` options.
  *
- * `POST /accounts/{account_id}/browser-rendering/json`
- *
- * Token permissions (any one): AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
- *
- * OAuth scopes (any one): `browser-rendering.write`, `ai-search.index`, `rag.run`.
+ * `POST /accounts/{account_id}/browser-run/json`
  */
 export declare const json: Operation<JsonRequest, JsonResult>;
 
@@ -453,11 +441,7 @@ export type LinksResult = string[];
  *
  * Get links from a web page.
  *
- * `POST /accounts/{account_id}/browser-rendering/links`
- *
- * Token permissions (any one): AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
- *
- * OAuth scopes (any one): `browser-rendering.write`, `ai-search.index`, `rag.run`.
+ * `POST /accounts/{account_id}/browser-run/links`
  */
 export declare const links: Operation<LinksRequest, LinksResult>;
 
@@ -563,11 +547,7 @@ export type MarkdownResult = string;
  *
  * Gets markdown of a webpage from provided URL or HTML. Control page loading with `gotoOptions` and `waitFor*` options.
  *
- * `POST /accounts/{account_id}/browser-rendering/markdown`
- *
- * Token permissions (any one): AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
- *
- * OAuth scopes (any one): `browser-rendering.write`, `ai-search.index`, `rag.run`.
+ * `POST /accounts/{account_id}/browser-run/markdown`
  */
 export declare const markdown: Operation<MarkdownRequest, MarkdownResult>;
 
@@ -713,11 +693,7 @@ export type PdfResult = Uint8Array;
  *
  * Fetches rendered PDF from provided URL or HTML. Check available options like `gotoOptions` and `waitFor*` to control page load behaviour.
  *
- * `POST /accounts/{account_id}/browser-rendering/pdf`
- *
- * Token permissions (any one): AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
- *
- * OAuth scopes (any one): `browser-rendering.write`, `ai-search.index`, `rag.run`.
+ * `POST /accounts/{account_id}/browser-run/pdf`
  */
 export declare const pdf: Operation<PdfRequest, PdfResult>;
 
@@ -849,11 +825,7 @@ export type ScrapeResult = {
  *
  * Get meta attributes like height, width, text and others of selected elements.
  *
- * `POST /accounts/{account_id}/browser-rendering/scrape`
- *
- * Token permissions (any one): AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
- *
- * OAuth scopes (any one): `browser-rendering.write`, `ai-search.index`, `rag.run`.
+ * `POST /accounts/{account_id}/browser-run/scrape`
  */
 export declare const scrape: Operation<ScrapeRequest, ScrapeResult>;
 
@@ -988,11 +960,7 @@ export type ScreenshotResult = {
  *
  * Takes a screenshot of a webpage from provided URL or HTML. Control page loading with `gotoOptions` and `waitFor*` options. Customize screenshots with `viewport`, `fullPage`, `clip` and others.
  *
- * `POST /accounts/{account_id}/browser-rendering/screenshot`
- *
- * Token permissions (any one): AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
- *
- * OAuth scopes (any one): `browser-rendering.write`, `ai-search.index`, `rag.run`.
+ * `POST /accounts/{account_id}/browser-run/screenshot`
  */
 export declare const screenshot: Operation<ScreenshotRequest, ScreenshotResult>;
 
@@ -1208,10 +1176,6 @@ export type SnapshotResult = {
  *
  * Capture at least two formats from one prepared page: HTML, screenshot, Markdown, accessibility tree, PDF, links, scrape, or JSON. Defaults to HTML and screenshot. Format-specific options use the same fields as standalone actions. Scrape requires elements. JSON snapshots share one actionTimeout budget across navigation, captures, retries, and AI (default 60 seconds, maximum 120 seconds). Other snapshots retain existing timeout behavior. Formats use a fixed capture order, not array order; a live page may change between captures. Any format failure fails the request.
  *
- * `POST /accounts/{account_id}/browser-rendering/snapshot`
- *
- * Token permissions (any one): AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
- *
- * OAuth scopes (any one): `browser-rendering.write`, `ai-search.index`, `rag.run`.
+ * `POST /accounts/{account_id}/browser-run/snapshot`
  */
 export declare const snapshot: Operation<SnapshotRequest, SnapshotResult>;

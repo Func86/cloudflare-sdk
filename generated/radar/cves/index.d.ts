@@ -322,9 +322,9 @@ export type GetResult = {
  *
  * `GET /radar/cves/{cve_id}`
  *
- * Token permissions (any one): User Details Write, User Details Read.
+ * Token permissions (any one): Radar Read.
  *
- * OAuth scopes (any one): `user-details.read`, `user-details.write`.
+ * OAuth scopes (any one): `radar.read`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -407,9 +407,9 @@ export type ListItem = ItemOf<ListResult, "cves">;
  *
  * `GET /radar/cves`
  *
- * Token permissions (any one): User Details Write, User Details Read.
+ * Token permissions (any one): Radar Read.
  *
- * OAuth scopes (any one): `user-details.read`, `user-details.write`.
+ * OAuth scopes (any one): `radar.read`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
 
@@ -489,9 +489,9 @@ export type SummaryResult = {
  *
  * `GET /radar/cves/summary/{dimension}`
  *
- * Token permissions (any one): User Details Write, User Details Read.
+ * Token permissions (any one): Radar Read.
  *
- * OAuth scopes (any one): `user-details.read`, `user-details.write`.
+ * OAuth scopes (any one): `radar.read`.
  */
 export declare const summary: Operation<SummaryRequest, SummaryResult>;
 
@@ -565,9 +565,9 @@ export type TimeseriesResult = {
  *
  * `GET /radar/cves/timeseries`
  *
- * Token permissions (any one): User Details Write, User Details Read.
+ * Token permissions (any one): Radar Read.
  *
- * OAuth scopes (any one): `user-details.read`, `user-details.write`.
+ * OAuth scopes (any one): `radar.read`.
  */
 export declare const timeseries: Operation<TimeseriesRequest, TimeseriesResult>;
 
@@ -649,8 +649,8 @@ export type TimeseriesGroupsResult = {
  *
  * `GET /radar/cves/timeseries_groups/{dimension}`
  *
- * Token permissions (any one): User Details Write, User Details Read.
+ * Token permissions (any one): Radar Read.
  *
- * OAuth scopes (any one): `user-details.read`, `user-details.write`.
+ * OAuth scopes (any one): `radar.read`.
  */
 export declare const timeseriesGroups: Operation<TimeseriesGroupsRequest, TimeseriesGroupsResult>;

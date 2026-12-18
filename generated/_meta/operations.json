@@ -1157,6 +1157,39 @@
   "response": "envelope"
  },
  {
+  "id": "ai-gateway.catalog.models.get",
+  "method": "GET",
+  "route": "/ai/catalog/models/{author}/{name}",
+  "response": "envelope"
+ },
+ {
+  "id": "ai-gateway.catalog.models.list",
+  "method": "GET",
+  "route": "/ai/catalog/models",
+  "response": "envelope",
+  "page": {
+   "kind": "page"
+  }
+ },
+ {
+  "id": "ai-gateway.catalog.models.schemas.get",
+  "method": "GET",
+  "route": "/ai/catalog/models/{author}/{name}/schema",
+  "response": "envelope"
+ },
+ {
+  "id": "ai-gateway.catalog.models.workers-ai.get",
+  "method": "GET",
+  "route": "/ai/catalog/models/@cf/{author}/{name}",
+  "response": "envelope"
+ },
+ {
+  "id": "ai-gateway.catalog.models.workers-ai.schemas.get",
+  "method": "GET",
+  "route": "/ai/catalog/models/@cf/{author}/{name}/schema",
+  "response": "envelope"
+ },
+ {
   "id": "ai-gateway.custom-domains.create",
   "method": "POST",
   "route": "/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/custom-domains",
@@ -1559,6 +1592,39 @@
   "route": "/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/model_aliases/{id}",
   "response": "envelope",
   "body": "json"
+ },
+ {
+  "id": "ai-gateway.models.get",
+  "method": "GET",
+  "route": "/accounts/{account_id}/ai/models/{author}/{name}",
+  "response": "envelope"
+ },
+ {
+  "id": "ai-gateway.models.list",
+  "method": "GET",
+  "route": "/accounts/{account_id}/ai/models",
+  "response": "envelope",
+  "page": {
+   "kind": "page"
+  }
+ },
+ {
+  "id": "ai-gateway.models.schemas.get",
+  "method": "GET",
+  "route": "/accounts/{account_id}/ai/models/{author}/{name}/schema",
+  "response": "envelope"
+ },
+ {
+  "id": "ai-gateway.models.workers-ai.get",
+  "method": "GET",
+  "route": "/accounts/{account_id}/ai/models/@cf/{author}/{name}",
+  "response": "envelope"
+ },
+ {
+  "id": "ai-gateway.models.workers-ai.schemas.get",
+  "method": "GET",
+  "route": "/accounts/{account_id}/ai/models/@cf/{author}/{name}/schema",
+  "response": "envelope"
  },
  {
   "id": "ai-gateway.policies.create",
@@ -2337,6 +2403,25 @@
   "id": "api-security.schema-validation.settings.operations.update",
   "method": "PUT",
   "route": "/zones/{zone_id}/schema_validation/settings/operations/{operation_id}",
+  "response": "envelope",
+  "body": "json"
+ },
+ {
+  "id": "api-security.session-identifier.delete",
+  "method": "DELETE",
+  "route": "/zones/{zone_id}/session_identifier",
+  "response": "envelope"
+ },
+ {
+  "id": "api-security.session-identifier.get",
+  "method": "GET",
+  "route": "/zones/{zone_id}/session_identifier",
+  "response": "envelope"
+ },
+ {
+  "id": "api-security.session-identifier.replace",
+  "method": "PUT",
+  "route": "/zones/{zone_id}/session_identifier",
   "response": "envelope",
   "body": "json"
  },
@@ -3247,30 +3332,62 @@
  {
   "id": "browser.watermarks.create",
   "method": "POST",
-  "route": "/accounts/{account_id}/browser-isolation/watermarks",
+  "route": "/accounts/{account_id}/browser/watermarks",
   "response": "envelope",
   "body": "form"
  },
  {
   "id": "browser.watermarks.delete",
   "method": "DELETE",
-  "route": "/accounts/{account_id}/browser-isolation/watermarks/{watermarkId}",
+  "route": "/accounts/{account_id}/browser/watermarks/{watermarkId}",
   "response": "envelope"
  },
  {
   "id": "browser.watermarks.get",
   "method": "GET",
-  "route": "/accounts/{account_id}/browser-isolation/watermarks/{watermarkId}",
+  "route": "/accounts/{account_id}/browser/watermarks/{watermarkId}",
   "response": "envelope"
  },
  {
   "id": "browser.watermarks.list",
   "method": "GET",
-  "route": "/accounts/{account_id}/browser-isolation/watermarks",
+  "route": "/accounts/{account_id}/browser/watermarks",
   "response": "envelope"
  },
  {
   "id": "browser.watermarks.replace",
+  "method": "PUT",
+  "route": "/accounts/{account_id}/browser/watermarks/{watermarkId}",
+  "response": "envelope",
+  "body": "form"
+ },
+ {
+  "id": "browser.watermarks.legacy.create",
+  "method": "POST",
+  "route": "/accounts/{account_id}/browser-isolation/watermarks",
+  "response": "envelope",
+  "body": "form"
+ },
+ {
+  "id": "browser.watermarks.legacy.delete",
+  "method": "DELETE",
+  "route": "/accounts/{account_id}/browser-isolation/watermarks/{watermarkId}",
+  "response": "envelope"
+ },
+ {
+  "id": "browser.watermarks.legacy.get",
+  "method": "GET",
+  "route": "/accounts/{account_id}/browser-isolation/watermarks/{watermarkId}",
+  "response": "envelope"
+ },
+ {
+  "id": "browser.watermarks.legacy.list",
+  "method": "GET",
+  "route": "/accounts/{account_id}/browser-isolation/watermarks",
+  "response": "envelope"
+ },
+ {
+  "id": "browser.watermarks.legacy.replace",
   "method": "PUT",
   "route": "/accounts/{account_id}/browser-isolation/watermarks/{watermarkId}",
   "response": "envelope",
@@ -3334,28 +3451,57 @@
   }
  },
  {
+  "id": "browser-run.batch.create",
+  "method": "POST",
+  "route": "/accounts/{account_id}/browser-run/batch",
+  "response": "envelope",
+  "body": "json"
+ },
+ {
+  "id": "browser-run.batch.delete",
+  "method": "DELETE",
+  "route": "/accounts/{account_id}/browser-run/batch/{job_id}",
+  "response": "envelope"
+ },
+ {
+  "id": "browser-run.batch.get",
+  "method": "GET",
+  "route": "/accounts/{account_id}/browser-run/batch/{job_id}",
+  "response": "envelope"
+ },
+ {
+  "id": "browser-run.batch.records.get",
+  "method": "GET",
+  "route": "/accounts/{account_id}/browser-run/batch/{job_id}/records/{record_id}/{format}",
+  "response": "json",
+  "alternatives": [
+   "bytes",
+   "text"
+  ]
+ },
+ {
   "id": "browser-run.crawl.create",
   "method": "POST",
-  "route": "/accounts/{account_id}/browser-rendering/crawl",
+  "route": "/accounts/{account_id}/browser-run/crawl",
   "response": "envelope",
   "body": "json"
  },
  {
   "id": "browser-run.crawl.delete",
   "method": "DELETE",
-  "route": "/accounts/{account_id}/browser-rendering/crawl/{job_id}",
+  "route": "/accounts/{account_id}/browser-run/crawl/{job_id}",
   "response": "envelope"
  },
  {
   "id": "browser-run.crawl.get",
   "method": "GET",
-  "route": "/accounts/{account_id}/browser-rendering/crawl/{job_id}",
+  "route": "/accounts/{account_id}/browser-run/crawl/{job_id}",
   "response": "envelope"
  },
  {
   "id": "browser-run.crawl.records.get",
   "method": "GET",
-  "route": "/accounts/{account_id}/browser-rendering/crawl/{job_id}/records/{record_id}/{format}",
+  "route": "/accounts/{account_id}/browser-run/crawl/{job_id}/records/{record_id}/{format}",
   "response": "json",
   "alternatives": [
    "bytes",
@@ -3365,136 +3511,136 @@
  {
   "id": "browser-run.devtools.browser.create",
   "method": "POST",
-  "route": "/accounts/{account_id}/browser-rendering/devtools/browser",
+  "route": "/accounts/{account_id}/browser-run/devtools/browser",
   "response": "json",
   "body": "json"
  },
  {
   "id": "browser-run.devtools.browser.delete",
   "method": "DELETE",
-  "route": "/accounts/{account_id}/browser-rendering/devtools/browser/{session_id}",
+  "route": "/accounts/{account_id}/browser-run/devtools/browser/{session_id}",
   "response": "json"
  },
  {
   "id": "browser-run.devtools.browser.protocol",
   "method": "GET",
-  "route": "/accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/json/protocol",
+  "route": "/accounts/{account_id}/browser-run/devtools/browser/{session_id}/json/protocol",
   "response": "json"
  },
  {
   "id": "browser-run.devtools.browser.version",
   "method": "GET",
-  "route": "/accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/json/version",
+  "route": "/accounts/{account_id}/browser-run/devtools/browser/{session_id}/json/version",
   "response": "json"
  },
  {
   "id": "browser-run.devtools.browser.live-view.create",
   "method": "POST",
-  "route": "/accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/live_view",
+  "route": "/accounts/{account_id}/browser-run/devtools/browser/{session_id}/live_view",
   "response": "json",
   "body": "json"
  },
  {
   "id": "browser-run.devtools.browser.targets.activate",
   "method": "GET",
-  "route": "/accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/json/activate/{target_id}",
+  "route": "/accounts/{account_id}/browser-run/devtools/browser/{session_id}/json/activate/{target_id}",
   "response": "json"
  },
  {
   "id": "browser-run.devtools.browser.targets.close",
   "method": "GET",
-  "route": "/accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/json/close/{target_id}",
+  "route": "/accounts/{account_id}/browser-run/devtools/browser/{session_id}/json/close/{target_id}",
   "response": "json"
  },
  {
   "id": "browser-run.devtools.browser.targets.create",
   "method": "PUT",
-  "route": "/accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/json/new",
+  "route": "/accounts/{account_id}/browser-run/devtools/browser/{session_id}/json/new",
   "response": "json"
  },
  {
   "id": "browser-run.devtools.browser.targets.get",
   "method": "GET",
-  "route": "/accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/json/list/{target_id}",
+  "route": "/accounts/{account_id}/browser-run/devtools/browser/{session_id}/json/list/{target_id}",
   "response": "json"
  },
  {
   "id": "browser-run.devtools.browser.targets.list",
   "method": "GET",
-  "route": "/accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/json/list",
+  "route": "/accounts/{account_id}/browser-run/devtools/browser/{session_id}/json/list",
   "response": "json"
  },
  {
   "id": "browser-run.devtools.json.get",
   "method": "GET",
-  "route": "/accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/json",
+  "route": "/accounts/{account_id}/browser-run/devtools/browser/{session_id}/json",
   "response": "json"
  },
  {
   "id": "browser-run.devtools.session.get",
   "method": "GET",
-  "route": "/accounts/{account_id}/browser-rendering/devtools/session/{session_id}",
+  "route": "/accounts/{account_id}/browser-run/devtools/session/{session_id}",
   "response": "json"
  },
  {
   "id": "browser-run.devtools.session.list",
   "method": "GET",
-  "route": "/accounts/{account_id}/browser-rendering/devtools/session",
+  "route": "/accounts/{account_id}/browser-run/devtools/session",
   "response": "json"
  },
  {
   "id": "browser-run.quick-action.accessibilityTree",
   "method": "POST",
-  "route": "/accounts/{account_id}/browser-rendering/accessibilityTree",
+  "route": "/accounts/{account_id}/browser-run/accessibilityTree",
   "response": "envelope",
   "body": "json"
  },
  {
   "id": "browser-run.quick-action.content",
   "method": "POST",
-  "route": "/accounts/{account_id}/browser-rendering/content",
+  "route": "/accounts/{account_id}/browser-run/content",
   "response": "envelope",
   "body": "json"
  },
  {
   "id": "browser-run.quick-action.json",
   "method": "POST",
-  "route": "/accounts/{account_id}/browser-rendering/json",
+  "route": "/accounts/{account_id}/browser-run/json",
   "response": "envelope",
   "body": "json"
  },
  {
   "id": "browser-run.quick-action.links",
   "method": "POST",
-  "route": "/accounts/{account_id}/browser-rendering/links",
+  "route": "/accounts/{account_id}/browser-run/links",
   "response": "envelope",
   "body": "json"
  },
  {
   "id": "browser-run.quick-action.markdown",
   "method": "POST",
-  "route": "/accounts/{account_id}/browser-rendering/markdown",
+  "route": "/accounts/{account_id}/browser-run/markdown",
   "response": "envelope",
   "body": "json"
  },
  {
   "id": "browser-run.quick-action.pdf",
   "method": "POST",
-  "route": "/accounts/{account_id}/browser-rendering/pdf",
+  "route": "/accounts/{account_id}/browser-run/pdf",
   "response": "bytes",
   "body": "json"
  },
  {
   "id": "browser-run.quick-action.scrape",
   "method": "POST",
-  "route": "/accounts/{account_id}/browser-rendering/scrape",
+  "route": "/accounts/{account_id}/browser-run/scrape",
   "response": "envelope",
   "body": "json"
  },
  {
   "id": "browser-run.quick-action.screenshot",
   "method": "POST",
-  "route": "/accounts/{account_id}/browser-rendering/screenshot",
+  "route": "/accounts/{account_id}/browser-run/screenshot",
   "response": "json",
   "alternatives": [
    "bytes",
@@ -3505,26 +3651,26 @@
  {
   "id": "browser-run.quick-action.snapshot",
   "method": "POST",
-  "route": "/accounts/{account_id}/browser-rendering/snapshot",
+  "route": "/accounts/{account_id}/browser-run/snapshot",
   "response": "envelope",
   "body": "json"
  },
  {
   "id": "browser-run.recording.get",
   "method": "GET",
-  "route": "/accounts/{account_id}/browser-rendering/recording/{session_id}",
+  "route": "/accounts/{account_id}/browser-run/recording/{session_id}",
   "response": "envelope"
  },
  {
   "id": "browser-run.recording.network.get",
   "method": "GET",
-  "route": "/accounts/{account_id}/browser-rendering/recording/{session_id}/network",
+  "route": "/accounts/{account_id}/browser-run/recording/{session_id}/network",
   "response": "json"
  },
  {
   "id": "browser-run.script.create",
   "method": "POST",
-  "route": "/accounts/{account_id}/browser-rendering/script",
+  "route": "/accounts/{account_id}/browser-run/script",
   "response": "envelope",
   "alternatives": [
    "bytes",
@@ -3535,7 +3681,7 @@
  {
   "id": "browser-run.script.execute",
   "method": "POST",
-  "route": "/accounts/{account_id}/browser-rendering/script/{session_id}",
+  "route": "/accounts/{account_id}/browser-run/script/{session_id}",
   "response": "envelope",
   "alternatives": [
    "bytes",
@@ -9213,7 +9359,11 @@
   "id": "load-balancers.account.list",
   "method": "GET",
   "route": "/{account_or_zone}/{account_or_zone_id}/load_balancers",
-  "response": "envelope"
+  "response": "envelope",
+  "page": {
+   "kind": "page",
+   "offsetWins": "nonzero"
+  }
  },
  {
   "id": "load-balancers.account.update",
@@ -9258,7 +9408,11 @@
   "id": "load-balancers.monitor-groups.list",
   "method": "GET",
   "route": "/accounts/{account_id}/load_balancers/monitor_groups",
-  "response": "envelope"
+  "response": "envelope",
+  "page": {
+   "kind": "page",
+   "offsetWins": "nonzero"
+  }
  },
  {
   "id": "load-balancers.monitor-groups.update",
@@ -9303,7 +9457,11 @@
   "id": "load-balancers.monitors.list",
   "method": "GET",
   "route": "/accounts/{account_id}/load_balancers/monitors",
-  "response": "envelope"
+  "response": "envelope",
+  "page": {
+   "kind": "page",
+   "offsetWins": "nonzero"
+  }
  },
  {
   "id": "load-balancers.monitors.update",
@@ -9362,7 +9520,11 @@
   "id": "load-balancers.pools.list",
   "method": "GET",
   "route": "/accounts/{account_id}/load_balancers/pools",
-  "response": "envelope"
+  "response": "envelope",
+  "page": {
+   "kind": "page",
+   "offsetWins": "nonzero"
+  }
  },
  {
   "id": "load-balancers.pools.update",
@@ -11359,6 +11521,43 @@
   }
  },
  {
+  "id": "o11y.config.get",
+  "method": "GET",
+  "route": "/accounts/{account_id}/observability/config",
+  "response": "envelope"
+ },
+ {
+  "id": "o11y.config.datasets.delete",
+  "method": "DELETE",
+  "route": "/accounts/{account_id}/observability/config/datasets/{dataset}",
+  "response": "envelope"
+ },
+ {
+  "id": "o11y.config.datasets.get",
+  "method": "GET",
+  "route": "/accounts/{account_id}/observability/config/datasets/{dataset}",
+  "response": "envelope"
+ },
+ {
+  "id": "o11y.config.datasets.update",
+  "method": "PUT",
+  "route": "/accounts/{account_id}/observability/config/datasets/{dataset}",
+  "response": "envelope",
+  "body": "json"
+ },
+ {
+  "id": "o11y.config.effective.get",
+  "method": "GET",
+  "route": "/accounts/{account_id}/observability/config/effective",
+  "response": "envelope"
+ },
+ {
+  "id": "o11y.datasets.list",
+  "method": "GET",
+  "route": "/accounts/{account_id}/observability/datasets",
+  "response": "envelope"
+ },
+ {
   "id": "o11y.destinations.create",
   "method": "POST",
   "route": "/accounts/{account_id}/workers/observability/destinations",
@@ -11654,6 +11853,110 @@
   "method": "GET",
   "route": "/zones/{zone_id}/settings/ohttp-gateway",
   "response": "envelope"
+ },
+ {
+  "id": "organization-policies.list",
+  "method": "GET",
+  "route": "/organizations/{organization_id}/policies",
+  "response": "envelope"
+ },
+ {
+  "id": "organization-policies.default-deny.get",
+  "method": "GET",
+  "route": "/organizations/{organization_id}/policies/default-deny",
+  "response": "envelope"
+ },
+ {
+  "id": "organization-policies.default-deny.replace",
+  "method": "PUT",
+  "route": "/organizations/{organization_id}/policies/default-deny",
+  "response": "envelope",
+  "body": "json"
+ },
+ {
+  "id": "organization-policies.default-deny.accounts.list",
+  "method": "GET",
+  "route": "/organizations/{organization_id}/policies/default-deny/accounts",
+  "response": "envelope",
+  "page": {
+   "kind": "cursor",
+   "items": "accounts",
+   "param": "page_token",
+   "next": "cursor"
+  }
+ },
+ {
+  "id": "organization-policies.default-deny.exclusions.create",
+  "method": "PUT",
+  "route": "/organizations/{organization_id}/policies/default-deny/exclusions/{excluded_account_id}",
+  "response": "envelope"
+ },
+ {
+  "id": "organization-policies.default-deny.exclusions.delete",
+  "method": "DELETE",
+  "route": "/organizations/{organization_id}/policies/default-deny/exclusions/{excluded_account_id}",
+  "response": "envelope"
+ },
+ {
+  "id": "organization-policies.default-deny.exclusions.list",
+  "method": "GET",
+  "route": "/organizations/{organization_id}/policies/default-deny/exclusions",
+  "response": "envelope",
+  "page": {
+   "kind": "cursor",
+   "items": "accounts",
+   "param": "page_token",
+   "next": "cursor"
+  }
+ },
+ {
+  "id": "organization-policies.enforce-twofactor.get",
+  "method": "GET",
+  "route": "/organizations/{organization_id}/policies/enforce-twofactor",
+  "response": "envelope"
+ },
+ {
+  "id": "organization-policies.enforce-twofactor.replace",
+  "method": "PUT",
+  "route": "/organizations/{organization_id}/policies/enforce-twofactor",
+  "response": "envelope",
+  "body": "json"
+ },
+ {
+  "id": "organization-policies.enforce-twofactor.accounts.list",
+  "method": "GET",
+  "route": "/organizations/{organization_id}/policies/enforce-twofactor/accounts",
+  "response": "envelope",
+  "page": {
+   "kind": "cursor",
+   "items": "accounts",
+   "param": "page_token",
+   "next": "cursor"
+  }
+ },
+ {
+  "id": "organization-policies.enforce-twofactor.exclusions.create",
+  "method": "PUT",
+  "route": "/organizations/{organization_id}/policies/enforce-twofactor/exclusions/{excluded_account_id}",
+  "response": "envelope"
+ },
+ {
+  "id": "organization-policies.enforce-twofactor.exclusions.delete",
+  "method": "DELETE",
+  "route": "/organizations/{organization_id}/policies/enforce-twofactor/exclusions/{excluded_account_id}",
+  "response": "envelope"
+ },
+ {
+  "id": "organization-policies.enforce-twofactor.exclusions.list",
+  "method": "GET",
+  "route": "/organizations/{organization_id}/policies/enforce-twofactor/exclusions",
+  "response": "envelope",
+  "page": {
+   "kind": "cursor",
+   "items": "accounts",
+   "param": "page_token",
+   "next": "cursor"
+  }
  },
  {
   "id": "organizations.create",
@@ -12198,56 +12501,10 @@
   }
  },
  {
-  "id": "pay-per-use.enabled-domains.list",
-  "method": "GET",
-  "route": "/accounts/{account_id}/pay-per-use/enabled-domains",
-  "response": "envelope"
- },
- {
   "id": "pay-per-use.enabled-publishers.list",
   "method": "GET",
   "route": "/accounts/{account_id}/pay-per-use/enabled-publishers",
   "response": "envelope"
- },
- {
-  "id": "pay-per-use.pricing.listOperators",
-  "method": "GET",
-  "route": "/zones/{zone_id}/pay-per-use/operators",
-  "response": "envelope",
-  "page": {
-   "kind": "page",
-   "items": "operators"
-  }
- },
- {
-  "id": "pay-per-use.pricing.optOutOperatorPrice",
-  "method": "DELETE",
-  "route": "/zones/{zone_id}/pay-per-use/operators/{operator_id}/price",
-  "response": "json"
- },
- {
-  "id": "pay-per-use.pricing.setOperatorPrice",
-  "method": "POST",
-  "route": "/zones/{zone_id}/pay-per-use/operators/{operator_id}/price",
-  "response": "envelope",
-  "body": "json"
- },
- {
-  "id": "pay-per-use.proposals.decide",
-  "method": "POST",
-  "route": "/accounts/{account_id}/pay-per-use/proposals",
-  "response": "envelope",
-  "body": "json"
- },
- {
-  "id": "pay-per-use.proposals.list",
-  "method": "GET",
-  "route": "/accounts/{account_id}/pay-per-use/proposals",
-  "response": "envelope",
-  "page": {
-   "kind": "page",
-   "items": "proposals"
-  }
  },
  {
   "id": "pay-per-use.publisher.balance.get",
@@ -12298,38 +12555,6 @@
   "route": "/accounts/{account_id}/pay-per-use/usage-reports",
   "response": "envelope",
   "body": "raw"
- },
- {
-  "id": "pay-per-use.usage-stats.getAccount",
-  "method": "GET",
-  "route": "/{account_or_zone}/{account_or_zone_id}/pay-per-use/usage-stats",
-  "response": "envelope"
- },
- {
-  "id": "pay-per-use.zones.configuration.edit",
-  "method": "PATCH",
-  "route": "/zones/{zone_id}/pay-per-use/configuration",
-  "response": "envelope",
-  "body": "json"
- },
- {
-  "id": "pay-per-use.zones.configuration.get",
-  "method": "GET",
-  "route": "/zones/{zone_id}/pay-per-use/configuration",
-  "response": "envelope"
- },
- {
-  "id": "pay-per-use.zones.eligibility.bulkEdit",
-  "method": "PATCH",
-  "route": "/accounts/{account_id}/pay-per-use/zones_can_be_enabled",
-  "response": "json",
-  "body": "json"
- },
- {
-  "id": "pay-per-use.zones.eligibility.get",
-  "method": "GET",
-  "route": "/zones/{zone_id}/pay-per-use/can_be_enabled",
-  "response": "envelope"
  },
  {
   "id": "pipelines.create",
@@ -14666,6 +14891,12 @@
   "response": "envelope"
  },
  {
+  "id": "realtime.sfu.apps.rotateSecret",
+  "method": "POST",
+  "route": "/accounts/{account_id}/realtime/sfu_apps/{app_id}/secrets/rotate",
+  "response": "envelope"
+ },
+ {
   "id": "realtime.sfu.apps.update",
   "method": "PUT",
   "route": "/accounts/{account_id}/realtime/sfu_apps/{app_id}",
@@ -14695,6 +14926,12 @@
   "id": "realtime.sfu.apps.legacy.list",
   "method": "GET",
   "route": "/accounts/{account_id}/calls/apps",
+  "response": "envelope"
+ },
+ {
+  "id": "realtime.sfu.apps.legacy.rotateSecret",
+  "method": "POST",
+  "route": "/accounts/{account_id}/calls/apps/{app_id}/secrets/rotate",
   "response": "envelope"
  },
  {
@@ -14862,6 +15099,31 @@
   "body": "json"
  },
  {
+  "id": "registrar.registrations.contacts.cancelUpdate",
+  "method": "POST",
+  "route": "/accounts/{account_id}/registrar/registrations/{domain_name}/contacts/update-cancel",
+  "response": "envelope"
+ },
+ {
+  "id": "registrar.registrations.contacts.get",
+  "method": "GET",
+  "route": "/accounts/{account_id}/registrar/registrations/{domain_name}/contacts",
+  "response": "envelope"
+ },
+ {
+  "id": "registrar.registrations.contacts.getUpdateStatus",
+  "method": "GET",
+  "route": "/accounts/{account_id}/registrar/registrations/{domain_name}/contacts/update-status",
+  "response": "envelope"
+ },
+ {
+  "id": "registrar.registrations.contacts.update",
+  "method": "PATCH",
+  "route": "/accounts/{account_id}/registrar/registrations/{domain_name}/contacts",
+  "response": "envelope",
+  "body": "json"
+ },
+ {
   "id": "registrar-sandbox.extensions.get",
   "method": "GET",
   "route": "/accounts/{account_id}/registrar-sandbox/extensions/{extension}",
@@ -14931,6 +15193,31 @@
   "id": "registrar-sandbox.registrations.update",
   "method": "PATCH",
   "route": "/accounts/{account_id}/registrar-sandbox/registrations/{domain_name}",
+  "response": "envelope",
+  "body": "json"
+ },
+ {
+  "id": "registrar-sandbox.registrations.contacts.cancelUpdate",
+  "method": "POST",
+  "route": "/accounts/{account_id}/registrar-sandbox/registrations/{domain_name}/contacts/update-cancel",
+  "response": "envelope"
+ },
+ {
+  "id": "registrar-sandbox.registrations.contacts.get",
+  "method": "GET",
+  "route": "/accounts/{account_id}/registrar-sandbox/registrations/{domain_name}/contacts",
+  "response": "envelope"
+ },
+ {
+  "id": "registrar-sandbox.registrations.contacts.getUpdateStatus",
+  "method": "GET",
+  "route": "/accounts/{account_id}/registrar-sandbox/registrations/{domain_name}/contacts/update-status",
+  "response": "envelope"
+ },
+ {
+  "id": "registrar-sandbox.registrations.contacts.update",
+  "method": "PATCH",
+  "route": "/accounts/{account_id}/registrar-sandbox/registrations/{domain_name}/contacts",
   "response": "envelope",
   "body": "json"
  },
@@ -16771,6 +17058,17 @@
   "body": "json"
  },
  {
+  "id": "tags.suggestions.list",
+  "method": "GET",
+  "route": "/accounts/{account_id}/tags/suggestions",
+  "response": "envelope",
+  "page": {
+   "kind": "cursor",
+   "param": "cursor",
+   "next": "cursor"
+  }
+ },
+ {
   "id": "tags.summary.get",
   "method": "GET",
   "route": "/accounts/{account_id}/tags/summary",
@@ -17154,7 +17452,11 @@
   "id": "user.load-balancers.monitors.list",
   "method": "GET",
   "route": "/user/load_balancers/monitors",
-  "response": "envelope"
+  "response": "envelope",
+  "page": {
+   "kind": "page",
+   "offsetWins": "nonzero"
+  }
  },
  {
   "id": "user.load-balancers.monitors.update",
@@ -17213,7 +17515,11 @@
   "id": "user.load-balancers.pools.list",
   "method": "GET",
   "route": "/user/load_balancers/pools",
-  "response": "envelope"
+  "response": "envelope",
+  "page": {
+   "kind": "page",
+   "offsetWins": "nonzero"
+  }
  },
  {
   "id": "user.load-balancers.pools.update",
@@ -17257,7 +17563,10 @@
   "id": "user.load-balancing-analytics.events.list",
   "method": "GET",
   "route": "/user/load_balancing_analytics/events",
-  "response": "envelope"
+  "response": "envelope",
+  "page": {
+   "kind": "page"
+  }
  },
  {
   "id": "user.memberships.delete",
@@ -19195,6 +19504,15 @@
   }
  },
  {
+  "id": "zero-trust.access.logs.idp-diagnostics.list",
+  "method": "GET",
+  "route": "/accounts/{account_id}/access/logs/idp_diagnostics",
+  "response": "envelope",
+  "page": {
+   "kind": "page"
+  }
+ },
+ {
   "id": "zero-trust.access.logs.jit-requests.get",
   "method": "GET",
   "route": "/accounts/{account_id}/access/logs/jit_requests/{knock_request_id}",
@@ -19306,6 +19624,16 @@
   "route": "/accounts/{account_id}/access/policies/{policy_id}",
   "response": "envelope",
   "body": "json"
+ },
+ {
+  "id": "zero-trust.access.policies.usage.get",
+  "method": "GET",
+  "route": "/accounts/{account_id}/access/policies/{policy_id}/usage",
+  "response": "envelope",
+  "page": {
+   "kind": "page",
+   "items": "apps"
+  }
  },
  {
   "id": "zero-trust.access.rule-groups.create",
@@ -19674,6 +20002,13 @@
   "body": "json"
  },
  {
+  "id": "zero-trust.casb.actions.jobs.create",
+  "method": "POST",
+  "route": "/accounts/{account_id}/data-security/posture/actions/jobs",
+  "response": "envelope",
+  "body": "json"
+ },
+ {
   "id": "zero-trust.casb.applications.get",
   "method": "GET",
   "route": "/accounts/{account_id}/one/applications/{application_id}",
@@ -19717,6 +20052,17 @@
   "method": "GET",
   "route": "/accounts/{account_id}/data-security/posture/asset_schemas",
   "response": "envelope"
+ },
+ {
+  "id": "zero-trust.casb.asset-schemas.action-types.list",
+  "method": "GET",
+  "route": "/accounts/{account_id}/data-security/posture/asset_schemas/{asset_class}/action_types",
+  "response": "envelope",
+  "page": {
+   "kind": "cursor",
+   "param": "cursor",
+   "next": "cursor"
+  }
  },
  {
   "id": "zero-trust.casb.content.export",
@@ -19937,6 +20283,36 @@
   "route": "/accounts/{account_id}/one/integrations/{id}",
   "response": "envelope",
   "body": "json"
+ },
+ {
+  "id": "zero-trust.casb.integrations.oauth-apps.get",
+  "method": "GET",
+  "route": "/accounts/{account_id}/one/integrations/{id}/oauth-apps/{app_id}",
+  "response": "envelope"
+ },
+ {
+  "id": "zero-trust.casb.integrations.oauth-apps.global-grants.list",
+  "method": "GET",
+  "route": "/accounts/{account_id}/one/integrations/{id}/oauth-apps/{app_id}/global-grants",
+  "response": "envelope"
+ },
+ {
+  "id": "zero-trust.casb.integrations.oauth-apps.users.list",
+  "method": "GET",
+  "route": "/accounts/{account_id}/one/integrations/{id}/oauth-apps/{app_id}/users",
+  "response": "envelope",
+  "page": {
+   "kind": "page"
+  }
+ },
+ {
+  "id": "zero-trust.casb.oauth-apps.list",
+  "method": "GET",
+  "route": "/accounts/{account_id}/one/oauth-apps",
+  "response": "envelope",
+  "page": {
+   "kind": "page"
+  }
  },
  {
   "id": "zero-trust.casb.policies.create",

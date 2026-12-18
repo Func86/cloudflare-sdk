@@ -3,7 +3,7 @@
 /** A list of rules. */
 export type Rules = Rule[];
 
-/** Current page within the paginated list of results. */
+/** Current page within the paginated list of results. Missing, invalid, or zero values fall back to the default of 1. */
 export type Page = number;
 
 /** Current state of RUM. Returns On, Off, or Manual. */
@@ -21,7 +21,7 @@ export type AutoInstall = boolean;
 /** If enabled, the JavaScript snippet will not be injected for visitors from the EU. */
 export type Lite = boolean;
 
-/** Number of items to return per page of results. */
+/** Number of items to return per page of results. Missing, invalid, or zero values fall back to the default of 10. */
 export type PerPage = number;
 
 /** The Web Analytics rule identifier. */

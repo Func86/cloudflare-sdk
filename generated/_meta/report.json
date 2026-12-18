@@ -6,7 +6,7 @@
    "GET /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/routes/{id}/versions",
    "GET /accounts/{account_id}/cloudforce-one/v2/brand-protection/logo/matches",
    "GET /accounts/{account_id}/cloudforce-one/v2/brand-protection/domain/matches",
-   "GET /accounts/{account_id}/browser-rendering/devtools/session",
+   "GET /accounts/{account_id}/browser-run/devtools/session",
    "GET /accounts/{account_id}/cloudforce-one/v2/requests/{project_type}/{request_id}/messages",
    "GET /accounts/{account_id}/cloudforce-one/rules",
    "GET /accounts/{account_id}/cloudforce-one/rules/search",
@@ -35,7 +35,6 @@
    "GET /accounts/{account_id}/cloudforce-one/v2/threat-signals/indicators",
    "GET /accounts/{account_id}/magic/connectors/{connector_id}/telemetry/events",
    "GET /accounts/{account_id}/magic/connectors/{connector_id}/telemetry/snapshots",
-   "GET /accounts/{account_id}/pay-per-use/enabled-domains",
    "GET /accounts/{account_id}/pay-per-use/enabled-publishers",
    "GET /accounts/{account_id}/pay-per-use/publishers",
    "GET /accounts/{account_id}/r2-catalog/{bucket_name}/namespaces/{namespace}/tables/{table_name}/maintenance-runs",
@@ -54,8 +53,11 @@
   "result is a union of other shapes": [
    "GET /accounts/{account_id}/cloudforce-one/v2/brand-protection/domain/queries"
   ],
+  "result has several arrays: formats, records, robots": [
+   "GET /accounts/{account_id}/browser-run/batch/{job_id}"
+  ],
   "result has several arrays: records, robots": [
-   "GET /accounts/{account_id}/browser-rendering/crawl/{job_id}"
+   "GET /accounts/{account_id}/browser-run/crawl/{job_id}"
   ],
   "result has several arrays: edges, nodes": [
    "GET /accounts/{account_id}/cloudforce-one/events/graph"
@@ -68,8 +70,7 @@
    "GET /accounts/{account_id}/pay-per-use/buyer/usage-stats"
   ],
   "result has several arrays: buyers, data": [
-   "GET /accounts/{account_id}/pay-per-use/publisher/usage-stats",
-   "GET /{account_or_zone}/{account_or_zone_id}/pay-per-use/usage-stats"
+   "GET /accounts/{account_id}/pay-per-use/publisher/usage-stats"
   ]
  },
  "naming": {}

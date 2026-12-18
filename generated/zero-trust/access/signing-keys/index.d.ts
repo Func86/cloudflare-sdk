@@ -23,6 +23,8 @@ export declare const get: Operation<GetRequest, GetResult>;
 export type RotateRequest = {
 	/** Identifier. */
 	account_id: string;
+	/** The signing algorithm whose keys to rotate. Rotates the keys of every algorithm provisioned for the account when omitted. `ML-DSA-44` requires `enable_post_quantum_keys` in the Access key configuration. Post-quantum signing keys are currently in beta. */
+	algorithm?: "RS256" | "ML-DSA-44";
 };
 export type RotateResult = $access.KeyConfig;
 /**
@@ -42,15 +44,17 @@ export type UpdateRequest = {
 	/** Identifier. */
 	account_id: string;
 	body: {
+		/** Whether the account has post-quantum (ML-DSA-44) signing keys. Setting it to `true` provisions them, after which applications can set `assertion_alg`. The keys cannot be removed, so it cannot be set back to `false`. Post-quantum signing keys are currently in beta. */
+		enable_post_quantum_keys?: $access.EnablePostQuantumKeys;
 		/** The number of days between key rotations. */
-		key_rotation_interval_days: $access.KeyRotationIntervalDays;
+		key_rotation_interval_days?: $access.KeyRotationIntervalDays;
 	};
 };
 export type UpdateResult = $access.KeyConfig;
 /**
  * Update the Access key configuration
  *
- * Updates the Access key rotation settings for an account.
+ * Updates the Access key rotation settings for an account. Settings left out of the request keep their current value.
  *
  * `PUT /accounts/{account_id}/access/keys`
  *

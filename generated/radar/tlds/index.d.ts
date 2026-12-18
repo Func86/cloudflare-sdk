@@ -25,9 +25,9 @@ export type GetResult = {
  *
  * `GET /radar/tlds/{tld}`
  *
- * Token permissions (any one): User Details Write, User Details Read.
+ * Token permissions (any one): Radar Read.
  *
- * OAuth scopes (any one): `user-details.read`, `user-details.write`.
+ * OAuth scopes (any one): `radar.read`.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -63,8 +63,8 @@ export type ListItem = ItemOf<ListResult, "tlds">;
  *
  * `GET /radar/tlds`
  *
- * Token permissions (any one): User Details Write, User Details Read.
+ * Token permissions (any one): Radar Read.
  *
- * OAuth scopes (any one): `user-details.read`, `user-details.write`.
+ * OAuth scopes (any one): `radar.read`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;

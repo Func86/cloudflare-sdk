@@ -6,6 +6,7 @@ export type CreateRequest = {
 	/** The account id */
 	account_id: string;
 	body: {
+		headers?: $aaa.WebhookHeadersCreateRequest;
 		/** The name of the webhook destination. This will be included in the request body when you receive a webhook notification. */
 		name: $aaa.ComponentsSchemasName;
 		/** Optional secret that will be passed in the `cf-webhook-auth` header when dispatching generic webhook notifications or formatted for supported destinations. Secrets are not returned in any API response body. */
@@ -96,6 +97,8 @@ export type UpdateRequest = {
 	/** The unique identifier of a webhook */
 	webhook_id: string;
 	body: {
+		/** Custom HTTP headers for a `generic` webhook. Omit to keep the current headers. A list replaces them. An empty list removes them all. A secret header sent without `value` keeps its stored value. */
+		headers?: $aaa.WebhookHeadersUpdateRequest;
 		/** The name of the webhook destination. This will be included in the request body when you receive a webhook notification. */
 		name: $aaa.ComponentsSchemasName;
 	};
@@ -107,7 +110,7 @@ export type UpdateResult = {
 /**
  * Update a webhook
  *
- * Update a webhook destination. Only `name` can be updated. `url` and `secret` are immutable; to change them, delete the webhook and create a new one.
+ * Update a webhook destination. Only `name` and `headers` can be updated. `url` and `secret` are immutable; to change them, delete the webhook and create a new one.
  *
  * `PUT /accounts/{account_id}/alerting/v3/destinations/webhooks/{webhook_id}`
  *

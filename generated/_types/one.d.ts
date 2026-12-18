@@ -186,6 +186,48 @@ export type DynamicContent = {
 	value_from?: string | null;
 };
 
+/** Expects ``asset_types`` in the context: the asset types of the integration's vendor. */
+export type OAuthAppUser = {
+	/** How the user's grant was given. Currently always user. */
+	consent_type: string;
+	/** When the user first granted access. */
+	granted_at: string | null;
+	/** The user's grants of the app. A Microsoft user has one grant per resource. */
+	grants: OAuthUserGrant[];
+	/** When the user's grant was last used. */
+	last_used_at: string | null;
+	/** Number of times the user's grant was used. */
+	use_count: number | null;
+	/** The user who authorized the app. */
+	user: OAuthUser;
+};
+
+/** Expects ``integrations`` in the context: the app integrations by ID. */
+export type OAuthAppListItem = {
+	/** Whether any permission was granted to all users by an admin. */
+	applies_to_all_users: boolean;
+	/** OAuth client ID, when the vendor provides it. */
+	client_id: string | null;
+	/** When the app was created, when available. */
+	created_at: string | null;
+	/** Whether the app is enabled, when available. */
+	enabled: boolean | null;
+	/** Vendor identifier of the app. */
+	id: string;
+	/** Integration the app is authorized in. */
+	integration: OAuthAppIntegration;
+	/** App display name. */
+	name: string;
+	/** Number of distinct permissions granted to the app. */
+	permission_count: number;
+	/** Distinct permissions granted to the app, sorted by name. */
+	permission_types: OAuthPermissionType[];
+	/** Verified publisher name, when available. */
+	publisher: string | null;
+	/** Number of users who authorized the app themselves. */
+	user_count: number;
+};
+
 /** Full application detail for onboarding UI. */
 export type ApplicationDetail = {
 	/** Available authentication methods. */
@@ -367,6 +409,8 @@ export type IntegrationV2Detail = {
 		components: { [key: string]: unknown } | null;
 		link: string | null;
 	} | null;
+	/** Whether the integration has auto remediation enabled, so a user can remediate findings. */
+	can_remediate: boolean;
 	/** Vendor-specific integration configuration. */
 	config: IntegrationConfig;
 	/** When the integration was created. */
@@ -401,6 +445,8 @@ export type IntegrationV2ListItem = {
 		display_name: string;
 		id: string;
 	} | null;
+	/** Whether the integration has auto remediation enabled, so a user can remediate findings. */
+	can_remediate: boolean;
 	/** Vendor-specific integration configuration. */
 	config: IntegrationConfig;
 	/** When the integration was created. */
@@ -447,6 +493,107 @@ export type UpdateIntegrationConfigRequest = {
 export type IntegrationConfig = {
 	/** GitLab-specific configuration. Present only for GitLab integrations. */
 	gitlab?: SelectedGitLabIntegrationConfiguration;
+};
+
+export type OAuthAppDetail = {
+	/** Whether any permission was granted to all users by an admin. */
+	applies_to_all_users: boolean;
+	/** OAuth client ID, when the vendor provides it. */
+	client_id: string | null;
+	/** When the app was created, when available. */
+	created_at: string | null;
+	/** Whether the app is enabled, when available. */
+	enabled: boolean | null;
+	/** Vendor identifier of the app. */
+	id: string;
+	/** App display name. */
+	name: string;
+	/** Number of distinct permissions granted to the app. */
+	permission_count: number;
+	/** Permissions granted to the app. */
+	permissions: OAuthPermission[];
+	/** Verified publisher name, when available. */
+	publisher: string | null;
+	/** Number of users who authorized the app themselves. */
+	user_count: number;
+};
+
+export type OAuthAppIntegration = {
+	/** Application of the integration. */
+	application: string;
+	/** Whether the integration has auto remediation enabled, so a user can remediate the app manually. */
+	can_remediate: boolean;
+	/** Integration ID. */
+	id: string;
+	/** Name of the integration. */
+	name: string;
+};
+
+export type OAuthPermission = {
+	/** Whether an admin granted the permission to all users. */
+	applies_to_all_users: boolean;
+	/** Readable description of the permission. */
+	description: string | null;
+	/** Original vendor scope or permission identifier. */
+	id: string;
+	/** Short permission name. */
+	name: string;
+	/** API the permission applies to. Null when the vendor has no resource concept. */
+	resource: {
+		/** Vendor identifier of the API the permission applies to. */
+		id?: string;
+		/** Name of the API, such as Microsoft Graph. */
+		name?: string | null;
+	} | null;
+	/** Permission type. Currently always delegated. */
+	type: string;
+	/** Number of users holding the permission. Null when it is granted to all users. */
+	user_count: number | null;
+};
+
+export type OAuthPermissionType = {
+	/** Original vendor scope or permission identifier. */
+	id: string;
+	/** Short permission name. */
+	name: string;
+};
+
+export type OAuthUser = {
+	/** Asset identifier of the user, if known. */
+	asset_id: string | null;
+	/** Asset type of the user, such as GoogleWorkspaceUser. Null when asset_id is null. */
+	asset_type: string | null;
+	/** User email address. */
+	email: string | null;
+	/** Vendor identifier of the user. */
+	id: string;
+	/** User display name. */
+	name: string | null;
+};
+
+export type OAuthUserGrant = {
+	/** Asset identifier of the grant, if known. */
+	asset_id: string | null;
+	/** Asset type of the grant, such as GoogleWorkspaceThirdPartyApp. Null when asset_id is null. */
+	asset_type: string | null;
+	/** Vendor identifier of the grant. Null when the vendor has no grant object, as with Google Workspace. */
+	id: string | null;
+	/** Permissions the grant gives the app. */
+	permissions: OAuthUserPermission[];
+};
+
+export type OAuthUserPermission = {
+	/** Original vendor scope or permission identifier. */
+	id: string;
+	/** Short permission name. */
+	name: string;
+	/** API the permission applies to. Null when the vendor has no resource concept. */
+	resource: {
+		/** Vendor identifier of the API the permission applies to. */
+		id?: string;
+		/** Name of the API, such as Microsoft Graph. */
+		name?: string | null;
+	} | null;
 };
 
 export type SelectedGitLabResource = {

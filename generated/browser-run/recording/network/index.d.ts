@@ -17,10 +17,6 @@ export type GetResult = { [key: string]: { [key: string]: unknown } | null };
  *
  * Returns network recording events for the requested target ID. Use ?format=har for a HAR JSON document.
  *
- * `GET /accounts/{account_id}/browser-rendering/recording/{session_id}/network`
- *
- * Token permissions (any one): AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write, Browser Run Read.
- *
- * OAuth scopes (any one): `browser-rendering.read`, `browser-rendering.write`, `ai-search.index`, `rag.run`.
+ * `GET /accounts/{account_id}/browser-run/recording/{session_id}/network`
  */
 export declare const get: Operation<GetRequest, GetResult>;
