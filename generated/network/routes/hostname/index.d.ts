@@ -8,8 +8,9 @@ export type CreateRequest = {
 	body: {
 		/** An optional description of the hostname route. */
 		comment?: $tunnel.HostnameComment;
-		/** The hostname of the route. */
+		/** The hostname of the route. Exact routes require a canonical lowercase ASCII/Punycode hostname, without a trailing dot or wildcards. Suffix routes normalize the hostname when it is written. */
 		hostname?: $tunnel.Hostname;
+		match_type?: $tunnel.HostnameRouteMatchType;
 		/** UUID of the tunnel. */
 		tunnel_id?: $tunnel.TunnelId3;
 	};
@@ -18,7 +19,7 @@ export type CreateResult = $tunnel.HostnameRoute;
 /**
  * Create hostname route
  *
- * Create a hostname route.
+ * Create a hostname route. If `match_type` is omitted, the route matches the hostname and all of its subdomains (`suffix`).
  *
  * `POST /accounts/{account_id}/zerotrust/routes/hostname`
  *
@@ -57,8 +58,10 @@ export type EditRequest = {
 	body: {
 		/** An optional description of the hostname route. */
 		comment?: $tunnel.HostnameComment;
-		/** The hostname of the route. */
+		/** The hostname of the route. Exact routes require a canonical lowercase ASCII/Punycode hostname, without a trailing dot or wildcards. Suffix routes normalize the hostname when it is written. */
 		hostname?: $tunnel.Hostname;
+		/** Whether the route matches only its hostname (`exact`) or also all of its subdomains (`suffix`). Routes created before match types were introduced use `suffix`. */
+		match_type?: $tunnel.HostnameRouteMatchType;
 		/** UUID of the tunnel. */
 		tunnel_id?: $tunnel.TunnelId3;
 	};
@@ -67,7 +70,7 @@ export type EditResult = $tunnel.HostnameRoute;
 /**
  * Update hostname route
  *
- * Updates a hostname route.
+ * Updates a hostname route in place. If `match_type` is omitted, the existing match type is preserved.
  *
  * `PATCH /accounts/{account_id}/zerotrust/routes/hostname/{hostname_route_id}`
  *
@@ -104,6 +107,10 @@ export type ListRequest = {
 	id?: $tunnel.HostnameRouteId;
 	/** If set, only list hostname routes that contain a substring of the given value, the filter is case-insensitive. */
 	hostname?: $tunnel.Hostname;
+	/** If set, only list hostname routes with the given match type. If omitted, return both exact and suffix routes. */
+	match_type?: $tunnel.HostnameRouteMatchType;
+	/** If set, only list routes whose hostname is the given name or a subdomain of it, on DNS label boundaries. For example, `example.com` matches `example.com` and `ssh.example.com`, but not `notexample.com`. The filter is normalized to a canonical hostname and applies to both exact and suffix routes. */
+	hostname_suffix?: string;
 	/** If set, only list hostname routes that point to a specific tunnel. */
 	tunnel_id?: $tunnel.TunnelId3;
 	/** If set, only list hostname routes with the given comment. */
@@ -131,3 +138,23 @@ export type ListItem = RootItem<ListResult>;
  * OAuth scopes (any one): `teams-networks.read`, `argotunnel.read`, `teams-networks.write`, `argotunnel.write`.
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
+
+export type ResolveRequest = {
+	/** Cloudflare account ID */
+	account_id: string;
+	/** The hostname to look up. ASCII letters are lowercased and one trailing dot is removed. Otherwise, the name must already be canonical ASCII/Punycode, without wildcards or percent-encoded hostname characters. */
+	hostname: string;
+};
+export type ResolveResult = $tunnel.HostnameRouteResolution;
+/**
+ * Resolve hostname routes
+ *
+ * Returns matching Tunnel hostname routes in precedence order: exact first, then longest suffix. Does not perform DNS resolution.
+ *
+ * `GET /accounts/{account_id}/zerotrust/routes/hostname/resolve/{hostname}`
+ *
+ * Token permissions (any one): Cloudflare One Networks Write, Cloudflare One Networks Read, Cloudflare Tunnel Write, Cloudflare Tunnel Read.
+ *
+ * OAuth scopes (any one): `teams-networks.read`, `argotunnel.read`, `teams-networks.write`, `argotunnel.write`.
+ */
+export declare const resolve: Operation<ResolveRequest, ResolveResult>;

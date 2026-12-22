@@ -101,7 +101,10 @@ export type IntrospectionDataset = {
 	category: string;
 	/** Present when `include_columns` is true, which also defaults to true when `dataset_name` is supplied. */
 	columns?: IntrospectionColumn[];
-	/** Present when `include_custom_attributes` is true and the dataset supports custom attributes. Deprecated in favor of `attributes`. */
+	/**
+	 * Deprecated. Use `attributes` instead. Present when `include_custom_attributes` is true and the dataset supports custom attributes.
+	 * @deprecated
+	 */
 	custom_attributes?: CustomAttribute[];
 	/** Human-readable description of the dataset. */
 	description: string;
@@ -128,7 +131,10 @@ export type LogExplorerQueryResponse = {
 };
 
 export type SqlQueryAccountScope = {
-	/** Account tag used to authorize and scope the query. Must be a 32-character lowercase hex string. */
+	/**
+	 * Deprecated. Use the account-scoped SQL endpoint, which takes the account from the URL path, and omit this field. During the migration period it remains accepted and must be a 32-character lowercase hex string; on an account-scoped request it must match the path account.
+	 * @deprecated
+	 */
 	accountTag: string;
 };
 

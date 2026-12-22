@@ -31,7 +31,9 @@ export type CreateRequest = {
 			filters?: $workers_observability.FilterNode[];
 			/** Define how to group the results of the query. */
 			groupBys?: ({
+				/** Data type of the group-by field. */
 				type: "string" | "number" | "boolean";
+				/** Field name to group results by (e.g. $metadata.service, $metadata.statusCode). Group-bys name the field with `value`, not `key` as filters, calculations and havings do. */
 				value: string;
 			})[];
 			/** Configure the Having clauses that filter on calculations in the query result. */
@@ -122,7 +124,9 @@ export type EditRequest = {
 			filters?: $workers_observability.FilterNode[];
 			/** Define how to group the results of the query. */
 			groupBys?: ({
+				/** Data type of the group-by field. */
 				type: "string" | "number" | "boolean";
+				/** Field name to group results by (e.g. $metadata.service, $metadata.statusCode). Group-bys name the field with `value`, not `key` as filters, calculations and havings do. */
 				value: string;
 			})[];
 			/** Configure the Having clauses that filter on calculations in the query result. */

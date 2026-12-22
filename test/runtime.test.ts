@@ -129,6 +129,23 @@ test('stops at total_count when total_pages is absent, as 63 list operations dec
 	assert.equal(calls.length, 1);
 });
 
+test('goes on until an empty page where result_info does not count the list', async () => {
+	const uncounted: typeof rooted = { ...rooted, page: { kind: 'page', counts: false } };
+	// Five items, two a page at most, with the total and the page size only the page's and the caller's.
+	const { client, calls } = mock((url) => {
+		const page = Number(url.searchParams.get('page') ?? 1);
+		const items = [1, 2, 3, 4, 5].slice((page - 1) * 2, page * 2);
+		const asked = Number(url.searchParams.get('per_page') ?? 0);
+		return envelope(items, { page: page - 1, per_page: asked, count: items.length, total_count: items.length });
+	});
+	for (const request of [{}, { per_page: 2 }, { per_page: 100 }]) {
+		calls.length = 0;
+		assert.deepEqual(await collect(client.paginate(uncounted, request)), [1, 2, 3, 4, 5]);
+		assert.equal(calls.length, 4);
+	}
+	assert.deepEqual((await client.page(uncounted, { per_page: 2 })).resultInfo, { page: 0, per_page: 2, count: 2, total_count: 2 });
+});
+
 test('treats a null list as empty, as abuse-reports sends one', async () => {
 	const { client, calls } = mock(() => envelope({ things: null }, { page: 1, total_pages: 0 }));
 	assert.deepEqual(await collect(client.paginate(keyed)), []);

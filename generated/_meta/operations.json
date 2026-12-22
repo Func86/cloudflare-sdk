@@ -3983,8 +3983,22 @@
   "body": "json"
  },
  {
+  "id": "cache.purgeDelete",
+  "method": "DELETE",
+  "route": "/zones/{zone_id}/purge_cache",
+  "response": "envelope",
+  "body": "json"
+ },
+ {
   "id": "cache.purgeEnvironment",
   "method": "POST",
+  "route": "/zones/{zone_id}/environments/{environment_id}/purge_cache",
+  "response": "envelope",
+  "body": "json"
+ },
+ {
+  "id": "cache.purgeEnvironmentDelete",
+  "method": "DELETE",
   "route": "/zones/{zone_id}/environments/{environment_id}/purge_cache",
   "response": "envelope",
   "body": "json"
@@ -7462,7 +7476,8 @@
   "route": "/accounts/{account_id}/email-security/investigate/bulk",
   "response": "envelope",
   "page": {
-   "kind": "page"
+   "kind": "page",
+   "counts": false
   }
  },
  {
@@ -7471,7 +7486,8 @@
   "route": "/accounts/{account_id}/email-security/investigate/bulk/{job_id}/messages",
   "response": "envelope",
   "page": {
-   "kind": "page"
+   "kind": "page",
+   "counts": false
   }
  },
  {
@@ -7618,7 +7634,9 @@
   "route": "/accounts/{account_id}/email-security/investigate",
   "response": "envelope",
   "page": {
-   "kind": "page"
+   "kind": "cursor",
+   "param": "cursor",
+   "next": "next"
   }
  },
  {
@@ -11277,6 +11295,12 @@
   }
  },
  {
+  "id": "network.routes.hostname.resolve",
+  "method": "GET",
+  "route": "/accounts/{account_id}/zerotrust/routes/hostname/resolve/{hostname}",
+  "response": "envelope"
+ },
+ {
   "id": "network.subnets.list",
   "method": "GET",
   "route": "/accounts/{account_id}/zerotrust/subnets",
@@ -11493,9 +11517,20 @@
   "response": "envelope"
  },
  {
+  "id": "o11y.agents.sessions.list",
+  "method": "GET",
+  "route": "/accounts/{account_id}/observability/agents/sessions",
+  "response": "envelope",
+  "page": {
+   "kind": "cursor",
+   "param": "cursor",
+   "next": "cursors.after"
+  }
+ },
+ {
   "id": "o11y.agents.traces.events",
   "method": "GET",
-  "route": "/accounts/{account_id}/workers/observability/agents/traces/{traceId}/events",
+  "route": "/accounts/{account_id}/observability/agents/traces/{traceId}/events",
   "response": "envelope",
   "page": {
    "kind": "cursor",
@@ -11506,13 +11541,13 @@
  {
   "id": "o11y.agents.traces.get",
   "method": "GET",
-  "route": "/accounts/{account_id}/workers/observability/agents/traces/{traceId}",
+  "route": "/accounts/{account_id}/observability/agents/traces/{traceId}",
   "response": "envelope"
  },
  {
   "id": "o11y.agents.traces.list",
   "method": "GET",
-  "route": "/accounts/{account_id}/workers/observability/agents/traces",
+  "route": "/accounts/{account_id}/observability/agents/traces",
   "response": "envelope",
   "page": {
    "kind": "cursor",
@@ -12077,6 +12112,13 @@
    "param": "page_token",
    "next": "next_page_token"
   }
+ },
+ {
+  "id": "organizations.members.replace",
+  "method": "PUT",
+  "route": "/organizations/{organization_id}/members/{member_id}",
+  "response": "envelope",
+  "body": "json"
  },
  {
   "id": "organizations.profile.get",
@@ -16295,13 +16337,13 @@
  {
   "id": "sql.datasets",
   "method": "GET",
-  "route": "/analytics/sql/introspection",
+  "route": "/accounts/{account_id}/analytics/sql/introspection",
   "response": "json"
  },
  {
   "id": "sql.query",
   "method": "POST",
-  "route": "/analytics/sql",
+  "route": "/accounts/{account_id}/analytics/sql",
   "response": "json",
   "alternatives": [
    "text"
@@ -21121,6 +21163,15 @@
   "response": "envelope"
  },
  {
+  "id": "zero-trust.devices.posture.checks.list",
+  "method": "GET",
+  "route": "/accounts/{account_id}/devices/physical-devices/{device_id}/posture/check",
+  "response": "envelope",
+  "page": {
+   "kind": "page"
+  }
+ },
+ {
   "id": "zero-trust.devices.posture.integrations.create",
   "method": "POST",
   "route": "/accounts/{account_id}/devices/posture/integration",
@@ -21151,6 +21202,16 @@
   "route": "/accounts/{account_id}/devices/posture/integration/{integration_id}",
   "response": "envelope",
   "body": "json"
+ },
+ {
+  "id": "zero-trust.devices.posture.logs.list",
+  "method": "GET",
+  "route": "/accounts/{account_id}/devices/logs/posture",
+  "response": "envelope",
+  "page": {
+   "kind": "page",
+   "counts": false
+  }
  },
  {
   "id": "zero-trust.devices.posture.rules.create",

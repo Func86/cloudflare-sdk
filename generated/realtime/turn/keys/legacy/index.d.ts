@@ -11,7 +11,7 @@ export type CreateResult = $calls.TurnKeyWithKey;
 /**
  * Create a TURN key (deprecated endpoint)
  *
- * Deprecated. Use `POST /accounts/{account_id}/realtime/turn_keys` instead.
+ * Creates a new Realtime TURN key. Deprecated. Use `POST /accounts/{account_id}/realtime/turn_keys` instead (requires Realtime API token permissions rather than Calls permissions). Scheduled for removal on 2027-09-15.
  *
  * `POST /accounts/{account_id}/calls/turn_keys`
  *
@@ -19,7 +19,7 @@ export type CreateResult = $calls.TurnKeyWithKey;
  *
  * OAuth scopes (any one): `calls.write`, `realtime.write`, `realtime.admin`.
  *
- * @deprecated
+ * @deprecated Use POST /accounts/{account_id}/realtime/turn_keys instead (requires Realtime API token permissions). Scheduled for removal on 2027-09-15.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -33,7 +33,7 @@ export type DeleteResult = $calls.TurnKeyObject;
 /**
  * Delete TURN key (deprecated endpoint)
  *
- * Deprecated. Use `DELETE /accounts/{account_id}/realtime/turn_keys/{key_id}` instead.
+ * Deletes a Realtime TURN key. Deprecated. Use `DELETE /accounts/{account_id}/realtime/turn_keys/{key_id}` instead (requires Realtime API token permissions rather than Calls permissions). Scheduled for removal on 2027-09-15.
  *
  * `DELETE /accounts/{account_id}/calls/turn_keys/{key_id}`
  *
@@ -41,7 +41,7 @@ export type DeleteResult = $calls.TurnKeyObject;
  *
  * OAuth scopes (any one): `calls.write`, `realtime.write`, `realtime.admin`.
  *
- * @deprecated
+ * @deprecated Use DELETE /accounts/{account_id}/realtime/turn_keys/{key_id} instead (requires Realtime API token permissions). Scheduled for removal on 2027-09-15.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -56,7 +56,7 @@ export type GetResult = $calls.TurnKeyObject;
 /**
  * Retrieve TURN key details (deprecated endpoint)
  *
- * Deprecated. Use `GET /accounts/{account_id}/realtime/turn_keys/{key_id}` instead.
+ * Fetches details for a single TURN key. Deprecated. Use `GET /accounts/{account_id}/realtime/turn_keys/{key_id}` instead (requires Realtime API token permissions rather than Calls permissions). Scheduled for removal on 2027-09-15.
  *
  * `GET /accounts/{account_id}/calls/turn_keys/{key_id}`
  *
@@ -64,7 +64,7 @@ export type GetResult = $calls.TurnKeyObject;
  *
  * OAuth scopes (any one): `calls.read`, `realtime.read`, `calls.write`, `realtime.write`, `realtime.admin`.
  *
- * @deprecated
+ * @deprecated Use GET /accounts/{account_id}/realtime/turn_keys/{key_id} instead (requires Realtime API token permissions). Scheduled for removal on 2027-09-15.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -76,7 +76,7 @@ export type ListResult = $calls.TurnKeyObject[];
 /**
  * List TURN keys (deprecated endpoint)
  *
- * Deprecated. Use `GET /accounts/{account_id}/realtime/turn_keys` instead.
+ * Lists all TURN keys in the Cloudflare account. Deprecated. Use `GET /accounts/{account_id}/realtime/turn_keys` instead (requires Realtime API token permissions rather than Calls permissions). Scheduled for removal on 2027-09-15.
  *
  * `GET /accounts/{account_id}/calls/turn_keys`
  *
@@ -84,7 +84,7 @@ export type ListResult = $calls.TurnKeyObject[];
  *
  * OAuth scopes (any one): `calls.read`, `realtime.read`, `calls.write`, `realtime.write`, `realtime.admin`.
  *
- * @deprecated
+ * @deprecated Use GET /accounts/{account_id}/realtime/turn_keys instead (requires Realtime API token permissions). Scheduled for removal on 2027-09-15.
  */
 export declare const list: Operation<ListRequest, ListResult>;
 
@@ -99,7 +99,7 @@ export type UpdateResult = $calls.TurnKeyObject;
 /**
  * Update TURN key details (deprecated endpoint)
  *
- * Deprecated. Use `PUT /accounts/{account_id}/realtime/turn_keys/{key_id}` instead.
+ * Updates details for a single TURN key. Deprecated. Use `PUT /accounts/{account_id}/realtime/turn_keys/{key_id}` instead (requires Realtime API token permissions rather than Calls permissions). Scheduled for removal on 2027-09-15.
  *
  * `PUT /accounts/{account_id}/calls/turn_keys/{key_id}`
  *
@@ -107,6 +107,6 @@ export type UpdateResult = $calls.TurnKeyObject;
  *
  * OAuth scopes (any one): `calls.write`, `realtime.write`, `realtime.admin`.
  *
- * @deprecated
+ * @deprecated Use PUT /accounts/{account_id}/realtime/turn_keys/{key_id} instead (requires Realtime API token permissions). Scheduled for removal on 2027-09-15.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

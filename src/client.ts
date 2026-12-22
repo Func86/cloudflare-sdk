@@ -26,6 +26,11 @@ export type Pagination =
 			 * as it has to be a multiple of it.
 			 */
 			offsetWins?: true | 'nonzero';
+			/**
+			 * Whether `result_info` counts the list. Where it's false, its total isn't the list's, such
+			 * as only the page's or always 0, so `paginate` goes on until an empty page.
+			 */
+			counts?: false;
 	  } & Excludes)
 	| ({
 			kind: 'offset';
@@ -963,7 +968,7 @@ export function clientWith(transport: Transport): Client {
 			if (current.items.length === 0) {
 				return;
 			}
-			const info = current.resultInfo;
+			const info = pagination.kind === 'page' && pagination.counts === false ? undefined : current.resultInfo;
 			// A total ends the list, and two pages alike can be real data. Without one, an
 			// endpoint that ignores the page parameter would repeat itself forever. A short
 			// page doesn't end it either, as the API may cap the size asked for.

@@ -444,6 +444,19 @@ export type FilterNode = {
 	kind: "group";
 } | FilterLeaf;
 
+export type AgentSession = {
+	/** OpenTelemetry gen_ai.conversation.id value that identifies the session within the account. */
+	conversationId: string;
+	/** End of the latest observed agent invocation in the session, as Unix epoch milliseconds. Sessions are ordered by this value. */
+	lastActiveMs: number;
+	/** Elapsed time from sessionStartMs to lastActiveMs, in milliseconds. */
+	sessionDurationMs: number;
+	/** Start of the earliest observed agent invocation in the session, as Unix epoch milliseconds. */
+	sessionStartMs: number;
+	/** Distinct traces with an agent invocation in the session during the requested window. */
+	traceCount: number;
+};
+
 export type AgentTraceSummary = TraceSummary & {
 	/** Sorted distinct gen_ai.agent.name values of authorized Agent invocations in the Trace within the effective window. Includes every Agent in the Trace, not only those matching the agent filter. */
 	agents: string[];
@@ -571,7 +584,9 @@ export type Query = {
 		filters?: FilterNode[];
 		/** Define how to group the results of the query. */
 		groupBys?: ({
+			/** Data type of the group-by field. */
 			type: "string" | "number" | "boolean";
+			/** Field name to group results by (e.g. $metadata.service, $metadata.statusCode). Group-bys name the field with `value`, not `key` as filters, calculations and havings do. */
 			value: string;
 		})[];
 		/** Configure the Having clauses that filter on calculations in the query result. */

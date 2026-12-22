@@ -134,6 +134,12 @@ export type CreateOrganizationRequest = {
 };
 
 export type CreateSingleMember = {
+	/**
+	 * Custom policies can be supplied only for eligible users. Omitted or null policies use the default organization-scoped policy.
+	 * Policies supplied for an already-active membership do not replace its existing policies.
+	 * Use `PUT /organizations/{organization_id}/members/{member_id}` to update an existing member's policies.
+	 */
+	policies?: MemberPolicy[] | null;
 	user: {
 		email: string;
 	};
@@ -279,6 +285,11 @@ export type TenantUnitMembership = {
 	member_metadata: { [key: string]: unknown };
 	member_status: string;
 	member_tag: string;
+};
+
+export type UpdateMemberRequest = {
+	/** The complete desired policy assignment. An empty array removes every policy. */
+	policies: MemberPolicy[];
 };
 
 export type UserTenantAllocation = {

@@ -4,8 +4,10 @@ import type { Operation } from "#runtime";
 export type CreateRequest = {
 	/** Account ID. */
 	account_id: string;
+	/** Validate the request, including whether the saved view can have alerts, without saving anything. Returns the view as it would be saved (id 0 on create), or the same error the request would return. Does not check name uniqueness. */
+	dry_run?: boolean;
 	body: {
-		/** Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy. */
+		/** Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy. Turning it on, or changing query_json while it is on, returns 400 with a `saved_view_alert_*` reason when the view cannot alert: the plan does not include alerts, a filter is unsupported or invalid, or there are too many filter conditions. Turning it on also fails when the account is at its limit of saved views with alerts on. Only the first problem found is reported. */
 		alert_enabled?: boolean;
 		/**
 		 * Deprecated and ignored: saved-query alerting and rules were removed.
@@ -33,7 +35,7 @@ export type CreateRequest = {
 export type CreateResult = {
 	/** Account ID */
 	account_id: number;
-	/** Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy. */
+	/** Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy. Turning it on, or changing query_json while it is on, returns 400 with a `saved_view_alert_*` reason when the view cannot alert: the plan does not include alerts, a filter is unsupported or invalid, or there are too many filter conditions. Turning it on also fails when the account is at its limit of saved views with alerts on. Only the first problem found is reported. */
 	alert_enabled: boolean;
 	/**
 	 * Deprecated: saved-query alerting and rules were removed. Always false.
@@ -114,8 +116,10 @@ export type EditRequest = {
 	account_id: string;
 	/** Event query ID */
 	query_id: number | string;
+	/** Validate the request, including whether the saved view can have alerts, without saving anything. Returns the view as it would be saved (id 0 on create), or the same error the request would return. Does not check name uniqueness. */
+	dry_run?: boolean;
 	body?: {
-		/** Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy. */
+		/** Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy. Turning it on, or changing query_json while it is on, returns 400 with a `saved_view_alert_*` reason when the view cannot alert: the plan does not include alerts, a filter is unsupported or invalid, or there are too many filter conditions. Turning it on also fails when the account is at its limit of saved views with alerts on. Only the first problem found is reported. */
 		alert_enabled?: boolean;
 		/**
 		 * Deprecated and ignored: saved-query alerting and rules were removed.
@@ -143,7 +147,7 @@ export type EditRequest = {
 export type EditResult = {
 	/** Account ID */
 	account_id: number;
-	/** Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy. */
+	/** Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy. Turning it on, or changing query_json while it is on, returns 400 with a `saved_view_alert_*` reason when the view cannot alert: the plan does not include alerts, a filter is unsupported or invalid, or there are too many filter conditions. Turning it on also fails when the account is at its limit of saved views with alerts on. Only the first problem found is reported. */
 	alert_enabled: boolean;
 	/**
 	 * Deprecated: saved-query alerting and rules were removed. Always false.
@@ -207,7 +211,7 @@ export type GetRequest = {
 export type GetResult = {
 	/** Account ID */
 	account_id: number;
-	/** Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy. */
+	/** Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy. Turning it on, or changing query_json while it is on, returns 400 with a `saved_view_alert_*` reason when the view cannot alert: the plan does not include alerts, a filter is unsupported or invalid, or there are too many filter conditions. Turning it on also fails when the account is at its limit of saved views with alerts on. Only the first problem found is reported. */
 	alert_enabled: boolean;
 	/**
 	 * Deprecated: saved-query alerting and rules were removed. Always false.
@@ -269,7 +273,7 @@ export type ListRequest = {
 export type ListResult = ({
 	/** Account ID */
 	account_id: number;
-	/** Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy. */
+	/** Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy. Turning it on, or changing query_json while it is on, returns 400 with a `saved_view_alert_*` reason when the view cannot alert: the plan does not include alerts, a filter is unsupported or invalid, or there are too many filter conditions. Turning it on also fails when the account is at its limit of saved views with alerts on. Only the first problem found is reported. */
 	alert_enabled: boolean;
 	/**
 	 * Deprecated: saved-query alerting and rules were removed. Always false.
@@ -329,8 +333,10 @@ export type ReplaceRequest = {
 	account_id: string;
 	/** Event query ID */
 	query_id: number | string;
+	/** Validate the request, including whether the saved view can have alerts, without saving anything. Returns the view as it would be saved (id 0 on create), or the same error the request would return. Does not check name uniqueness. */
+	dry_run?: boolean;
 	body?: {
-		/** Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy. */
+		/** Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy. Turning it on, or changing query_json while it is on, returns 400 with a `saved_view_alert_*` reason when the view cannot alert: the plan does not include alerts, a filter is unsupported or invalid, or there are too many filter conditions. Turning it on also fails when the account is at its limit of saved views with alerts on. Only the first problem found is reported. */
 		alert_enabled?: boolean;
 		/**
 		 * Deprecated and ignored: saved-query alerting and rules were removed.
@@ -358,7 +364,7 @@ export type ReplaceRequest = {
 export type ReplaceResult = {
 	/** Account ID */
 	account_id: number;
-	/** Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy. */
+	/** Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy. Turning it on, or changing query_json while it is on, returns 400 with a `saved_view_alert_*` reason when the view cannot alert: the plan does not include alerts, a filter is unsupported or invalid, or there are too many filter conditions. Turning it on also fails when the account is at its limit of saved views with alerts on. Only the first problem found is reported. */
 	alert_enabled: boolean;
 	/**
 	 * Deprecated: saved-query alerting and rules were removed. Always false.

@@ -1045,8 +1045,10 @@ export const OPERATION_RENAMES: Readonly<Record<string, OperationRename>> = byKe
  * than one array, or hold it further down than the shape is read, and the override names
  * the one that is paged. Others declare a cursor that only an empty one on the first
  * request starts, and page by number otherwise, so the override names the cursors to
- * follow when the caller sends one. An entry whose operation is gone, now states its own
- * pagination, or no longer has that array or a cursor stops generation.
+ * follow when the caller sends one. A few have a `total_count` that doesn't count the list,
+ * and the override says so with `counts: false`. An entry whose operation is gone, now states
+ * its own pagination, or no longer has that array or a cursor stops generation, as does one
+ * with `counts: false` whose `total_count` no longer says so in its description.
  */
 export const PAGINATION_OVERRIDES: Readonly<Record<string, Pagination>> = {
 	// It pages the applications of the policy's account, beside the counts of other accounts, as its
@@ -1059,6 +1061,15 @@ export const PAGINATION_OVERRIDES: Readonly<Record<string, Pagination>> = {
 		param: 'cursor',
 		next: 'next_cursor',
 	},
+	// Its total_count is only the page's count, and its per_page the one asked for, as their
+	// descriptions say, so either would end the list early. The playground account has no devices,
+	// and answered both as 0, 2026-12-22.
+	'GET /accounts/{account_id}/devices/logs/posture': { kind: 'page', counts: false },
+	// Their total_count is deprecated and always 0, as its description says, which would end the
+	// list at its first page. Not called: the playground account has no Email Security, 403, 4119,
+	// 2026-12-22.
+	'GET /accounts/{account_id}/email-security/investigate/bulk': { kind: 'page', counts: false },
+	'GET /accounts/{account_id}/email-security/investigate/bulk/{job_id}/messages': { kind: 'page', counts: false },
 	// It pages its statements, beside its payouts, by the cursor in result_info. Not called: the
 	// playground account got 403, "account is not entitled", 2026-12-08.
 	'GET /accounts/{account_id}/pay-per-use/publisher/balance': { kind: 'cursor', items: 'statements', param: 'cursor', next: 'cursor' },

@@ -126,7 +126,7 @@ export type QueryRequest = {
 			groupBys?: ({
 				/** Data type of the group-by field. */
 				type: "string" | "number" | "boolean";
-				/** Field name to group results by (e.g. $metadata.service, $metadata.statusCode). */
+				/** Field name to group results by (e.g. $metadata.service, $metadata.statusCode). Group-bys name the field with `value`, not `key` as filters, calculations and havings do. */
 				value: string;
 			})[];
 			/** Post-aggregation filters applied to calculation results. Use to filter groups after aggregation (e.g. only groups where count > 100). */
@@ -157,7 +157,7 @@ export type QueryRequest = {
 				value: string;
 			};
 		};
-		/** Identifier for the query. When parameters are omitted, this ID is used to load a previously saved query's parameters. When providing parameters inline, pass any identifier (e.g. an ad-hoc ID). */
+		/** Identifier for the query. Always required, including for ad-hoc queries that provide parameters inline. When parameters are omitted, this ID is used to load a previously saved query's parameters. When providing parameters inline, pass any identifier (e.g. an ad-hoc ID); it is not used to look up a saved query. */
 		queryId: string;
 		/** Timeframe for the query using Unix timestamps in milliseconds. 'from' must be earlier than 'to'. Narrower timeframes produce faster responses and more specific results. */
 		timeframe: {

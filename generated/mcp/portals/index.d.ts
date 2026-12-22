@@ -138,7 +138,7 @@ export type CreateResult = {
 		auth_type: "oauth" | "bearer" | "unauthenticated";
 		/** Whether administrative authentication is required before capabilities can be synced. Manual OAuth is user-managed and has no administrative authentication flow. */
 		authentication_status?: "not_required" | "required" | "connected" | "stale" | "manual";
-		/** Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to automatic. */
+		/** Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to off. */
 		automatic_xaa_enabled?: boolean;
 		created_at?: string;
 		created_by?: string;
@@ -210,7 +210,7 @@ export type CreateResult = {
 		}[];
 		/** Time of the last successful XAA discovery for this registration. */
 		xaa_last_checked_at?: string | null;
-		/** Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for automatic or on update to preserve the setting. */
+		/** Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for off or on update to preserve the setting. */
 		xaa_mode?: "automatic" | "allow_unadvertised" | "off";
 		/** Whether the authorization server advertises Cross App Access (XAA) support. */
 		xaa_support?: "unknown" | "advertised" | "not_advertised";
@@ -328,7 +328,7 @@ export type ListResult = ({
 		auth_type: "oauth" | "bearer" | "unauthenticated";
 		/** Whether administrative authentication is required before capabilities can be synced. Manual OAuth is user-managed and has no administrative authentication flow. */
 		authentication_status?: "not_required" | "required" | "connected" | "stale" | "manual";
-		/** Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to automatic. */
+		/** Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to off. */
 		automatic_xaa_enabled?: boolean;
 		created_at?: string;
 		created_by?: string;
@@ -400,7 +400,7 @@ export type ListResult = ({
 		}[];
 		/** Time of the last successful XAA discovery for this registration. */
 		xaa_last_checked_at?: string | null;
-		/** Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for automatic or on update to preserve the setting. */
+		/** Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for off or on update to preserve the setting. */
 		xaa_mode?: "automatic" | "allow_unadvertised" | "off";
 		/** Whether the authorization server advertises Cross App Access (XAA) support. */
 		xaa_support?: "unknown" | "advertised" | "not_advertised";
@@ -473,7 +473,7 @@ export type ReadResult = {
 		auth_type: "oauth" | "bearer" | "unauthenticated";
 		/** Whether administrative authentication is required before capabilities can be synced. Manual OAuth is user-managed and has no administrative authentication flow. */
 		authentication_status?: "not_required" | "required" | "connected" | "stale" | "manual";
-		/** Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to automatic. */
+		/** Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to off. */
 		automatic_xaa_enabled?: boolean;
 		created_at?: string;
 		created_by?: string;
@@ -545,7 +545,7 @@ export type ReadResult = {
 		}[];
 		/** Time of the last successful XAA discovery for this registration. */
 		xaa_last_checked_at?: string | null;
-		/** Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for automatic or on update to preserve the setting. */
+		/** Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for off or on update to preserve the setting. */
 		xaa_mode?: "automatic" | "allow_unadvertised" | "off";
 		/** Whether the authorization server advertises Cross App Access (XAA) support. */
 		xaa_support?: "unknown" | "advertised" | "not_advertised";
@@ -730,7 +730,7 @@ export type UpdateResult = {
 		auth_type: "oauth" | "bearer" | "unauthenticated";
 		/** Whether administrative authentication is required before capabilities can be synced. Manual OAuth is user-managed and has no administrative authentication flow. */
 		authentication_status?: "not_required" | "required" | "connected" | "stale" | "manual";
-		/** Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to automatic. */
+		/** Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to off. */
 		automatic_xaa_enabled?: boolean;
 		created_at?: string;
 		created_by?: string;
@@ -802,7 +802,7 @@ export type UpdateResult = {
 		}[];
 		/** Time of the last successful XAA discovery for this registration. */
 		xaa_last_checked_at?: string | null;
-		/** Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for automatic or on update to preserve the setting. */
+		/** Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for off or on update to preserve the setting. */
 		xaa_mode?: "automatic" | "allow_unadvertised" | "off";
 		/** Whether the authorization server advertises Cross App Access (XAA) support. */
 		xaa_support?: "unknown" | "advertised" | "not_advertised";

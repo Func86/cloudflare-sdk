@@ -129,6 +129,31 @@ export type PurgeResult = {
  */
 export declare const purge: Operation<PurgeRequest, PurgeResult>;
 
+export type PurgeDeleteRequest = {
+	/** The zone ID. */
+	zone_id: string;
+	body: $cache_purge.FlexPurgeByTags | $cache_purge.FlexPurgeByHostnames | $cache_purge.FlexPurgeByPrefixes | $cache_purge.Everything | $cache_purge.SingleFile | $cache_purge.SingleFileWithUrlAndHeaders;
+};
+export type PurgeDeleteResult = {
+	id: $cache_purge.Identifier;
+} | null;
+/**
+ * Purge Cached Content (DELETE, deprecated)
+ *
+ * Deprecated. Use `POST /zones/{zone_id}/purge_cache` instead.
+ *
+ * This is the same operation as `POST /zones/{zone_id}/purge_cache`, sent with the `DELETE` method. It takes the same request body, needs the same permission, counts against the same rate limits, and returns the same responses. Cloudflare keeps it for clients that already use it.
+ *
+ * `DELETE /zones/{zone_id}/purge_cache`
+ *
+ * Token permissions (any one): Cache Purge.
+ *
+ * OAuth scopes (any one): `cache.purge`.
+ *
+ * @deprecated Use `POST /zones/{zone_id}/purge_cache` instead.
+ */
+export declare const purgeDelete: Operation<PurgeDeleteRequest, PurgeDeleteResult>;
+
 export type PurgeEnvironmentRequest = {
 	/** The zone ID. */
 	zone_id: string;
@@ -159,3 +184,30 @@ export type PurgeEnvironmentResult = {
  * OAuth scopes (any one): `cache.purge`.
  */
 export declare const purgeEnvironment: Operation<PurgeEnvironmentRequest, PurgeEnvironmentResult>;
+
+export type PurgeEnvironmentDeleteRequest = {
+	/** The zone ID. */
+	zone_id: string;
+	/** The environment ID, from Version Management. */
+	environment_id: string;
+	body: $cache_purge.FlexPurgeByTags | $cache_purge.FlexPurgeByHostnames | $cache_purge.FlexPurgeByPrefixes | $cache_purge.Everything | $cache_purge.SingleFile | $cache_purge.SingleFileWithUrlAndHeaders;
+};
+export type PurgeEnvironmentDeleteResult = {
+	id: $cache_purge.Identifier;
+} | null;
+/**
+ * Purge Cached Content by Environment (DELETE, deprecated)
+ *
+ * Deprecated. Use `POST /zones/{zone_id}/environments/{environment_id}/purge_cache` instead.
+ *
+ * This is the same operation as `POST /zones/{zone_id}/environments/{environment_id}/purge_cache`, sent with the `DELETE` method. It takes the same request body, needs the same permission, counts against the same rate limits, and returns the same responses. Cloudflare keeps it for clients that already use it.
+ *
+ * `DELETE /zones/{zone_id}/environments/{environment_id}/purge_cache`
+ *
+ * Token permissions (any one): Cache Purge.
+ *
+ * OAuth scopes (any one): `cache.purge`.
+ *
+ * @deprecated Use `POST /zones/{zone_id}/environments/{environment_id}/purge_cache` instead.
+ */
+export declare const purgeEnvironmentDelete: Operation<PurgeEnvironmentDeleteRequest, PurgeEnvironmentDeleteResult>;

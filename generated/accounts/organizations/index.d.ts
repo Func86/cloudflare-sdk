@@ -3,6 +3,7 @@ import type { Operation } from "#runtime";
 import type * as $organizations from "../../_types/organizations.js";
 
 export type ListRequest = {
+	/** The ID of the account whose organizations to list. */
 	account_id: string;
 };
 export type ListResult = $organizations.Organization[];

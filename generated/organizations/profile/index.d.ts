@@ -19,6 +19,7 @@ export type GetResult = $organizations.Profile;
 export declare const get: Operation<GetRequest, GetResult>;
 
 export type UpdateRequest = {
+	/** The ID of the organization whose business profile to update. */
 	organization_id: string;
 	body: $organizations.ModifyProfileRequest;
 };

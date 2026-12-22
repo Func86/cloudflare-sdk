@@ -2,6 +2,8 @@
 export const invalidate = {"method":"POST","route":"/zones/{zone_id}/invalidate_cache","body":"json","oauthScopes":["cache.purge"]};
 export const invalidateEnvironment = {"method":"POST","route":"/zones/{zone_id}/environments/{environment_id}/invalidate_cache","body":"json","oauthScopes":["cache.purge"]};
 export const purge = {"method":"POST","route":"/zones/{zone_id}/purge_cache","body":"json","oauthScopes":["cache.purge"]};
+export const purgeDelete = {"method":"DELETE","route":"/zones/{zone_id}/purge_cache","body":"json","oauthScopes":["cache.purge"]};
 export const purgeEnvironment = {"method":"POST","route":"/zones/{zone_id}/environments/{environment_id}/purge_cache","body":"json","oauthScopes":["cache.purge"]};
+export const purgeEnvironmentDelete = {"method":"DELETE","route":"/zones/{zone_id}/environments/{environment_id}/purge_cache","body":"json","oauthScopes":["cache.purge"]};
 export * as originCloudRegions from "./origin-cloud-regions/index.js";
 export * as settings from "./settings/index.js";

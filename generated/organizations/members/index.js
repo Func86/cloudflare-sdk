@@ -5,3 +5,4 @@ const delete_ = {"method":"DELETE","route":"/organizations/{organization_id}/mem
 export { delete_ as delete };
 export const get = {"method":"GET","route":"/organizations/{organization_id}/members/{member_id}"};
 export const list = {"method":"GET","route":"/organizations/{organization_id}/members","query":["status","user.email","user.email.contains","user.email.startsWith","user.email.endsWith","page_token","page_size"],"joined":["user.email","user.email.contains","user.email.startsWith","user.email.endsWith","page_token","page_size"],"page":{"kind":"cursor","param":"page_token","next":"next_page_token"}};
+export const replace = {"method":"PUT","route":"/organizations/{organization_id}/members/{member_id}","body":"json"};

@@ -3,6 +3,7 @@ import type { Operation, PagedOperation, RootItem } from "#runtime";
 import type * as $organizations from "../../_types/organizations.js";
 
 export type BulkCreateRequest = {
+	/** The ID of the organization to add members to. */
 	organization_id: string;
 	body: $organizations.BatchCreateMembersRequest;
 };
@@ -56,6 +57,7 @@ export type BulkCreateResult = $organizations.Member[];
 export declare const bulkCreate: Operation<BulkCreateRequest, BulkCreateResult>;
 
 export type CreateRequest = {
+	/** The ID of the organization to add a member to. */
 	organization_id: string;
 	body: $organizations.CreateMemberRequest;
 };
@@ -99,8 +101,9 @@ export type CreateResult = $organizations.Member;
 export declare const create: Operation<CreateRequest, CreateResult>;
 
 export type DeleteRequest = {
+	/** The ID of the organization containing the membership. */
 	organization_id: string;
-	/** Organization Member ID */
+	/** The ID of the organization membership to delete. */
 	member_id: string;
 };
 export type DeleteResult = $organizations.DeleteOrganizationMemberResult;
@@ -115,8 +118,9 @@ declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
 
 export type GetRequest = {
+	/** The ID of the organization containing the membership. */
 	organization_id: string;
-	/** Organization Member ID */
+	/** The ID of the organization membership to retrieve. */
 	member_id: string;
 };
 export type GetResult = $organizations.Member;
@@ -130,6 +134,7 @@ export type GetResult = $organizations.Member;
 export declare const get: Operation<GetRequest, GetResult>;
 
 export type ListRequest = {
+	/** The ID of the organization whose members to list. */
 	organization_id: string;
 	/** Filter the list of memberships by membership status. Defaults to `active`, `pending`, and `rejected`; pass `canceled` explicitly to include canceled memberships. */
 	status?: ("active" | "pending" | "rejected" | "canceled")[];
@@ -162,3 +167,23 @@ export type ListItem = RootItem<ListResult>;
  * `GET /organizations/{organization_id}/members`
  */
 export declare const list: PagedOperation<ListRequest, ListResult, ListItem>;
+
+export type ReplaceRequest = {
+	/** The ID of the organization containing the membership. */
+	organization_id: string;
+	/** The ID of the organization membership to update. */
+	member_id: string;
+	body: $organizations.UpdateMemberRequest;
+};
+export type ReplaceResult = $organizations.Member;
+/**
+ * Replace organization member policies
+ *
+ * Replace an active organization member's policies.
+ *
+ * **Access Control:** Availability depends on the organization's capabilities.
+ * Organization Roles must be available for the member, and actors cannot update their own membership.
+ *
+ * `PUT /organizations/{organization_id}/members/{member_id}`
+ */
+export declare const replace: Operation<ReplaceRequest, ReplaceResult>;

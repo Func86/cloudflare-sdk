@@ -131,14 +131,20 @@ export type AiTraining = "disabled" | "disallow" | "block" | "only_on_ad_pages";
 /** Configure robots.txt policy for AI search bots. */
 export type AiSearch = "disabled" | "block" | "only_on_ad_pages";
 
-/** Enable Bot Preference Sync for this zone. When enabled, Cloudflare can serve robots.txt content derived from the zone's AI Search, AI User, and AI Training preferences. */
-export type BotPreferenceSyncEnabled = boolean;
+/** Deprecated Robots Access Control License variant used for managed robots.txt content. */
+export type CfRobotsVariant = "off" | "policy_only";
 
-/** Enable cloudflare managed robots.txt. If an existing robots.txt is detected, then managed robots.txt will be prepended to the existing robots.txt. */
+/** Deprecated temporary migration flag tracking zones opted out of AI bots managed-rule updates. */
+export type AiBotsMigrationOptOut = boolean;
+
+/** Deprecated. Use ai_training, ai_search, and ai_user instead. */
+export type AiBotsProtection = "block" | "disabled" | "only_on_ad_pages";
+
+/** Deprecated. Use bot_preference_sync_enabled instead. */
 export type IsRobotsTxtManaged = boolean;
 
-/** Enable rule to block AI Scrapers and Crawlers. */
-export type AiBotsProtection = "block" | "disabled" | "only_on_ad_pages";
+/** Enable Bot Preference Sync for this zone. When enabled, Cloudflare can serve robots.txt content derived from the zone's AI Search, AI User, and AI Training preferences. */
+export type BotPreferenceSyncEnabled = boolean;
 
 /** Enable rule to block content bots. When enabled, blocks automated traffic with low bot scores, excluding safe verified bot categories. Exceptions should be managed via skip rules. */
 export type ContentBotsProtection = "block" | "disabled";
@@ -272,7 +278,15 @@ export type SbfmDefinitelyConfigInput = BaseConfigInput & {
 export type BaseConfig = {
 	/** Configure blocking behavior for supported personal AI agents. */
 	ai_agents?: AiAgents;
-	/** Enable rule to block AI Scrapers and Crawlers. */
+	/**
+	 * Deprecated temporary migration flag tracking zones opted out of AI bots managed-rule updates.
+	 * @deprecated
+	 */
+	ai_bots_migration_opt_out?: AiBotsMigrationOptOut;
+	/**
+	 * Deprecated. Use ai_training, ai_search, and ai_user instead.
+	 * @deprecated
+	 */
 	ai_bots_protection?: AiBotsProtection;
 	/** Configure robots.txt policy for AI search bots. */
 	ai_search?: AiSearch;
@@ -282,7 +296,10 @@ export type BaseConfig = {
 	ai_user?: AiUser;
 	/** Enable Bot Preference Sync for this zone. When enabled, Cloudflare can serve robots.txt content derived from the zone's AI Search, AI User, and AI Training preferences. */
 	bot_preference_sync_enabled?: BotPreferenceSyncEnabled;
-	/** Specifies the Robots Access Control License variant to use. */
+	/**
+	 * Deprecated Robots Access Control License variant used for managed robots.txt content.
+	 * @deprecated
+	 */
 	cf_robots_variant?: CfRobotsVariant;
 	/** Enable rule to block content bots. When enabled, blocks automated traffic with low bot scores, excluding safe verified bot categories. Exceptions should be managed via skip rules. */
 	content_bots_protection?: ContentBotsProtection;
@@ -290,7 +307,10 @@ export type BaseConfig = {
 	crawler_protection?: CrawlerProtection;
 	/** Use lightweight, invisible JavaScript detections to improve Bot Management. [Learn more about JavaScript Detections](https://developers.cloudflare.com/bots/reference/javascript-detections/). */
 	enable_js?: EnableJs;
-	/** Enable cloudflare managed robots.txt. If an existing robots.txt is detected, then managed robots.txt will be prepended to the existing robots.txt. */
+	/**
+	 * Deprecated. Use bot_preference_sync_enabled instead.
+	 * @deprecated
+	 */
 	is_robots_txt_managed?: IsRobotsTxtManaged;
 	/** Whether to use JavaScript Detection results submitted through the API for this zone. */
 	jsd_api_results_enabled?: JsdApiResultsEnabled;
@@ -302,7 +322,15 @@ export type BaseConfig = {
 export type BaseConfigInput = {
 	/** Configure blocking behavior for supported personal AI agents. */
 	ai_agents?: AiAgents;
-	/** Enable rule to block AI Scrapers and Crawlers. */
+	/**
+	 * Deprecated temporary migration flag tracking zones opted out of AI bots managed-rule updates.
+	 * @deprecated
+	 */
+	ai_bots_migration_opt_out?: AiBotsMigrationOptOut;
+	/**
+	 * Deprecated. Use ai_training, ai_search, and ai_user instead.
+	 * @deprecated
+	 */
 	ai_bots_protection?: AiBotsProtection;
 	/** Configure robots.txt policy for AI search bots. */
 	ai_search?: AiSearch;
@@ -312,7 +340,10 @@ export type BaseConfigInput = {
 	ai_user?: AiUser;
 	/** Enable Bot Preference Sync for this zone. When enabled, Cloudflare can serve robots.txt content derived from the zone's AI Search, AI User, and AI Training preferences. */
 	bot_preference_sync_enabled?: BotPreferenceSyncEnabled;
-	/** Specifies the Robots Access Control License variant to use. */
+	/**
+	 * Deprecated Robots Access Control License variant used for managed robots.txt content.
+	 * @deprecated
+	 */
 	cf_robots_variant?: CfRobotsVariant;
 	/** Enable rule to block content bots. When enabled, blocks automated traffic with low bot scores, excluding safe verified bot categories. Exceptions should be managed via skip rules. */
 	content_bots_protection?: ContentBotsProtection;
@@ -320,16 +351,16 @@ export type BaseConfigInput = {
 	crawler_protection?: CrawlerProtection;
 	/** Use lightweight, invisible JavaScript detections to improve Bot Management. [Learn more about JavaScript Detections](https://developers.cloudflare.com/bots/reference/javascript-detections/). */
 	enable_js?: EnableJs;
-	/** Enable cloudflare managed robots.txt. If an existing robots.txt is detected, then managed robots.txt will be prepended to the existing robots.txt. */
+	/**
+	 * Deprecated. Use bot_preference_sync_enabled instead.
+	 * @deprecated
+	 */
 	is_robots_txt_managed?: IsRobotsTxtManaged;
 	/** Whether to use JavaScript Detection results submitted through the API for this zone. */
 	jsd_api_results_enabled?: JsdApiResultsEnabled;
 	/** A read-only field that indicates whether the zone currently is running the latest ML model. */
 	using_latest_model?: UsingLatestModel;
 };
-
-/** Specifies the Robots Access Control License variant to use. */
-export type CfRobotsVariant = "off" | "policy_only";
 
 /** Super Bot Fight Mode (SBFM) action to take on definitely automated requests. */
 export type SbfmDefinitelyAutomated = "allow" | "block" | "managed_challenge";

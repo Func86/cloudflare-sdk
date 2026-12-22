@@ -4,5 +4,5 @@ export const create = {"method":"POST","route":"/accounts/{account_id}/email-sec
 const delete_ = {"method":"DELETE","route":"/accounts/{account_id}/email-security/investigate/bulk/{job_id}","oauthScopes":["cloud-email-security.write"]};
 export { delete_ as delete };
 export const get = {"method":"GET","route":"/accounts/{account_id}/email-security/investigate/bulk/{job_id}","oauthScopes":["cloud-email-security.read","cloud-email-security.write"]};
-export const list = {"method":"GET","route":"/accounts/{account_id}/email-security/investigate/bulk","query":["page","per_page","action_type","status"],"page":{"kind":"page"},"oauthScopes":["cloud-email-security.read","cloud-email-security.write"]};
+export const list = {"method":"GET","route":"/accounts/{account_id}/email-security/investigate/bulk","query":["page","per_page","action_type","status"],"page":{"kind":"page","counts":false},"oauthScopes":["cloud-email-security.read","cloud-email-security.write"]};
 export * as messages from "./messages/index.js";

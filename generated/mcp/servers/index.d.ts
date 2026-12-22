@@ -8,7 +8,7 @@ export type CreateRequest = {
 		auth_credentials?: string;
 		/** Authentication method used to connect to the upstream MCP server. */
 		auth_type: "oauth" | "bearer" | "unauthenticated";
-		/** Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to automatic. */
+		/** Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to off. */
 		automatic_xaa_enabled?: boolean;
 		/** Provides 'client_secret' for a pre-registered OAuth client. This field is accepted on create or update only when 'auth_credentials.auth_mode' is 'manual'. It is required when creating an MCP server with manual OAuth credentials or changing an existing server to use manual OAuth credentials. Omit 'client_secret' on update to preserve the existing secret. Provide a new 'client_secret' to rotate the secret. The secret is never returned by read, create, or update requests. */
 		client_secret?: string;
@@ -46,7 +46,7 @@ export type CreateRequest = {
 			/** Name of the tool or prompt capability to override. */
 			name: string;
 		}[];
-		/** Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for automatic or on update to preserve the setting. */
+		/** Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for off or on update to preserve the setting. */
 		xaa_mode?: "automatic" | "allow_unadvertised" | "off";
 	};
 };
@@ -74,7 +74,7 @@ export type CreateResult = {
 	auth_type: "oauth" | "bearer" | "unauthenticated";
 	/** Whether administrative authentication is required before capabilities can be synced. Manual OAuth is user-managed and has no administrative authentication flow. */
 	authentication_status?: "not_required" | "required" | "connected" | "stale" | "manual";
-	/** Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to automatic. */
+	/** Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to off. */
 	automatic_xaa_enabled?: boolean;
 	created_at?: string;
 	created_by?: string;
@@ -137,7 +137,7 @@ export type CreateResult = {
 	}[];
 	/** Time of the last successful XAA discovery for this registration. */
 	xaa_last_checked_at?: string | null;
-	/** Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for automatic or on update to preserve the setting. */
+	/** Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for off or on update to preserve the setting. */
 	xaa_mode?: "automatic" | "allow_unadvertised" | "off";
 	/** Whether the authorization server advertises Cross App Access (XAA) support. */
 	xaa_support?: "unknown" | "advertised" | "not_advertised";
@@ -186,7 +186,7 @@ export type DeleteResult = {
 	auth_type: "oauth" | "bearer" | "unauthenticated";
 	/** Whether administrative authentication is required before capabilities can be synced. Manual OAuth is user-managed and has no administrative authentication flow. */
 	authentication_status?: "not_required" | "required" | "connected" | "stale" | "manual";
-	/** Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to automatic. */
+	/** Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to off. */
 	automatic_xaa_enabled?: boolean;
 	created_at?: string;
 	created_by?: string;
@@ -249,7 +249,7 @@ export type DeleteResult = {
 	}[];
 	/** Time of the last successful XAA discovery for this registration. */
 	xaa_last_checked_at?: string | null;
-	/** Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for automatic or on update to preserve the setting. */
+	/** Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for off or on update to preserve the setting. */
 	xaa_mode?: "automatic" | "allow_unadvertised" | "off";
 	/** Whether the authorization server advertises Cross App Access (XAA) support. */
 	xaa_support?: "unknown" | "advertised" | "not_advertised";
@@ -301,7 +301,7 @@ export type ListResult = ({
 	auth_type: "oauth" | "bearer" | "unauthenticated";
 	/** Whether administrative authentication is required before capabilities can be synced. Manual OAuth is user-managed and has no administrative authentication flow. */
 	authentication_status?: "not_required" | "required" | "connected" | "stale" | "manual";
-	/** Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to automatic. */
+	/** Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to off. */
 	automatic_xaa_enabled?: boolean;
 	created_at?: string;
 	created_by?: string;
@@ -364,7 +364,7 @@ export type ListResult = ({
 	}[];
 	/** Time of the last successful XAA discovery for this registration. */
 	xaa_last_checked_at?: string | null;
-	/** Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for automatic or on update to preserve the setting. */
+	/** Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for off or on update to preserve the setting. */
 	xaa_mode?: "automatic" | "allow_unadvertised" | "off";
 	/** Whether the authorization server advertises Cross App Access (XAA) support. */
 	xaa_support?: "unknown" | "advertised" | "not_advertised";
@@ -414,7 +414,7 @@ export type ReadResult = {
 	auth_type: "oauth" | "bearer" | "unauthenticated";
 	/** Whether administrative authentication is required before capabilities can be synced. Manual OAuth is user-managed and has no administrative authentication flow. */
 	authentication_status?: "not_required" | "required" | "connected" | "stale" | "manual";
-	/** Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to automatic. */
+	/** Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to off. */
 	automatic_xaa_enabled?: boolean;
 	created_at?: string;
 	created_by?: string;
@@ -477,7 +477,7 @@ export type ReadResult = {
 	}[];
 	/** Time of the last successful XAA discovery for this registration. */
 	xaa_last_checked_at?: string | null;
-	/** Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for automatic or on update to preserve the setting. */
+	/** Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for off or on update to preserve the setting. */
 	xaa_mode?: "automatic" | "allow_unadvertised" | "off";
 	/** Whether the authorization server advertises Cross App Access (XAA) support. */
 	xaa_support?: "unknown" | "advertised" | "not_advertised";
@@ -579,7 +579,7 @@ export type UpdateRequest = {
 	body?: {
 		/** Credential configuration for the upstream MCP server. For auth_type "bearer", either a raw token string (e.g. "sk-abc123"), which is wrapped server-side as `Authorization: Bearer <token>`, or a JSON-encoded object of the form `{"headers":{"Header-Name":"value",...}}` for custom or multiple static headers (e.g. Cloudflare Access service tokens: `{"headers":{"cf-access-client-id":"...","cf-access-client-secret":"..."}}`). For auth_type "oauth" with a pre-registered client, send a JSON-encoded object containing `auth_mode:"manual"`, `config.authorization_endpoint`, `config.token_endpoint`, and `registration_info.client_id`. Also provide `registration_info.redirect_uris` unless `is_shared_oauth_callback_enabled` is true. Optional fields include `config.issuer`, `config.revocation_endpoint`, `registration_info.scope`, and `registration_info.token_endpoint_auth_method`. Send the client secret in the separate `client_secret` field. Omit `auth_credentials` on update to preserve the existing configuration. */
 		auth_credentials?: string;
-		/** Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to automatic. */
+		/** Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to off. */
 		automatic_xaa_enabled?: boolean;
 		/** Provides 'client_secret' for a pre-registered OAuth client. This field is accepted on create or update only when 'auth_credentials.auth_mode' is 'manual'. It is required when creating an MCP server with manual OAuth credentials or changing an existing server to use manual OAuth credentials. Omit 'client_secret' on update to preserve the existing secret. Provide a new 'client_secret' to rotate the secret. The secret is never returned by read, create, or update requests. */
 		client_secret?: string;
@@ -613,7 +613,7 @@ export type UpdateRequest = {
 			/** Name of the tool or prompt capability to override. */
 			name: string;
 		}[] | null;
-		/** Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for automatic or on update to preserve the setting. */
+		/** Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for off or on update to preserve the setting. */
 		xaa_mode?: "automatic" | "allow_unadvertised" | "off";
 	};
 };
@@ -641,7 +641,7 @@ export type UpdateResult = {
 	auth_type: "oauth" | "bearer" | "unauthenticated";
 	/** Whether administrative authentication is required before capabilities can be synced. Manual OAuth is user-managed and has no administrative authentication flow. */
 	authentication_status?: "not_required" | "required" | "connected" | "stale" | "manual";
-	/** Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to automatic. */
+	/** Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to off. */
 	automatic_xaa_enabled?: boolean;
 	created_at?: string;
 	created_by?: string;
@@ -704,7 +704,7 @@ export type UpdateResult = {
 	}[];
 	/** Time of the last successful XAA discovery for this registration. */
 	xaa_last_checked_at?: string | null;
-	/** Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for automatic or on update to preserve the setting. */
+	/** Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for off or on update to preserve the setting. */
 	xaa_mode?: "automatic" | "allow_unadvertised" | "off";
 	/** Whether the authorization server advertises Cross App Access (XAA) support. */
 	xaa_support?: "unknown" | "advertised" | "not_advertised";

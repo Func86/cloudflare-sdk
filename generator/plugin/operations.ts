@@ -30,9 +30,15 @@ export function offsetWins(description: string): true | 'nonzero' | undefined {
 	return /\bnon-?zero\b/i.test(description) ? 'nonzero' : true;
 }
 
+/**
+ * What a `total_count` that doesn't count the list says: that of device posture logs is only the
+ * page's count, and that of Email Security's bulk actions is always 0.
+ */
+const UNCOUNTED = /total across all pages is not computed|always returns 0/i;
+
 /** Query parameters that take a cursor, and where each kind's next cursor may be in `result_info`. */
 const CURSOR_PARAMS: Readonly<Record<string, readonly string[]>> = {
-	cursor: ['cursor', 'cursors.after', 'next_cursor'],
+	cursor: ['cursor', 'cursors.after', 'next_cursor', 'next'],
 	page_token: ['next_page_token', 'cursor'],
 	after: ['cursors.after', 'cursor'],
 };
@@ -564,12 +570,18 @@ function statedPagination(method: Method): Pagination | undefined {
  * Stops generation when a pagination override no longer names an array of the result, as
  * the types read it: a base's generic `result` doesn't hide the operation's. Or when the
  * operation no longer takes the page number it pages by, or a cursor it names is no longer
- * a query parameter or in `result_info`. `prepare` checks the rest, that its operation is
+ * a query parameter or in `result_info`. Or when it says that `result_info` doesn't count the
+ * list, and the description of `total_count` no longer does. `prepare` checks the rest, that its operation is
  * generated and doesn't state its own pagination.
  */
 export function checkOverride(key: string, override: Pagination, response: ResolvedResponse, query: ReadonlySet<string>): void {
 	if (override.kind === 'page' && !query.has('page')) {
 		throw new Error(`The pagination override for ${key} is stale, so check it and remove it: it has no page parameter`);
+	}
+	if (override.kind === 'page' && override.counts === false && !UNCOUNTED.test(response.resultInfo.get('total_count')?.description ?? '')) {
+		throw new Error(
+			`The pagination override for ${key} is stale, so check it and remove it: its total_count no longer says that it doesn't count the list`,
+		);
 	}
 	const cursors = override.kind === 'page' ? (override.cursors ?? []) : override.kind === 'cursor' ? [override] : [];
 	for (const cursor of cursors) {

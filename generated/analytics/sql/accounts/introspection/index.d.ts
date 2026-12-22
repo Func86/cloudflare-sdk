@@ -7,7 +7,10 @@ export type GetRequest = {
 	account_id: string;
 	/** Include column metadata for each returned dataset. Defaults to true when `dataset_name` is supplied, false otherwise. */
 	include_columns?: boolean;
-	/** Include a capped set of custom attribute names and types observed during the preceding seven days, as `custom_attributes`. Requires a nonempty dataset_name. Deprecated in favor of `include_attributes`. */
+	/**
+	 * Deprecated. Use `include_attributes` instead.
+	 * Include a capped set of custom attribute names and types observed during the preceding seven days, as `custom_attributes`. Requires a nonempty dataset_name.
+	 */
 	include_custom_attributes?: boolean;
 	/** Include a capped set of attribute names and types observed during the preceding seven days, as `attributes`. Requires a nonempty dataset_name. Replaces `include_custom_attributes`, which is deprecated. */
 	include_attributes?: boolean;
@@ -26,7 +29,7 @@ export type GetResult = $analytics_sql.IntrospectionResponse;
 /**
  * List available analytics datasets
  *
- * Returns the dataset catalogue for the account in the path. The account_tag query parameter is optional and must match the path account if supplied. Dataset and column discovery options are identical to the legacy introspection endpoint.
+ * Returns the dataset catalogue for the account in the path. Dataset and column discovery options are identical to the legacy introspection endpoint.
  *
  * `GET /accounts/{account_id}/analytics/sql/introspection`
  *
@@ -34,6 +37,6 @@ export type GetResult = $analytics_sql.IntrospectionResponse;
  *
  * OAuth scopes (any one): `account-analytics.read`, `dns-firewall.read`, `dns-firewall.write`, `teams.report`, `observability.read`, `workers-scripts.read`, `observability.write`, `workers-scripts.write`, `workers-scripts.content_read`, `workers-scripts.metadata_read`, `teams.read`, `workers-scripts.edit`, `workers-scripts.admin`.
  *
- * @alpha
+ * @deprecated
  */
 export declare const get: Operation<GetRequest, GetResult>;

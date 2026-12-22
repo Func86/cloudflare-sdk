@@ -9,7 +9,7 @@ change something few callers rely on; its entry says how to update a call.
 
 ### Added
 
-- 83 operations: `ai-gateway.models.list` and `get`, `ai-gateway.models.schemas.get`, and `get` and `schemas.get` in
+- 90 operations: `ai-gateway.models.list` and `get`, `ai-gateway.models.schemas.get`, and `get` and `schemas.get` in
   `ai-gateway.models.workers-ai`, for public models, their prices, which can be the account's own, and their JSON
   Schemas, and the same five in `ai-gateway.catalog.models`, which need no account; `ai-gateway.policies.simulate`, in
   beta, which shows what a gateway's policies would decide for a test request, and `ai-gateway.policy-drafts.commit`,
@@ -23,39 +23,51 @@ change something few callers rely on; its entry says how to update a call.
   `browser-run.batch.create`, `get` and `delete`, for a job that renders a list of URLs, and
   `browser-run.batch.records.get`, for one format of one of them; `browser-run.crawl.records.get`, for one format of a
   crawled page, which `browser-run.crawl.get` gives as `null` when it's too large to inline, and as a type and a size
-  for a screenshot or a PDF, whose bytes this returns; `cloudforce-one.requests.assets.multipart.create`, `upload`,
-  `complete` and `delete`, in beta, for a file too large for one request, where `delete` aborts an unfinished upload;
-  `o11y.datasets.list`, `o11y.config.get`, `o11y.config.datasets.get`, `update` and `delete`, and
-  `o11y.config.effective.get`, in beta, for which logs and traces an account collects and where they go;
-  `organization-policies.list`, in alpha, and `get`, `replace`, `accounts.list` and `exclusions.list`, `create` and
-  `delete` in both `organization-policies.default-deny` and `organization-policies.enforce-twofactor`, in alpha, for
-  policies that an organization sets on its accounts; `realtime.sfu.apps.rotateSecret` and
-  `realtime.sfu.apps.legacy.rotateSecret`; `get`, `update`, `getUpdateStatus` and `cancelUpdate` in
-  `registrar.registrations.contacts` and `registrar-sandbox.registrations.contacts`, in beta; `tags.suggestions.list`,
-  in beta; `wallets.activation.create`, in beta; `zero-trust.access.logs.idp-diagnostics.list`, for the attempts to sign
-  in with an identity provider; `zero-trust.access.policies.usage.get`, for the applications that use a reusable policy;
+  for a screenshot or a PDF, whose bytes this returns; `cache.purgeDelete` and `purgeEnvironmentDelete`, deprecated
+  copies of `purge` and `purgeEnvironment` sent as a `DELETE`; `cloudforce-one.requests.assets.multipart.create`,
+  `upload`, `complete` and `delete`, in beta, for a file too large for one request, where `delete` aborts an unfinished
+  upload; `network.routes.hostname.resolve`, for the hostname routes that cover a hostname, in the order they apply;
+  `o11y.agents.sessions.list`, in beta, for the conversations that agents took part in; `o11y.datasets.list`,
+  `o11y.config.get`, `o11y.config.datasets.get`, `update` and `delete`, and `o11y.config.effective.get`, in beta, for
+  which logs and traces an account collects and where they go; `organization-policies.list`, in alpha, and `get`,
+  `replace`, `accounts.list` and `exclusions.list`, `create` and `delete` in both `organization-policies.default-deny`
+  and `organization-policies.enforce-twofactor`, in alpha, for policies that an organization sets on its accounts;
+  `organizations.members.replace`, for a member's policies, for which the spec lists only an API key with its email, as
+  for the module's other operations; `realtime.sfu.apps.rotateSecret` and `realtime.sfu.apps.legacy.rotateSecret`;
+  `get`, `update`, `getUpdateStatus` and `cancelUpdate` in `registrar.registrations.contacts` and
+  `registrar-sandbox.registrations.contacts`, in beta; `tags.suggestions.list`, in beta; `wallets.activation.create`, in
+  beta; `zero-trust.access.logs.idp-diagnostics.list`, for the attempts to sign in with an identity provider;
+  `zero-trust.access.policies.usage.get`, for the applications that use a reusable policy;
   `zero-trust.casb.oauth-apps.list`, and `get`, `users.list` and `global-grants.list` in
-  `zero-trust.casb.integrations.oauth-apps`, for third-party apps authorized in an integration; and
-  `zero-trust.casb.asset-schemas.action-types.list` and `zero-trust.casb.actions.jobs.create`, for actions on an asset.
-  `ai-gateway.models.list`, `ai-gateway.catalog.models.list`, `ai-gateway.policy-drafts.list`,
-  `artifacts.namespaces.repos.refs.list`, `artifacts.namespaces.repos.trees.list`, the `accounts.list` and
-  `exclusions.list` of both organization policies, `tags.suggestions.list`,
-  `zero-trust.access.logs.idp-diagnostics.list`, `zero-trust.casb.asset-schemas.action-types.list`,
-  `zero-trust.casb.integrations.oauth-apps.users.list` and `zero-trust.casb.oauth-apps.list` are paginated, and so is
-  `zero-trust.access.policies.usage.get`, over its `apps`. A model list takes `modality` or `task`, and
+  `zero-trust.casb.integrations.oauth-apps`, for third-party apps authorized in an integration;
+  `zero-trust.casb.asset-schemas.action-types.list` and `zero-trust.casb.actions.jobs.create`, for actions on an asset;
+  and `zero-trust.devices.posture.logs.list`, for the posture results that devices reported, and
+  `zero-trust.devices.posture.checks.list`, for the current ones of a device, for which the spec gives no token
+  permissions or OAuth scopes. `ai-gateway.models.list`, `ai-gateway.catalog.models.list`,
+  `ai-gateway.policy-drafts.list`, `artifacts.namespaces.repos.refs.list`, `artifacts.namespaces.repos.trees.list`,
+  `o11y.agents.sessions.list`, the `accounts.list` and `exclusions.list` of both organization policies,
+  `tags.suggestions.list`, `zero-trust.access.logs.idp-diagnostics.list`,
+  `zero-trust.casb.asset-schemas.action-types.list`, `zero-trust.casb.integrations.oauth-apps.users.list`,
+  `zero-trust.casb.oauth-apps.list` and `list` in `zero-trust.devices.posture.checks` and
+  `zero-trust.devices.posture.logs` are paginated, and so is `zero-trust.access.policies.usage.get`, over its `apps`.
+  The total that the posture logs' `result_info` gives is only the page's, so `paginate` reads them until an empty page,
+  as the new `counts: false` of a `Pagination` says. A model list takes `modality` or `task`, and
   `tags.suggestions.list` a `key` with `kind: 'value'` only, as the API refuses others.
-- `queues.list` takes `name`, a list of exact names, `organizations.accounts.list` takes `include_descendants`, for the
-  accounts of every organization below, and `zero-trust.gateway.certificates.list` takes `key_type` and `key_type_ne`.
-  `ai-gateway.gateways.providers.create` takes an `aws_role` for `aws-bedrock` in place of a key, and `update` its
-  `identity_tracking` and `source_identity` in place of a `secret`. AI Search instances take `search_for_agents`, and a
-  `set_config` rule `webmcp_default_packs`. Access applications take `assertion_alg`, the algorithm that signs the JWT
-  sent to the origin, for which `zero-trust.access.signing-keys.update` takes `enable_post_quantum_keys`, and no longer
-  requires `key_rotation_interval_days`, and `rotate` takes an `algorithm`. The Azure AD, Centrify, Okta, OneLogin and
-  PingOne identity providers take `scopes`, and OpenID Connect `public_client`. An Access policy's
-  `connection_rules.ssh` takes `capabilities`, the SSH actions it allows, and an update that leaves them out resets
-  them. A `block` rule's `response` and a `serve_error` rule take `headers`, each with a `value` or an `expression`.
-  Flagship flags take `public`, for evaluation without credentials, which `flagship.apps.flags.update` turns off when
-  left out, and `flagship.apps.definitions.get` and `flagship.apps.ofrep.evaluateAll` take `flagConfigEtag` and a
+- `network.routes.hostname.create` and `edit` take `match_type`, `exact` for a hostname alone or `suffix` for its
+  subdomains too, and `list` takes it and `hostname_suffix`. `organizations.members.create` and `bulkCreate` take a
+  member's `policies`, and `o11y.agents.traces.list` a `conversation_id`. `queues.list` takes `name`, a list of exact
+  names, `organizations.accounts.list` takes `include_descendants`, for the accounts of every organization below, and
+  `zero-trust.gateway.certificates.list` takes `key_type` and `key_type_ne`. `ai-gateway.gateways.providers.create`
+  takes an `aws_role` for `aws-bedrock` in place of a key, and `update` its `identity_tracking` and `source_identity` in
+  place of a `secret`. AI Search instances take `search_for_agents`, and a `set_config` rule `webmcp_default_packs`.
+  Access applications take `assertion_alg`, the algorithm that signs the JWT sent to the origin, for which
+  `zero-trust.access.signing-keys.update` takes `enable_post_quantum_keys`, and no longer requires
+  `key_rotation_interval_days`, and `rotate` takes an `algorithm`. The Azure AD, Centrify, Okta, OneLogin and PingOne
+  identity providers take `scopes`, and OpenID Connect `public_client`. An Access policy's `connection_rules.ssh` takes
+  `capabilities`, the SSH actions it allows, and an update that leaves them out resets them. A `block` rule's `response`
+  and a `serve_error` rule take `headers`, each with a `value` or an `expression`. Flagship flags take `public`, for
+  evaluation without credentials, which `flagship.apps.flags.update` turns off when left out, and
+  `flagship.apps.definitions.get` and `flagship.apps.ofrep.evaluateAll` take `flagConfigEtag` and a
   `Flagship-Event-Stream` header. A Mesh node's configuration takes `nat_mode`, an antivirus posture rule
   `system_extensions`, for macOS, and the `FilterBy` of `billing.usage.query` `Dimensions`. `browser-run.crawl.create`
   takes the formats `links`, `screenshot`, `pdf`, `scrape` and `accessibilityTree`, with options such as
@@ -64,11 +76,12 @@ change something few callers rely on; its entry says how to update a call.
   guardrails `deniedDomains` and `deniedDomainSets`. `durable-objects.namespaces.export` takes a `bookmark` or a
   `timestamp`, for an earlier state of the object. `cloudforce-one.threat-intel.events.create` and `bulkCreate` take
   `datasetAttributes`, and `create`, `edit` and `replace` in `cloudforce-one.threat-intel.events.queries` take
-  `display_json`. `cloudforce-one.threat-signals.indicators.list` takes `value`, for an exact match.
+  `display_json`, and `dry_run`, which validates a saved view without saving it.
+  `cloudforce-one.threat-signals.indicators.list` takes `value`, for an exact match.
 - A Worker's bindings can be a `federated_credential`, which calls AWS, Google Cloud, Azure, Anthropic or OpenAI as the
   Worker with no key stored, and an `oidc_token`. `alerting.destinations.webhooks.create` and `update` take `headers`,
   sent with each delivery, `mcp.servers.create` and `update` `xaa_mode` and `automatic_xaa_enabled`, for Cross App
-  Access, `containers.registries.credentials.generate` a `service`, `o11y.usage` `includeZoneNames`, and
+  Access, off unless set, `containers.registries.credentials.generate` a `service`, `o11y.usage` `includeZoneNames`, and
   `r2-data-catalog.enable` and `basin-catalog.enable` a `jurisdiction`, `default` or `fedramp`, which a catalog's
   `jurisdiction` is typed as too. A condition of a Flagship rule takes `case_sensitive`. The targets of
   `zero-trust.access.targets` take a `target_type`, so one can be a `hostname` target, which takes no `ip`, where
@@ -86,19 +99,19 @@ change something few callers rely on; its entry says how to update a call.
   `organizations.accounts.list`; `trigger` on an instance of `workflows.instances.list`, and `trigger.event` there and
   in `get`; `cache` in the `step.runner()` options of `workflows.versions.graph`; `size` on an entry of
   `artifacts.namespaces.repos.trees.get`; `links` on a telemetry event, whose `eventType` can also be `connect`,
-  `custom` or `hibernate`; `key_type` on a Gateway certificate; `metadata.version` and `eventStreams` in Flagship's
-  definitions and bulk evaluation; `secret_name_format` and `secret_name_prefix` on an AI gateway and `secret_name` on
-  its providers; `recommended_event_source` on a topic of `cloudforce-one.priority-intelligence.topics.list`; `event`
-  and `observed_at`, in beta, on an indicator of `cloudforce-one.threat-signals.indicators.list`;
-  `is_used_in_use_case_update` on a step of `zero-trust.casb.applications.setup-flows.list`; `can_remediate` on a
-  `zero-trust.casb.integrations` integration; `xaa_support` and `xaa_last_checked_at` on an MCP server; `resourceType`
-  on a bucket of `o11y.usage`; and `description`, `domains`, `labels` and `suggested_prices` in
-  `pay-per-use.publisher.configuration.get`.
+  `custom` or `hibernate`; `key_type` on a Gateway certificate; `match_type` on a hostname route; `metadata.version` and
+  `eventStreams` in Flagship's definitions and bulk evaluation; `secret_name_format` and `secret_name_prefix` on an AI
+  gateway and `secret_name` on its providers; `recommended_event_source` on a topic of
+  `cloudforce-one.priority-intelligence.topics.list`; `event` and `observed_at`, in beta, on an indicator of
+  `cloudforce-one.threat-signals.indicators.list`; `is_used_in_use_case_update` on a step of
+  `zero-trust.casb.applications.setup-flows.list`; `can_remediate` on a `zero-trust.casb.integrations` integration;
+  `xaa_support` and `xaa_last_checked_at` on an MCP server; `resourceType` on a bucket of `o11y.usage`; and
+  `description`, `domains`, `labels` and `suggested_prices` in `pay-per-use.publisher.configuration.get`.
 - `get` in `excludes`, `includes` and `fallback-domains` of `zero-trust.devices.profiles.default` and
   `zero-trust.devices.profiles.custom` is paginated, and takes `page` and `per_page`. Without either, it still returns
   the whole list.
 - A Logpush job's `dataset` can be `zero_trust_risk_events`.
-- 3,047 operations list the OAuth scopes they take, any one of which is enough by the spec: in their doc comments, after
+- 3,054 operations list the OAuth scopes they take, any one of which is enough by the spec: in their doc comments, after
   their token permissions, and as `oauthScopes` on the operation, for an account and a zone apart where they differ,
   such as `account-logs.write` and `logs.write` for `logpush.jobs.list`. The new `missingScopes` says which a login
   lacks for operations called on an account or a zone, and an `ApiError` with status 403 has those of the one called,
@@ -115,14 +128,29 @@ change something few callers rely on; its entry says how to update a call.
 - **The operations in `realtime.sfu.apps` and `realtime.turn.keys` call new routes,** `/realtime/sfu_apps` and
   `/realtime/turn_keys`, with the same requests and results. The `/calls/apps` and `/calls/turn_keys` routes they called
   are deprecated, as `realtime.sfu.apps.legacy` and `realtime.turn.keys.legacy`. They read the same apps and keys. The
-  spec gives no token permissions for the new routes, so if a token is refused there, import from
-  `realtime/sfu/apps/legacy` or `realtime/turn/keys/legacy`.
+  spec lists no token permissions or OAuth scopes for the new routes, but its deprecation notes say that they need
+  Realtime permissions rather than Calls ones, and that the old routes go on September 15, 2027. If a token is refused,
+  give it a Realtime permission, or import from `realtime/sfu/apps/legacy` or `realtime/turn/keys/legacy` until then.
 - **The operations in `browser-run` call new routes,** `/browser-run/…` in place of `/browser-rendering/…`, with the
   same requests and results beside the additions above. A test or a proxy that matches the old routes needs the new
   ones. The old routes still answer, but are deprecated and no longer generated. The spec gives no token permissions or
   OAuth scopes for the new routes, nor for `browser.watermarks`, so `missingScopes` reports none missing for them. A
   login that the old routes took was taken by the new ones on a test account. If yours is refused, write the `Operation`
   by hand with the old route, such as `{ ...links, route: '/accounts/{account_id}/browser-rendering/links' }`.
+- **`sql.query` and `sql.datasets` call the routes of one account,** `/accounts/{account_id}/analytics/sql` and its
+  `/introspection`, as the spec deprecates `/analytics/sql` and its own. Both need an `account_id`, so a call without
+  one no longer compiles: add it, in place of the `account_tag` of `datasets`, and also to a query of one zone, which
+  must belong to the account. Leave out a `scope` with an `accountTag`, which is deprecated and must match the account.
+  `post` in `analytics.sql.accounts` and `get` in `analytics.sql.accounts.introspection`, which make the same calls, are
+  deprecated, and so is `analytics.sql.get`, beside `analytics.sql.accounts.get`. The new routes are in alpha by the
+  spec, where the old ones were generally available. A test or a proxy that matches the old routes needs the new ones.
+- **The operations in `o11y.agents.traces` call new routes,** `/observability/agents/traces…` in place of
+  `/workers/observability/agents/traces…`, with the same requests and results beside the addition above. A test or a
+  proxy that matches the old routes needs the new ones. The spec no longer has the old routes, though the list still
+  answered at its own on a test account.
+- `feedback.send` no longer takes a `User-Agent` in its request, as the spec dropped the field, but the API still needs
+  the header: give it in the call's options, as `headers`. By the spec's new description, only the cf CLI and
+  Cloudflare's MCP server can send feedback, and any other client gets 400.
 - **11 `pay-per-use` operations for a zone's prices are gone,** as the spec no longer has their routes, and the API
   answered 404 at the four tried: `enabled-domains.list`, `pricing.listOperators`, `setOperatorPrice` and
   `optOutOperatorPrice`, `proposals.list` and `decide`, `usage-stats.getAccount`, `zones.configuration.get` and `edit`,
@@ -162,9 +190,14 @@ change something few callers rely on; its entry says how to update a call.
   and types by hand, such as `{ method: 'GET', route: '/dns/domainconnect/v2/provconf/{provider}/{service}/{account}',
   envelope: false }`.
 - `types/waf-product-api-bundle` is `types/wad-public`, with the same types: change the import path.
-- The `observability` of Workers, their scripts, script settings and previews no longer has `agents`, and
-  `bot-management.update` and `get` no longer have `ai_bots_migration_opt_out`, nor `types/bot-management` its
-  `AiBotsMigrationOptOut`, as the spec dropped both. A request that sets one no longer compiles: leave it out.
+- The `observability` of Workers, their scripts, script settings and previews no longer has `agents`, as the spec
+  dropped it. A request that sets it no longer compiles: leave it out.
+- In `bot-management.update` and `get`, `ai_bots_protection` is deprecated for `ai_training`, `ai_search` and `ai_user`,
+  `is_robots_txt_managed` for `bot_preference_sync_enabled`, and `cf_robots_variant` and `ai_bots_migration_opt_out`
+  with no replacement named.
+- `durable-objects.namespaces.export` needs a token that can edit the Worker, by the spec, which no longer lists
+  `Workers Scripts Read`, `Workers Content Read-Only` or `Workers Metadata Read-Only` for it. Its OAuth scopes still
+  list the ones for reading, so `missingScopes` can report none missing for a login that is refused.
 - The `granularity` of `o11y.telemetry.query` and `o11y.shared-queries.create` is the size of a time bucket in
   milliseconds, at least 1000, by the spec's new description, where it was the number of buckets. Check a call that sets
   it.
@@ -182,11 +215,16 @@ change something few callers rely on; its entry says how to update a call.
 - Doc comments of `zones.get`, `zones.holds.get`, `page-rules.get`, `ssl.keyless-certificates.get` and
   `custom-nameservers.get` on a zone list `Hostname Bindings Write` and `Hostname Bindings Read` among their token
   permissions. Others follow the spec's new descriptions, such as that a change to an AI gateway's policies applies
-  within 15 minutes, that a Browser Run script's `code` is a function expression, not a function body, and how to
-  compute the ID of a Pages asset.
+  within 15 minutes, that a Browser Run script's `code` is a function expression, not a function body, how to compute
+  the ID of a Pages asset, and that a risk behavior's `points` outside the range of its `risk_level` are replaced by
+  that level's default, where they had to be within it.
 
 ### Fixed
 
+- `paginate` reads every page of `email-security.investigate.list`, `email-security.bulk-actions.list` and
+  `email-security.bulk-actions.messages.list`, where it could end after the first with no error, as the spec says that
+  their `total_count` is always 0. It follows the cursor of `investigate.list`, whose `page` is deprecated: leave `page`
+  out.
 - `ai-gateway.logs.getRequest` and `getResponse`, `browser-run.recording.network.get`,
   `dns.domainconnect.getDomainSettings` and `getProviderTemplate`, `logs.rayid.get` and `logs.received.get` return data
   with a `success: false` of its own, where they threw an `ApiError`. They still throw one for a status outside 2xx. A

@@ -34,7 +34,7 @@ export type PostResult = $analytics_sql.SqlQueryResponse | $analytics_sql.ClickH
 /**
  * Query analytics datasets
  *
- * Executes a SQL query scoped to the account in the path. An accountTag predicate or JSON scope is not required. Explicit account scope must match the path account. Any requested zones must belong to that account. Query parameters, time ranges, output formats, authorization, and responses follow the legacy query endpoint.
+ * Executes a SQL query scoped to the account in the path. The account is taken from the URL path, so no account scope is needed in the SQL or JSON body. During the migration period, an explicitly supplied account scope is deprecated and must match the path account. Any requested zones must belong to that account. Query parameters, time ranges, output formats, authorization, and responses follow the legacy query endpoint.
  *
  * `POST /accounts/{account_id}/analytics/sql`
  *
@@ -42,6 +42,6 @@ export type PostResult = $analytics_sql.SqlQueryResponse | $analytics_sql.ClickH
  *
  * OAuth scopes (any one): `account-analytics.read`, `dns-firewall.read`, `dns-firewall.write`, `teams.report`, `observability.read`, `workers-scripts.read`, `observability.write`, `workers-scripts.write`, `workers-scripts.content_read`, `workers-scripts.metadata_read`, `teams.read`, `workers-scripts.edit`, `workers-scripts.admin`.
  *
- * @alpha
+ * @deprecated
  */
 export declare const post: Operation<PostRequest, PostResult>;

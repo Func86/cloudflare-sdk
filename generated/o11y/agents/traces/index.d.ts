@@ -23,7 +23,7 @@ export type EventsItem = RootItem<EventsResult>;
  *
  * Returns a page of a Trace's Agent spans (invoke_agent, chat, execute_tool) and their events, newest first. Trace and span IDs are the same as in the Worker's trace, and each span's parentSpanId links it into the Agent tree. Searches the full 7-day retention unless from or to narrow it. Continue with result_info.cursors.after; one page may not hold the whole tree.
  *
- * `GET /accounts/{account_id}/workers/observability/agents/traces/{traceId}/events`
+ * `GET /accounts/{account_id}/observability/agents/traces/{traceId}/events`
  *
  * Token permissions (any one): Observability Write, Observability Read, Workers Metadata Read-Only, Workers Observability Write, Workers Observability Read.
  *
@@ -49,7 +49,7 @@ export type GetResult = $workers_observability.AgentTraceSummary;
  *
  * Returns the summary of one Trace with Agent activity, with the same fields as the Trace list. Searches the full 7-day retention unless from or to narrow it. List the Trace's Agent spans with /agents/traces/{traceId}/events.
  *
- * `GET /accounts/{account_id}/workers/observability/agents/traces/{traceId}`
+ * `GET /accounts/{account_id}/observability/agents/traces/{traceId}`
  *
  * Token permissions (any one): Observability Write, Observability Read, Workers Metadata Read-Only, Workers Observability Write, Workers Observability Read.
  *
@@ -66,6 +66,8 @@ export type ListRequest = {
 	service?: string;
 	/** Only include work in which an Agent with this gen_ai.agent.name took part. With service, both must match the same Agent. */
 	agent?: string;
+	/** Only include Traces in which an authorized Agent invocation recorded this gen_ai.conversation.id. Independent of service and agent filters; each summary still covers the whole Trace. */
+	conversation_id?: string;
 	/** Start of the search window, as Unix epoch milliseconds. Defaults to 24 hours before to. Clamped to the 7-day retention boundary; the effective value is in result_info.from. */
 	from?: number;
 	/** End of the search window, as Unix epoch milliseconds. Defaults to now. */
@@ -80,9 +82,9 @@ export type ListItem = RootItem<ListResult>;
 /**
  * List Agent Traces
  *
- * Lists Traces with Agent activity in the window, newest activity first, including work without a Conversation ID. The window defaults to the last 24 hours. Each summary covers the Trace's Agent spans (invoke_agent, chat, execute_tool): the Agents and Conversation IDs seen, duration, token usage, models, providers, and LLM call, tool call and error counts.
+ * Lists Traces with Agent activity in the window, newest activity first, including work without a Conversation ID. Optionally filter by Conversation ID. The window defaults to the last 24 hours. Each summary covers all of the Trace's Agent spans (invoke_agent, chat, execute_tool): the Agents and Conversation IDs seen, duration, token usage, models, providers, and LLM call, tool call and error counts.
  *
- * `GET /accounts/{account_id}/workers/observability/agents/traces`
+ * `GET /accounts/{account_id}/observability/agents/traces`
  *
  * Token permissions (any one): Observability Write, Observability Read, Workers Metadata Read-Only, Workers Observability Write, Workers Observability Read.
  *

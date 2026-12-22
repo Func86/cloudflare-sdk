@@ -23,7 +23,7 @@ import { type ManifestEntry, nameChanges, reportNameChanges } from './manifest.t
 import { prepare } from './prepare.ts';
 
 // The commit of cloudflare/api-schemas to generate from, which `npm run update-spec` moves.
-const OPENAPI_VERSION = '791f9c0253ec85e7abb7b3f5bcbce803367fa72b';
+const OPENAPI_VERSION = '9ae39072b25456c9daa9def2396a57d3cfab8b20';
 
 /** Pipes the document through `forge normalize` into the plugin. */
 async function runForge(document: string, plugin: string, out: string): Promise<void> {

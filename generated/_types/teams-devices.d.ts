@@ -902,6 +902,39 @@ export type DeviceManagedNetworks = {
 	type?: ComponentsSchemasType;
 };
 
+export type DevicePostureCheck = {
+	/** IDs of Access policies that use the posture rule. Omitted when `enrich` is `false`. */
+	access?: string[];
+	/** Values reported by the device or integration. */
+	check?: { [key: string]: unknown };
+	/** Posture rule description. */
+	description?: string;
+	/** Device ID. */
+	device_id: string;
+	/** Why the check failed, e.g. `Rule was not checked` or `Check expired.` */
+	error?: string;
+	/** IDs of Gateway rules that use the posture rule. Omitted when `enrich` is `false`. */
+	gateway?: string[];
+	/** Posture rule definition. */
+	input?: { [key: string]: unknown };
+	/** Registration ID. */
+	registration_id: string;
+	/** Posture rule ID. */
+	rule_id: string;
+	/** Posture rule name. */
+	rule_name: string;
+	/** The interval used for running the posture rule. */
+	schedule?: string;
+	/** Whether the device passes the posture rule. */
+	success: boolean;
+	/** When the check result was uploaded. */
+	timestamp?: string;
+	/** Posture rule type. */
+	type: string;
+	/** Email of the user the registration belongs to. */
+	user_email: string;
+};
+
 export type DevicePostureIntegrations = {
 	/** The configuration object containing third-party integration information. */
 	config?: ConfigResponse;
@@ -913,6 +946,59 @@ export type DevicePostureIntegrations = {
 	name?: ComponentsSchemasName;
 	/** The type of device posture integration. */
 	type?: SchemasType;
+};
+
+export type DevicePostureLog = {
+	device: {
+		/** Device operating system, e.g. `windows` or `mac`. */
+		device_type: string;
+		/** Device ID. */
+		id: string;
+		/** Device manufacturer. */
+		manufacturer: string;
+		/** Device model. */
+		model: string;
+		/** Device name. */
+		name: string;
+		/** Operating system version. */
+		os_version: string;
+		/** Device serial number. */
+		serial_number: string;
+		/** WARP client version. */
+		version: string;
+	};
+	/** Posture log ID. */
+	id: string;
+	posture: {
+		/** Access applications with policies that use the posture rule, keyed by application ID. Each value lists the IDs of those policies. */
+		access_apps: { [key: string]: string[] };
+		/** Values reported by the device or integration. */
+		check: { [key: string]: unknown } | null;
+		/** IDs of Gateway rules that use the posture rule. */
+		gateway_policies: string[];
+		/** Posture rule ID. */
+		id: string;
+		/** Posture rule definition. */
+		input: { [key: string]: unknown };
+		/** Posture rule name. */
+		name: string;
+		/** Whether the device passed the posture rule. */
+		success: boolean;
+		/** Posture rule type. */
+		type: string;
+	};
+	/** Registration ID. */
+	registration_id: string;
+	/** When the posture check was reported. */
+	timestamp: string;
+	user: {
+		/** User email. */
+		email: string;
+		/** User ID. */
+		id: string;
+		/** User name. */
+		name: string;
+	};
 };
 
 export type DevicePostureRules = {

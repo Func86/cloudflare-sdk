@@ -16,5 +16,7 @@ export type GetResult = $analytics_sql.SqlQueryResponse | $analytics_sql.ClickHo
  * `GET /analytics/sql`
  *
  * Token permissions (any one): Account Analytics Read.
+ *
+ * @deprecated
  */
 export declare const get: Operation<GetRequest, GetResult>;

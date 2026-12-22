@@ -1725,7 +1725,7 @@ export type Deployment = {
 	annotations?: {
 		/** Human-readable message about the deployment. Truncated to 1000 bytes if longer. */
 		"workers/message"?: string;
-		/** Operation that triggered the creation of the deployment. */
+		/** Operation that triggered the creation of the deployment. This is read-only and set by the server. */
 		"workers/triggered_by"?: string;
 	};
 	author_email?: string;
@@ -1750,7 +1750,7 @@ export type DeploymentInput = {
 	annotations?: {
 		/** Human-readable message about the deployment. Truncated to 1000 bytes if longer. */
 		"workers/message"?: string;
-		/** Operation that triggered the creation of the deployment. */
+		/** Operation that triggered the creation of the deployment. This is read-only and set by the server. */
 		"workers/triggered_by"?: string;
 	};
 	author_email?: string;

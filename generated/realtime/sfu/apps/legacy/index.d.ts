@@ -11,7 +11,7 @@ export type CreateResult = $calls.AppWithSecret;
 /**
  * Create an SFU app (deprecated endpoint)
  *
- * Deprecated. Use `POST /accounts/{account_id}/realtime/sfu_apps` instead.
+ * Creates a Realtime SFU app. Deprecated. Use `POST /accounts/{account_id}/realtime/sfu_apps` instead (requires Realtime API token permissions rather than Calls permissions). Scheduled for removal on 2027-09-15.
  *
  * `POST /accounts/{account_id}/calls/apps`
  *
@@ -19,7 +19,7 @@ export type CreateResult = $calls.AppWithSecret;
  *
  * OAuth scopes (any one): `calls.write`, `realtime.write`, `realtime.admin`.
  *
- * @deprecated
+ * @deprecated Use POST /accounts/{account_id}/realtime/sfu_apps instead (requires Realtime API token permissions). Scheduled for removal on 2027-09-15.
  */
 export declare const create: Operation<CreateRequest, CreateResult>;
 
@@ -33,7 +33,7 @@ export type DeleteResult = $calls.App;
 /**
  * Delete an SFU app (deprecated endpoint)
  *
- * Deprecated. Use `DELETE /accounts/{account_id}/realtime/sfu_apps/{app_id}` instead.
+ * Deletes a Realtime SFU app. Deprecated. Use `DELETE /accounts/{account_id}/realtime/sfu_apps/{app_id}` instead (requires Realtime API token permissions rather than Calls permissions). Scheduled for removal on 2027-09-15.
  *
  * `DELETE /accounts/{account_id}/calls/apps/{app_id}`
  *
@@ -41,7 +41,7 @@ export type DeleteResult = $calls.App;
  *
  * OAuth scopes (any one): `calls.write`, `realtime.write`, `realtime.admin`.
  *
- * @deprecated
+ * @deprecated Use DELETE /accounts/{account_id}/realtime/sfu_apps/{app_id} instead (requires Realtime API token permissions). Scheduled for removal on 2027-09-15.
  */
 declare const delete_: Operation<DeleteRequest, DeleteResult>;
 export { delete_ as delete };
@@ -56,7 +56,7 @@ export type GetResult = $calls.App;
 /**
  * Retrieve SFU app details (deprecated endpoint)
  *
- * Deprecated. Use `GET /accounts/{account_id}/realtime/sfu_apps/{app_id}` instead.
+ * Fetches details for a single Realtime SFU app. Deprecated. Use `GET /accounts/{account_id}/realtime/sfu_apps/{app_id}` instead (requires Realtime API token permissions rather than Calls permissions). Scheduled for removal on 2027-09-15.
  *
  * `GET /accounts/{account_id}/calls/apps/{app_id}`
  *
@@ -64,7 +64,7 @@ export type GetResult = $calls.App;
  *
  * OAuth scopes (any one): `calls.read`, `realtime.read`, `calls.write`, `realtime.write`, `realtime.admin`.
  *
- * @deprecated
+ * @deprecated Use GET /accounts/{account_id}/realtime/sfu_apps/{app_id} instead (requires Realtime API token permissions). Scheduled for removal on 2027-09-15.
  */
 export declare const get: Operation<GetRequest, GetResult>;
 
@@ -76,7 +76,7 @@ export type ListResult = $calls.App[];
 /**
  * List apps (deprecated endpoint)
  *
- * Deprecated. Use `GET /accounts/{account_id}/realtime/sfu_apps` instead.
+ * Lists all Realtime SFU apps in the Cloudflare account. Deprecated. Use `GET /accounts/{account_id}/realtime/sfu_apps` instead (requires Realtime API token permissions rather than Calls permissions). Scheduled for removal on 2027-09-15.
  *
  * `GET /accounts/{account_id}/calls/apps`
  *
@@ -84,7 +84,7 @@ export type ListResult = $calls.App[];
  *
  * OAuth scopes (any one): `calls.read`, `realtime.read`, `calls.write`, `realtime.write`, `realtime.admin`.
  *
- * @deprecated
+ * @deprecated Use GET /accounts/{account_id}/realtime/sfu_apps instead (requires Realtime API token permissions). Scheduled for removal on 2027-09-15.
  */
 export declare const list: Operation<ListRequest, ListResult>;
 
@@ -122,7 +122,7 @@ export type UpdateResult = $calls.App;
 /**
  * Update SFU app details (deprecated endpoint)
  *
- * Deprecated. Use `PUT /accounts/{account_id}/realtime/sfu_apps/{app_id}` instead.
+ * Updates details for a single Realtime SFU app. Deprecated. Use `PUT /accounts/{account_id}/realtime/sfu_apps/{app_id}` instead (requires Realtime API token permissions rather than Calls permissions). Scheduled for removal on 2027-09-15.
  *
  * `PUT /accounts/{account_id}/calls/apps/{app_id}`
  *
@@ -130,6 +130,6 @@ export type UpdateResult = $calls.App;
  *
  * OAuth scopes (any one): `calls.write`, `realtime.write`, `realtime.admin`.
  *
- * @deprecated
+ * @deprecated Use PUT /accounts/{account_id}/realtime/sfu_apps/{app_id} instead (requires Realtime API token permissions). Scheduled for removal on 2027-09-15.
  */
 export declare const update: Operation<UpdateRequest, UpdateResult>;

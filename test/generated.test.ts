@@ -25,6 +25,7 @@ interface Entry {
 		next?: string;
 		cursors?: { param: string; next: string; excludes?: string[] }[];
 		offsetWins?: true | 'nonzero';
+		counts?: false;
 		excludes?: string[];
 	};
 	aliasOf?: string;
@@ -80,6 +81,19 @@ test('an override names an array that is further down than the shape is read', (
 test('an override names the one array that is paged beside others', () => {
 	assert.deepEqual(pageOf('zero-trust.access.policies.usage.get'), { kind: 'page', items: 'apps' });
 	assert.deepEqual(pageOf('pay-per-use.publisher.balance.get'), { kind: 'cursor', items: 'statements', param: 'cursor', next: 'cursor' });
+});
+
+test('an override says where the total does not count the list', () => {
+	for (const id of [
+		'zero-trust.devices.posture.logs.list',
+		'email-security.bulk-actions.list',
+		'email-security.bulk-actions.messages.list',
+	]) {
+		assert.deepEqual(pageOf(id), { kind: 'page', counts: false }, id);
+	}
+	// It takes a cursor too, beside a deprecated page number.
+	assert.deepEqual(pageOf('email-security.investigate.list'), { kind: 'cursor', param: 'cursor', next: 'next' });
+	assert.deepEqual(pageOf('zero-trust.devices.posture.checks.list'), { kind: 'page' });
 });
 
 test('a result that is the array itself has no items key', () => {

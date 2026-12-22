@@ -115,6 +115,17 @@ test('a pagination override must name an array of the result, as the types read 
 	assert.throws(() => checkOverride('GET /bare', override, response(envelope(events), 'json'), paged), /no array at result\.events/);
 	// A list paged by number must still take a page number.
 	assert.throws(() => checkOverride('GET /events', override, response(envelope(events)), new Set()), /no page parameter/);
+	// A total that isn't the list's must still say so.
+	const uncounted = { kind: 'page', counts: false } as const;
+	const withTotal = (description: string): ResolvedResponse =>
+		({
+			...response(envelope(array(string))),
+			resultInfo: new Map([['total_count', { ...(field('total_count', string) as object), description }]]),
+		}) as unknown as ResolvedResponse;
+	checkOverride('GET /logs', uncounted, withTotal('Same as `count`. The total across all pages is not computed.'), paged);
+	checkOverride('GET /jobs', uncounted, withTotal('Deprecated: Always returns 0. End of life: November 1, 2026.'), paged);
+	assert.throws(() => checkOverride('GET /logs', uncounted, withTotal('Total number of logs.'), paged), /GET \/logs is stale.*total_count/);
+	assert.throws(() => checkOverride('GET /logs', uncounted, response(envelope(array(string))), paged), /GET \/logs is stale.*total_count/);
 	// A cursor the caller can send must still be a parameter, and still come back in result_info.
 	const cursored = { kind: 'page', cursors: [{ param: 'cursor', next: 'cursor' }] } as const;
 	const withCursor = { ...response(envelope(array(string))), resultInfo: new Map([['cursor', field('cursor', string)]]) };

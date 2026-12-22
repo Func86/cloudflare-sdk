@@ -302,7 +302,7 @@ export type Arch = string;
 /** The cloudflared version used to establish this connection. */
 export type Version = string;
 
-/** The hostname of the route. */
+/** The hostname of the route. Exact routes require a canonical lowercase ASCII/Punycode hostname, without a trailing dot or wildcards. Suffix routes normalize the hostname when it is written. */
 export type Hostname = string;
 
 /** The hostname route ID. */
@@ -391,6 +391,9 @@ export type VirtualNetworkId = string;
 /** UUID of the virtual network. */
 export type VirtualNetworkIdComputedOptional = string;
 
+/** Whether the route matches only its hostname (`exact`) or also all of its subdomains (`suffix`). Routes created before match types were introduced use `suffix`. */
+export type HostnameRouteMatchType = "suffix" | "exact";
+
 /** Whether this is the canonical hostname for the tunnel. */
 export type HostnameRecordCanonical = boolean;
 
@@ -424,15 +427,28 @@ export type HostnameRoute = {
 	created_at?: CreatedAt;
 	/** Timestamp of when the resource was deleted. If `null`, the resource has not been deleted. */
 	deleted_at?: DeletedAt;
-	/** The hostname of the route. */
+	/** The hostname of the route. Exact routes require a canonical lowercase ASCII/Punycode hostname, without a trailing dot or wildcards. Suffix routes normalize the hostname when it is written. */
 	hostname?: Hostname;
 	/** The hostname route ID. */
 	id?: HostnameRouteId;
+	/** Whether the route matches only its hostname (`exact`) or also all of its subdomains (`suffix`). Routes created before match types were introduced use `suffix`. */
+	match_type?: HostnameRouteMatchType;
 	tun_type?: TunnelType & ("cfd_tunnel" | "warp_connector");
 	/** UUID of the tunnel. */
 	tunnel_id?: TunnelId3;
-	/** A user-friendly name for a tunnel. */
+	/** The name of the tunnel the route points to. Returned only by the list and resolve operations. */
 	tunnel_name?: TunnelName2;
+};
+
+export type HostnameRouteResolution = {
+	/** All covering routes in precedence order, with an exact route first and suffix routes from longest to shortest hostname. Empty if no route matches. */
+	covering_routes: HostnameRoute[];
+	/** The first covering route, or `null` if no configured route covers the hostname. */
+	effective_route: HostnameRoute | null;
+	/** The normalized lookup hostname. */
+	hostname: string;
+	/** An account-scoped identifier equal to the normalized lookup hostname, even when no route matches. This is not a hostname route UUID. */
+	id: string;
 };
 
 export type Ip = string;
