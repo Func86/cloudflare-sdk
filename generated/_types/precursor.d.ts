@@ -15,6 +15,11 @@ export type ShowInterstitial = boolean;
 
 /** Precursor Config */
 export type PrecursorConfig = {
+	/**
+	 * Controls Precursor detection for the zone. `off` disables detection,
+	 * `monitor` records detections without affecting bot scores, and `arm`
+	 * allows detections to affect bot scores.
+	 */
 	mode?: PrecursorMode;
 	/** The ordered list of Precursor rules for the zone. */
 	rules?: PrecursorRules;
@@ -27,6 +32,11 @@ export type PrecursorConfig = {
 
 /** Precursor Config */
 export type PrecursorConfigInput = {
+	/**
+	 * Controls Precursor detection for the zone. `off` disables detection,
+	 * `monitor` records detections without affecting bot scores, and `arm`
+	 * allows detections to affect bot scores.
+	 */
 	mode?: PrecursorMode;
 	/** The ordered list of Precursor rules for the zone. */
 	rules?: PrecursorRulesInput;

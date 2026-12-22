@@ -9,9 +9,15 @@ export type ListRequest = {
 	start?: string;
 	/** End of the time range (RFC3339). Takes precedence over to_date. */
 	end?: string;
-	/** Deprecated, use `start` instead. Start date in YYYY-MM-DD format. */
+	/**
+	 * Deprecated, use `start` instead. Start date in YYYY-MM-DD format.
+	 * @deprecated
+	 */
 	from_date?: string;
-	/** Deprecated, use `end` instead. End date in YYYY-MM-DD format. */
+	/**
+	 * Deprecated, use `end` instead. End date in YYYY-MM-DD format.
+	 * @deprecated
+	 */
 	to_date?: string;
 	/** Current page within paginated list of results. */
 	page?: number;

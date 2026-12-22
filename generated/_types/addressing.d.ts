@@ -12,6 +12,30 @@ export type Advertised3 = boolean;
  */
 export type ServiceIdentifier = string;
 
+/**
+ * Last time the advertisement status was changed. This field is only not 'null' if on demand is enabled.
+ * @deprecated
+ */
+export type AdvertisedModifiedAtNullable = string | null;
+
+/**
+ * Prefix advertisement status to the Internet. This field is only not 'null' if on demand is enabled.
+ * @deprecated
+ */
+export type Advertised = boolean | null;
+
+/**
+ * Whether advertisement of the prefix to the Internet may be dynamically enabled or disabled.
+ * @deprecated
+ */
+export type OnDemandEnabled = boolean;
+
+/**
+ * Whether advertisement status of the prefix is locked, meaning it cannot be changed.
+ * @deprecated
+ */
+export type OnDemandLocked = boolean;
+
 /** Account identifier for the account to which prefix is being delegated. */
 export type DelegatedAccountIdentifier = string;
 
@@ -94,9 +118,6 @@ export type DefaultSni = string | null;
 export type BgpSignalingModifiedAt = string | null;
 
 /** Last time the advertisement status was changed. This field is only not 'null' if on demand is enabled. */
-export type AdvertisedModifiedAtNullable = string | null;
-
-/** Last time the advertisement status was changed. This field is only not 'null' if on demand is enabled. */
 export type ModifiedAtNullable = string | null;
 
 /** Name of LOA document. Max file size 10MB, and supported filetype is pdf. */
@@ -107,9 +128,6 @@ export type ServiceName = string;
 
 /** Number of times to prepend the Cloudflare ASN to the BGP AS-Path attribute */
 export type AsnPrependCount = number;
-
-/** Prefix advertisement status to the Internet. This field is only not 'null' if on demand is enabled. */
-export type Advertised = boolean | null;
 
 /** Prefix advertisement status to the Internet. This field is only not 'null' if on demand is enabled. */
 export type Advertised2 = boolean | null;
@@ -154,13 +172,7 @@ export type OwnershipValidationToken = string;
 export type DelegateLoaCreation = boolean;
 
 /** Whether advertisement of the prefix to the Internet may be dynamically enabled or disabled. */
-export type OnDemandEnabled = boolean;
-
-/** Whether advertisement of the prefix to the Internet may be dynamically enabled or disabled. */
 export type OnDemandEnabled2 = boolean;
-
-/** Whether advertisement status of the prefix is locked, meaning it cannot be changed. */
-export type OnDemandLocked = boolean;
 
 /** Whether control of advertisement of the prefix to the Internet is enabled to be performed via BGP signal */
 export type BgpSignalingEnabled = boolean;

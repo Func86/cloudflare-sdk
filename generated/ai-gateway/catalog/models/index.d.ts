@@ -44,7 +44,10 @@ export type ListRequest = {
 	modality?: string;
 	task?: never;
 } | {
-	/** Legacy name for the modality filter. Use modality instead. Do not combine with modality. */
+	/**
+	 * Legacy name for the modality filter. Use modality instead. Do not combine with modality.
+	 * @deprecated
+	 */
 	task?: string;
 	modality?: never;
 });

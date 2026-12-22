@@ -105,6 +105,7 @@ export type CatalogMaintenanceConfig = {
 export type TableMaintenanceConfig = {
 	/** Configures compaction settings for table optimization. */
 	compaction?: TableCompactionConfig;
+	/** Scheduling interval between normal table maintenance runs. */
 	interval?: MaintenanceInterval;
 	snapshot_expiration?: TableSnapshotExpirationConfig;
 };

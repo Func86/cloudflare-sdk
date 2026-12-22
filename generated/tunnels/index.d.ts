@@ -11,6 +11,7 @@ export type CreateRequest = {
 	/** Cloudflare account ID */
 	account_id: string;
 	body: {
+		/** Indicates if this is a locally or remotely configured tunnel. If `local`, manage the tunnel using a YAML file on the origin machine. If `cloudflare`, manage the tunnel on the Zero Trust dashboard. */
 		config_src?: $tunnel.ConfigSrc;
 		/** A user-friendly name for a tunnel. */
 		name: $tunnel.TunnelName;

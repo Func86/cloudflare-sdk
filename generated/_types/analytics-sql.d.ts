@@ -145,6 +145,7 @@ export type SqlQueryRequest = {
 	query: string;
 	/** Account or zone scope applied to the query. Include exactly one scope tag. Do not include account or zone tenancy predicates in the SQL query when this field is present. */
 	scope?: SqlQueryScope;
+	/** Time bounds applied to the dataset's timestamp column. Do not include timestamp predicates in the SQL query when this field is present. */
 	time_range?: SqlQueryTimeRange;
 };
 

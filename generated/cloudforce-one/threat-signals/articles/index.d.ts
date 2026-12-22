@@ -360,9 +360,15 @@ export type ListRequest = {
 	tag_id?: string[];
 	/** Repeatable tag-category UUID filter. An article matches any selected category; when tag_id is also present, the tag and category groups are ANDed. */
 	tag_category_id?: string[];
-	/** Legacy human-readable tag-value filter. Ignored when tag_id is supplied; prefer tag_id. */
+	/**
+	 * Legacy human-readable tag-value filter. Ignored when tag_id is supplied; prefer tag_id.
+	 * @deprecated
+	 */
 	tag?: string;
-	/** Legacy category-name disambiguator for tag. It has no effect without tag; prefer tag_category_id. */
+	/**
+	 * Legacy category-name disambiguator for tag. It has no effect without tag; prefer tag_category_id.
+	 * @deprecated
+	 */
 	tag_category?: string;
 	/** When true on the first page, count matching articles and return an exact total. Defaults to false; cursor pages do not recalculate totals. */
 	include_total?: boolean;

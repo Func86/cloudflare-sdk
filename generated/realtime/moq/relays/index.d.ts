@@ -134,6 +134,10 @@ export type UpdateRequest = {
 	/** Relay unique identifier (32 hex characters). */
 	relay_id: string;
 	body: {
+		/**
+		 * Relay configuration. All sub-objects use whole-object replacement when
+		 * present; omitted sub-objects preserve the existing value.
+		 */
 		config?: $moq.RelayConfig;
 		name?: string;
 	};

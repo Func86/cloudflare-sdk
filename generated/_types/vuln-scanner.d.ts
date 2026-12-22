@@ -66,6 +66,7 @@ export type TargetType = ZoneTarget;
 
 /** A BOLA vulnerability scan report, versioned for future evolution. */
 export type BolaReport = {
+	/** Version 1 of the BOLA vulnerability scan report. */
 	report: BolaReportV1;
 	/** Version of the report schema. */
 	report_schema_version: "v1";

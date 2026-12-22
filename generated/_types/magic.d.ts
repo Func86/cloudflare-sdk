@@ -628,6 +628,7 @@ export type Cf1Site = {
 	created_on?: string;
 	/** A human-provided description of the CF1 Site. */
 	description?: string;
+	/** Identifier */
 	id?: Identifier;
 	location?: Cf1SiteLocation;
 	modified_on?: string;
@@ -639,6 +640,7 @@ export type Cf1SiteInput = {
 	created_on?: string;
 	/** A human-provided description of the CF1 Site. */
 	description?: string;
+	/** Identifier */
 	id?: Identifier;
 	location?: Cf1SiteLocation;
 	modified_on?: string;
@@ -666,6 +668,7 @@ export type Cf1SiteRamp = {
 	description?: string;
 	gre?: Cf1SiteManagedRamp;
 	gre_interconnect?: Cf1SiteManagedRamp;
+	/** Identifier */
 	id: Identifier;
 	ipsec?: Cf1SiteManagedRamp;
 	mconn?: Cf1SiteManagedRamp;
@@ -673,6 +676,7 @@ export type Cf1SiteRamp = {
 	mpls_interconnect?: Cf1SiteManagedRamp;
 	/** A human-provided name describing the ramp that should be unique within the CF1 Site. */
 	name: string;
+	/** The type of network connection (ramp) linking a CF1 Site to Cloudflare's network. */
 	type: Cf1SiteRampType;
 } & ({
 	gre: Cf1SiteManagedRamp;
@@ -1075,7 +1079,10 @@ export type LanDhcpServer = {
 	dhcp_pool_end?: IpAddress;
 	/** A valid IPv4 address. */
 	dhcp_pool_start?: IpAddress;
-	/** @deprecated */
+	/**
+	 * A valid IPv4 address.
+	 * @deprecated
+	 */
 	dns_server?: IpAddress;
 	dns_servers?: IpAddress[];
 	/** Mapping of MAC addresses to IP addresses */

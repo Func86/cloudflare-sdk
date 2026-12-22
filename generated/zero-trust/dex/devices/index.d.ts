@@ -11,7 +11,10 @@ export type GetRequest = {
 	device_id: string;
 	/** Number of minutes before current time. */
 	since_minutes: $digital_experience_monitoring.SinceMinutes;
-	/** Current time in ISO format. */
+	/**
+	 * Current time in ISO format.
+	 * @deprecated
+	 */
 	time_now?: $digital_experience_monitoring.TimeNow;
 	/** List of data centers to filter results. */
 	colo?: $digital_experience_monitoring.Colo;

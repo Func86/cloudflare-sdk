@@ -528,6 +528,7 @@ export type LifecycleConfig = {
 export type LifecycleRule = {
 	/** Transition to abort ongoing multipart uploads. */
 	abortMultipartUploadsTransition?: {
+		/** Condition for lifecycle transitions to apply after an object reaches an age in seconds. */
 		condition?: LifecycleAgeCondition;
 	};
 	/** Conditions that apply to all transitions of this rule. */

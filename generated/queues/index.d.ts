@@ -15,8 +15,11 @@ export type CreateRequest = {
 		queue_name: $mq.QueueName;
 		/** Optional delivery and message retention settings for the new queue. */
 		settings?: {
+			/** Number of seconds to delay delivery of all messages to consumers. */
 			delivery_delay?: $mq.QueueSettingsDeliveryDelay;
+			/** Indicates if this queue will attempt delivery of messages to any attached consumers. */
 			delivery_paused?: $mq.QueueSettingsDeliveryPaused;
+			/** Number of seconds to retain unconsumed messages before they expire. The maximum is 86400 seconds (24 hours) on the Workers Free plan. */
 			message_retention_period?: $mq.QueueSettingsMessageRetentionPeriod;
 		};
 	};

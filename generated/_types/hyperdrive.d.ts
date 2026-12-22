@@ -217,6 +217,7 @@ export type HyperdriveConfigResponse = {
 	created_on?: string;
 	/** Define configurations using a unique string identifier. */
 	id: Identifier;
+	/** Selects a PlanetScale database and provisions credentials managed by Cloudflare when creating a Hyperdrive configuration. The Cloudflare account must already be linked to PlanetScale in the Hyperdrive dashboard. The selection is returned as read-only metadata and cannot be changed with replace or update operations. */
 	integration?: HyperdrivePlanetScaleIntegration;
 	/** Defines the last modified time of the Hyperdrive configuration. */
 	modified_on?: string;

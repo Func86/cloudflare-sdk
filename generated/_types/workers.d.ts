@@ -426,6 +426,7 @@ export type Uuid = string;
 
 /** Assumes an AWS IAM role and signs the Worker's requests to AWS with SigV4. */
 export type BindingKindFederatedCredentialAws = {
+	/** The `aud` claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect. */
 	audience?: FederatedCredentialAudience;
 	/** A JavaScript variable name for the binding. */
 	name: BindingName;
@@ -783,6 +784,7 @@ export type BindingKindFederatedCredential = BindingKindFederatedCredentialAws |
 
 /** Exchanges the Worker's identity at Microsoft Entra ID, as a federated identity credential of an app registration, and sends the Worker's requests to Azure and Microsoft Graph with an access token. */
 export type BindingKindFederatedCredentialAzure = {
+	/** The `aud` claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect. */
 	audience?: FederatedCredentialAudience;
 	/** The application (client) ID of the app registration, a GUID. */
 	client_id: string;
@@ -798,6 +800,7 @@ export type BindingKindFederatedCredentialAzure = {
 
 /** Exchanges the Worker's identity at an OpenAI workload identity provider and sends the Worker's requests to the OpenAI API with an access token. */
 export type BindingKindFederatedCredentialOpenai = {
+	/** The `aud` claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect. */
 	audience?: FederatedCredentialAudience;
 	/** The OpenAI workload identity provider that trusts the Worker's issuer. */
 	identity_provider_id: string;
@@ -821,6 +824,7 @@ export type BindingKindFederatedCredentialGcp = (BindingKindFederatedCredentialG
 
 /** Exchanges the Worker's identity under an Anthropic federation rule and sends the Worker's requests to the Claude API with an access token. */
 export type BindingKindFederatedCredentialAnthropic = {
+	/** The `aud` claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect. */
 	audience?: FederatedCredentialAudience;
 	/** The federation rule to exchange tokens under, starting with `fdrl_`. */
 	federation_rule_id: string;
@@ -1180,6 +1184,7 @@ export type NamespaceScriptAndVersionSettingsItemInput = {
 
 /** Sends a service account's ID token, with the service's URL as its audience, to one Cloud Run service, and to no other host. */
 export type BindingKindFederatedCredentialGcpCloudRun = {
+	/** The `aud` claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect. */
 	audience?: FederatedCredentialAudience;
 	/** A JavaScript variable name for the binding. */
 	name: BindingName;
@@ -1197,6 +1202,7 @@ export type BindingKindFederatedCredentialGcpCloudRun = {
 
 /** Sends the Worker's requests to Google APIs with an access token. Without `service_account`, the binding uses the federated token directly, as the workload identity pool principal. With `service_account`, it impersonates that service account; with `subject` too, it acts as that Google Workspace user through domain-wide delegation. */
 export type BindingKindFederatedCredentialGcpAccessToken = ({
+	/** The `aud` claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect. */
 	audience?: FederatedCredentialAudience;
 	/** A JavaScript variable name for the binding. */
 	name: BindingName;
@@ -1213,6 +1219,7 @@ export type BindingKindFederatedCredentialGcpAccessToken = ({
 } & {
 	subject?: never;
 }) | {
+	/** The `aud` claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect. */
 	audience?: FederatedCredentialAudience;
 	/** A JavaScript variable name for the binding. */
 	name: BindingName;
@@ -2135,6 +2142,7 @@ export type QueryResult = {
 };
 
 export type Route = {
+	/** Identifier. */
 	id: Identifier;
 	/** Pattern to match incoming requests against. [Learn more](https://developers.cloudflare.com/workers/configuration/routing/routes/#matching-behavior). */
 	pattern: string;
@@ -2143,6 +2151,7 @@ export type Route = {
 };
 
 export type RouteInput = {
+	/** Identifier. */
 	id?: Identifier;
 	/** Pattern to match incoming requests against. [Learn more](https://developers.cloudflare.com/workers/configuration/routing/routes/#matching-behavior). */
 	pattern: string;
@@ -2351,6 +2360,7 @@ export type Tag = string;
 
 export type Tail = {
 	expires_at: string;
+	/** Identifier. */
 	id: Identifier;
 	url: string;
 };

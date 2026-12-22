@@ -71,7 +71,10 @@ export type ListRequest = {
 	botCategory?: "ACADEMIC_RESEARCH" | "ADVERTISING_AND_MARKETING" | "AI_ASSISTANT" | "AI_CRAWLER" | "COMMERCE" | "FEED_FETCHER" | "MONITORING_AND_ANALYTICS" | "OTHER" | "PAGE_PREVIEW" | "SEARCH_ENGINE_CRAWLER" | "SEARCH_ENGINE_OPTIMIZATION" | "SECURITY" | "ACCESSIBILITY" | "AGGREGATOR" | "AI_SEARCH" | "ARCHIVER" | "SOCIAL_MEDIA_MARKETING" | "WEBHOOKS";
 	/** Filters results by bot operator. */
 	botOperator?: string;
-	/** Filters results by bot kind. Deprecated: the Verified Bot / Signed Agent distinction is being removed. */
+	/**
+	 * Filters results by bot kind. Deprecated: the Verified Bot / Signed Agent distinction is being removed.
+	 * @deprecated
+	 */
 	kind?: "AGENT" | "BOT";
 	/** Filters results by bot verification status. */
 	botVerificationStatus?: "VERIFIED";
@@ -146,7 +149,10 @@ export type SummaryRequest = {
 	botOperator?: string[];
 	/** Filters results by bot category. `ACCESSIBILITY`, `AGGREGATOR`, `AI_SEARCH`, `ARCHIVER`, `SOCIAL_MEDIA_MARKETING` and `WEBHOOKS` are deprecated legacy categories that match only that exact category. */
 	botCategory?: ("ACADEMIC_RESEARCH" | "ADVERTISING_AND_MARKETING" | "AI_ASSISTANT" | "AI_CRAWLER" | "COMMERCE" | "FEED_FETCHER" | "MONITORING_AND_ANALYTICS" | "OTHER" | "PAGE_PREVIEW" | "SEARCH_ENGINE_CRAWLER" | "SEARCH_ENGINE_OPTIMIZATION" | "SECURITY" | "ACCESSIBILITY" | "AGGREGATOR" | "AI_SEARCH" | "ARCHIVER" | "SOCIAL_MEDIA_MARKETING" | "WEBHOOKS")[];
-	/** Filters results by bot kind. Deprecated: the Verified Bot / Signed Agent distinction is being removed. */
+	/**
+	 * Filters results by bot kind. Deprecated: the Verified Bot / Signed Agent distinction is being removed.
+	 * @deprecated
+	 */
 	botKind?: ("AGENT" | "BOT")[];
 	/** Filters results by bot verification status (Verified vs. Unverified). */
 	botVerificationStatus?: "VERIFIED"[];
@@ -227,7 +233,10 @@ export type TimeseriesRequest = {
 	botOperator?: string[];
 	/** Filters results by bot category. `ACCESSIBILITY`, `AGGREGATOR`, `AI_SEARCH`, `ARCHIVER`, `SOCIAL_MEDIA_MARKETING` and `WEBHOOKS` are deprecated legacy categories that match only that exact category. */
 	botCategory?: ("ACADEMIC_RESEARCH" | "ADVERTISING_AND_MARKETING" | "AI_ASSISTANT" | "AI_CRAWLER" | "COMMERCE" | "FEED_FETCHER" | "MONITORING_AND_ANALYTICS" | "OTHER" | "PAGE_PREVIEW" | "SEARCH_ENGINE_CRAWLER" | "SEARCH_ENGINE_OPTIMIZATION" | "SECURITY" | "ACCESSIBILITY" | "AGGREGATOR" | "AI_SEARCH" | "ARCHIVER" | "SOCIAL_MEDIA_MARKETING" | "WEBHOOKS")[];
-	/** Filters results by bot kind. Deprecated: the Verified Bot / Signed Agent distinction is being removed. */
+	/**
+	 * Filters results by bot kind. Deprecated: the Verified Bot / Signed Agent distinction is being removed.
+	 * @deprecated
+	 */
 	botKind?: ("AGENT" | "BOT")[];
 	/** Filters results by bot verification status (Verified vs. Unverified). */
 	botVerificationStatus?: "VERIFIED"[];
@@ -314,7 +323,10 @@ export type TimeseriesGroupsRequest = {
 	botOperator?: string[];
 	/** Filters results by bot category. `ACCESSIBILITY`, `AGGREGATOR`, `AI_SEARCH`, `ARCHIVER`, `SOCIAL_MEDIA_MARKETING` and `WEBHOOKS` are deprecated legacy categories that match only that exact category. */
 	botCategory?: ("ACADEMIC_RESEARCH" | "ADVERTISING_AND_MARKETING" | "AI_ASSISTANT" | "AI_CRAWLER" | "COMMERCE" | "FEED_FETCHER" | "MONITORING_AND_ANALYTICS" | "OTHER" | "PAGE_PREVIEW" | "SEARCH_ENGINE_CRAWLER" | "SEARCH_ENGINE_OPTIMIZATION" | "SECURITY" | "ACCESSIBILITY" | "AGGREGATOR" | "AI_SEARCH" | "ARCHIVER" | "SOCIAL_MEDIA_MARKETING" | "WEBHOOKS")[];
-	/** Filters results by bot kind. Deprecated: the Verified Bot / Signed Agent distinction is being removed. */
+	/**
+	 * Filters results by bot kind. Deprecated: the Verified Bot / Signed Agent distinction is being removed.
+	 * @deprecated
+	 */
 	botKind?: ("AGENT" | "BOT")[];
 	/** Filters results by bot verification status (Verified vs. Unverified). */
 	botVerificationStatus?: "VERIFIED"[];

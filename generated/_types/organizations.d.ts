@@ -70,6 +70,7 @@ export type Organization = {
 		 */
 		hierarchy_tags?: string[];
 		managed_by?: string;
+		/** Enable features for Organizations. */
 		tenant_flags?: OrganizationFlags;
 		tenant_type?: string;
 		[key: string]: unknown;

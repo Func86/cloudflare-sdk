@@ -114,7 +114,10 @@ export declare const get: Operation<GetRequest, GetResult>;
 export type ListRequest = {
 	/** Specify the Cloudflare account identifier. */
 	account_id: string;
-	/** Specify the list type. */
+	/**
+	 * Specify the list type.
+	 * @deprecated
+	 */
 	type?: $zero_trust_gateway.Type2;
 	/**
 	 * Filter the returned lists by one or more `field:value` pairs.

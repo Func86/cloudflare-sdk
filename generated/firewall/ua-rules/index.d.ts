@@ -9,6 +9,7 @@ export type CreateRequest = {
 		configuration: $firewall.UaConfiguration;
 		/** An informative summary of the rule. This value is sanitized and any tags will be removed. */
 		description?: $firewall.Description;
+		/** The action to apply to a matched request. */
 		mode: $firewall.SchemasMode;
 		/** When true, indicates that the rule is currently paused. */
 		paused?: $firewall.SchemasPaused;
@@ -112,6 +113,7 @@ export type UpdateRequest = {
 		description?: $firewall.Description;
 		/** The unique identifier of the resource. */
 		id?: $firewall.ComponentsSchemasIdentifier;
+		/** The action to apply to a matched request. */
 		mode: $firewall.SchemasMode;
 		/** When true, indicates that the rule is currently paused. */
 		paused?: $firewall.SchemasPaused;

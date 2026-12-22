@@ -19,6 +19,7 @@ export type CreateRequest = {
 		domains: $turnstile.Domains;
 		/** Return the Ephemeral ID in /siteverify (ENT only). */
 		ephemeral_id?: $turnstile.EphemeralId;
+		/** Widget Mode */
 		mode: $turnstile.WidgetMode;
 		/**
 		 * Human readable widget name. Not unique. Cloudflare suggests that you
@@ -177,6 +178,7 @@ export type UpdateRequest = {
 		domains: $turnstile.Domains;
 		/** Return the Ephemeral ID in /siteverify (ENT only). */
 		ephemeral_id?: $turnstile.EphemeralId;
+		/** Widget Mode */
 		mode: $turnstile.WidgetMode;
 		/**
 		 * Human readable widget name. Not unique. Cloudflare suggests that you

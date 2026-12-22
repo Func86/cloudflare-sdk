@@ -663,6 +663,7 @@ export type MonitorGroup = {
 	created_on?: string;
 	/** A short description of the monitor group */
 	description: string;
+	/** The ID of the Monitor Group to use for checking the health of origins within this pool. */
 	id: MonitorGroupId;
 	/** List of monitors in this group */
 	members: MonitorGroupMember[];
@@ -675,6 +676,7 @@ export type MonitorGroupInput = {
 	created_on?: string;
 	/** A short description of the monitor group */
 	description: string;
+	/** The ID of the Monitor Group to use for checking the health of origins within this pool. */
 	id?: MonitorGroupId;
 	/** List of monitors in this group */
 	members: MonitorGroupMemberInput[];

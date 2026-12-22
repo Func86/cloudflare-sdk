@@ -10,6 +10,7 @@ export type EditRequest = {
 	/** Defines the unique identifier of a WAF package. */
 	group_id: string;
 	body: {
+		/** Defines the state of the rules contained in the rule group. When `on`, the rules in the group are configurable/usable. */
 		mode?: $waf_managed_rules.Mode;
 	};
 };

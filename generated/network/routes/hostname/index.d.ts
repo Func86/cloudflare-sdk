@@ -10,6 +10,7 @@ export type CreateRequest = {
 		comment?: $tunnel.HostnameComment;
 		/** The hostname of the route. Exact routes require a canonical lowercase ASCII/Punycode hostname, without a trailing dot or wildcards. Suffix routes normalize the hostname when it is written. */
 		hostname?: $tunnel.Hostname;
+		/** Whether the route matches only its hostname (`exact`) or also all of its subdomains (`suffix`). Routes created before match types were introduced use `suffix`. */
 		match_type?: $tunnel.HostnameRouteMatchType;
 		/** UUID of the tunnel. */
 		tunnel_id?: $tunnel.TunnelId3;

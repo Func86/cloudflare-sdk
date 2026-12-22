@@ -288,8 +288,11 @@ export type QueuePullBatch = {
 }[];
 
 export type QueueSettings = {
+	/** Number of seconds to delay delivery of all messages to consumers. */
 	delivery_delay?: QueueSettingsDeliveryDelay;
+	/** Indicates if this queue will attempt delivery of messages to any attached consumers. */
 	delivery_paused?: QueueSettingsDeliveryPaused;
+	/** Number of seconds to retain unconsumed messages before they expire. The maximum is 86400 seconds (24 hours) on the Workers Free plan. */
 	message_retention_period?: QueueSettingsMessageRetentionPeriod;
 };
 

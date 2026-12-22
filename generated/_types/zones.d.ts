@@ -38,6 +38,7 @@ export type VanityNameServers = string[];
  * Automatically optimize image loading for website visitors on mobile
  * devices. Refer to [our blog post](http://blog.cloudflare.com/mirage2-solving-mobile-speed)
  * for more information.
+ * @deprecated
  */
 export type Mirage2 = Base & {
 	/** ID of the zone setting. */
@@ -53,6 +54,7 @@ export type Mirage2 = Base & {
  * Automatically optimize image loading for website visitors on mobile
  * devices. Refer to [our blog post](http://blog.cloudflare.com/mirage2-solving-mobile-speed)
  * for more information.
+ * @deprecated
  */
 export type Mirage2Input = BaseInput & {
 	/** ID of the zone setting. */
@@ -109,11 +111,47 @@ export type Tls13Input = BaseInput & {
 };
 
 /**
+ * Enables or disables buffering of responses from the proxied server. Cloudflare may buffer the whole payload to deliver it at once to the client versus allowing it to be delivered in chunks. By default, the proxied server streams directly and is not buffered by Cloudflare. This is limited to Enterprise Zones.
+ * @deprecated
+ */
+export type ResponseBuffering2 = Base & {
+	/** ID of the zone setting. */
+	id?: "response_buffering";
+	/** Value of the zone setting. */
+	value?: ResponseBufferingValue;
+};
+
+/**
+ * Enables or disables buffering of responses from the proxied server. Cloudflare may buffer the whole payload to deliver it at once to the client versus allowing it to be delivered in chunks. By default, the proxied server streams directly and is not buffered by Cloudflare. This is limited to Enterprise Zones.
+ * @deprecated
+ */
+export type ResponseBuffering2Input = BaseInput & {
+	/** ID of the zone setting. */
+	id?: "response_buffering";
+	/** Value of the zone setting. */
+	value?: ResponseBufferingValue;
+};
+
+/**
  * Indicates whether the zone is only using Cloudflare DNS services. A
  * true value means the zone will not receive security or performance
  * benefits.
  */
 export type Paused = boolean;
+
+/**
+ * Mirage
+ * @deprecated
+ */
+export type Mirage = {
+	/**
+	 * Cloudflare Mirage reduces bandwidth used by images in mobile browsers.
+	 * It can accelerate loading of image-heavy websites on very slow mobile connections and HTTP/1.
+	 */
+	id?: "mirage";
+	/** The status of Mirage. */
+	value?: "on" | "off";
+};
 
 /**
  * Optional per-zone override of which bundled WebMCP tool packs the
@@ -198,6 +236,78 @@ export type WebmcpMcpUrlInput = BaseInput & {
 };
 
 /**
+ * Orange to Orange (O2O) allows zones on Cloudflare to CNAME to other zones also on Cloudflare.
+ * @deprecated
+ */
+export type OrangeToOrange = Base & {
+	/** ID of the zone setting. */
+	id?: "orange_to_orange";
+	/**
+	 * Value of the zone setting.
+	 * @deprecated
+	 */
+	value?: OrangeToOrangeValue;
+};
+
+/**
+ * Orange to Orange (O2O) allows zones on Cloudflare to CNAME to other zones also on Cloudflare.
+ * @deprecated
+ */
+export type OrangeToOrangeInput = BaseInput & {
+	/** ID of the zone setting. */
+	id?: "orange_to_orange";
+	/**
+	 * Value of the zone setting.
+	 * @deprecated
+	 */
+	value?: OrangeToOrangeValue;
+};
+
+/**
+ * Privacy Pass v1 was a browser extension developed by the Privacy Pass Team to improve the browsing experience for your visitors by allowing users to reduce the number of CAPTCHAs shown. (https://support.cloudflare.com/hc/en-us/articles/115001992652-Privacy-Pass).
+ * @deprecated
+ */
+export type PrivacyPass = Base & {
+	/** ID of the zone setting. */
+	id?: "privacy_pass";
+	/**
+	 * Value of the Privacy Pass v1 (deprecated) zone setting
+	 * @deprecated
+	 */
+	value?: PrivacyPassValue;
+};
+
+/**
+ * Privacy Pass v1 was a browser extension developed by the Privacy Pass Team to improve the browsing experience for your visitors by allowing users to reduce the number of CAPTCHAs shown. (https://support.cloudflare.com/hc/en-us/articles/115001992652-Privacy-Pass).
+ * @deprecated
+ */
+export type PrivacyPassInput = BaseInput & {
+	/** ID of the zone setting. */
+	id?: "privacy_pass";
+	/**
+	 * Value of the Privacy Pass v1 (deprecated) zone setting
+	 * @deprecated
+	 */
+	value?: PrivacyPassValue;
+};
+
+/**
+ * Response Buffering
+ * @deprecated
+ */
+export type ResponseBuffering = {
+	/**
+	 * Turn on or off whether Cloudflare should wait for an entire file
+	 * from the origin server before forwarding it to the site visitor. By
+	 * default, Cloudflare sends packets to the client as they arrive from
+	 * the origin server.
+	 */
+	id?: "response_buffering";
+	/** The status of Response Buffering */
+	value?: "on" | "off";
+};
+
+/**
  * Root-relative path (with optional query string) of this zone's MCP
  * endpoint, for example "/api/mcp". Surfaced to the injected bridge as the
  * data-mcp-url attribute. Absolute and protocol-relative URLs, fragments,
@@ -223,6 +333,18 @@ export type Priority = number;
 export type Actions = (AlwaysUseHttps | AutomaticHttpsRewrites | BrowserCacheTtl | BrowserCheck | BypassCacheOnCookie | CacheByDeviceType | CacheDeceptionArmor | CacheKeyFields | CacheLevel | CacheOnCookie | CacheTtlByStatus | DisableApps | DisablePerformance | DisableSecurity | DisableZaraz | EdgeCacheTtl | EmailObfuscation | ExplicitCacheControl | ForwardingUrl | HostHeaderOverride | IpGeolocation | Mirage | OpportunisticEncryption | OriginErrorPagePassThru | Polish | ResolveOverride | RespectStrongEtag | ResponseBuffering | RocketLoader | SecurityLevel | SortQueryStringForCache | Ssl | TrueClientIpHeader | Waf)[];
 
 /**
+ * Value of the Privacy Pass v1 (deprecated) zone setting
+ * @deprecated
+ */
+export type PrivacyPassValue = "on" | "off";
+
+/**
+ * Value of the cname flattening setting.
+ * @deprecated
+ */
+export type CnameFlatteningValue = "flatten_at_root" | "flatten_all";
+
+/**
  * Value of the zone setting in seconds.
  * Minimum values by plan:
  * - Free: 1 second
@@ -238,6 +360,18 @@ export type BrowserCacheTtlValue = number;
  * Notes: Value must be between 1 and 6000
  */
 export type ProxyReadTimeoutValue = number;
+
+/**
+ * Value of the zone setting.
+ * @deprecated
+ */
+export type MirageValue = "on" | "off";
+
+/**
+ * Value of the zone setting.
+ * @deprecated
+ */
+export type OrangeToOrangeValue = "on" | "off";
 
 /**
  * Value of the zone setting.
@@ -409,6 +543,34 @@ export type RedirectsForAiTrainingInput = BaseInput & {
 	id?: "redirects_for_ai_training";
 	/** Value of the zone setting. */
 	value?: RedirectsForAiTrainingValue;
+};
+
+/**
+ * Whether or not cname flattening is on.
+ * @deprecated
+ */
+export type CnameFlattening = Base & {
+	/** How to flatten the cname destination. */
+	id?: "cname_flattening";
+	/**
+	 * Value of the cname flattening setting.
+	 * @deprecated
+	 */
+	value?: CnameFlatteningValue;
+};
+
+/**
+ * Whether or not cname flattening is on.
+ * @deprecated
+ */
+export type CnameFlatteningInput = BaseInput & {
+	/** How to flatten the cname destination. */
+	id?: "cname_flattening";
+	/**
+	 * Value of the cname flattening setting.
+	 * @deprecated
+	 */
+	value?: CnameFlatteningValue;
 };
 
 /** A request condition target. */
@@ -1067,22 +1229,6 @@ export type AutomaticHttpsRewrites2Input = BaseInput & {
 	value?: AutomaticHttpsRewritesValue;
 };
 
-/** Enables or disables buffering of responses from the proxied server. Cloudflare may buffer the whole payload to deliver it at once to the client versus allowing it to be delivered in chunks. By default, the proxied server streams directly and is not buffered by Cloudflare. This is limited to Enterprise Zones. */
-export type ResponseBuffering2 = Base & {
-	/** ID of the zone setting. */
-	id?: "response_buffering";
-	/** Value of the zone setting. */
-	value?: ResponseBufferingValue;
-};
-
-/** Enables or disables buffering of responses from the proxied server. Cloudflare may buffer the whole payload to deliver it at once to the client versus allowing it to be delivered in chunks. By default, the proxied server streams directly and is not buffered by Cloudflare. This is limited to Enterprise Zones. */
-export type ResponseBuffering2Input = BaseInput & {
-	/** ID of the zone setting. */
-	id?: "response_buffering";
-	/** Value of the zone setting. */
-	value?: ResponseBufferingValue;
-};
-
 /** Enables the Opportunistic Encryption feature for a zone. */
 export type OpportunisticEncryption2 = Base & {
 	/** ID of the zone setting. */
@@ -1307,17 +1453,6 @@ export type Transformations = Base & {
 	value?: ImageResizingValue;
 };
 
-/** Mirage */
-export type Mirage = {
-	/**
-	 * Cloudflare Mirage reduces bandwidth used by images in mobile browsers.
-	 * It can accelerate loading of image-heavy websites on very slow mobile connections and HTTP/1.
-	 */
-	id?: "mirage";
-	/** The status of Mirage. */
-	value?: "on" | "off";
-};
-
 /** Only accepts HTTPS requests that use at least the TLS protocol version specified. For example, if TLS 1.1 is selected, TLS 1.0 connections will be rejected, while 1.1, 1.2, and 1.3 (if enabled) will be permitted. */
 export type MinTlsVersion = Base & {
 	/** ID of the zone setting. */
@@ -1359,28 +1494,6 @@ export type OpportunisticEncryption = {
 	id?: "opportunistic_encryption";
 	/** The status of Opportunistic Encryption. */
 	value?: "on" | "off";
-};
-
-/** Orange to Orange (O2O) allows zones on Cloudflare to CNAME to other zones also on Cloudflare. */
-export type OrangeToOrange = Base & {
-	/** ID of the zone setting. */
-	id?: "orange_to_orange";
-	/**
-	 * Value of the zone setting.
-	 * @deprecated
-	 */
-	value?: OrangeToOrangeValue;
-};
-
-/** Orange to Orange (O2O) allows zones on Cloudflare to CNAME to other zones also on Cloudflare. */
-export type OrangeToOrangeInput = BaseInput & {
-	/** ID of the zone setting. */
-	id?: "orange_to_orange";
-	/**
-	 * Value of the zone setting.
-	 * @deprecated
-	 */
-	value?: OrangeToOrangeValue;
 };
 
 /** Origin Cache Control */
@@ -1442,28 +1555,6 @@ export type Polish = {
 	value?: "off" | "lossless" | "lossy";
 };
 
-/** Privacy Pass v1 was a browser extension developed by the Privacy Pass Team to improve the browsing experience for your visitors by allowing users to reduce the number of CAPTCHAs shown. (https://support.cloudflare.com/hc/en-us/articles/115001992652-Privacy-Pass). */
-export type PrivacyPass = Base & {
-	/** ID of the zone setting. */
-	id?: "privacy_pass";
-	/**
-	 * Value of the Privacy Pass v1 (deprecated) zone setting
-	 * @deprecated
-	 */
-	value?: PrivacyPassValue;
-};
-
-/** Privacy Pass v1 was a browser extension developed by the Privacy Pass Team to improve the browsing experience for your visitors by allowing users to reduce the number of CAPTCHAs shown. (https://support.cloudflare.com/hc/en-us/articles/115001992652-Privacy-Pass). */
-export type PrivacyPassInput = BaseInput & {
-	/** ID of the zone setting. */
-	id?: "privacy_pass";
-	/**
-	 * Value of the Privacy Pass v1 (deprecated) zone setting
-	 * @deprecated
-	 */
-	value?: PrivacyPassValue;
-};
-
 /** Query String Sort */
 export type SortQueryStringForCache = {
 	/** Turn on or off the reordering of query strings. When query strings have the same structure, caching improves. */
@@ -1520,19 +1611,6 @@ export type RespectStrongEtag = {
 	 */
 	id?: "respect_strong_etag";
 	/** The status of Respect Strong ETags */
-	value?: "on" | "off";
-};
-
-/** Response Buffering */
-export type ResponseBuffering = {
-	/**
-	 * Turn on or off whether Cloudflare should wait for an entire file
-	 * from the origin server before forwarding it to the site visitor. By
-	 * default, Cloudflare sends packets to the client as they arrive from
-	 * the origin server.
-	 */
-	id?: "response_buffering";
-	/** The status of Response Buffering */
 	value?: "on" | "off";
 };
 
@@ -1743,14 +1821,8 @@ export type CacheRulesOriginH2MaxStreamsValue = number;
 /** Value of the Origin Max HTTP Version Setting. */
 export type CacheRulesOriginMaxHttpVersionValue = "2" | "1";
 
-/** Value of the Privacy Pass v1 (deprecated) zone setting */
-export type PrivacyPassValue = "on" | "off";
-
 /** Value of the Pseudo IPv4 setting. */
 export type PseudoIpv4Value = "off" | "add_header" | "overwrite_header";
-
-/** Value of the cname flattening setting. */
-export type CnameFlatteningValue = "flatten_at_root" | "flatten_all";
 
 /** Value of the zone setting. */
 export type AlwaysOnlineValue = "on" | "off";
@@ -1815,15 +1887,9 @@ export type Ipv6Value = "off" | "on";
 export type MinTlsVersionValue = "1.0" | "1.1" | "1.2" | "1.3";
 
 /** Value of the zone setting. */
-export type MirageValue = "on" | "off";
-
-/** Value of the zone setting. */
 export type NelValue = {
 	enabled?: boolean;
 };
-
-/** Value of the zone setting. */
-export type OrangeToOrangeValue = "on" | "off";
 
 /** Value of the zone setting. */
 export type OriginErrorPagePassThruValue = "on" | "off";
@@ -2003,28 +2069,6 @@ export type WebpInput = BaseInput & {
 	id?: "webp";
 	/** Value of the zone setting. */
 	value?: WebpValue;
-};
-
-/** Whether or not cname flattening is on. */
-export type CnameFlattening = Base & {
-	/** How to flatten the cname destination. */
-	id?: "cname_flattening";
-	/**
-	 * Value of the cname flattening setting.
-	 * @deprecated
-	 */
-	value?: CnameFlatteningValue;
-};
-
-/** Whether or not cname flattening is on. */
-export type CnameFlatteningInput = BaseInput & {
-	/** How to flatten the cname destination. */
-	id?: "cname_flattening";
-	/**
-	 * Value of the cname flattening setting.
-	 * @deprecated
-	 */
-	value?: CnameFlatteningValue;
 };
 
 /** Whether the feature is enabled, disabled, or enabled in `open proxy` mode. */

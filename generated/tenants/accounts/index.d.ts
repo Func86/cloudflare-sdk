@@ -8,21 +8,25 @@ export type ListRequest = {
 	/**
 	 * (case-sensitive) Filter the list of accounts to where the account_pubname is equal to
 	 * a particular string.
+	 * @deprecated
 	 */
 	account_pubname?: string;
 	/**
 	 * (case-insensitive) Filter the list of accounts to where the account_pubname starts with
 	 * a particular string.
+	 * @deprecated
 	 */
 	"account_pubname.startsWith"?: string;
 	/**
 	 * (case-insensitive) Filter the list of accounts to where the account_pubname ends with
 	 * a particular string.
+	 * @deprecated
 	 */
 	"account_pubname.endsWith"?: string;
 	/**
 	 * (case-insensitive) Filter the list of accounts to where the account_pubname contains
 	 * a particular string.
+	 * @deprecated
 	 */
 	"account_pubname.contains"?: string;
 	/**

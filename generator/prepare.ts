@@ -27,6 +27,10 @@ export interface Prepared {
 	skipped: Record<string, number>;
 	/** How many properties `normalizeFlags` changed, by flag. */
 	flags: ReturnType<typeof normalizeFlags>;
+	/** How many parameters `deprecateParameters` marked. */
+	deprecatedParameters: number;
+	/** How many properties `describeReferences` described. */
+	described: number;
 	/** How many operations `requireBodies` made require their body. */
 	requiredBodies: number;
 	/** How many `required` names `restateRequired` moved to where Forge reads them. */
@@ -430,6 +434,32 @@ export function markLiteralSlashes(doc: OpenApiDocument): void {
 }
 
 /**
+ * Marks a parameter deprecated where only its schema is, as AI Gateway's log filters are, because
+ * Forge reads the flag from the parameter alone. Run it before `joinCommaLists`, which gives a
+ * parameter a schema of its own. Returns how many parameters of the generated operations it marked.
+ */
+export function deprecateParameters(doc: OpenApiDocument): number {
+	const spec = new Spec(doc);
+	const marked = new Set<Schema>();
+	for (const pathItem of Object.values<Schema>(doc.paths)) {
+		for (const verb of HTTP_METHODS) {
+			const operation: Schema | undefined = pathItem[verb];
+			if (!operation || operation['x-fern-ignore'] === true) {
+				continue;
+			}
+			for (const declared of [...(pathItem['parameters'] ?? []), ...(operation['parameters'] ?? [])] as Schema[]) {
+				const parameter = spec.deref(declared);
+				if (parameter['deprecated'] !== true && spec.deref(parameter['schema'])['deprecated'] === true) {
+					parameter['deprecated'] = true;
+					marked.add(parameter);
+				}
+			}
+		}
+	}
+	return marked.size;
+}
+
+/**
  * Gives an operation's aliases the extensions of it that the plugin reads, such as its token
  * permissions, as Forge gives a method it makes from an alias only the alias's own. Run it
  * after what adds them. Returns how many aliases were given any.
@@ -686,6 +716,30 @@ export function normalizeFlags(doc: OpenApiDocument): { readOnly: number; writeO
 	};
 	walkSchemas(doc, visit);
 	return counts;
+}
+
+/**
+ * Gives a property that is only a reference in an `allOf`, as one with a `default` beside it is, the
+ * description of the schema it refers to. Forge documents a bare `$ref` with it, but not this. Run it
+ * after `normalizeFlags`, which describes those it wraps. Returns how many properties it described.
+ */
+export function describeReferences(doc: OpenApiDocument): number {
+	const spec = new Spec(doc);
+	let count = 0;
+	walkSchemas(doc, (schema) => {
+		for (const property of Object.values<Schema>(schema['properties'] ?? {})) {
+			const branches: unknown = property?.['allOf'];
+			if (property?.['description'] !== undefined || !Array.isArray(branches) || branches.length !== 1) {
+				continue;
+			}
+			const { description } = spec.deref(branches[0]);
+			if (description !== undefined) {
+				property['description'] = description;
+				count += 1;
+			}
+		}
+	});
+	return count;
 }
 
 /**
@@ -1021,10 +1075,12 @@ export function prepare(doc: OpenApiDocument): Prepared {
 	checkPaginationOverrides(doc);
 	checkDryRuns(doc);
 	checkRequestVariants(doc);
+	const deprecatedParameters = deprecateParameters(doc);
 	joinCommaLists(doc);
 	markLiteralSlashes(doc);
 	giveAliasesExtensions(doc);
 	const requiredBodies = requireBodies(doc);
 	const flags = normalizeFlags(doc);
-	return { skipped, flags, requiredBodies, restatedRequired: restateRequired(doc) };
+	const described = describeReferences(doc);
+	return { skipped, flags, deprecatedParameters, described, requiredBodies, restatedRequired: restateRequired(doc) };
 }

@@ -251,6 +251,9 @@ of a bump stays by hand: the CHANGELOG, the patches and notes the changes touch,
 - **A declared `Accept` or `Content-Type` parameter is a request field.** `r2.objects.put` takes the object's
   `Content-Type`, which otherwise defaults to the declared `application/octet-stream`, and 2 operations choose a format
   with `Accept`.
+- **What the spec deprecates is `@deprecated`:** operations, parameters, fields and exported types. Where it deprecates
+  one name of a route and not another, as `analytics.sql.accounts.post` beside `sql.query`, the comment names the one to
+  use.
 - **A declared 3xx that `fetch` doesn't follow is in the doc comment.** It throws an `ApiError`, as any status outside
   2xx does, though a caller may take it for success, so the comment says so, with the spec's description. 9 operations
   declare a 304: 7 GETs and `flagship.apps.ofrep.evaluateAll`, when the caller's `If-None-Match` or
@@ -374,6 +377,8 @@ output with a direct reading of the spec. No type check catches them, because th
 | A body it doesn't call `required`, though the schema of each of its formats requires a field, as `queues.create`'s does | Makes it optional, as OpenAPI does | Requires the body (141 operations) |
 | `readOnly` only on the schema a `$ref` points at | Doesn't see it, and ignores keys beside a `$ref` | Wraps the reference in `allOf` with the flag and the schema's description (563 properties) |
 | `deprecated` only on the schema a `$ref` points at, or on a branch of a property's `allOf` | The same, so the field has no `@deprecated` | Wraps the reference the same way, with the flag, or marks the property (62 properties) |
+| `deprecated` only on a parameter's schema, as on most of `ai-gateway.logs.list`'s filters | Doesn't see it | Marks the parameter (26) |
+| A property that is only a `$ref` in an `allOf`, as one with a `default` beside it is, such as the `match_type` of `network.routes.hostname.create` | Leaves out the description of the schema it refers to | Gives the property that description (122 properties) |
 | `writeOnly` | Has no such flag | Stops requiring the field (21), also where a branch of its schema, or a schema built on it with `allOf`, requires it, so responses don't promise it |
 | An operation's extensions, such as its token permissions and availability, where `x-forge-aliases` names it | Gives the method its alias's own extensions, of which ten state an availability and the rest none | Gives each alias those of the operation that it doesn't state (59) |
 | `nullable` in one `allOf` branch, such as Pages' `latest_deployment` | Drops it, or intersects it away | Makes the `allOf` nullable (14), whether a property, an item or a map's values, as the official SDK types Pages' |

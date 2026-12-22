@@ -367,6 +367,7 @@ export type Effect = "allow" | "deny";
 
 /** An OAuth 2.0 client registration. */
 export type OauthClient = OauthClientCommon & ({
+	/** The unique identifier for an OAuth client. */
 	client_id: OauthClientIdentifier;
 	/** Client URI domain control verification state. */
 	client_uri_verification?: OauthClientUriVerification;

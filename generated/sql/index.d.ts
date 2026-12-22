@@ -10,6 +10,7 @@ export type DatasetsRequest = {
 	/**
 	 * Deprecated. Use `include_attributes` instead.
 	 * Include a capped set of custom attribute names and types observed during the preceding seven days, as `custom_attributes`. Requires a nonempty dataset_name.
+	 * @deprecated
 	 */
 	include_custom_attributes?: boolean;
 	/** Include a capped set of attribute names and types observed during the preceding seven days, as `attributes`. Requires a nonempty dataset_name. Replaces `include_custom_attributes`, which is deprecated. */

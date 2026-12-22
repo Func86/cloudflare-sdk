@@ -13,12 +13,14 @@ export type BulkApplyRequest = {
 		}[];
 		/** Partial updates to apply — each entry carries the pattern's ID and only the fields to change. */
 		patches: ($email_security.UpdateBlockedSenderInput & {
+			/** Blocked sender pattern identifier. */
 			id: $email_security.BlockedSenderId;
 		})[];
 		/** Blocked sender patterns to create. */
 		posts: $email_security.CreateBlockedSenderInput[];
 		/** Full replacements to apply — each entry carries the pattern's ID and every field of its new value. */
 		puts: ($email_security.CreateBlockedSenderInput & {
+			/** Blocked sender pattern identifier. */
 			id: $email_security.BlockedSenderId;
 		})[];
 	};

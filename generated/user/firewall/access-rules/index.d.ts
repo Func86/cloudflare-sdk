@@ -6,6 +6,7 @@ export type CreateRequest = {
 	body: {
 		/** The rule configuration. */
 		configuration: $firewall.Configuration;
+		/** The action to apply to a matched request. */
 		mode: $firewall.SchemasMode;
 		notes?: $firewall.Notes;
 	};
@@ -54,6 +55,7 @@ export type EditRequest = {
 	/** Unique identifier for a rule. */
 	rule_id: string;
 	body: {
+		/** The action to apply to a matched request. */
 		mode?: $firewall.SchemasMode;
 		/** An informative summary of the rule, typically used as a reminder or explanation. */
 		notes?: $firewall.Notes;

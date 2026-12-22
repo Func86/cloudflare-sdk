@@ -42,6 +42,6 @@ export type PostResult = $analytics_sql.SqlQueryResponse | $analytics_sql.ClickH
  *
  * OAuth scopes (any one): `account-analytics.read`, `dns-firewall.read`, `dns-firewall.write`, `teams.report`, `observability.read`, `workers-scripts.read`, `observability.write`, `workers-scripts.write`, `workers-scripts.content_read`, `workers-scripts.metadata_read`, `teams.read`, `workers-scripts.edit`, `workers-scripts.admin`.
  *
- * @deprecated
+ * @deprecated Use `sql.query` instead, which calls the same route.
  */
 export declare const post: Operation<PostRequest, PostResult>;

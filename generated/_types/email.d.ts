@@ -26,10 +26,28 @@ export type UpdateSendingSubdomainProperties = {
 });
 
 /**
+ * Destination address tag. (Deprecated, replaced by destination address identifier)
+ * @deprecated
+ */
+export type DestinationAddressTag = string;
+
+/**
+ * Email Routing settings tag. (Deprecated, replaced by Email Routing settings identifier)
+ * @deprecated
+ */
+export type EmailSettingTag = string;
+
+/**
  * Public tag (script_tag) of the Worker that owns this rule. Required when
  * `source` is `wrangler`.
  */
 export type RuleOwnerWorkerTag = string;
+
+/**
+ * Routing rule tag. (Deprecated, replaced by routing rule identifier)
+ * @deprecated
+ */
+export type RuleTag = string;
 
 /**
  * Who manages the rule. `api` covers dashboard, generic API, and Terraform;
@@ -88,17 +106,11 @@ export type RuleAction = {
 /** Destination address identifier. */
 export type DestinationAddressIdentifier = string;
 
-/** Destination address tag. (Deprecated, replaced by destination address identifier) */
-export type DestinationAddressTag = string;
-
 /** Domain of your zone. */
 export type EmailSettingName = string;
 
 /** Email Routing settings identifier. */
 export type EmailSettingIdentifier = string;
-
-/** Email Routing settings tag. (Deprecated, replaced by Email Routing settings identifier) */
-export type EmailSettingTag = string;
 
 /** Flag to check if the user skipped the configuration wizard. */
 export type EmailSettingSkipWizard = true | false;
@@ -159,9 +171,6 @@ export type RuleName = string;
 
 /** Routing rule status. */
 export type RuleEnabled = true | false;
-
-/** Routing rule tag. (Deprecated, replaced by routing rule identifier) */
-export type RuleTag = string;
 
 /** Sending subdomain identifier. */
 export type SendingSubdomainIdentifier = string;

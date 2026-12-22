@@ -71,7 +71,10 @@ export type ListRequest = {
 	cursor?: string;
 	/** The number of results per page. Maximum value is 1000. */
 	per_page?: number;
-	/** Deprecated: Use cursor pagination instead. End of life: November 1, 2026. */
+	/**
+	 * Deprecated: Use cursor pagination instead. End of life: November 1, 2026.
+	 * @deprecated
+	 */
 	page?: number | null;
 };
 export type ListResult = $email_security.MessageDetails[] | string[];

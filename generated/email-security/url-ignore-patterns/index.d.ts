@@ -13,12 +13,14 @@ export type BulkApplyRequest = {
 		}[];
 		/** Partial updates to apply — each entry carries the pattern's ID and only the fields to change. */
 		patches: ($email_security.UpdateUrlIgnorePattern & {
+			/** URL ignore pattern identifier. */
 			id: $email_security.UrlIgnorePatternId;
 		})[];
 		/** URL ignore patterns to create. */
 		posts: $email_security.CreateUrlIgnorePattern[];
 		/** Full replacements to apply — each entry carries the pattern's ID and every field of its new value. */
 		puts: ($email_security.CreateUrlIgnorePattern & {
+			/** URL ignore pattern identifier. */
 			id: $email_security.UrlIgnorePatternId;
 		})[];
 	};

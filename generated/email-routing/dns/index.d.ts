@@ -5,7 +5,10 @@ import type * as $email from "../../_types/email.js";
 export type GetRequest = {
 	/** Identifier. */
 	zone_id: string;
-	/** Deprecated. When supplied, the response shape differs from the documented default and is not modeled in generated SDKs. Do not rely on this parameter. */
+	/**
+	 * Deprecated. When supplied, the response shape differs from the documented default and is not modeled in generated SDKs. Do not rely on this parameter.
+	 * @deprecated
+	 */
 	subdomain?: $email.EmailSettingName;
 };
 export type GetResult = $email.DnsRecord[];

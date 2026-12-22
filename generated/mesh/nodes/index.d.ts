@@ -84,6 +84,7 @@ export type FailoverRequest = {
 	/** UUID of the tunnel. */
 	tunnel_id: string;
 	body: {
+		/** UUID of the Cloudflare Tunnel connector. */
 		client_id: $tunnel.ClientIdInput;
 	};
 };

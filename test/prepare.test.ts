@@ -5,6 +5,8 @@ import {
 	checkPaginationOverrides,
 	checkPatches,
 	checkRequestVariants,
+	deprecateParameters,
+	describeReferences,
 	foldNativeKeys,
 	giveAliasesExtensions,
 	joinCommaLists,
@@ -449,6 +451,55 @@ test('a reference to a deprecated schema is marked deprecated, and keeps its doc
 	assert.equal(placed.mode.deprecated, true);
 	assert.equal(placed.legacy.deprecated, true);
 	assert.equal(placed.live.deprecated, undefined);
+});
+
+test('a parameter whose schema alone is deprecated is marked deprecated', () => {
+	const old = (name: string, extra: Schema = {}): Schema => ({ name, in: 'query', schema: { type: 'string', deprecated: true }, ...extra });
+	const doc = document({
+		'/things': {
+			parameters: [old('shared')],
+			get: { parameters: [old('inline'), old('stated', { deprecated: true }), { name: 'referenced', in: 'query', schema: { $ref: '#/components/schemas/old' } }] },
+			put: { parameters: [{ $ref: '#/components/parameters/old' }, { name: 'current', in: 'query', schema: { type: 'string' } }] },
+		},
+		'/hidden': { get: hidden({ parameters: [old('unseen')] }) },
+	});
+	doc.components.schemas = { old: { type: 'string', deprecated: true } };
+	doc.components['parameters'] = { old: old('old') };
+	// The shared one counts once, though two operations take it.
+	assert.equal(deprecateParameters(doc), 4);
+	const things = doc.paths['/things'];
+	assert.equal(things?.['parameters']?.[0].deprecated, true);
+	assert.deepEqual(things?.['get']?.['parameters'].map((parameter: Schema) => parameter['deprecated']), [true, true, true]);
+	assert.equal(doc.components['parameters']?.['old']?.deprecated, true);
+	assert.equal(things?.['put']?.['parameters'][1].deprecated, undefined);
+	assert.equal(doc.paths['/hidden']?.['get']?.['parameters'][0].deprecated, undefined);
+});
+
+test('a property that is only a reference in an allOf gets the description of its schema', () => {
+	const kind = { $ref: '#/components/schemas/kind' };
+	const doc = document({});
+	doc.components.schemas = {
+		kind: { type: 'string', description: 'The kind.' },
+		plain: { type: 'string' },
+		thing: {
+			type: 'object',
+			properties: {
+				// As the `match_type` of a new hostname route.
+				defaulted: { default: 'a', allOf: [kind] },
+				own: { description: 'Its own.', allOf: [kind] },
+				undescribed: { allOf: [{ $ref: '#/components/schemas/plain' }] },
+				several: { allOf: [kind, { nullable: true }] },
+				reference: kind,
+			},
+		},
+	};
+	assert.equal(describeReferences(doc), 1);
+	const properties = doc.components.schemas['thing']?.['properties'];
+	assert.deepEqual(properties.defaulted, { default: 'a', allOf: [kind], description: 'The kind.' });
+	assert.equal(properties.own.description, 'Its own.');
+	assert.equal(properties.undescribed.description, undefined);
+	assert.equal(properties.several.description, undefined);
+	assert.deepEqual(properties.reference, kind);
 });
 
 test('a writeOnly field stops being required, by its schema, by the branches of it and by a schema built on it', () => {

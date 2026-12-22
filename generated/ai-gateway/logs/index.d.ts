@@ -138,27 +138,50 @@ export type ListRequest = {
 		value: (string | number | boolean | null)[];
 	})[];
 	meta_info?: boolean;
+	/** @deprecated */
 	direction?: "asc" | "desc";
+	/** @deprecated */
 	start_date?: string;
+	/** @deprecated */
 	end_date?: string;
+	/** @deprecated */
 	min_cost?: number;
+	/** @deprecated */
 	max_cost?: number;
+	/** @deprecated */
 	min_tokens_in?: number;
+	/** @deprecated */
 	max_tokens_in?: number;
+	/** @deprecated */
 	min_tokens_out?: number;
+	/** @deprecated */
 	max_tokens_out?: number;
+	/** @deprecated */
 	min_total_tokens?: number;
+	/** @deprecated */
 	max_total_tokens?: number;
+	/** @deprecated */
 	min_duration?: number;
+	/** @deprecated */
 	max_duration?: number;
+	/** @deprecated */
 	feedback?: -1 | 0 | 1;
+	/** @deprecated */
 	success?: boolean;
+	/** @deprecated */
 	cached?: boolean;
-	/** Model filter. */
+	/**
+	 * Model filter.
+	 * @deprecated
+	 */
 	model?: string;
+	/** @deprecated */
 	model_type?: string;
+	/** @deprecated */
 	provider?: string;
+	/** @deprecated */
 	request_content_type?: string;
+	/** @deprecated */
 	response_content_type?: string;
 };
 export type ListResult = ({

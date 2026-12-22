@@ -45,7 +45,6 @@ export const OPERATION_EXTENSIONS = [
 	'x-fern-availability',
 	'x-fern-pagination',
 	'x-forge-oauth-scopes',
-	'x-forge-sunset',
 	'x-stainless-deprecation-message',
 ] as const;
 

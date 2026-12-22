@@ -211,6 +211,14 @@ change something few callers rely on; its entry says how to update a call.
 - `durable-objects.namespaces.export` needs a `durable_object_id`, or a `durable_object_name` with its `jurisdiction`,
   as the API refuses a call without. A call that gives a name alone no longer compiles: add `jurisdiction: 'none'` for
   an object in no jurisdiction.
+- 58 request parameters and 49 types in `types` that the spec deprecates are `@deprecated`, so an editor or a lint rule
+  flags their use. Among them are most filters of `ai-gateway.logs.list`, `page` of `email-security.investigate.list`
+  and `AiBotsProtection` in `types/bot-management`. `analytics.sql.accounts.post` and
+  `analytics.sql.accounts.introspection.get` name what replaces them. More fields have the spec's description, such as
+  the `match_type` of `network.routes.hostname.create`.
+- `include_custom_attributes` of `sql.datasets` and `analytics.sql.accounts.introspection.get`, and the
+  `custom_attributes` field of their result, are deprecated. Use `include_attributes` and `attributes`, which carry the
+  same data.
 - The `type` of `accounts.create` is no longer deprecated.
 - Doc comments of `zones.get`, `zones.holds.get`, `page-rules.get`, `ssl.keyless-certificates.get` and
   `custom-nameservers.get` on a zone list `Hostname Bindings Write` and `Hostname Bindings Read` among their token

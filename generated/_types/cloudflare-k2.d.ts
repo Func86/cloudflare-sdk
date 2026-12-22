@@ -19,11 +19,13 @@ export type K2StreamWorkerBindingInput = {
 export type WorkersK2StreamId = string;
 
 export type CreateK2StreamRequest = {
+	/** Configures the HTTP endpoint. Disabling HTTP keeps `authentication` and `cors`, so enabling it again restores them. */
 	http?: K2StreamHttpInput;
 	/** Specifies the name of the K2 stream. */
 	name: string;
 	/** Sets the record retention period from 1 hour (3600 seconds) to 30 days (2592000 seconds), inclusive. */
 	retention_seconds?: number;
+	/** Configures whether Workers bindings can produce records to the stream. */
 	worker_binding?: K2StreamWorkerBindingInput;
 };
 

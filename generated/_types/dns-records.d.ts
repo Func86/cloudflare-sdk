@@ -309,6 +309,7 @@ export type LOCRecordInput = DnsRecordSharedFields & ({
 export type MXRecord = DnsRecordSharedFields & {
 	/** A valid mail server hostname. */
 	content?: string;
+	/** Required for MX and URI records; ignored for other record types (but may still be returned by the API). Records with lower priorities are preferred. This field is to be deprecated in favor of the priority field within the data map. */
 	priority?: Priority;
 	/** Record type. */
 	type?: "MX";
@@ -442,6 +443,7 @@ export type SRVRecord = DnsRecordSharedFields & {
 	data?: {
 		/** The port of the service. */
 		port?: number;
+		/** Required for MX and URI records; ignored for other record types (but may still be returned by the API). Records with lower priorities are preferred. This field is to be deprecated in favor of the priority field within the data map. */
 		priority?: Priority;
 		/** A valid hostname. */
 		target?: string;
@@ -460,6 +462,7 @@ export type SRVRecordInput = DnsRecordSharedFields & {
 	data?: {
 		/** The port of the service. */
 		port?: number;
+		/** Required for MX and URI records; ignored for other record types (but may still be returned by the API). Records with lower priorities are preferred. This field is to be deprecated in favor of the priority field within the data map. */
 		priority?: Priority;
 		/** A valid hostname. */
 		target?: string;
@@ -610,6 +613,7 @@ export type URIRecord = DnsRecordSharedFields & {
 		/** The record weight. */
 		weight?: number;
 	};
+	/** Required for MX and URI records; ignored for other record types (but may still be returned by the API). Records with lower priorities are preferred. This field is to be deprecated in favor of the priority field within the data map. */
 	priority?: Priority;
 	/** Record type. */
 	type?: "URI";
@@ -626,6 +630,7 @@ export type URIRecordInput = DnsRecordSharedFields & {
 		/** The record weight. */
 		weight?: number;
 	};
+	/** Required for MX and URI records; ignored for other record types (but may still be returned by the API). Records with lower priorities are preferred. This field is to be deprecated in favor of the priority field within the data map. */
 	priority?: Priority;
 	/** Record type. */
 	type?: "URI";

@@ -12,11 +12,23 @@
 export type ReadServiceTokensFromHeader = string;
 
 /**
+ * Contains a map of target attribute keys to target attribute values.
+ * @deprecated
+ */
+export type TargetAttributes = { [key: string]: string[] };
+
+/**
  * Determines if users can access this application via a clientless browser isolation URL.
  * This allows users to access private domains without connecting to Gateway. The option requires
  * Clientless Browser Isolation to be set up with policies that allow users of this application.
  */
 export type UseClientlessIsolationAppLauncherUrl = boolean;
+
+/**
+ * List of public domains that Access will secure. This field is deprecated in favor of `destinations` and will be supported until **November 21, 2025.** If `destinations` are provided, then `self_hosted_domains` will be ignored.
+ * @deprecated
+ */
+export type SelfHostedDomains = string[];
 
 /**
  * Matches a Github organization.
@@ -614,9 +626,6 @@ export type MfaConfig = {
 	session_duration?: string;
 };
 
-/** Contains a map of target attribute keys to target attribute values. */
-export type TargetAttributes = { [key: string]: string[] };
-
 /** Contains the Unix usernames that may be used when connecting over SSH. */
 export type Usernames = string[];
 
@@ -648,13 +657,20 @@ export type TargetCriteriaBase = {
 	exclude?: TargetRule;
 	/** Target matches when any selector in this rule matches. */
 	include?: TargetRule;
+	/** The port that the targets use for the chosen communication protocol. A port cannot be assigned to multiple protocols. */
 	port: Port;
 	/** Target matches only when every selector in this rule matches. */
 	require?: TargetRule;
-	/** @deprecated */
+	/**
+	 * Contains a map of target attribute keys to target attribute values.
+	 * @deprecated
+	 */
 	target_attributes?: TargetAttributes;
 } & ({
-	/** @deprecated */
+	/**
+	 * Contains a map of target attribute keys to target attribute values.
+	 * @deprecated
+	 */
 	target_attributes: TargetAttributes;
 } & {
 	protocol: unknown;
@@ -1055,9 +1071,6 @@ export type Destinations = ({
 	overrides?: DestinationOverrides;
 	type: "all_preview_workers";
 })[];
-
-/** List of public domains that Access will secure. This field is deprecated in favor of `destinations` and will be supported until **November 21, 2025.** If `destinations` are provided, then `self_hosted_domains` will be ignored. */
-export type SelfHostedDomains = string[];
 
 /** Lock all settings as Read-Only in the Dashboard, regardless of user permission. Updates may only be made via the API or Terraform for this account when enabled. */
 export type IsUiReadOnly = boolean;
@@ -1543,6 +1556,7 @@ export type SaasProps = {
 export type TargetRule = {
 	/** Map of target tag keys to values. Values within a key are OR'd. */
 	tags?: { [key: string]: string[] };
+	/** Hostname selector map for include, require, or exclude rules. This is distinct from the deprecated top-level target_attributes field and only supports the hostname key. */
 	target_attributes?: TargetRuleAttributes;
 };
 
@@ -3008,14 +3022,18 @@ export type SshProps = SelfHostedProps & ({
 export type StringKeyMapDeviceSession = { [key: string]: DeviceSession };
 
 export type TargetCriteriaInfraApp = TargetCriteriaBase & {
+	/** The communication protocol your application secures. */
 	protocol?: ProtocolInfraApp;
 } & {
+	/** The communication protocol your application secures. */
 	protocol: ProtocolInfraApp;
 };
 
 export type TargetCriteriaSelfHostedApp = TargetCriteriaBase & {
+	/** The communication protocol your application secures. */
 	protocol?: ProtocolSelfHostedApp;
 } & {
+	/** The communication protocol your application secures. */
 	protocol: ProtocolSelfHostedApp;
 };
 

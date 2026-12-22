@@ -5,6 +5,7 @@ import type * as $teams_devices from "../../../../_types/teams-devices.js";
 export type CreateRequest = {
 	account_id: string;
 	body: {
+		/** The configuration object containing third-party integration information. */
 		config: $teams_devices.ConfigRequest;
 		/** The interval between each posture check with the third-party API. Use `m` for minutes (e.g. `5m`) and `h` for hours (e.g. `12h`). */
 		interval: $teams_devices.Interval;
@@ -81,6 +82,7 @@ export type UpdateRequest = {
 	/** API UUID. */
 	integration_id: string;
 	body: {
+		/** The configuration object containing third-party integration information. */
 		config?: $teams_devices.ConfigRequest;
 		/** The interval between each posture check with the third-party API. Use `m` for minutes (e.g. `5m`) and `h` for hours (e.g. `12h`). */
 		interval?: $teams_devices.Interval;

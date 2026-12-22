@@ -13,6 +13,7 @@ export type BulkDeleteRequest = {
 	 * prefix, exactly as Create Bucket Job does; an empty value empties the bucket. The
 	 * response is the job descriptor, with a `Deprecation` header and a deprecation message
 	 * in `messages`.
+	 * @deprecated
 	 */
 	prefix?: string;
 	/** Jurisdiction where objects in this bucket are guaranteed to be stored. */

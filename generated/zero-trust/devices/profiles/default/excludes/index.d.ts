@@ -4,7 +4,10 @@ import type * as $teams_devices from "../../../../../_types/teams-devices.js";
 
 export type DeleteRequest = {
 	account_id: string;
-	/** Deprecated and ignored. Deleting the list always restores the defaults. */
+	/**
+	 * Deprecated and ignored. Deleting the list always restores the defaults.
+	 * @deprecated
+	 */
 	reset_defaults?: boolean;
 };
 export type DeleteResult = $teams_devices.SplitTunnel[];

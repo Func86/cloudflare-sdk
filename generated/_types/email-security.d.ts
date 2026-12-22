@@ -41,6 +41,7 @@ export type UrlIgnorePattern = {
 	/** Optional note describing the reason for the ignore pattern. */
 	comments?: string | null;
 	created_at: string;
+	/** URL ignore pattern identifier. */
 	id: UrlIgnorePatternId;
 	/**
 	 * Deprecated, use `modified_at` instead. End of life: November 1, 2026.
@@ -58,6 +59,7 @@ export type BlockedSender = {
 	created_at?: Timestamp;
 	/** Timestamp at which the pattern expires. After this time, Email Security ignores the pattern. The value must lie in the future. Send `null` to clear the expiration. */
 	expires_at?: string | null;
+	/** Blocked sender pattern identifier. */
 	id?: BlockedSenderId;
 	/** Whether `pattern` is a regular expression instead of a literal value. */
 	is_regex?: boolean;
@@ -85,6 +87,7 @@ export type BlockedSenderInput = {
 	created_at?: Timestamp;
 	/** Timestamp at which the pattern expires. After this time, Email Security ignores the pattern. The value must lie in the future. Send `null` to clear the expiration. */
 	expires_at?: string | null;
+	/** Blocked sender pattern identifier. */
 	id?: BlockedSenderId;
 	/** Whether `pattern` is a regular expression instead of a literal value. */
 	is_regex?: boolean;
@@ -113,6 +116,7 @@ export type ContentPolicy = {
 	enabled?: boolean;
 	/** Timestamp at which the policy expires. After this time, Email Security ignores the policy. The value must lie in the future. Send `null` to clear the expiration. */
 	expires_at?: string | null;
+	/** Content policy identifier. */
 	id?: ContentPolicyId;
 	modified_at?: Timestamp;
 	/** Human-readable name of the policy. */
@@ -132,6 +136,7 @@ export type ContentPolicyInput = {
 	enabled?: boolean;
 	/** Timestamp at which the policy expires. After this time, Email Security ignores the policy. The value must lie in the future. Send `null` to clear the expiration. */
 	expires_at?: string | null;
+	/** Content policy identifier. */
 	id?: ContentPolicyId;
 	modified_at?: Timestamp;
 	/** Human-readable name of the policy. */
@@ -152,6 +157,7 @@ export type SendingDomainRestriction = {
 	domain?: string;
 	/** Subdomains to exempt from TLS requirements. */
 	exclude?: string[];
+	/** Sending domain restriction identifier. */
 	id?: SendingDomainRestrictionId;
 	/**
 	 * Deprecated, use `modified_at` instead. End of life: November 1, 2026.
@@ -169,6 +175,7 @@ export type SendingDomainRestrictionInput = {
 	domain?: string;
 	/** Subdomains to exempt from TLS requirements. */
 	exclude?: string[];
+	/** Sending domain restriction identifier. */
 	id?: SendingDomainRestrictionId;
 	/**
 	 * Deprecated, use `modified_at` instead. End of life: November 1, 2026.
@@ -196,6 +203,7 @@ export type Finding = {
 export type TrustedDomain = {
 	comments?: string | null;
 	created_at?: Timestamp;
+	/** Trusted domain identifier. */
 	id?: TrustedDomainId;
 	/** Select to prevent recently registered domains from triggering a Suspicious or Malicious disposition. */
 	is_recent?: boolean;
@@ -217,6 +225,7 @@ export type TrustedDomain = {
 export type TrustedDomainInput = {
 	comments?: string | null;
 	created_at?: Timestamp;
+	/** Trusted domain identifier. */
 	id?: TrustedDomainId;
 	/** Select to prevent recently registered domains from triggering a Suspicious or Malicious disposition. */
 	is_recent?: boolean;
@@ -243,6 +252,7 @@ export type AllowPolicy = {
 	created_at: Timestamp;
 	/** Timestamp at which the policy expires. After this time, Email Security ignores the policy. The value must lie in the future. Send `null` to clear the expiration. */
 	expires_at?: string | null;
+	/** Allow policy identifier. */
 	id: AllowPolicyId;
 	/** Exempts messages from this sender from Spam, Spoof and Bulk dispositions only; Malicious and Suspicious dispositions still apply. */
 	is_acceptable_sender?: boolean;
@@ -292,6 +302,7 @@ export type AllowPolicyInput = {
 	created_at?: Timestamp;
 	/** Timestamp at which the policy expires. After this time, Email Security ignores the policy. The value must lie in the future. Send `null` to clear the expiration. */
 	expires_at?: string | null;
+	/** Allow policy identifier. */
 	id?: AllowPolicyId;
 	/** Exempts messages from this sender from Spam, Spoof and Bulk dispositions only; Malicious and Suspicious dispositions still apply. */
 	is_acceptable_sender?: boolean;
@@ -351,6 +362,7 @@ export type ImpersonationRegistry = {
 	 * @deprecated
 	 */
 	external_directory_node_id?: string | null;
+	/** Impersonation registry entry identifier. */
 	id?: ImpersonationRegistryId;
 	/** Whether `email` is a regular expression instead of a literal address. */
 	is_email_regex?: boolean;
@@ -382,6 +394,7 @@ export type ImpersonationRegistryInput = {
 	 * @deprecated
 	 */
 	external_directory_node_id?: string | null;
+	/** Impersonation registry entry identifier. */
 	id?: ImpersonationRegistryId;
 	/** Whether `email` is a regular expression instead of a literal address. */
 	is_email_regex?: boolean;
@@ -409,6 +422,7 @@ export type CreateBlockedSenderInput = {
 	created_at?: Timestamp;
 	/** Timestamp at which the pattern expires. After this time, Email Security ignores the pattern. The value must lie in the future. Send `null` to clear the expiration. */
 	expires_at?: string | null;
+	/** Blocked sender pattern identifier. */
 	id?: BlockedSenderId;
 	/** Whether `pattern` is a regular expression instead of a literal value. */
 	is_regex: boolean;
@@ -437,6 +451,7 @@ export type CreateContentPolicyInput = {
 	enabled: boolean;
 	/** Timestamp at which the policy expires. After this time, Email Security ignores the policy. The value must lie in the future. Send `null` to clear the expiration. */
 	expires_at?: string | null;
+	/** Content policy identifier. */
 	id?: ContentPolicyId;
 	modified_at?: Timestamp;
 	/** Human-readable name of the policy. */
@@ -457,6 +472,7 @@ export type CreateSendingDomainRestrictionInput = {
 	domain: string;
 	/** Subdomains to exempt from TLS requirements. */
 	exclude: string[];
+	/** Sending domain restriction identifier. */
 	id?: SendingDomainRestrictionId;
 	/**
 	 * Deprecated, use `modified_at` instead. End of life: November 1, 2026.
@@ -470,6 +486,7 @@ export type CreateSendingDomainRestrictionInput = {
 export type CreateTrustedDomainInput = {
 	comments?: string | null;
 	created_at?: Timestamp;
+	/** Trusted domain identifier. */
 	id?: TrustedDomainId;
 	/** Select to prevent recently registered domains from triggering a Suspicious or Malicious disposition. */
 	is_recent: boolean;
@@ -493,6 +510,7 @@ export type CreateAllowPolicyInput = {
 	created_at?: Timestamp;
 	/** Timestamp at which the policy expires. After this time, Email Security ignores the policy. The value must lie in the future. Send `null` to clear the expiration. */
 	expires_at?: string | null;
+	/** Allow policy identifier. */
 	id?: AllowPolicyId;
 	/** Exempts messages from this sender from Spam, Spoof and Bulk dispositions only; Malicious and Suspicious dispositions still apply. */
 	is_acceptable_sender: boolean;
@@ -552,6 +570,7 @@ export type CreateImpersonationRegistryInput = {
 	 * @deprecated
 	 */
 	external_directory_node_id?: string | null;
+	/** Impersonation registry entry identifier. */
 	id?: ImpersonationRegistryId;
 	/** Whether `email` is a regular expression instead of a literal address. */
 	is_email_regex: boolean;
@@ -921,6 +940,7 @@ export type Domain = {
 	domain?: string;
 	drop_dispositions?: DispositionLabel[];
 	emails_processed?: EmailsProcessed | null;
+	/** The mailbox folder to scan, for API-scanning domains. */
 	folder?: ScannableFolder;
 	/** Domain identifier. */
 	id?: DomainId;
@@ -992,6 +1012,7 @@ export type MessageDetails = {
 	edf_hash?: string | null;
 	envelope_from?: string | null;
 	envelope_to?: string[] | null;
+	/** The verdict Email Security assigns to a message. */
 	final_disposition?: DispositionLabel | null;
 	/**
 	 * Deprecated, use the `findings` field from `GET /investigate/{investigate_id}/detections` instead. End of life: November 1, 2026. Detection findings for this message.
@@ -1000,6 +1021,7 @@ export type MessageDetails = {
 	findings?: ({
 		attachment?: string | null;
 		detail?: string | null;
+		/** The verdict Email Security assigns to a message. */
 		detection?: DispositionLabel | null;
 		field?: string | null;
 		name?: string | null;
@@ -1011,6 +1033,7 @@ export type MessageDetails = {
 	from?: string | null;
 	from_name?: string | null;
 	htmltext_structure_hash?: string | null;
+	/** Unique identifier for a message retrieved from investigation. */
 	id: InvestigateId;
 	is_phish_submission: boolean;
 	is_quarantined: boolean;
@@ -1057,6 +1080,7 @@ export type MessageDetails = {
 export type MessageDetectionDetails = {
 	action: string;
 	attachments: Attachment[];
+	/** The verdict Email Security assigns to a message. */
 	final_disposition?: DispositionLabel | null;
 	findings: Finding[] | null;
 	headers: MessageHeader[];
@@ -1191,6 +1215,7 @@ export type ReclassificationSubmission = {
 export type ReleaseResponse = {
 	delivered?: string[] | null;
 	failed?: string[] | null;
+	/** Unique identifier for a message retrieved from investigation. */
 	id: InvestigateId;
 	/**
 	 * Deprecated, use `id` instead. End of life: November 1, 2026.

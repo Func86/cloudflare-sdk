@@ -30,6 +30,7 @@ export type ListRequest = {
 	/**
 	 * Deprecated. Accepted for backward compatibility but no longer applied
 	 * as a filter. Use `email` instead.
+	 * @deprecated
 	 */
 	user_id?: $access.UserId;
 	/** Operator for the `allowed` filter. */
@@ -55,6 +56,7 @@ export type ListRequest = {
 	/**
 	 * Deprecated. Accepted for backward compatibility but no longer applied
 	 * as a filter (the `user_id` parameter is itself deprecated).
+	 * @deprecated
 	 */
 	user_idOp?: "eq" | "neq";
 	/**

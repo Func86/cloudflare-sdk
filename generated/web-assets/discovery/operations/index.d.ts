@@ -25,6 +25,11 @@ export type EditRequest = {
 	/** Discovery ID of a discovered operation */
 	discovery_id: string;
 	body: {
+		/**
+		 * Mark state of operation in API Discovery
+		 *   * `review` - Mark operation as for review
+		 *   * `ignored` - Mark operation as ignored
+		 */
 		state?: $api_shield.ApiDiscoveryStatePatch;
 	};
 };

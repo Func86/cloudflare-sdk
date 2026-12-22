@@ -5,6 +5,7 @@ import type * as $teams_devices from "../../../_types/teams-devices.js";
 export type CreateRequest = {
 	account_id: string;
 	body: {
+		/** The configuration object containing information for the WARP client to detect the managed network. */
 		config: $teams_devices.SchemasConfigRequest;
 		/** The name of the device managed network. This name must be unique. */
 		name: $teams_devices.DeviceManagedNetworksComponentsSchemasName;
@@ -79,6 +80,7 @@ export type UpdateRequest = {
 	/** API UUID. */
 	network_id: string;
 	body: {
+		/** The configuration object containing information for the WARP client to detect the managed network. */
 		config?: $teams_devices.SchemasConfigRequest;
 		/** The name of the device managed network. This name must be unique. */
 		name?: $teams_devices.DeviceManagedNetworksComponentsSchemasName;

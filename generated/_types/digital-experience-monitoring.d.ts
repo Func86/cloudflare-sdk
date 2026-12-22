@@ -356,6 +356,7 @@ export type DeviceDexTestSchemasHttp = {
 	interval: DeviceDexTestSchemasInterval;
 	/** The name of the DEX test. Must be unique. */
 	name: DeviceDexTestSchemasName;
+	/** DEX rules targeted by this test */
 	target_policies?: DeviceDexTestTargetPolicies;
 	targeted?: boolean;
 	/** The unique identifier for the test. */
@@ -377,6 +378,7 @@ export type DeviceDexTestSchemasHttpInput = {
 	interval: DeviceDexTestSchemasInterval;
 	/** The name of the DEX test. Must be unique. */
 	name: DeviceDexTestSchemasName;
+	/** DEX rules targeted by this test */
 	target_policies?: DeviceDexTestTargetPolicies;
 	targeted?: boolean;
 	/** The unique identifier for the test. */
@@ -417,6 +419,7 @@ export type DeviceStatusOverTimeResult = {
 export type DexRule = {
 	created_at: string;
 	description?: string;
+	/** API Resource UUID tag. */
 	id: Uuid;
 	match: string;
 	name: string;
@@ -434,6 +437,7 @@ export type DexTargetPolicy = {
 };
 
 export type DexTargetedTest = {
+	/** The configuration object which contains the details for the WARP client to conduct the test. */
 	data: DeviceDexTestSchemasData;
 	enabled: boolean;
 	name: string;

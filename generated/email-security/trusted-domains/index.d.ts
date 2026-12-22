@@ -13,12 +13,14 @@ export type BulkApplyRequest = {
 		}[];
 		/** Partial updates to apply — each entry carries the pattern's ID and only the fields to change. */
 		patches: ($email_security.UpdateTrustedDomainInput & {
+			/** Trusted domain identifier. */
 			id: $email_security.TrustedDomainId;
 		})[];
 		/** Trusted domain patterns to create. */
 		posts: $email_security.CreateTrustedDomainInput[];
 		/** Full replacements to apply — each entry carries the pattern's ID and every field of its new value. */
 		puts: ($email_security.CreateTrustedDomainInput & {
+			/** Trusted domain identifier. */
 			id: $email_security.TrustedDomainId;
 		})[];
 	};

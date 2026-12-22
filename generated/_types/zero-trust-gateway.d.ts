@@ -17,6 +17,34 @@ export type Expression = string;
  */
 export type Name8 = string;
 
+/**
+ * Specify custom certificate settings for BYO-PKI. This field is deprecated; use `certificate` instead.
+ * @deprecated
+ */
+export type CustomCertificateSettings = {
+	/** Indicate the internal certificate status. */
+	binding_status?: string;
+	/** Specify whether to enable a custom certificate authority for signing Gateway traffic. */
+	enabled: boolean | null;
+	/** Specify the UUID of the certificate (ID from MTLS certificate store). */
+	id?: string;
+	updated_at?: string;
+} | null;
+
+/**
+ * Specify custom certificate settings for BYO-PKI. This field is deprecated; use `certificate` instead.
+ * @deprecated
+ */
+export type CustomCertificateSettingsInput = {
+	/** Indicate the internal certificate status. */
+	binding_status?: string;
+	/** Specify whether to enable a custom certificate authority for signing Gateway traffic. */
+	enabled: boolean | null;
+	/** Specify the UUID of the certificate (ID from MTLS certificate store). */
+	id?: string;
+	updated_at?: string;
+} | null;
+
 /** A count of all rules that reference the profile, including rules the caller cannot read. Omitted when no rules reference the profile, and on create. */
 export type ReferencingCount = {
 	/** The number of Secure Web Gateway rules that reference the profile. */
@@ -598,28 +626,6 @@ export type BlockPageSettingsInput = {
 export type CertificateSettings = {
 	/** Specify the UUID of the certificate used for interception. Ensure the certificate is available at the edge(previously called 'active'). A nil UUID directs Cloudflare to use the Root CA. */
 	id: string;
-} | null;
-
-/** Specify custom certificate settings for BYO-PKI. This field is deprecated; use `certificate` instead. */
-export type CustomCertificateSettings = {
-	/** Indicate the internal certificate status. */
-	binding_status?: string;
-	/** Specify whether to enable a custom certificate authority for signing Gateway traffic. */
-	enabled: boolean | null;
-	/** Specify the UUID of the certificate (ID from MTLS certificate store). */
-	id?: string;
-	updated_at?: string;
-} | null;
-
-/** Specify custom certificate settings for BYO-PKI. This field is deprecated; use `certificate` instead. */
-export type CustomCertificateSettingsInput = {
-	/** Indicate the internal certificate status. */
-	binding_status?: string;
-	/** Specify whether to enable a custom certificate authority for signing Gateway traffic. */
-	enabled: boolean | null;
-	/** Specify the UUID of the certificate (ID from MTLS certificate store). */
-	id?: string;
-	updated_at?: string;
 } | null;
 
 /** Specify per-region TLS interception and certificate settings for Gateway, keyed by Data Localization Suite region key. Relies on the Zero Trust account region setting  (`GET`/`PUT /accounts/{account_id}/zerotrust/region`) - the account must select a region before Gateway applies these settings for it. */

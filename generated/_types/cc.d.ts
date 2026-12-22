@@ -101,6 +101,12 @@ export type ContainersCreateDurableObjectApplicationRequest = {
 	 * them does not create a deployment or rollout.
 	 */
 	observability?: DurableObjectApplicationObservability;
+	/**
+	 * Selects a Durable Object-managed application. Each Durable Object creates and
+	 * manages the lifecycle of its container instance. Configure application-wide
+	 * observability settings here. Deployment configuration, scaling, placement
+	 * constraints, versions, and rollouts do not apply.
+	 */
 	scheduling_policy: DurableObjectApplicationSchedulingPolicy;
 };
 
@@ -135,6 +141,11 @@ export type ContainersCreateScheduledApplicationRequest = {
 	 * Defaults to 0.
 	 */
 	rollout_active_grace_period?: ApplicationRolloutActiveGracePeriod;
+	/**
+	 * Selects a scheduler-backed application. Use `default` when the Containers
+	 * scheduler should maintain the requested number of instances and manage deployment
+	 * configuration, placement, scaling, versions, and rollouts.
+	 */
 	scheduling_policy: ScheduledApplicationSchedulingPolicy;
 };
 
@@ -750,6 +761,7 @@ export type ApplicationJurisdiction = string;
 
 /** Result of deleting an image registry from a Containers account. */
 export type ContainersDeleteImageRegistryResponseBody = {
+	/** A string representation of a domain name. See RFC-1034 (https://www.ietf.org/rfc/rfc1034.txt). Consider that the limit of a domain name is min 3 and max 253 ASCII characters. */
 	domain: Domain;
 };
 

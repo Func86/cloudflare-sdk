@@ -6,6 +6,7 @@ export type CreateRequest = {
 	/** The account id */
 	account_id: string;
 	body: {
+		/** Custom HTTP headers sent on every delivery attempt, retries included. Only supported for `generic` webhooks. At most 10 headers with at most 8 KiB of names and values combined. When custom headers are set, redirects are not followed and a 3xx response is a failed delivery. */
 		headers?: $aaa.WebhookHeadersCreateRequest;
 		/** The name of the webhook destination. This will be included in the request body when you receive a webhook notification. */
 		name: $aaa.ComponentsSchemasName;

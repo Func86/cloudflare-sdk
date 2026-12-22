@@ -28,6 +28,7 @@ export type GetRequest = {
 	 * opt-in via `include_ranking=true` — and this parameter will be
 	 * silently ignored. Remove it from your callers and use
 	 * `include_ranking` instead.
+	 * @deprecated
 	 */
 	skip_ranking?: boolean;
 };

@@ -9,6 +9,13 @@ export type ProximityWordValidator = {
 	id: string;
 	/** A name for this validator, at most 50 characters. */
 	name: string;
+	/**
+	 * What currently uses a validator. Deleting a validator that is still in use returns `409`, so
+	 * check this first.
+	 *
+	 * Read-only. A validator is attached or detached by updating the detection entry that uses it, not
+	 * by writing this back.
+	 */
 	referenced_by: ValidatorReferences;
 	updated_at: string;
 	/** The words that raise confidence when found near a match. */
@@ -54,6 +61,14 @@ export type PayloadLogMaskingLevel = "full" | "partial" | "clear" | "default";
  * (both mean "not provided" for PATCH, "reset to default" for PUT).
  */
 export type PayloadLogSettingUpdate = {
+	/**
+	 * Masking level for payload logs.
+	 *
+	 * - `full`: The entire payload is masked.
+	 * - `partial`: Only partial payload content is masked.
+	 * - `clear`: No masking is applied to the payload content.
+	 * - `default`: DLP uses its default masking behavior.
+	 */
 	masking_level?: PayloadLogMaskingLevel;
 	/**
 	 * Base64-encoded public key for encrypting payload logs.
@@ -76,6 +91,11 @@ export type DlpSettingsUpdate = {
 	ai_context_analysis?: boolean | null;
 	/** Whether OCR is enabled at the account level. */
 	ocr?: boolean | null;
+	/**
+	 * Request model for payload log settings within the DLP settings endpoint.
+	 * Unlike the legacy endpoint, null and missing are treated identically here
+	 * (both mean "not provided" for PATCH, "reset to default" for PUT).
+	 */
 	payload_logging?: PayloadLogSettingUpdate;
 };
 
@@ -87,6 +107,17 @@ export type Validator = ProximityWordValidator & {
 	kind: "proximity_words";
 } | WorkerValidator & {
 	kind: "worker";
+};
+
+/**
+ * Scan the context of predefined entries to only return matches surrounded by keywords.
+ * @deprecated
+ */
+export type ContextAwareness = {
+	/** If true, scan the context of predefined entries to only return matches surrounded by keywords. */
+	enabled: boolean;
+	/** Content types to exclude from context analysis and return all matches. */
+	skip: SkipConfig;
 };
 
 /**
@@ -158,6 +189,9 @@ export type ValidatorReferences = {
 	entry_count: number;
 };
 
+/** @deprecated */
+export type Validation = "luhn";
+
 /** A customer Worker registered as a validator. */
 export type WorkerValidator = {
 	created_at: string;
@@ -165,6 +199,13 @@ export type WorkerValidator = {
 	id: string;
 	/** A name for this validator, at most 50 characters. */
 	name: string;
+	/**
+	 * What currently uses a validator. Deleting a validator that is still in use returns `409`, so
+	 * check this first.
+	 *
+	 * Read-only. A validator is attached or detached by updating the detection entry that uses it, not
+	 * by writing this back.
+	 */
 	referenced_by: ValidatorReferences;
 	/** The public script tag of the customer's Worker that scores matches. */
 	script_tag: string;
@@ -244,14 +285,6 @@ export type DlpSettings = {
 	/** Whether OCR is enabled at the account level. */
 	ocr: boolean;
 	payload_logging: PayloadLogSetting;
-};
-
-/** Scan the context of predefined entries to only return matches surrounded by keywords. */
-export type ContextAwareness = {
-	/** If true, scan the context of predefined entries to only return matches surrounded by keywords. */
-	enabled: boolean;
-	/** Content types to exclude from context analysis and return all matches. */
-	skip: SkipConfig;
 };
 
 /** The attributes of a worker validator. */
@@ -346,7 +379,10 @@ export type CustomProfile = {
 	/** Related DLP policies will trigger when the match count exceeds the number set. */
 	allowed_match_count: number;
 	confidence_threshold?: Confidence;
-	/** @deprecated */
+	/**
+	 * Scan the context of predefined entries to only return matches surrounded by keywords.
+	 * @deprecated
+	 */
 	context_awareness?: ContextAwareness;
 	/** When the profile was created. */
 	created_at: string;
@@ -376,7 +412,10 @@ export type CustomProfileUpdate = {
 	ai_context_enabled?: boolean;
 	allowed_match_count?: number | null;
 	confidence_threshold?: string | null;
-	/** @deprecated */
+	/**
+	 * Scan the context of predefined entries to only return matches surrounded by keywords.
+	 * @deprecated
+	 */
 	context_awareness?: ContextAwareness;
 	/** Data class IDs to associate with the profile. If omitted, existing associations are unchanged. */
 	data_classes?: string[] | null;
@@ -783,7 +822,10 @@ export type NewCustomProfile = {
 	/** Related DLP policies will trigger when the match count exceeds the number set. */
 	allowed_match_count?: number;
 	confidence_threshold?: string | null;
-	/** @deprecated */
+	/**
+	 * Scan the context of predefined entries to only return matches surrounded by keywords.
+	 * @deprecated
+	 */
 	context_awareness?: ContextAwareness;
 	/** Data class IDs to associate with the profile. */
 	data_classes?: string[];
@@ -914,6 +956,14 @@ export type Pattern = {
 };
 
 export type PayloadLogSetting = {
+	/**
+	 * Masking level for payload logs.
+	 *
+	 * - `full`: The entire payload is masked.
+	 * - `partial`: Only partial payload content is masked.
+	 * - `clear`: No masking is applied to the payload content.
+	 * - `default`: DLP uses its default masking behavior.
+	 */
 	masking_level?: PayloadLogMaskingLevel;
 	/** Base64-encoded public key for encrypting payload logs. Null when payload logging is disabled. */
 	public_key?: string | null;
@@ -954,7 +1004,10 @@ export type PredefinedProfile = {
 	ai_context_enabled?: boolean;
 	allowed_match_count: number;
 	confidence_threshold?: Confidence;
-	/** @deprecated */
+	/**
+	 * Scan the context of predefined entries to only return matches surrounded by keywords.
+	 * @deprecated
+	 */
 	context_awareness?: ContextAwareness;
 	/** @deprecated */
 	entries: Entry[];
@@ -976,7 +1029,10 @@ export type PredefinedProfileUpdate = {
 	ai_context_enabled?: boolean;
 	allowed_match_count?: number | null;
 	confidence_threshold?: string | null;
-	/** @deprecated */
+	/**
+	 * Scan the context of predefined entries to only return matches surrounded by keywords.
+	 * @deprecated
+	 */
 	context_awareness?: ContextAwareness;
 	/** @deprecated */
 	entries?: PredefinedProfileEntryUpdate[];
@@ -1133,8 +1189,6 @@ export type UpdateIntegrationBody = {
 	/** The base url of the tenant, e.g. "https://tenant.okta.com". */
 	tenant_url: string;
 };
-
-export type Validation = "luhn";
 
 export type ValidatorArray = Validator[];
 

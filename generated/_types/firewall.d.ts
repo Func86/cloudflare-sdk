@@ -174,6 +174,7 @@ export type Rule = {
 	created_on?: string;
 	/** The unique identifier of the IP Access rule. */
 	id: SchemasIdentifier;
+	/** The action to apply to a matched request. */
 	mode: SchemasMode;
 	/** The timestamp of when the rule was last modified. */
 	modified_on?: string;
@@ -190,6 +191,7 @@ export type RuleInput = {
 	created_on?: string;
 	/** The unique identifier of the IP Access rule. */
 	id?: SchemasIdentifier;
+	/** The action to apply to a matched request. */
 	mode: SchemasMode;
 	/** The timestamp of when the rule was last modified. */
 	modified_on?: string;

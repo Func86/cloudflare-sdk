@@ -6,6 +6,7 @@ export type CreateRequest = AccountOrZone & {
 	body: {
 		/** The rule configuration. */
 		configuration: $firewall.Configuration;
+		/** The action to apply to a matched request. */
 		mode: $firewall.SchemasMode;
 		notes?: $firewall.Notes;
 	};

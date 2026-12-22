@@ -142,6 +142,7 @@ export type ServiceCommon = {
 	host: ServiceHost;
 	name: string;
 	service_id?: string;
+	/** TLS settings for a connectivity service. */
 	tls_settings?: ApiTlsSettings | null;
 	type: ServiceType;
 	updated_at?: string;
@@ -152,6 +153,7 @@ export type ServiceCommonInput = {
 	host: ServiceHost;
 	name: string;
 	service_id?: string;
+	/** TLS settings for a connectivity service. */
 	tls_settings?: ApiTlsSettings | null;
 	type: ServiceType;
 	updated_at?: string;

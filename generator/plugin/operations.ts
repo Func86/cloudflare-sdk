@@ -56,6 +56,7 @@ export interface Param {
 	in: 'path' | 'query' | 'header';
 	required: boolean;
 	description: string;
+	deprecated: boolean;
 	type: Type | undefined;
 }
 
@@ -322,6 +323,7 @@ function resolveParams(method: Method): { params: Param[]; joined: string[] } {
 						in: 'query',
 						required: field.required,
 						description: field.description,
+						deprecated: field.deprecated,
 						type: field.type,
 					});
 					if (!location.exploded) {
@@ -340,6 +342,7 @@ function resolveParams(method: Method): { params: Param[]; joined: string[] } {
 			in: 'path',
 			required: true,
 			description: field?.description ?? '',
+			deprecated: field?.deprecated ?? false,
 			type: field?.type,
 		};
 	});
@@ -359,6 +362,7 @@ function resolveParams(method: Method): { params: Param[]; joined: string[] } {
 				in: 'header',
 				required: field.required,
 				description: field.description,
+				deprecated: field.deprecated,
 				type: field.type,
 			});
 		}
@@ -867,13 +871,10 @@ function deprecationOf(method: Method): string | undefined {
 	if (!method.deprecated && method.availability !== 'deprecated') {
 		return undefined;
 	}
-	const sunset = extensionOf(method, 'x-forge-sunset');
 	const message =
 		extensionOf(method, 'x-stainless-deprecation-message') ??
 		(extensionOf(method, 'x-cfDeprecation') as Record<string, unknown> | undefined)?.['description'];
-	return [typeof message === 'string' ? message : '', typeof sunset === 'string' ? `Sunset: ${sunset}.` : '']
-		.filter(Boolean)
-		.join(' ');
+	return typeof message === 'string' ? message : '';
 }
 
 /**

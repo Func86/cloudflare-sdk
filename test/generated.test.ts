@@ -96,6 +96,14 @@ test('an override says where the total does not count the list', () => {
 	assert.deepEqual(pageOf('zero-trust.devices.posture.checks.list'), { kind: 'page' });
 });
 
+test('deprecated names, parameters and types say so, and a referenced description is kept', () => {
+	const read = (path: string): string => readFileSync(`generated/${path}.d.ts`, 'utf8');
+	assert.match(read('analytics/sql/accounts/index'), / \* @deprecated Use `sql\.query` instead, which calls the same route\.\n \*\/\nexport declare const post:/);
+	assert.match(read('sql/index'), /\t \* @deprecated\n\t \*\/\n\tinclude_custom_attributes\?:/);
+	assert.match(read('_types/bot-management'), / \* @deprecated\n \*\/\nexport type AiBotsProtection =/);
+	assert.match(read('network/routes/hostname/index'), /export type CreateRequest = \{[^}]*\t\/\*\* Whether the route matches only its hostname [^\n]*\n\t\tmatch_type\?:/);
+});
+
 test('a result that is the array itself has no items key', () => {
 	assert.deepEqual(pageOf('accounts.list'), { kind: 'page' });
 	assert.deepEqual(pageOf('zones.list'), { kind: 'page' });

@@ -54,7 +54,10 @@ export type ListRequest = {
 	service?: string;
 	/** Hostname of the domain. */
 	hostname?: string;
-	/** Worker environment associated with the domain. */
+	/**
+	 * Worker environment associated with the domain.
+	 * @deprecated
+	 */
 	environment?: string;
 	/** Whether previews are routable for the domain. */
 	previews_enabled?: boolean;

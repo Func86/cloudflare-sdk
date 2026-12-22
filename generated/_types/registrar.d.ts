@@ -599,6 +599,28 @@ export type RegistrationCreateRequest = {
 	 * registration schema excludes `contact_extensions`.
 	 */
 	contact_extensions?: { [key: string]: unknown };
+	/**
+	 * Provides contact data for the registration request.
+	 *
+	 * The per-extension schema from
+	 * `GET /accounts/{account_id}/registrar/extensions/{extension}` defines the
+	 * accepted contact roles. Every currently supported extension requires only
+	 * `contacts.registrant` from API callers. Callers may provide additional roles
+	 * such as `technical`, `administrator`, and `billing` when the extension
+	 * schema includes them. When a registry requires an omitted role, Cloudflare
+	 * may derive that contact from `contacts.registrant`.
+	 *
+	 * When the request omits either the entire `contacts` object or
+	 * `contacts.registrant`, the system uses the account's default address book
+	 * entry as the registrant contact. The account owner must configure this
+	 * default at `https://dash.cloudflare.com/{account_id}/domains/registrations`,
+	 * where they can create or update the address book entry and accept the
+	 * required agreement. Dashboard settings currently provide the only way to
+	 * manage address book entries.
+	 *
+	 * Without either a default address book entry or a registrant contact, the
+	 * registration request fails validation.
+	 */
 	contacts?: RegistrationContacts;
 	/**
 	 * Provides a fully qualified domain name (FQDN), including the extension
@@ -647,6 +669,28 @@ export type TransferInCreateRequest = {
 	 * transfer schema defines `contact_extensions`.
 	 */
 	contact_extensions?: { [key: string]: unknown };
+	/**
+	 * Provides contact data for the registration request.
+	 *
+	 * The per-extension schema from
+	 * `GET /accounts/{account_id}/registrar/extensions/{extension}` defines the
+	 * accepted contact roles. Every currently supported extension requires only
+	 * `contacts.registrant` from API callers. Callers may provide additional roles
+	 * such as `technical`, `administrator`, and `billing` when the extension
+	 * schema includes them. When a registry requires an omitted role, Cloudflare
+	 * may derive that contact from `contacts.registrant`.
+	 *
+	 * When the request omits either the entire `contacts` object or
+	 * `contacts.registrant`, the system uses the account's default address book
+	 * entry as the registrant contact. The account owner must configure this
+	 * default at `https://dash.cloudflare.com/{account_id}/domains/registrations`,
+	 * where they can create or update the address book entry and accept the
+	 * required agreement. Dashboard settings currently provide the only way to
+	 * manage address book entries.
+	 *
+	 * Without either a default address book entry or a registrant contact, the
+	 * registration request fails validation.
+	 */
 	contacts?: RegistrationContacts;
 	/**
 	 * WHOIS privacy mode to apply after transfer completes. Defaults to

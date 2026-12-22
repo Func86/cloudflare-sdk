@@ -193,7 +193,10 @@ export type ListRequest = {
 	/** Accepts ISO 8601 with no timezone offsets and in UTC. */
 	date_end?: string;
 } & ({
-	/** Deprecated: use `cursor` for pagination instead. */
+	/**
+	 * Deprecated: use `cursor` for pagination instead.
+	 * @deprecated
+	 */
 	page?: number;
 	cursor?: never;
 } | {

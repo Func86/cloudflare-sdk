@@ -31,6 +31,7 @@ export type IndexMetric = "cosine" | "euclidean" | "dot-product";
 export type MutationUuid = string;
 
 export type CreateIndexRequest = {
+	/** Specifies the type of configuration to use for the index. */
 	config: IndexConfiguration;
 	/** Specifies the description of the index. */
 	description?: IndexDescription;
@@ -100,6 +101,7 @@ export type IndexInfoResponse = {
 	dimensions?: IndexDimensions;
 	/** Specifies the timestamp the last mutation batch was processed as an ISO8601 string. */
 	processedUpToDatetime?: string | null;
+	/** The unique identifier for the async mutation operation containing the changeset. */
 	processedUpToMutation?: MutationUuid | null;
 	/** Specifies the number of vectors present in the index */
 	vectorCount?: number;

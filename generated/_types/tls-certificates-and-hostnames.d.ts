@@ -49,6 +49,12 @@ export type Value = string[] | "1.0" | "1.1" | "1.2" | "1.3" | "on" | "off";
  */
 export type PolicyRestrictions = string;
 
+/**
+ * Whether or not the Keyless SSL is on or off.
+ * @deprecated
+ */
+export type EnabledWrite = boolean;
+
 /** A certificate pack with all its properties. */
 export type CertificatePack = {
 	/** Certificate Authority selected for the order.  For information on any certificate authority specific details or restrictions [see this page for more details](https://developers.cloudflare.com/ssl/reference/certificate-authorities). */
@@ -744,9 +750,6 @@ export type CtAlertingEnabled = boolean;
 
 /** Whether or not the Keyless SSL is on or off. */
 export type Enabled = boolean;
-
-/** Whether or not the Keyless SSL is on or off. */
-export type EnabledWrite = boolean;
 
 /** Whether or not to add Cloudflare Branding for the order.  This will add a subdomain of sni.cloudflaressl.com as the Common Name if set to true. */
 export type CloudflareBranding = boolean;

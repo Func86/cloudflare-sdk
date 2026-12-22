@@ -109,7 +109,10 @@ export type ListRequest = {
 	id?: $tunnel.VirtualNetworkId;
 	/** A user-friendly name for the virtual network. */
 	name?: $tunnel.VirtualNetworkName;
-	/** If `true`, only include the default virtual network. If `false`, exclude the default virtual network. If empty, all virtual networks will be included. */
+	/**
+	 * If `true`, only include the default virtual network. If `false`, exclude the default virtual network. If empty, all virtual networks will be included.
+	 * @deprecated
+	 */
 	is_default?: boolean;
 	/** If `true`, only include the default virtual network. If `false`, exclude the default virtual network. If empty, all virtual networks will be included. */
 	is_default_network?: boolean;

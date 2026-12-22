@@ -10,6 +10,7 @@ export type GetRequest = {
 	/**
 	 * Deprecated. Use `include_attributes` instead.
 	 * Include a capped set of custom attribute names and types observed during the preceding seven days, as `custom_attributes`. Requires a nonempty dataset_name.
+	 * @deprecated
 	 */
 	include_custom_attributes?: boolean;
 	/** Include a capped set of attribute names and types observed during the preceding seven days, as `attributes`. Requires a nonempty dataset_name. Replaces `include_custom_attributes`, which is deprecated. */
@@ -37,6 +38,6 @@ export type GetResult = $analytics_sql.IntrospectionResponse;
  *
  * OAuth scopes (any one): `account-analytics.read`, `dns-firewall.read`, `dns-firewall.write`, `teams.report`, `observability.read`, `workers-scripts.read`, `observability.write`, `workers-scripts.write`, `workers-scripts.content_read`, `workers-scripts.metadata_read`, `teams.read`, `workers-scripts.edit`, `workers-scripts.admin`.
  *
- * @deprecated
+ * @deprecated Use `sql.datasets` instead, which calls the same route.
  */
 export declare const get: Operation<GetRequest, GetResult>;

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import type { Forge, Model, Type } from '@cloudflare/forge/plugin';
-import { exclusiveUnion, namedGroups, variantUnion } from '../generator/plugin/index.ts';
+import { exclusiveUnion, namedGroups, nameReplacements, variantUnion } from '../generator/plugin/index.ts';
 import { namingProblems } from '../generator/plugin/names.ts';
 import {
 	alternativesOf,
@@ -13,13 +13,14 @@ import {
 	readDryRun,
 	readVariants,
 	type ResolvedBody,
+	type ResolvedOperation,
 	type ResolvedResponse,
 	throws3xx,
 	type VariantContext,
 	withExcludes,
 } from '../generator/plugin/operations.ts';
 import type { EnumValue, RequestVariant } from '../generator/patches.ts';
-import { Models, Printer } from '../generator/plugin/types.ts';
+import { documented, Models, Printer } from '../generator/plugin/types.ts';
 
 const binary: Type = { kind: 'scalar', scalar: 'binary' };
 
@@ -151,6 +152,7 @@ test('an account-or-zone route is one the runtime can fill from account_id or zo
 		in: location,
 		required: true,
 		description: '',
+		deprecated: false,
 		type,
 	});
 	const scope = (...values: string[]): Param[] => [
@@ -255,7 +257,7 @@ test('an exclusive body reads its alternatives through models, and keeps null as
 
 test('request variants name parameters the operation takes, and values its enums have', () => {
 	const string: Type = { kind: 'scalar', scalar: 'string' };
-	const query = (name: string, type: Type = string, required = false): Param => ({ name, in: 'query', required, description: '', type });
+	const query = (name: string, type: Type = string, required = false): Param => ({ name, in: 'query', required, description: '', deprecated: false, type });
 	const on = (params: readonly Param[], more: Partial<VariantContext> = {}): VariantContext => ({
 		params,
 		accountOrZone: false,
@@ -344,7 +346,7 @@ test("request variants print as a union that gives each the others' parameters a
 	const { models } = setup();
 	const printer = new Printer(models, undefined);
 	const string: Type = { kind: 'scalar', scalar: 'string' };
-	const query = (name: string, type: Type = string): Param => ({ name, in: 'query', required: false, description: '', type });
+	const query = (name: string, type: Type = string): Param => ({ name, in: 'query', required: false, description: '', deprecated: false, type });
 	const kinds = { kind: 'enum', values: ['a', 'b'] } as unknown as Type;
 	const params = [query('kind', kinds), query('id'), query('from'), query('to')];
 	assert.equal(
@@ -468,7 +470,7 @@ test('a listed dry run needs a boolean dry_run and a result that can be null', (
 		data: false,
 	});
 	const nullable = response({ kind: 'union', members: [ruleset, nothing], exclusive: true, discriminator: undefined } as unknown as Type);
-	const flag = (type: Type): Param[] => [{ name: 'dry_run', in: 'query', required: false, description: '', type }];
+	const flag = (type: Type): Param[] => [{ name: 'dry_run', in: 'query', required: false, description: '', deprecated: false, type }];
 	const boolean = flag({ kind: 'scalar', scalar: 'boolean' });
 	assert.equal(readDryRun(key, boolean, nullable), true);
 	// Not listed, so not one, though it has both.
@@ -477,6 +479,35 @@ test('a listed dry run needs a boolean dry_run and a result that can be null', (
 	assert.throws(() => readDryRun(key, [], nullable), stale);
 	assert.throws(() => readDryRun(key, flag({ kind: 'scalar', scalar: 'string' }), nullable), stale);
 	assert.throws(() => readDryRun(key, boolean, response(ruleset)), stale);
+});
+
+test('a deprecated field, parameter or model says so after its description', () => {
+	assert.equal(documented({ description: 'Use b.\n', deprecated: true }, '\t'), '\t/**\n\t * Use b.\n\t * @deprecated\n\t */\n');
+	assert.equal(documented({ description: '', deprecated: true }, ''), '/** @deprecated */\n');
+	assert.equal(documented({ description: 'A field.', deprecated: false }, ''), '/** A field. */\n');
+	assert.equal(documented({ description: '', deprecated: false }, ''), '');
+	const { models } = setup();
+	const old: Param = { name: 'old', in: 'query', required: false, description: 'Use new.', deprecated: true, type: { kind: 'scalar', scalar: 'string' } };
+	assert.equal(
+		variantUnion([{ takes: ['old'] }], [old], new Printer(models, undefined)),
+		'{\n\t/**\n\t * Use new.\n\t * @deprecated\n\t */\n\told?: string;\n}',
+	);
+});
+
+test('a deprecated name of a route names the ones that still stand for it', () => {
+	const operation = (id: string, deprecated?: string, method = 'GET'): ResolvedOperation =>
+		({ id, method, route: '/things', deprecated }) as unknown as ResolvedOperation;
+	const [bare, stated, other] = [operation('a.old', ''), operation('b.old', 'Use c.'), operation('d.old', '', 'POST')];
+	const all = [bare, operation('a.new'), stated, other];
+	nameReplacements(all);
+	assert.equal(bare.deprecated, 'Use `a.new` instead, which calls the same route.');
+	assert.equal(all[1]?.deprecated, undefined);
+	// What the spec says stays, and a route whose every name is deprecated has none to give.
+	assert.equal(stated.deprecated, 'Use c.');
+	assert.equal(other.deprecated, '');
+	const several = [operation('a', ''), operation('b'), operation('c')];
+	nameReplacements(several);
+	assert.equal(several[0]?.deprecated, 'Use `b` or `c` instead, which calls the same route.');
 });
 
 test("Forge's root group gets no files, and generation stops if it has methods", () => {

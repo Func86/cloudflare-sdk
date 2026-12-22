@@ -49,6 +49,12 @@ export function jsdoc(text: string | undefined, indent: string): string {
 	return `${indent}/**\n${body.map((line) => `${indent} * ${line}`.trimEnd()).join('\n')}\n${indent} */\n`;
 }
 
+/** The doc comment of a field, a parameter or a model, with its deprecation. */
+export function documented({ description, deprecated }: { description: string; deprecated: boolean }, indent: string): string {
+	// Trimmed, as a description ending in a newline would add a blank line before `@deprecated`.
+	return jsdoc([description.trim(), deprecated ? '@deprecated' : ''].filter(Boolean).join('\n'), indent);
+}
+
 export function namespaceOf(prefix: string): string {
 	return `$${prefix.replace(/[^a-zA-Z0-9]+/g, '_')}`;
 }
@@ -266,13 +272,11 @@ export class Printer {
 	}
 
 	#field(field: Field, mode: Mode, indent: string): string {
-		// Trimmed, as a description ending in a newline would add a blank line before `@deprecated`.
-		const notes = [field.description.trim(), field.deprecated ? '@deprecated' : undefined].filter(Boolean).join('\n');
 		// A `readOnly` field stays optional rather than absent, so a value read from
 		// the API can be sent back, and a mislabelled field can still be sent.
 		const optional = !field.required || (mode === 'write' && field.readOnly);
 		const key = `${propertyKey(field.wireName)}${optional ? '?' : ''}`;
-		return `${jsdoc(notes, indent)}${indent}${key}: ${this.type(field.type, mode, indent)};\n`;
+		return `${documented(field, indent)}${indent}${key}: ${this.type(field.type, mode, indent)};\n`;
 	}
 
 	#object(type: ObjectType, mode: Mode, indent: string): string {

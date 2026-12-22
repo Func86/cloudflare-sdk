@@ -90,7 +90,7 @@ if (!existsSync(plugin)) {
 const started = performance.now();
 // An empty OPENAPI_BUNDLE, as a CI env may export, is unset rather than a path.
 const doc = await loadDocument(OPENAPI_VERSION, values.spec ?? (process.env['OPENAPI_BUNDLE'] || undefined));
-const { skipped, flags, requiredBodies, restatedRequired } = prepare(doc);
+const { skipped, flags, deprecatedParameters, described, requiredBodies, restatedRequired } = prepare(doc);
 
 const out = values.out.replace(/[\\/]+$/, '');
 const manifestPath = join(out, '_meta', 'operations.json');
@@ -125,7 +125,7 @@ const megabytes = (bytes: number): string => `${(bytes / 1024 / 1024).toFixed(2)
 const total = sizes(out);
 console.log(`${manifest.length} operations, ${manifest.filter((operation) => operation.page).length} paginated`);
 console.log(`skipped before Forge: ${JSON.stringify(skipped)}`);
-console.log(`flags moved: ${JSON.stringify(flags)}; bodies required: ${requiredBodies}; required restated: ${restatedRequired}`);
+console.log(`flags moved: ${JSON.stringify(flags)}; parameters deprecated: ${deprecatedParameters}; references described: ${described}; bodies required: ${requiredBodies}; required restated: ${restatedRequired}`);
 console.log(`not paginated, needs a look: ${counts(report.pagination)}`);
 console.log(`names that need a look, in _meta/report.json: ${counts(report.naming)}`);
 if (previous !== undefined) {

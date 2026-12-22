@@ -49,6 +49,7 @@ export type UpdateRequest = {
 	/** UUID of the tunnel. */
 	tunnel_id: string;
 	body: {
+		/** The tunnel configuration and ingress rules. */
 		config?: $tunnel.Config;
 	};
 };

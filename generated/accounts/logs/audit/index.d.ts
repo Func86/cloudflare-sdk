@@ -73,7 +73,10 @@ export type ListRequest = {
 	actor_token_name?: string[];
 	/** Filters by the actor type. */
 	actor_type?: ("account" | "cloudflare_admin" | "delegated_service" | "system" | "user")[];
-	/** Finds a specific log by its ID. */
+	/**
+	 * Finds a specific log by its ID.
+	 * @deprecated
+	 */
 	audit_log_id?: string[];
 	/** Finds a specific log by its ID. */
 	id?: string[];
@@ -127,7 +130,10 @@ export type ListRequest = {
 	"actor_token_name.not"?: string[];
 	/** Filters out audit logs by the actor type. */
 	"actor_type.not"?: ("account" | "cloudflare_admin" | "delegated_service" | "system" | "user")[];
-	/** Filters out audit logs by their IDs. */
+	/**
+	 * Filters out audit logs by their IDs.
+	 * @deprecated
+	 */
 	"audit_log_id.not"?: string[];
 	/** Filters out audit logs by their IDs. */
 	"id.not"?: string[];

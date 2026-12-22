@@ -13,12 +13,14 @@ export type BulkApplyRequest = {
 		}[];
 		/** Partial updates to apply — each entry carries the policy's ID and only the fields to change. */
 		patches: ($email_security.UpdateAllowPolicyInput & {
+			/** Allow policy identifier. */
 			id: $email_security.AllowPolicyId;
 		})[];
 		/** Allow policies to create. */
 		posts: $email_security.CreateAllowPolicyInput[];
 		/** Full replacements to apply — each entry carries the policy's ID and every field of its new value. */
 		puts: ($email_security.CreateAllowPolicyInput & {
+			/** Allow policy identifier. */
 			id: $email_security.AllowPolicyId;
 		})[];
 	};

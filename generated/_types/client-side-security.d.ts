@@ -46,7 +46,10 @@ export type FetchedAt = string | null;
 export type Version = {
 	/** The cryptomining score of the JavaScript content. */
 	cryptomining_score?: CryptominingScore;
-	/** @deprecated */
+	/**
+	 * The dataflow score of the JavaScript content. This field has been deprecated in favour of js_integrity_score.
+	 * @deprecated
+	 */
 	dataflow_score?: DataflowScore;
 	/** The timestamp of when the script was last fetched. */
 	fetched_at?: FetchedAt;
@@ -58,7 +61,10 @@ export type Version = {
 	magecart_score?: MagecartScore;
 	/** The malware score of the JavaScript content. */
 	malware_score?: MalwareScore;
-	/** @deprecated */
+	/**
+	 * The obfuscation score of the JavaScript content. This field has been deprecated in favour of js_integrity_score.
+	 * @deprecated
+	 */
 	obfuscation_score?: ObfuscationScore;
 };
 
@@ -142,7 +148,10 @@ export type Script = {
 	added_at: string;
 	/** The cryptomining score of the JavaScript content. */
 	cryptomining_score?: CryptominingScore;
-	/** @deprecated */
+	/**
+	 * The dataflow score of the JavaScript content. This field has been deprecated in favour of js_integrity_score.
+	 * @deprecated
+	 */
 	dataflow_score?: DataflowScore;
 	domain_reported_malicious?: boolean;
 	/** The timestamp of when the script was last fetched. */
@@ -163,7 +172,10 @@ export type Script = {
 	malicious_url_categories?: string[];
 	/** The malware score of the JavaScript content. */
 	malware_score?: MalwareScore;
-	/** @deprecated */
+	/**
+	 * The obfuscation score of the JavaScript content. This field has been deprecated in favour of js_integrity_score.
+	 * @deprecated
+	 */
 	obfuscation_score?: ObfuscationScore;
 	page_urls?: string[];
 	url: string;

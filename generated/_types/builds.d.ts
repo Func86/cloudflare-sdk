@@ -72,6 +72,7 @@ export type CreateWorkerBuildSettingsInput = {
 	path_excludes?: PathExcludes;
 	/** Path patterns that can start builds. */
 	path_includes?: PathIncludes;
+	/** Repository directory in which build and deploy commands run. */
 	root_directory?: RootDirectory;
 };
 
